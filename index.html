@@ -423,12 +423,6 @@ html:has(.tm[open]) { overflow: hidden; }
 .bm-day button { height: 8px; border-radius: 3px; background: rgba(244,237,226,.16); transition: background-color .2s, transform .15s var(--ease); }
 .bm-day button:hover { background: rgba(244,237,226,.4); transform: scaleY(1.5); }
 .bm-day button.cur { background: var(--accent); }
-.bm-agenda { list-style: none; display: grid; border-left: 2px solid var(--line); margin-left: 6px; }
-.bm-agenda li { position: relative; display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: baseline; padding: 10px 0 10px 22px; }
-.bm-agenda li::before { content: ""; position: absolute; left: -7px; top: 16px; width: 12px; height: 12px; border-radius: 999px; background: var(--paper); border: 2px solid var(--accent); }
-.bm-agenda time { font-family: var(--f-mono); font-size: 14px; color: var(--accent); }
-.bm-agenda span { font-size: 16px; }
-.bm-agenda small { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .bm-topics { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
 .bm-topics li { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--cream); border: 1px solid var(--line); font-size: 15px; }
 .bm-topics li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
@@ -448,9 +442,7 @@ html:has(.tm[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .bm-head { padding: 16px 20px 22px; }
   .bm-topics { grid-template-columns: 1fr; }
-  .bm-agenda li { grid-template-columns: 52px 1fr; }
-  .bm-agenda small { grid-column: 2; }
-}
+    }
 @media (max-width: 440px) {
   .row { padding-left: 48px; grid-template-columns: 1fr; }
   .rail { left: 22px; }
@@ -458,6 +450,56 @@ html:has(.tm[open]) { overflow: hidden; }
   .rail .dot { top: 30px; }
   .row-go { display: none; }
   .live-time { font-size: 44px; }
+}
+
+/* Blok-modal: iconen, tijdbalk en tabel */
+.when { display: grid; gap: 12px; align-content: start; justify-items: start; }
+.rico { width: 36px; height: 36px; border-radius: 11px; background: var(--foam); color: var(--esp); display: grid; place-items: center; transition: background-color .25s, color .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.row:hover .rico { background: var(--accent); color: var(--paper); transform: rotate(-8deg); }
+.row.now .rico { background: var(--accent); color: var(--paper); }
+.row.past .rico { opacity: .6; }
+.bm-id { display: inline-flex; align-items: center; gap: 12px; }
+.bm-ico { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--paper); display: grid; place-items: center; transform: rotate(-6deg); }
+.bm-gantt { position: relative; display: flex; gap: 3px; margin-bottom: 26px; }
+.bm-gantt .seg { position: relative; height: 44px; border-radius: 10px; display: grid; place-items: center; min-width: 0; }
+.bm-gantt .seg em { position: absolute; left: 0; top: calc(100% + 6px); font-style: normal; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.bm-gantt .end { position: absolute; right: 0; top: calc(100% + 6px); font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.t1 { background: var(--accent); color: var(--paper); }
+.t2 { background: var(--esp); color: var(--cream); }
+.t3 { background: var(--foam); color: var(--esp); }
+.t4 { background: #E8DCCB; color: var(--esp); }
+.bm-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.bm-table th { text-align: left; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 12px 10px; border-bottom: 1.5px solid var(--esp); }
+.bm-table th:first-child, .bm-table td:first-child { padding-left: 0; }
+.bm-table th:last-child, .bm-table td:last-child { padding-right: 0; text-align: right; }
+.bm-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.bm-table tr { transition: background-color .2s; }
+.bm-table tbody tr:hover { background: var(--cream); }
+.bm-table td.t { font-family: var(--f-mono); font-size: 14px; color: var(--accent); width: 64px; white-space: nowrap; }
+.bm-table .item { display: flex; align-items: center; gap: 12px; }
+.bm-table .dm { display: none; margin-top: 2px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.aico { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+.bm-table tbody tr:hover .aico { transform: rotate(-8deg); }
+.bm-table td.d { width: 120px; white-space: nowrap; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.mbar { display: inline-block; vertical-align: middle; width: 48px; height: 6px; margin-right: 10px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.mbar i { display: block; height: 100%; background: var(--esp); border-radius: 3px; }
+.bm-table tr.now td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bm-table tr.now td.t { font-weight: 700; }
+@media (max-width: 600px) {
+  .bm-table td.d { width: auto; }
+  .mbar { display: none; }
+  .bm-table th:last-child, .bm-table td.d { display: none; }
+  .bm-table .dm { display: block; }
+  .bm-table td { padding: 10px 8px; }
+  .aico { width: 30px; height: 30px; }
+  .bm-gantt .seg { height: 36px; }
+  .bm-gantt .seg em { display: none; }
+  .bm-gantt .seg:first-child em { display: block; }
+}
+@media (max-width: 440px) {
+  .when { grid-auto-flow: column; align-items: center; gap: 10px; }
+  .rico { width: 28px; height: 28px; border-radius: 9px; }
+  .rico svg { width: 15px; height: 15px; }
 }
 </style>
 </head>
@@ -599,14 +641,14 @@ html:has(.tm[open]) { overflow: hidden; }
         </div>
       </div>
       <ol class="schedule" id="schedule">
-        <li class="row" data-start="09:00" data-end="09:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>09:00</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Kick-off</button> <span class="now-pill">Nu</span></h3><p>Wat is Studio Bakkie: type klanten, type projecten, ambitie. Wat werkt nu wel en niet in ons vibecoden?</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
-        <li class="row" data-start="09:45" data-end="11:15"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>09:45</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Tools hands-on</button> <span class="now-pill">Nu</span></h3><p>Zelfde mini-opdracht, ieder in een andere tool: Claude Code tegenover Codex of Cursor. Daarna wisselen en vergelijken.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
-        <li class="row" data-start="11:15" data-end="12:30"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>11:15</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Context engineering</button> <span class="now-pill">Nu</span></h3><p>Samen een CLAUDE.md schrijven, plan mode oefenen en de opdracht opnieuw doen met een spec.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
-        <li class="row" data-start="12:30" data-end="13:15"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>12:30</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Lunch</button> <span class="now-pill">Nu</span></h3><p>Even weg van het scherm.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
-        <li class="row" data-start="13:15" data-end="14:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>13:15</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Uitbreiden</button> <span class="now-pill">Nu</span></h3><p>MCP's koppelen (GitHub, Figma, browser), een eigen skill maken en parallelle sessies proberen.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
-        <li class="row" data-start="14:45" data-end="15:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>14:45</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Design naar code</button> <span class="now-pill">Nu</span></h3><p>Een Figma-frame of referentiesite laten omzetten. Waar gaat het mis, en welke regels voorkomen dat?</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
-        <li class="row" data-start="15:45" data-end="16:30"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>15:45</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Beslissingen</button> <span class="now-pill">Nu</span></h3><p>Stack kiezen, de workflow uittekenen van intake tot overdracht, toolkosten op een rij.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
-        <li class="row" data-start="16:30" data-end="17:00"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>16:30</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Output</button> <span class="now-pill">Nu</span></h3><p>Starter-repo aanmaken, eerste deploy, de opdracht voor dag 2 vastleggen.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="09:00" data-end="09:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><span class="when"><time>09:00</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span></span><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Kick-off</button> <span class="now-pill">Nu</span></h3><p>Wat is Studio Bakkie: type klanten, type projecten, ambitie. Wat werkt nu wel en niet in ons vibecoden?</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="09:45" data-end="11:15"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><span class="when"><time>09:45</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span></span><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Tools hands-on</button> <span class="now-pill">Nu</span></h3><p>Zelfde mini-opdracht, ieder in een andere tool: Claude Code tegenover Codex of Cursor. Daarna wisselen en vergelijken.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="11:15" data-end="12:30"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><span class="when"><time>11:15</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span></span><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Context engineering</button> <span class="now-pill">Nu</span></h3><p>Samen een CLAUDE.md schrijven, plan mode oefenen en de opdracht opnieuw doen met een spec.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="12:30" data-end="13:15"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><span class="when"><time>12:30</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a3 3 0 0 0 6 0V3M9 10v11"/><path d="M17 21V3c-2 1.5-3 4-3 7s1 3 3 3"/></svg></span></span><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Lunch</button> <span class="now-pill">Nu</span></h3><p>Even weg van het scherm.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="13:15" data-end="14:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><span class="when"><time>13:15</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/></svg></span></span><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Uitbreiden</button> <span class="now-pill">Nu</span></h3><p>MCP's koppelen (GitHub, Figma, browser), een eigen skill maken en parallelle sessies proberen.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="14:45" data-end="15:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><span class="when"><time>14:45</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M17 3v18M3 7h18M3 17h18"/></svg></span></span><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Design naar code</button> <span class="now-pill">Nu</span></h3><p>Een Figma-frame of referentiesite laten omzetten. Waar gaat het mis, en welke regels voorkomen dat?</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="15:45" data-end="16:30"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><span class="when"><time>15:45</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 6h11l3 3-3 3H5Z"/></svg></span></span><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Beslissingen</button> <span class="now-pill">Nu</span></h3><p>Stack kiezen, de workflow uittekenen van intake tot overdracht, toolkosten op een rij.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="16:30" data-end="17:00"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><span class="when"><time>16:30</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg></span></span><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Output</button> <span class="now-pill">Nu</span></h3><p>Starter-repo aanmaken, eerste deploy, de opdracht voor dag 2 vastleggen.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
       </ol>
     </div>
   </section>
@@ -706,7 +748,7 @@ html:has(.tm[open]) { overflow: hidden; }
 <dialog class="tm bm" id="block-modal" aria-labelledby="bm-title">
   <div class="bm-head">
     <div class="bm-top">
-      <span class="mono pill" id="bm-num"></span>
+      <span class="bm-id"><span class="bm-ico" id="bm-ico"></span><span class="mono pill" id="bm-num"></span></span>
       <button class="tm-close" type="button" id="bm-close" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="bm-time" id="bm-time"></div>
@@ -718,7 +760,7 @@ html:has(.tm[open]) { overflow: hidden; }
       <h2 id="bm-title"></h2>
       <p id="bm-lead"></p>
     </div>
-    <div class="tm-sec"><h3>Programma</h3><ol class="bm-agenda" id="bm-agenda"></ol></div>
+    <div class="tm-sec"><h3>Programma</h3><div class="bm-gantt" id="bm-gantt" aria-hidden="true"></div><table class="bm-table"><thead><tr><th scope="col">Tijd</th><th scope="col">Onderdeel</th><th scope="col">Duur</th></tr></thead><tbody id="bm-agenda"></tbody></table></div>
     <div class="tm-sec"><h3>Onderwerpen om in te duiken</h3><ul class="bm-topics" id="bm-topics"></ul></div>
     <div class="tm-sec"><h3>Ter inspiratie</h3><ul class="bm-ideas" id="bm-ideas"></ul></div>
     <div class="tm-sec" id="bm-themes-sec"><h3>Gerelateerde thema&#39;s</h3><div class="bm-themes" id="bm-themes"></div></div>
@@ -1043,11 +1085,39 @@ html:has(.tm[open]) { overflow: hidden; }
   });
 
   // ---------- Dag 1: blok-modal ----------
+  const ICONS = {
+    coffee: '<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    code: '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/>',
+    swap: '<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 12 4 4-4 4"/><path d="M21 16H7"/>',
+    chart: '<path d="M3 20h18"/><path d="M6 16v-5M12 16V5M18 16v-8"/>',
+    doc: '<path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+    map: '<path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/>',
+    plug: '<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/>',
+    pen: '<path d="m15 4 5 5L9 20H4v-5L15 4Z"/><path d="m13 6 5 5"/>',
+    split: '<rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/>',
+    food: '<path d="M6 3v7a3 3 0 0 0 6 0V3M9 10v11"/><path d="M17 21V3c-2 1.5-3 4-3 7s1 3 3 3"/>',
+    frame: '<path d="M7 3v18M17 3v18M3 7h18M3 17h18"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    sign: '<path d="M12 3v18"/><path d="M5 6h11l3 3-3 3H5Z"/>',
+    flow: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/>',
+    coins: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/>',
+    branch: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10"/><path d="M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3"/>',
+    upload: '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    term: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/>',
+  };
+  const BLOCK_ICON = ['flag', 'term', 'doc', 'food', 'plug', 'frame', 'sign', 'upload'];
+  const svg = (k, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+  const TONES = ['t1', 't2', 't3', 't4'];
   const IDEA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg>';
   const BLOCKS = [
     {
       lead: 'Samen scherp krijgen wat Studio Bakkie is en waar AI ons het meest oplevert. Alles wat we de rest van de dag doen, toetsen we hieraan.',
-      agenda: [[10, 'Koffie en het doel van de dag'], [15, 'Studio Bakkie in één zin: klanten, projecten en ambitie'], [15, 'Eerlijk rondje: wat werkt nu in ons vibecoden en wat niet'], [5, 'Afspraken voor vandaag: tijden, notities en wie beslist']],
+      agenda: [[10, 'Koffie en het doel van de dag', 'coffee'], [15, 'Studio Bakkie in één zin: klanten, projecten en ambitie', 'target'], [15, 'Eerlijk rondje: wat werkt nu in ons vibecoden en wat niet', 'chat'], [5, 'Afspraken voor vandaag: tijden, notities en wie beslist', 'list']],
       topics: ['Type klanten en projecten', 'Wat doen we zelf en wat geven we aan AI', 'Frustraties met de huidige tools', 'Wanneer zijn deze twee dagen geslaagd'],
       ideas: ['Schrijf ieder op wat je over een jaar wilt kunnen, en vergelijk', 'Kies één echt oud project als testcase voor de rest van de dag', 'Start een gedeeld notitiebestand dat na elk blok groeit'],
       themes: ['samenwerken'],
@@ -1055,7 +1125,7 @@ html:has(.tm[open]) { overflow: hidden; }
     },
     {
       lead: 'Dezelfde mini-opdracht, ieder in een andere tool. Zo voel je zelf waar de verschillen zitten in snelheid, controle en kwaliteit.',
-      agenda: [[10, 'Mini-opdracht kiezen, bijvoorbeeld een landingspagina met formulier'], [35, 'Ieder bouwt in een eigen tool'], [10, 'Wisselen en elkaars resultaat bekijken'], [35, 'Tweede ronde in de andere tool, dan vergelijken']],
+      agenda: [[10, 'Mini-opdracht kiezen, bijvoorbeeld een landingspagina met formulier', 'target'], [35, 'Ieder bouwt in een eigen tool', 'code'], [10, 'Wisselen en elkaars resultaat bekijken', 'swap'], [35, 'Tweede ronde in de andere tool, dan vergelijken', 'chart']],
       topics: ['Claude Code in terminal en desktop-app', 'Codex of Cursor ernaast', 'Hoeveel vraagt de tool zelf aan jou', 'Kwaliteit van code en git-geschiedenis'],
       ideas: ['Neem je scherm op, zodat je achteraf ziet waar het misging', 'Gooi dezelfde prompt in v0 of Lovable als referentie', 'Geef elke tool een cijfer voor snelheid, controle en kwaliteit'],
       themes: ['agentic-tools', 'git-github'],
@@ -1063,7 +1133,7 @@ html:has(.tm[open]) { overflow: hidden; }
     },
     {
       lead: 'De kwaliteit van wat een agent maakt, hangt af van wat hij weet. We schrijven samen de basis die elk project voortaan meekrijgt.',
-      agenda: [[20, 'Samen een CLAUDE.md schrijven voor een standaard klantproject'], [15, 'Plan mode: eerst laten onderzoeken, dan pas bouwen'], [30, 'De mini-opdracht opnieuw, nu met een spec'], [10, 'Het verschil bespreken']],
+      agenda: [[20, 'Samen een CLAUDE.md schrijven voor een standaard klantproject', 'doc'], [15, 'Plan mode: eerst laten onderzoeken, dan pas bouwen', 'map'], [30, 'De mini-opdracht opnieuw, nu met een spec', 'code'], [10, 'Het verschil bespreken', 'chat']],
       topics: ['Wat hoort er in een CLAUDE.md', 'Een spec-template voor een pagina', 'Taken klein houden', 'De agent zelf laten controleren met screenshots'],
       ideas: ['Laat de agent een CLAUDE.md voorstellen en kort die daarna in', 'Schrijf de spec als acceptatiecriteria: wanneer is het af', 'Bewaar goede prompts meteen als kandidaat voor een skill'],
       themes: ['context-engineering'],
@@ -1071,7 +1141,7 @@ html:has(.tm[open]) { overflow: hidden; }
     },
     {
       lead: 'Even weg van het scherm. De middag is voller dan de ochtend.',
-      agenda: [[45, 'Lunch en een rondje lopen']],
+      agenda: [[45, 'Lunch en een rondje lopen', 'food']],
       topics: ['Geen. Hooguit: wat viel je tot nu toe het meest op?'],
       ideas: ['Loop een rondje en praat over iets anders', 'Schrijf na de lunch in één zin je grootste inzicht van de ochtend op'],
       themes: [],
@@ -1079,7 +1149,7 @@ html:has(.tm[open]) { overflow: hidden; }
     },
     {
       lead: 'Van een losse agent naar onze eigen werkomgeving: koppelingen met de tools die we al gebruiken, en vaste werkwijzen als skills.',
-      agenda: [[25, 'MCP-servers koppelen: GitHub, Figma en de browser'], [30, 'Een eigen skill schrijven voor iets wat we vaak doen'], [25, 'Parallelle sessies: twee agents aan twee taken'], [10, 'Wat houden we en wat niet']],
+      agenda: [[25, 'MCP-servers koppelen: GitHub, Figma en de browser', 'plug'], [30, 'Een eigen skill schrijven voor iets wat we vaak doen', 'pen'], [25, 'Parallelle sessies: twee agents aan twee taken', 'split'], [10, 'Wat houden we en wat niet', 'check']],
       topics: ['Welke koppelingen we dagelijks nodig hebben', 'Skills tegenover CLAUDE.md', 'Hooks voor formatteren en checks', 'Rechten en veiligheid'],
       ideas: ['Een skill "nieuwe klantsite" die de starter-repo klaarzet', 'Een hook die na elke wijziging de linter draait', 'Laat de agent in de browser zijn eigen resultaat testen'],
       themes: ['mcp-skills-hooks'],
@@ -1087,7 +1157,7 @@ html:has(.tm[open]) { overflow: hidden; }
     },
     {
       lead: 'Een echt ontwerp laten omzetten en kijken waar het misgaat. Daar halen we de regels uit die het de volgende keer voorkomen.',
-      agenda: [[10, 'Een Figma-frame of referentiesite kiezen'], [30, 'Laten omzetten via de Figma MCP'], [20, 'Vergelijken met het ontwerp en regels opstellen']],
+      agenda: [[10, 'Een Figma-frame of referentiesite kiezen', 'frame'], [30, 'Laten omzetten via de Figma MCP', 'code'], [20, 'Vergelijken met het ontwerp en regels opstellen', 'eye']],
       topics: ['Een Figma-bestand voorbereiden', 'Design tokens doorgeven', 'Componenten hergebruiken', 'De generieke AI-look herkennen'],
       ideas: ['Leg screenshot en ontwerp naast elkaar en laat de agent de verschillen noemen', 'Maak een lijst met verboden patronen, zoals standaard gradients', 'Probeer hetzelfde frame met en zonder tokens'],
       themes: ['design-naar-code'],
@@ -1095,7 +1165,7 @@ html:has(.tm[open]) { overflow: hidden; }
     },
     {
       lead: 'Van ervaringen naar keuzes. Wat we hier besluiten, wordt de basis van de starter-repo en van dag 2.',
-      agenda: [[15, 'Stack kiezen per type klant'], [20, 'De workflow uittekenen van intake tot overdracht'], [10, 'Toolkosten op een rij']],
+      agenda: [[15, 'Stack kiezen per type klant', 'sign'], [20, 'De workflow uittekenen van intake tot overdracht', 'flow'], [10, 'Toolkosten op een rij', 'coins']],
       topics: ['Webflow of code', 'Hosting en onderhoud', 'Een opleverchecklist', 'Abonnementen en kosten per maand'],
       ideas: ['Teken de workflow in banen: wij, de agent en de klant', 'Zet bij elke stap welke tool en welk bestand erbij horen', 'Reken uit wat de tools per project kosten'],
       themes: ['stackkeuze', 'kwaliteit-oplevering'],
@@ -1103,7 +1173,7 @@ html:has(.tm[open]) { overflow: hidden; }
     },
     {
       lead: 'Afsluiten met iets dat echt bestaat. Morgen beginnen we niet bij nul.',
-      agenda: [[10, 'Starter-repo aanmaken met CLAUDE.md en skill'], [10, 'Eerste deploy'], [10, 'De opdracht voor dag 2 vastleggen']],
+      agenda: [[10, 'Starter-repo aanmaken met CLAUDE.md en skill', 'branch'], [10, 'Eerste deploy', 'upload'], [10, 'De opdracht voor dag 2 vastleggen', 'flag']],
       topics: ['Structuur van de repo', 'Deploy naar Vercel of Webflow', 'Wat we op dag 2 bouwen', 'Wie wat doet'],
       ideas: ['Sluit af met een demo van twee minuten aan elkaar', 'Zet de findings van vandaag op de research-pagina', 'Kies hieronder de variant voor dag 2'],
       themes: ['git-github', 'samenwerken'],
@@ -1116,6 +1186,7 @@ html:has(.tm[open]) { overflow: hidden; }
     const b = blocks[bmIndex], now = nowMin(), st = $('bm-status');
     const isNow = now >= b.start && now < b.end;
     st.classList.toggle('on', isNow);
+    document.querySelectorAll('#bm-agenda tr').forEach(tr => tr.classList.toggle('now', now >= +tr.dataset.start && now < +tr.dataset.end));
     st.textContent = isNow ? `Nu bezig, nog ${dur(b.end - now)}` : now >= b.end ? 'Afgelopen' : now >= DAY_START - 600 ? `Begint over ${dur(b.start - now)}` : 'Gepland';
   }
   function renderBlock(i) {
@@ -1127,8 +1198,12 @@ html:has(.tm[open]) { overflow: hidden; }
     $('bm-day').innerHTML = blocks.map((x, j) => `<button type="button" tabindex="-1" style="flex:${x.end - x.start}" data-i="${j}"${j === i ? ' class="cur"' : ''}></button>`).join('');
     $('bm-title').textContent = b.title;
     $('bm-lead').textContent = d.lead;
+    $('bm-ico').innerHTML = svg(BLOCK_ICON[i], 22);
+    const total = b.end - b.start, longest = Math.max(...d.agenda.map(x => x[0]));
     let t = b.start;
-    $('bm-agenda').innerHTML = d.agenda.map(([m, txt]) => { const li = `<li><time>${fmt(t)}</time><span>${esc(txt)}</span><small>${m} min</small></li>`; t += m; return li; }).join('');
+    const parts = d.agenda.map(([m, txt, ic], k) => { const p = { start: t, m, txt, ic, tone: TONES[k % TONES.length] }; t += m; return p; });
+    $('bm-gantt').innerHTML = parts.map(p => `<span class="seg ${p.tone}" style="flex:${p.m}" title="${esc(p.txt)}">${p.m / total > .12 ? svg(p.ic, 16) : ''}<em>${fmt(p.start)}</em></span>`).join('') + `<span class="end">${fmt(b.end)}</span>`;
+    $('bm-agenda').innerHTML = parts.map(p => `<tr data-start="${p.start}" data-end="${p.start + p.m}"><td class="t">${fmt(p.start)}</td><td><span class="item"><span class="aico ${p.tone}">${svg(p.ic, 18)}</span><span>${esc(p.txt)}<small class="dm">${p.m} min</small></span></span></td><td class="d"><span class="mbar"><i style="width:${(p.m / longest) * 100}%"></i></span>${p.m} min</td></tr>`).join('');
     $('bm-topics').innerHTML = d.topics.map(x => `<li>${esc(x)}</li>`).join('');
     $('bm-ideas').innerHTML = d.ideas.map(x => `<li>${IDEA}<span>${esc(x)}</span></li>`).join('');
     $('bm-themes-sec').hidden = !d.themes.length;
