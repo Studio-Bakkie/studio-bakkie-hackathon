@@ -292,10 +292,14 @@ html:has(.tm[open]) { overflow: hidden; }
 .tm-sec { display: grid; gap: 14px; }
 .tm-sec h3 { font-family: var(--f-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .tm-parts { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-.tm-parts li { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; }
+.tm-parts li { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 16px 16px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; transition: border-color .2s, background-color .2s; }
+.tm-parts li:hover { border-color: var(--esp); background: var(--paper); }
+.tm-parts .pico { width: 40px; height: 40px; border-radius: 12px; background: var(--esp); color: var(--foam); display: grid; place-items: center; transition: background-color .2s, color .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.tm-parts li:hover .pico { background: var(--foam); color: var(--esp); transform: rotate(-8deg) scale(1.05); }
+.tm-parts .pt { display: grid; gap: 4px; }
 .tm-parts li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tm-parts b { font-family: var(--f-head); font-weight: 600; font-size: 18px; }
-.tm-parts span { font-size: 15px; color: var(--muted); }
+.tm-parts .pt span { font-size: 15px; color: var(--muted); }
 .tm-q { list-style: none; display: grid; gap: 8px; }
 .tm-q li { position: relative; padding-left: 26px; font-size: 16px; }
 .tm-q li::before { content: "?"; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 999px; background: var(--foam); font-family: var(--f-mono); font-size: 11px; font-weight: 500; display: grid; place-items: center; }
@@ -909,11 +913,11 @@ html:has(.tm[open]) { overflow: hidden; }
     'git-github': {
       lead: 'Een agent die in een repo werkt, kan veilig experimenteren. Elke stap is een commit, elke poging een branch, en alles is terug te draaien.',
       parts: [
-        ['Repo per project', 'Code, content en afspraken op één plek, ook scripts en exports.'],
-        ['Branches en worktrees', 'Elke taak een eigen branch, zodat agents parallel werken zonder main te raken.'],
-        ['Pull requests', 'Een agent levert op als PR. Jij leest de diff en beslist.'],
-        ['Commits als checkpoints', 'Kleine commits maken terugdraaien goedkoop.'],
-        ['GitHub Actions', 'Automatische checks bij elke PR: build, lint en tests.'],
+        ['Repo per project', 'Code, content en afspraken op één plek, ook scripts en exports.', 'folder'],
+        ['Branches en worktrees', 'Elke taak een eigen branch, zodat agents parallel werken zonder main te raken.', 'branch'],
+        ['Pull requests', 'Een agent levert op als PR. Jij leest de diff en beslist.', 'pr'],
+        ['Commits als checkpoints', 'Kleine commits maken terugdraaien goedkoop.', 'commit'],
+        ['GitHub Actions', 'Automatische checks bij elke PR: build, lint en tests.', 'play'],
       ],
       q: ['Welke projecten zetten we als eerste in een repo?', 'Werken we met preview-deploys per branch?'],
       words: [['git', 4], ['pull request', 3], ['branch', 3], ['commit', 3], ['diff', 2], ['review', 2], ['merge', 2], ['GitHub', 2], ['rollback', 2], ['worktree', 1], ['Actions', 1], ['main', 1], ['history', 1], ['checkpoint', 1], ['gh cli', 1]],
@@ -921,11 +925,11 @@ html:has(.tm[open]) { overflow: hidden; }
     'agentic-tools': {
       lead: 'Van autocomplete naar een agent die zelf bestanden leest, commando’s draait en een taak afmaakt. De tools verschillen vooral in waar ze draaien en hoeveel je ze laat doen.',
       parts: [
-        ['Claude Code', 'Agent in terminal, desktop-app en editor. Leest de repo, draait commando’s, maakt PR’s.'],
-        ['Codex', 'De coding-agent van OpenAI, lokaal en in de cloud.'],
-        ['Cursor en Copilot', 'AI in de editor, met een agent-modus voor grotere taken.'],
-        ['v0, Lovable en Bolt', 'Van prompt naar werkend prototype in de browser. Snel, maar minder grip op de code.'],
-        ['Werkwijze', 'Plan eerst, laat de agent uitvoeren, controleer zelf.'],
+        ['Claude Code', 'Agent in terminal, desktop-app en editor. Leest de repo, draait commando’s, maakt PR’s.', 'term'],
+        ['Codex', 'De coding-agent van OpenAI, lokaal en in de cloud.', 'cloud'],
+        ['Cursor en Copilot', 'AI in de editor, met een agent-modus voor grotere taken.', 'cursor'],
+        ['v0, Lovable en Bolt', 'Van prompt naar werkend prototype in de browser. Snel, maar minder grip op de code.', 'bolt'],
+        ['Werkwijze', 'Plan eerst, laat de agent uitvoeren, controleer zelf.', 'flow'],
       ],
       q: ['Welke tool past bij welk type klus?', 'Keuren we elke stap goed of laten we een agent doorwerken?'],
       words: [['agent', 4], ['Claude Code', 3], ['Codex', 3], ['Cursor', 3], ['Copilot', 2], ['delegeren', 2], ['terminal', 2], ['v0', 2], ['Lovable', 2], ['Bolt', 1], ['autonomie', 1], ['prompt', 1], ['IDE', 1], ['taken', 1], ['plan', 1]],
@@ -933,11 +937,11 @@ html:has(.tm[open]) { overflow: hidden; }
     'context-engineering': {
       lead: 'Wat een agent maakt, hangt vooral af van wat hij weet. Context engineering is het bewust inrichten van die kennis: instructies, specs en feedback.',
       parts: [
-        ['CLAUDE.md', 'Projectinstructies die de agent elke sessie leest: stack, conventies en wat niet mag.'],
-        ['Spec-first', 'Eerst een korte spec of plan, dan pas code.'],
-        ['Plan mode', 'De agent onderzoekt en stelt een plan voor zonder iets te wijzigen.'],
-        ['Kleine taken', 'Eén duidelijke taak per sessie werkt beter dan één grote opdracht.'],
-        ['Verificatieloops', 'Laat de agent zelf bouwen, testen en screenshots maken voordat hij klaar zegt.'],
+        ['CLAUDE.md', 'Projectinstructies die de agent elke sessie leest: stack, conventies en wat niet mag.', 'doc'],
+        ['Spec-first', 'Eerst een korte spec of plan, dan pas code.', 'list'],
+        ['Plan mode', 'De agent onderzoekt en stelt een plan voor zonder iets te wijzigen.', 'map'],
+        ['Kleine taken', 'Eén duidelijke taak per sessie werkt beter dan één grote opdracht.', 'blocks'],
+        ['Verificatieloops', 'Laat de agent zelf bouwen, testen en screenshots maken voordat hij klaar zegt.', 'loop'],
       ],
       q: ['Wat zetten we standaard in een CLAUDE.md voor klantprojecten?', 'Hoe ziet een goede spec voor een landingspagina eruit?'],
       words: [['context', 4], ['CLAUDE.md', 3], ['spec', 3], ['plan mode', 3], ['verificatie', 2], ['instructies', 2], ['feedback', 2], ['memory', 2], ['scope', 1], ['conventies', 1], ['tokens', 1], ['prompt', 1], ['taken', 1], ['review', 1]],
@@ -945,11 +949,11 @@ html:has(.tm[open]) { overflow: hidden; }
     'mcp-skills-hooks': {
       lead: 'MCP verbindt een agent met andere tools. Skills leggen vast hoe wij iets doen. Hooks draaien automatisch op vaste momenten. Samen maken ze van een algemene agent onze eigen werkwijze.',
       parts: [
-        ['MCP-servers', 'Koppelingen met Figma, Webflow, GitHub en de browser, zodat de agent daar zelf kan lezen en schrijven.'],
-        ['Skills', 'Herbruikbare instructies met bestanden erbij, zoals onze manier van een site opleveren.'],
-        ['Hooks', 'Scripts die automatisch draaien, bijvoorbeeld formatteren na elke wijziging.'],
-        ['Plugins', 'Bundels van skills, MCP-servers en hooks die je kunt delen.'],
-        ['Rechten', 'Bepalen wat een agent zonder te vragen mag doen.'],
+        ['MCP-servers', 'Koppelingen met Figma, Webflow, GitHub en de browser, zodat de agent daar zelf kan lezen en schrijven.', 'plug'],
+        ['Skills', 'Herbruikbare instructies met bestanden erbij, zoals onze manier van een site opleveren.', 'book'],
+        ['Hooks', 'Scripts die automatisch draaien, bijvoorbeeld formatteren na elke wijziging.', 'hook'],
+        ['Plugins', 'Bundels van skills, MCP-servers en hooks die je kunt delen.', 'box'],
+        ['Rechten', 'Bepalen wat een agent zonder te vragen mag doen.', 'shield'],
       ],
       q: ['Welke drie skills schrijven we als eerste?', 'Welke koppelingen gebruiken we echt dagelijks?'],
       words: [['MCP', 4], ['skills', 3], ['hooks', 3], ['plugins', 2], ['Figma', 2], ['Webflow', 2], ['GitHub', 2], ['browser', 2], ['connectors', 1], ['server', 1], ['workflow', 1], ['rechten', 1], ['tools', 1], ['automatisering', 1]],
@@ -957,11 +961,11 @@ html:has(.tm[open]) { overflow: hidden; }
     'design-naar-code': {
       lead: 'Van Figma naar code zonder dat het resultaat er generiek uitziet. Het werkt het best als het ontwerp al gestructureerd is: tokens, componenten en duidelijke namen.',
       parts: [
-        ['Figma MCP', 'De agent leest frames, variabelen en componenten rechtstreeks uit Figma.'],
-        ['Design tokens', 'Kleur, typografie en ruimte als variabelen, gedeeld door design en code.'],
-        ['Componenten', 'Vaste bouwstenen in plaats van elke keer nieuwe markup.'],
-        ['Visuele controle', 'Screenshots naast het ontwerp om afwijkingen te zien.'],
-        ['De AI-look vermijden', 'Geen standaard gradients en lege iconenrijen. Eigen keuzes in type en ritme.'],
+        ['Figma MCP', 'De agent leest frames, variabelen en componenten rechtstreeks uit Figma.', 'frame'],
+        ['Design tokens', 'Kleur, typografie en ruimte als variabelen, gedeeld door design en code.', 'drop'],
+        ['Componenten', 'Vaste bouwstenen in plaats van elke keer nieuwe markup.', 'blocks'],
+        ['Visuele controle', 'Screenshots naast het ontwerp om afwijkingen te zien.', 'eye'],
+        ['De AI-look vermijden', 'Geen standaard gradients en lege iconenrijen. Eigen keuzes in type en ritme.', 'ban'],
       ],
       q: ['Hoe strak moet een Figma-bestand zijn voor een goede omzetting?', 'Welke tokens nemen we standaard mee?'],
       words: [['Figma', 4], ['tokens', 3], ['componenten', 3], ['design system', 2], ['variabelen', 2], ['Auto Layout', 2], ['typografie', 2], ['AI-look', 2], ['spacing', 1], ['screenshot', 1], ['handoff', 1], ['CSS', 1], ['frames', 1], ['pixel', 1]],
@@ -969,11 +973,11 @@ html:has(.tm[open]) { overflow: hidden; }
     'stackkeuze': {
       lead: 'Welke stack past bij welk type klant? Webflow geeft de klant zelf controle. Code geeft ons meer vrijheid en werkt beter samen met agents.',
       parts: [
-        ['Webflow', 'Visueel bouwen, CMS voor de klant, hosting inbegrepen.'],
-        ['Astro', 'Snelle content-sites met standaard weinig JavaScript.'],
-        ['Next.js', 'Voor sites met veel interactie of een app-gedeelte.'],
-        ['Tailwind', 'Styling in de markup, makkelijk voor agents om consistent te houden.'],
-        ['Supabase en Vercel', 'Database, auth en hosting zonder eigen server.'],
+        ['Webflow', 'Visueel bouwen, CMS voor de klant, hosting inbegrepen.', 'window'],
+        ['Astro', 'Snelle content-sites met standaard weinig JavaScript.', 'star'],
+        ['Next.js', 'Voor sites met veel interactie of een app-gedeelte.', 'layers'],
+        ['Tailwind', 'Styling in de markup, makkelijk voor agents om consistent te houden.', 'wind'],
+        ['Supabase en Vercel', 'Database, auth en hosting zonder eigen server.', 'db'],
       ],
       q: ['Bij welk type klant kiezen we Webflow en wanneer code?', 'Wie onderhoudt de site na oplevering?'],
       words: [['Astro', 4], ['Webflow', 3], ['Next.js', 3], ['Tailwind', 3], ['Supabase', 2], ['Vercel', 2], ['CMS', 2], ['Stacki', 2], ['low-code', 1], ['hosting', 1], ['deploy', 1], ['onderhoud', 1], ['performance', 1], ['klant', 1]],
@@ -981,11 +985,11 @@ html:has(.tm[open]) { overflow: hidden; }
     'kwaliteit-oplevering': {
       lead: 'Een site is pas af als hij toegankelijk, vindbaar en snel is. Veel van die controles kan een agent uitvoeren. Het oordeel blijft bij ons.',
       parts: [
-        ['Toegankelijkheid', 'Contrast, toetsenbordnavigatie, alt-teksten en koppen volgens WCAG.'],
-        ['SEO', 'Titels, meta, structured data en een logische opbouw.'],
-        ['Core Web Vitals', 'LCP, INP en CLS meten met Lighthouse.'],
-        ['Cross-device', 'Controleren op mobiel, tablet en desktop.'],
-        ['Opleverchecklist', 'Een vaste lijst die een agent afloopt voor elke livegang.'],
+        ['Toegankelijkheid', 'Contrast, toetsenbordnavigatie, alt-teksten en koppen volgens WCAG.', 'access'],
+        ['SEO', 'Titels, meta, structured data en een logische opbouw.', 'search'],
+        ['Core Web Vitals', 'LCP, INP en CLS meten met Lighthouse.', 'gauge'],
+        ['Cross-device', 'Controleren op mobiel, tablet en desktop.', 'devices'],
+        ['Opleverchecklist', 'Een vaste lijst die een agent afloopt voor elke livegang.', 'check'],
       ],
       q: ['Wat staat er op onze opleverchecklist?', 'Welke controles automatiseren we en welke doen we zelf?'],
       words: [['WCAG', 4], ['SEO', 3], ['Lighthouse', 3], ['contrast', 2], ['LCP', 2], ['INP', 2], ['CLS', 2], ['checklist', 2], ['alt-tekst', 1], ['meta', 1], ['schema', 1], ['mobiel', 1], ['livegang', 1], ['performance', 1]],
@@ -993,11 +997,11 @@ html:has(.tm[open]) { overflow: hidden; }
     'samenwerken': {
       lead: 'Met z’n tweeën en een paar agents aan één project. Dat vraagt om een gedeelde basis en heldere afspraken over wie wat doet.',
       parts: [
-        ['Gedeelde repo', 'Code, skills en instructies op één plek, zodat onze agents hetzelfde weten.'],
-        ['Elkaars PR’s reviewen', 'Vier ogen op alles wat live gaat, ook als een agent het schreef.'],
-        ['Eigenaarschap', 'Per project één eindverantwoordelijke.'],
-        ['Vaste rituelen', 'Korte check-in, gedeelde takenlijst en een wekelijkse terugblik.'],
-        ['Kennis delen', 'Findings vastleggen op de research-pagina.'],
+        ['Gedeelde repo', 'Code, skills en instructies op één plek, zodat onze agents hetzelfde weten.', 'folder'],
+        ['Elkaars PR’s reviewen', 'Vier ogen op alles wat live gaat, ook als een agent het schreef.', 'pr'],
+        ['Eigenaarschap', 'Per project één eindverantwoordelijke.', 'key'],
+        ['Vaste rituelen', 'Korte check-in, gedeelde takenlijst en een wekelijkse terugblik.', 'calendar'],
+        ['Kennis delen', 'Findings vastleggen op de research-pagina.', 'book'],
       ],
       q: ['Wie is eigenaar van welk deel van Studio Bakkie?', 'Hoe verdelen we het werk op dag 2?'],
       words: [['duo', 4], ['review', 3], ['eigenaarschap', 3], ['afspraken', 2], ['Studio Bakkie', 2], ['PR', 2], ['repo', 2], ['check-in', 2], ['skills', 1], ['feedback', 1], ['kennis', 1], ['rituelen', 1], ['research', 1], ['taken', 1]],
@@ -1040,7 +1044,7 @@ html:has(.tm[open]) { overflow: hidden; }
         return `<span class="tm-word w${w[1]}${extra}" style="animation-delay:${60 + n++ * 35}ms">${esc(w[0])}</span>`;
       }).join('')}</div>`;
     }).join('');
-    $('tm-parts').innerHTML = t.parts.map(p => `<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('');
+    $('tm-parts').innerHTML = t.parts.map(p => `<li><span class="pico">${svg(p[2], 20)}</span><span class="pt"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></span></li>`).join('');
     $('tm-q').innerHTML = t.q.map(q => `<li>${esc(q)}</li>`).join('');
     const arts = ARTICLES.filter(a => a.themas.includes(slug));
     $('tm-arts').innerHTML = arts.length
@@ -1161,6 +1165,32 @@ html:has(.tm[open]) { overflow: hidden; }
     upload: '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
     flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
     term: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
+    pr: '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8"/><path d="M18 16V9a3 3 0 0 0-3-3h-4"/><path d="m13 4-2 2 2 2"/>',
+    commit: '<circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/>',
+    play: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5Z"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.6-8 6 6 0 0 1 11.4 1.5A3.5 3.5 0 0 1 17.5 18Z"/>',
+    cursor: '<path d="m5 3 6 16 2.2-6.8L20 10 5 3Z"/>',
+    bolt: '<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/>',
+    blocks: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    loop: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>',
+    book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+    hook: '<circle cx="15" cy="4" r="1.5"/><path d="M15 5.5V12a5 5 0 0 1-10 0v-1"/><path d="m2 13 3-3 3 3"/>',
+    box: '<path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/>',
+    shield: '<path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/>',
+    drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
+    ban: '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+    window: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+    layers: '<path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+    wind: '<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 16h14a3 3 0 1 1-3 3"/><path d="M3 12h17"/>',
+    db: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    access: '<circle cx="12" cy="5" r="2"/><path d="m5 9 7 1.5L19 9M12 10.5V15m0 0-3 6m3-6 3 6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    gauge: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 3.5-5"/>',
+    devices: '<rect x="2" y="4" width="14" height="11" rx="2"/><path d="M6 19h6"/><rect x="17" y="9" width="5" height="11" rx="1.5"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M17 6l2 2M14.5 8.5l2 2"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   };
   const BLOCK_ICON = ['flag', 'term', 'doc', 'food', 'plug', 'frame', 'sign', 'upload'];
   const svg = (k, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
