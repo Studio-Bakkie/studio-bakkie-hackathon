@@ -464,10 +464,12 @@ html:has(.tm[open]) { overflow: hidden; }
 .bm-gantt .seg { position: relative; height: 44px; border-radius: 10px; display: grid; place-items: center; min-width: 0; }
 .bm-gantt .seg em { position: absolute; left: 0; top: calc(100% + 6px); font-style: normal; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
 .bm-gantt .end { position: absolute; right: 0; top: calc(100% + 6px); font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
-.t1 { background: var(--accent); color: var(--paper); }
-.t2 { background: var(--esp); color: var(--cream); }
-.t3 { background: var(--foam); color: var(--esp); }
-.t4 { background: #E8DCCB; color: var(--esp); }
+.t1, .t2, .t3, .t4 { background: var(--esp); color: var(--foam); transition: background-color .2s, color .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.bm-gantt .seg { cursor: pointer; transition: background-color .2s, color .2s, transform .2s var(--ease); }
+.bm-gantt .seg:hover, .bm-gantt .seg.on, .bm-gantt .seg.hl { background: var(--foam); color: var(--esp); }
+.bm-gantt .seg:hover { transform: translateY(-2px); }
+.bm-table tbody tr:hover .aico, .bm-table tr.now .aico, .bm-table tr.hl .aico { background: var(--foam); color: var(--esp); }
+.part:hover .pi, .part.on .pi { background: var(--foam); color: var(--esp); }
 .bm-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .bm-table th { text-align: left; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 12px 10px; border-bottom: 1.5px solid var(--esp); }
 .bm-table th:first-child, .bm-table td:first-child { padding-left: 0; }
@@ -483,7 +485,7 @@ html:has(.tm[open]) { overflow: hidden; }
 .bm-table td.d { width: 120px; white-space: nowrap; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
 .mbar { display: inline-block; vertical-align: middle; width: 48px; height: 6px; margin-right: 10px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .mbar i { display: block; height: 100%; background: var(--esp); border-radius: 3px; }
-.bm-table tr.now td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bm-table tr.now td, .bm-table tr.hl td { background: color-mix(in srgb, var(--foam) 45%, transparent); }
 .bm-table tr.now td.t { font-weight: 700; }
 @media (max-width: 600px) {
   .bm-table td.d { width: auto; }
@@ -525,7 +527,7 @@ html:has(.tm[open]) { overflow: hidden; }
 .part.on { border-color: var(--accent); color: var(--esp); background: var(--paper); }
 .part.on .pi { animation: wobble 2.6s ease-in-out infinite; }
 .bm-table tr.flash td { animation: flash 1.6s ease; }
-@keyframes flash { 0%, 40% { background: color-mix(in srgb, var(--accent) 22%, transparent); } }
+@keyframes flash { 0%, 40% { background: var(--foam); } }
 @media (max-width: 440px) {
   .part::after { display: none; }
 }
@@ -1221,6 +1223,7 @@ html:has(.tm[open]) { overflow: hidden; }
     const isNow = now >= b.start && now < b.end;
     st.classList.toggle('on', isNow);
     document.querySelectorAll('#bm-agenda tr').forEach(tr => tr.classList.toggle('now', now >= +tr.dataset.start && now < +tr.dataset.end));
+    document.querySelectorAll('#bm-gantt .seg').forEach(sg => sg.classList.toggle('on', now >= +sg.dataset.start && now < +sg.dataset.end));
     st.textContent = isNow ? `Nu bezig, nog ${dur(b.end - now)}` : now >= b.end ? 'Afgelopen' : now >= DAY_START - 600 ? `Begint over ${dur(b.start - now)}` : 'Gepland';
   }
   function renderBlock(i) {
@@ -1236,7 +1239,7 @@ html:has(.tm[open]) { overflow: hidden; }
     const total = b.end - b.start, longest = Math.max(...d.agenda.map(x => x[0]));
     let t = b.start;
     const parts = d.agenda.map(([m, txt, ic], k) => { const p = { start: t, m, txt, ic, tone: TONES[k % TONES.length] }; t += m; return p; });
-    $('bm-gantt').innerHTML = parts.map(p => `<span class="seg ${p.tone}" style="flex:${p.m}" title="${esc(p.txt)}">${p.m / total > .12 ? svg(p.ic, 16) : ''}<em>${fmt(p.start)}</em></span>`).join('') + `<span class="end">${fmt(b.end)}</span>`;
+    $('bm-gantt').innerHTML = parts.map(p => `<span class="seg ${p.tone}" style="flex:${p.m}" title="${esc(p.txt)}" data-start="${p.start}" data-end="${p.start + p.m}">${p.m / total > .12 ? svg(p.ic, 16) : ''}<em>${fmt(p.start)}</em></span>`).join('') + `<span class="end">${fmt(b.end)}</span>`;
     $('bm-agenda').innerHTML = parts.map(p => `<tr data-start="${p.start}" data-end="${p.start + p.m}"><td class="t">${fmt(p.start)}</td><td><span class="item"><span class="aico ${p.tone}">${svg(p.ic, 18)}</span><span>${esc(p.txt)}<small class="dm">${p.m} min</small></span></span></td><td class="d"><span class="mbar"><i style="width:${(p.m / longest) * 100}%"></i></span>${p.m} min</td></tr>`).join('');
     $('bm-topics').innerHTML = d.topics.map(x => `<li>${esc(x)}</li>`).join('');
     $('bm-ideas').innerHTML = d.ideas.map(x => `<li>${IDEA}<span>${esc(x)}</span></li>`).join('');
@@ -1265,6 +1268,22 @@ html:has(.tm[open]) { overflow: hidden; }
       });
     }
   }
+  const linkHover = (e, on) => {
+    const el = e.target.closest('#bm-gantt .seg, #bm-agenda tr');
+    if (!el) return;
+    const k = [...el.parentNode.children].filter(x => x.matches('.seg, tr')).indexOf(el);
+    $('bm-gantt').querySelectorAll('.seg')[k]?.classList.toggle('hl', on);
+    $('bm-agenda').children[k]?.classList.toggle('hl', on);
+  };
+  bm.addEventListener('mouseover', e => linkHover(e, true));
+  bm.addEventListener('mouseout', e => linkHover(e, false));
+  $('bm-gantt').addEventListener('click', e => {
+    const sg = e.target.closest('.seg'); if (!sg) return;
+    const tr = $('bm-agenda').children[[...$('bm-gantt').querySelectorAll('.seg')].indexOf(sg)];
+    tr.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash');
+    setTimeout(() => tr.classList.remove('flash'), 1600);
+  });
   rows.forEach((r, i) => r.addEventListener('click', e => {
     const p = e.target.closest('.part');
     openBlock(i, p ? +p.dataset.k : null);
