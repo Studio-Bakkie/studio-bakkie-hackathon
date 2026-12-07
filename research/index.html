@@ -290,6 +290,50 @@ footer .logo { font-size: 18px; color: var(--esp); }
   .prose h2::before { width: 36px; height: 36px; font-size: 12px; }
   .prose > p:first-child { font-size: 18px; }
 }
+
+/* ---------- Overzicht in dezelfde stijl ---------- */
+.ov-hero .intro { position: relative; z-index: 1; }
+.ov-art { top: 48px; transform: none; display: flex; gap: 22px; grid-template-columns: none; opacity: .16; }
+.ov-art svg, .ov-art svg:nth-child(1) { width: 84px; height: 84px; grid-column: auto; }
+.ov-art svg:nth-child(1) { transform: rotate(-10deg); }
+.ov-art svg:nth-child(2) { transform: rotate(8deg) translateY(26px); }
+.ov-art svg:nth-child(3) { transform: rotate(-4deg); }
+.ov-art svg:nth-child(4) { transform: rotate(12deg) translateY(30px); }
+.ov-hero .stats { border-top: 0; gap: 10px; }
+.ov-hero .stat { padding: 18px; border-radius: 16px; border: 1px solid rgba(244,237,226,.16); background: rgba(244,237,226,.04); display: grid; gap: 10px; align-content: space-between; transition: transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s; }
+.ov-hero .stat:hover { transform: rotate(-2deg); border-color: var(--foam); }
+.ov-hero .stat b { color: var(--foam); }
+.ov-hero .stat b.small { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.2; color: var(--cream); }
+.ov-hero .stat span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.55); }
+.ov-hero + .coverage { border-top: 0; padding-top: 56px; }
+
+.sec-head h2 { display: flex; align-items: center; gap: 14px; }
+.sec-n { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: 0; transform: rotate(-4deg); }
+
+.feature { position: relative; overflow: hidden; }
+.feature::before { content: ""; position: absolute; right: -90px; bottom: -150px; width: 340px; height: 340px; border-radius: 999px; background: var(--accent); opacity: .14; pointer-events: none; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.feature:hover::before { transform: scale(1.12); }
+.feature > div { position: relative; z-index: 1; }
+.feat-art { position: absolute; right: 28px; bottom: 24px; width: 150px; height: 150px; color: var(--foam); opacity: .08; transform: rotate(-10deg); pointer-events: none; }
+.feat-art svg { width: 100%; height: 100%; }
+.feat-pill { margin-bottom: 18px; }
+.toc-mini { counter-reset: tm; }
+.toc-mini li { display: flex; gap: 10px; align-items: baseline; }
+.toc-mini li::before { counter-increment: tm; content: counter(tm, decimal-leading-zero); font-size: 11px; color: var(--accent); flex: none; }
+
+.card .go { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--esp); transition: background-color .2s, color .2s, border-color .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+.card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.card .tag { white-space: nowrap; }
+.card:hover .go { background: var(--esp); border-color: var(--esp); color: var(--foam); transform: rotate(-45deg); }
+@media (max-width: 1000px) {
+  .ov-art { opacity: .1; }
+}
+@media (max-width: 600px) {
+  .ov-art { display: none; }
+  .ov-hero .stat:last-child { padding-top: 18px; }
+  .sec-n { width: 34px; height: 34px; font-size: 12px; }
+  .feat-art { display: none; }
+}
 </style>
 </head>
 <body>
@@ -358,21 +402,24 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     const [feat, ...rest] = active ? [null, ...posts] : posts;
 
     app.innerHTML = `
+      <header class="art-hero ov-hero">
+      <span class="hero-art ov-art" aria-hidden="true">${['stackkeuze', 'design-naar-code', 'agentic-tools', 'mcp-skills-hooks'].map(t => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[t] || ''}</svg>`).join('')}</span>
       <section class="wrap intro">
         <div>
-          <span class="label mono pill">Research / Hackathon</span>
+          <span class="label mono pill pill-dark">Research / Hackathon</span>
           <h1>Wat we uitzoeken, per thema.</h1>
           <p class="lead">Bevindingen uit de hackathon als korte artikelen, gekoppeld aan de acht thema's. Door de dag heen aangevuld, dus kom vaker terug.</p>
         </div>
         <div class="stats">
           <div class="stat"><b>${data.posts.length}</b><span>${data.posts.length === 1 ? 'artikel' : 'artikelen'}</span></div>
           <div class="stat"><b>${covered}/${data.themas.length}</b><span>thema's gedekt</span></div>
-          <div class="stat"><b class="date" style="font-size:clamp(20px,2.4vw,26px);line-height:1.5">${last ? fmt(last) : 'Nog niets'}</b><span>laatst bijgewerkt</span></div>
+          <div class="stat"><b class="date small">${last ? fmt(last) : 'Nog niets'}</b><span>laatst bijgewerkt</span></div>
         </div>
       </section>
+      </header>
 
       <section class="wrap coverage" aria-labelledby="cov-h">
-        <div class="sec-head"><h2 id="cov-h">Themadekking</h2><p>Klik een thema om te filteren. Lege thema's zijn nog te onderzoeken.</p></div>
+        <div class="sec-head"><h2 id="cov-h"><span class="sec-n" aria-hidden="true">01</span>Themadekking</h2><p>Klik een thema om te filteren. Lege thema's zijn nog te onderzoeken.</p></div>
         <div class="tiles">
           ${data.themas.map(t => { const n = countFor(t.slug); return `
             <button class="tile ${n ? 'has' : 'none'}" data-thema="${esc(t.slug)}" aria-pressed="${active === t.slug}">
@@ -385,7 +432,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
       <section class="wrap posts-sec" id="lijst" aria-labelledby="list-h">
         <div class="filterbar">
-          <div class="sec-head" style="margin:0"><h2 id="list-h">${active ? esc(themaNaam(active)) : 'Alle findings'}</h2></div>
+          <div class="sec-head" style="margin:0"><h2 id="list-h"><span class="sec-n" aria-hidden="true">02</span>${active ? esc(themaNaam(active)) : 'Alle findings'}</h2></div>
           <div class="chips" role="group" aria-label="Filter op thema">
             <button class="chip" data-thema="" aria-pressed="${!active}">Alles <span class="n">${data.posts.length}</span></button>
             ${data.themas.map(t => { const n = countFor(t.slug); return `<button class="chip ${n ? '' : 'empty'}" data-thema="${esc(t.slug)}" aria-pressed="${active === t.slug}">${esc(t.naam)} <span class="n">${n}</span></button>`; }).join('')}
@@ -414,7 +461,9 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
   const featureHtml = p => `
     <a class="feature on-dark" href="#${esc(p.slug)}">
+      <span class="feat-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[p.themas[0]] || ''}</svg></span>
       <div>
+        <span class="mono pill pill-accent feat-pill">Uitgelicht</span>
         <span class="kicker mono"><span>Laatst bijgewerkt</span><span class="date">${fmt(p.bijgewerkt)}</span><span>${esc(p.leestijd)} min lezen</span></span>
         <h3>${esc(p.titel)}</h3>
         <p>${esc(p.samenvatting)}</p>
@@ -428,6 +477,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
   const cardHtml = p => `
     <a class="card" href="#${esc(p.slug)}">
+      <span class="card-top">${icon(p.themas[0])}<span class="go" aria-hidden="true">&rarr;</span></span>
       <span class="meta mono"><span class="date">${fmt(p.bijgewerkt)}</span><span>${esc(p.leestijd)} min</span></span>
       <h3>${esc(p.titel)}</h3>
       <p>${esc(p.samenvatting)}</p>
