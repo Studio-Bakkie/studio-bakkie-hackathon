@@ -502,7 +502,7 @@ html:has(.tm[open]) { overflow: hidden; }
 }
 
 /* Speelse nu-rij, onderdeel-iconen en interactie */
-.row.now { background: linear-gradient(90deg, color-mix(in srgb, var(--foam) 55%, transparent) calc(var(--fill, 0) * 100%), var(--paper) 0); border-radius: 16px; }
+.row.now { background: var(--paper); border-radius: 16px; }
 .row.now .rico { animation: wobble 2.6s ease-in-out infinite; }
 @keyframes wobble { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-12deg) scale(1.08); } 80% { transform: rotate(9deg) scale(1.08); } 90% { transform: rotate(-4deg); } }
 .row.now h3 { color: var(--esp); }
