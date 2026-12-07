@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Bouwt posts.json uit de markdown-bestanden in posts/.
+
+Gebruik: python3 build.py
+Leest de frontmatter van elk posts/*.md bestand, controleert de thema's
+tegen themas.json en schrijft posts.json (nieuwste eerst).
+Werkt daarna de artikelenlijst in de thema-modals van de hackathon-pagina
+(../index.html) bij, tussen de ARTICLES:START- en ARTICLES:END-markers.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+HACKATHON = ROOT.parent / "index.html"
+MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
+           "augustus", "september", "oktober", "november", "december"]
+POSTS = ROOT / "posts"
+REQUIRED = ["titel", "datum", "themas", "samenvatting"]
+
+
+def parse(path: Path) -> dict:
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        sys.exit(f"{path.name}: geen frontmatter gevonden")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            key, val = line.split(":", 1)
+            meta[key.strip()] = val.strip()
+    for key in REQUIRED:
+        if not meta.get(key):
+            sys.exit(f"{path.name}: veld '{key}' ontbreekt")
+    body = m.group(2)
+    words = len(re.findall(r"\w+", body))
+    return {
+        "slug": path.stem,
+        "titel": meta["titel"],
+        "datum": meta["datum"],
+        "bijgewerkt": meta.get("bijgewerkt", meta["datum"]),
+        "themas": [t.strip() for t in meta["themas"].split(",") if t.strip()],
+        "samenvatting": meta["samenvatting"],
+        "bron": meta.get("bron", ""),
+        "status": meta.get("status", ""),
+        "leestijd": max(1, round(words / 220)),
+    }
+
+
+def nl_datum(iso: str) -> str:
+    j, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MAANDEN[m - 1]} {j}"
+
+
+def write_hackathon(posts: list) -> None:
+    """Zet de artikelen in de thema-modals van de hackathon-pagina."""
+    if not HACKATHON.exists():
+        print("Hackathon-pagina niet gevonden, modals niet bijgewerkt")
+        return
+    items = [{
+        "titel": p["titel"],
+        "datum": nl_datum(p["bijgewerkt"]),
+        "leestijd": p["leestijd"],
+        "status": p["status"],
+        "samenvatting": p["samenvatting"],
+        "themas": p["themas"],
+    } for p in posts]
+    data = json.dumps(items, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    data = "\n".join("  " + line if i else line for i, line in enumerate(data.splitlines()))
+    html = HACKATHON.read_text(encoding="utf-8")
+    pattern = re.compile(r"(// ARTICLES:START[^\n]*\n).*?(\n\s*// ARTICLES:END)", re.S)
+    if not pattern.search(html):
+        sys.exit("index.html: ARTICLES-markers niet gevonden")
+    html = pattern.sub(lambda m: f"{m.group(1)}  const ARTICLES = {data};{m.group(2)}", html, count=1)
+    HACKATHON.write_text(html, encoding="utf-8")
+    print(f"Hackathon-modals bijgewerkt: {len(items)} artikel(en)")
+
+
+def main():
+    themas = json.loads((ROOT / "themas.json").read_text(encoding="utf-8"))
+    known = {t["slug"] for t in themas}
+    posts = [parse(p) for p in sorted(POSTS.glob("*.md"))]
+    for p in posts:
+        unknown = [t for t in p["themas"] if t not in known]
+        if unknown:
+            sys.exit(f"{p['slug']}: onbekend thema {unknown}. Voeg het toe aan themas.json.")
+    posts.sort(key=lambda p: (p["bijgewerkt"], p["datum"]), reverse=True)
+    out = {"themas": themas, "posts": posts}
+    (ROOT / "posts.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"posts.json geschreven: {len(posts)} artikel(en)")
+    write_hackathon(posts)
+
+
+if __name__ == "__main__":
+    main()

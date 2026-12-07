@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Studio Bakkie</title>
+<meta name="claude:search" content="Blogachtig overzicht van research findings uit een AI-hackathon van een kleine webdesignstudio, met artikelen gekoppeld aan acht thema's zoals stackkeuze en context engineering. Je filtert op thema en klikt door naar een artikelpagina met inhoudsopgave, tabellen en open vragen. Warme koffiekleuren: crème, espresso en een oranje accent. Ook wel een kennisbank of onderzoekslogboek.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   Werkdocument van een kleine studio: warm, rustig, feitelijk.
+IDEA    Een notitieboek naast de koffie: overzicht als inhoudsopgave, artikel als uitgeschreven notitie.
+PICTURE Themadekking: acht tegels die laten zien waar al findings zijn en waar nog niet.
+COLOUR  Crème grond, espresso tekst en vlakken, oranje accent (huisstijl hackathonpagina).
+TYPE    Bricolage Grotesque koppen, DM Sans tekst, JetBrains Mono voor data en labels.
+*/
+:root {
+  --cream: #F4EDE2; --paper: #FBF8F3; --esp: #2A1D17; --esp-card: #382921; --esp-hover: #4A372C;
+  --muted: #6B5A4E; --accent: #E4572E; --accent-dark: #C9441F; --line: #E2D7C7; --foam: #F9D9A8;
+  --f-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --f-body: "DM Sans", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --pad-x: 120px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--esp); font: 17px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad-x); }
+.mono { font-family: var(--f-mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; }
+.date { white-space: nowrap; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cream) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-head); font-weight: 700; font-size: 22px; letter-spacing: -.01em; text-decoration: none; }
+.logo svg { transition: transform .3s var(--ease); }
+.logo:hover svg { transform: rotate(-10deg); }
+.nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; transition: background-color .2s var(--ease); }
+.nav-links a:hover { background: var(--paper); }
+.nav-links a[aria-current="page"] { background: var(--esp); color: var(--cream); }
+
+/* Page switch (gedeeld met de hackathonpagina) */
+.switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
+.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
+.switch[data-active="research"]::before { transform: translateX(100%); }
+.switch[data-active="hackathon"]:has(a:last-child:hover)::before { transform: translateX(6px); }
+.switch[data-active="research"]:has(a:first-child:hover)::before { transform: translateX(calc(100% - 6px)); }
+.switch a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s var(--ease), transform .15s var(--ease); }
+.switch a:hover { color: var(--esp); }
+.switch a[aria-current="page"], .switch a[aria-current="page"]:hover { color: var(--cream); }
+.switch a:active { transform: scale(.95); }
+.switch a:focus-visible { outline-offset: 1px; border-radius: 999px; }
+
+/* Buttons and chips */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid var(--esp); font-weight: 500; font-size: 16px; text-decoration: none; transition: background-color .2s var(--ease), color .2s, border-color .2s, transform .15s var(--ease); }
+.btn:hover { background: var(--esp); color: var(--cream); }
+.btn:active { transform: scale(.97); }
+.btn .arrow { transition: transform .2s var(--ease); }
+.btn:hover .arrow.l { transform: translateX(-4px); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); font-size: 15px; font-weight: 500; transition: border-color .2s var(--ease), background-color .2s, color .2s, transform .15s var(--ease); }
+.chip:hover { border-color: var(--esp); }
+.chip:active { transform: scale(.97); }
+.chip .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+.chip[aria-pressed="true"] .n { color: var(--foam); }
+.chip.empty:not([aria-pressed="true"]) { color: var(--muted); }
+#lijst { scroll-margin-top: 88px; }
+.tag { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 13px; font-weight: 500; text-decoration: none; transition: background-color .2s var(--ease); }
+button.tag:hover { background: var(--accent); color: var(--paper); }
+.on-dark .tag { background: rgba(249,217,168,.16); color: var(--foam); }
+
+/* Overview */
+.intro { padding-block: clamp(48px, 7vw, 96px) 48px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 56px; align-items: end; }
+.label { margin-bottom: 18px; }
+h1 { font-family: var(--f-head); font-weight: 800; font-size: clamp(44px, 6vw, 80px); line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
+.lead { font-size: 20px; color: var(--muted); margin-top: 22px; max-width: 34em; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 2px solid var(--esp); }
+.stat { padding: 18px 16px 0 0; }
+.stat b { display: block; font-family: var(--f-head); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -.02em; }
+.stat span { font-size: 14px; color: var(--muted); }
+
+.coverage { padding-block: 40px 56px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.sec-head h2 { font-family: var(--f-head); font-weight: 700; font-size: 28px; letter-spacing: -.015em; }
+.sec-head p { color: var(--muted); font-size: 15px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.tile { text-align: left; background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; display: grid; gap: 14px; min-height: 128px; align-content: space-between; transition: border-color .2s var(--ease), transform .2s var(--ease), background-color .2s; }
+.tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tile:active { transform: scale(.98); }
+.tile .tn { font-family: var(--f-head); font-weight: 600; font-size: 19px; line-height: 1.2; }
+.tile .meter { display: flex; gap: 4px; }
+.tile .meter i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.tile .meter i.on { background: var(--accent); }
+.tile .count { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.tile.has { background: var(--paper); }
+.tile.none .tn { color: var(--muted); }
+.tile[aria-pressed="true"] { border-color: var(--esp); background: var(--esp); color: var(--cream); }
+.tile[aria-pressed="true"] .tn, .tile[aria-pressed="true"] .count { color: var(--cream); }
+.tile[aria-pressed="true"] .meter i { background: rgba(244,237,226,.2); }
+.tile[aria-pressed="true"] .meter i.on { background: var(--accent); }
+
+.posts-sec { padding-block: 8px 112px; }
+.filterbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.feature { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 40px; background: var(--esp); color: var(--cream); border-radius: 24px; padding: clamp(28px, 4vw, 48px); text-decoration: none; transition: background-color .2s var(--ease), transform .2s var(--ease); margin-bottom: 20px; }
+.feature:hover { background: var(--esp-card); transform: translateY(-2px); }
+.feature:active { transform: scale(.99); }
+.feature .kicker { color: var(--foam); display: flex; gap: 14px; flex-wrap: wrap; }
+.feature h3 { font-family: var(--f-head); font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.04; letter-spacing: -.025em; margin: 18px 0 16px; text-wrap: balance; }
+.feature p { color: rgba(244,237,226,.75); font-size: 18px; }
+.feature .side { display: grid; align-content: space-between; gap: 24px; border-left: 1px solid rgba(244,237,226,.15); padding-left: 40px; }
+.feature .read { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--foam); }
+.feature .read .arrow { transition: transform .2s var(--ease); }
+.feature:hover .read .arrow { transform: translateX(5px); }
+.toc-mini { list-style: none; display: grid; gap: 6px; font-size: 15px; color: rgba(244,237,226,.72); }
+.toc-mini li::before { content: "/ "; color: var(--accent); font-family: var(--f-mono); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.card:active { transform: scale(.99); }
+.card .meta { color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+.card h3 { font-family: var(--f-head); font-weight: 600; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; }
+.card p { color: var(--muted); font-size: 16px; }
+.empty-state { border: 1.5px dashed var(--line); border-radius: 18px; padding: 40px; text-align: center; color: var(--muted); display: grid; gap: 14px; justify-items: center; }
+.empty-state strong { font-family: var(--f-head); font-size: 24px; color: var(--esp); font-weight: 600; }
+
+/* Article */
+.art-head { padding-block: clamp(40px, 6vw, 72px) 40px; border-bottom: 1px solid var(--line); }
+.art-head .chips { margin: 28px 0 20px; }
+.art-head h1 { font-size: clamp(38px, 5.2vw, 68px); max-width: 15em; }
+.art-head .lead { max-width: 40em; }
+.art-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 28px; color: var(--muted); font-size: 15px; align-items: center; }
+.art-meta b { color: var(--esp); font-weight: 500; }
+.status { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; background: var(--esp); color: var(--foam); }
+.status.afgerond { background: var(--line); color: var(--esp); }
+.src-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 500; text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .2s; }
+.src-link:hover { border-color: var(--accent); }
+.art-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 48px 96px; }
+.toc { position: sticky; top: 96px; align-self: start; display: grid; gap: 4px; }
+.toc .mono { color: var(--muted); margin-bottom: 10px; }
+.toc button { text-align: left; padding: 8px 12px; margin-left: -12px; border-radius: 8px; font-size: 15px; color: var(--muted); border-left: 2px solid transparent; transition: background-color .2s var(--ease), color .2s, border-color .2s; }
+.toc button:hover { background: var(--paper); color: var(--esp); }
+.toc button.active { color: var(--esp); border-left-color: var(--accent); border-radius: 0 8px 8px 0; font-weight: 500; }
+
+.prose { max-width: 720px; }
+.prose > * + * { margin-top: 18px; }
+.prose h2 { font-family: var(--f-head); font-weight: 700; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; margin-top: 56px; scroll-margin-top: 96px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3 { font-family: var(--f-head); font-weight: 600; font-size: 22px; margin-top: 36px; }
+.prose p, .prose li { font-size: 17px; }
+.prose ul, .prose ol { padding-left: 22px; display: grid; gap: 10px; }
+.prose li::marker { color: var(--accent); }
+.prose strong { font-weight: 700; }
+.prose a { color: var(--accent-dark); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.prose a:hover { color: var(--esp); }
+.prose ul:has(input[type=checkbox]) { list-style: none; padding-left: 0; }
+.prose li:has(> input[type=checkbox]) { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.prose input[type=checkbox] { appearance: none; flex: none; width: 20px; height: 20px; margin-top: 3px; border: 1.5px solid var(--accent); border-radius: 6px; display: grid; place-items: center; }
+.prose input[type=checkbox]:checked { background: var(--accent); }
+.prose input[type=checkbox]:checked::after { content: ""; width: 9px; height: 5px; border: solid var(--paper); border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px,-1px); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.prose table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 560px; }
+.prose th, .prose td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; color: var(--muted); background: var(--cream); }
+.prose tr:last-child td { border-bottom: 0; }
+.prose td:first-child { font-weight: 500; }
+.prose code { font-family: var(--f-mono); font-size: .88em; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+.prose blockquote { border-left: 3px solid var(--accent); padding-left: 18px; color: var(--muted); }
+.related { border-top: 1px solid var(--line); padding-block: 56px 112px; }
+
+.loading { padding-block: 120px; color: var(--muted); font-family: var(--f-mono); font-size: 14px; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 32px; padding-bottom: 32px; color: var(--muted); }
+footer .logo { font-size: 18px; color: var(--esp); }
+
+@media (max-width: 1000px) {
+  .intro { grid-template-columns: 1fr; gap: 32px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .feature { grid-template-columns: 1fr; gap: 24px; }
+  .feature .side { border-left: 0; padding-left: 0; border-top: 1px solid rgba(244,237,226,.15); padding-top: 24px; }
+  .art-body { grid-template-columns: 1fr; gap: 24px; }
+  .toc { position: static; display: none; }
+}
+@media (max-width: 600px) {
+  .nav-links a { padding: 0 10px; font-size: 14px; }
+  .lead { font-size: 18px; }
+  .stat b { font-size: 32px; }
+  .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .stat:last-child { grid-column: 1 / -1; padding-top: 14px; }
+  .logo { white-space: nowrap; }
+  .switch a { padding: 0 12px; font-size: 14px; min-height: 36px; }
+}
+@media (max-width: 440px) {
+  .nav .logo-text { display: none; }
+  .grid { grid-template-columns: 1fr; }
+  .tile { min-height: 112px; padding: 14px; }
+  .tile .tn { font-size: 16px; }
+  .prose h2 { font-size: 26px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-right: calc(-1 * var(--pad-x)); padding-right: var(--pad-x); }
+  .chip { flex: none; }
+  .art-head .chips { flex-wrap: wrap; overflow: visible; margin-right: 0; }
+}
+
+/* Container gelijk aan de hackathon-pagina */
+@media (max-width: 1100px) { :root { --pad-x: 48px; } }
+@media (max-width: 820px) { :root { --pad-x: 16px; } }
+
+/* Pill-labels (eyebrows) */
+.mono.pill { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; padding: 7px 14px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.mono.pill.pill-dark { background: rgba(249,217,168,.14); color: var(--foam); }
+.mono.pill.pill-accent { background: var(--accent); color: var(--paper); }
+.mono.pill.pill-esp { background: var(--esp); color: var(--foam); }
+
+.foot-link { font-size: 15px; font-weight: 500; color: var(--esp); text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .2s, color .2s; }
+.foot-link:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+/* Thema-iconen */
+.ico { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--foam); color: var(--esp); display: grid; place-items: center; transition: background-color .2s var(--ease), color .2s, transform .2s var(--ease); }
+.card:hover .ico, .tile:hover .ico { background: var(--accent); color: var(--paper); transform: rotate(-6deg); }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.tile-top { display: grid; gap: 12px; justify-items: start; }
+.tile.none .ico { background: var(--line); color: var(--muted); }
+.tile[aria-pressed="true"] .ico { background: var(--accent); color: var(--paper); }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Hoofdmenu">
+  <div class="wrap">
+    <a href="#overzicht" class="logo" aria-label="Studio Bakkie research, naar het overzicht">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" stroke="#E4572E" stroke-width="2" stroke-linejoin="round"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke="#E4572E" stroke-width="2"/><path d="M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5" stroke="#E4572E" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="logo-text">Studio Bakkie</span>
+    </a>
+    <div class="switch" data-active="research" role="navigation" aria-label="Wissel van pagina">
+      <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" target="_blank" rel="noopener">Hackathon</a>
+      <a href="#overzicht" aria-current="page">Research</a>
+    </div>
+  </div>
+</nav>
+
+<main id="app"><p class="wrap loading">Findings laden...</p></main>
+
+<footer>
+  <div class="wrap">
+    <a href="#overzicht" class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" stroke="#2A1D17" stroke-width="2" stroke-linejoin="round"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke="#2A1D17" stroke-width="2"/><path d="M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5" stroke="#2A1D17" stroke-width="2" stroke-linecap="round"/></svg>
+      Studio Bakkie
+    </a>
+    <span class="mono">Research findings, aangevuld door de dag heen</span>
+    <a class="foot-link" href="https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27" target="_blank" rel="noopener">Styleguide &nearr;</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+{
+  const app = document.getElementById('app');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = iso => { const [y, m, d] = String(iso).split('-').map(Number); if (!y) return esc(iso); return new Date(y, m - 1, d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M6 7v10\"/><path d=\"M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3\"/>", "agentic-tools": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 10 3 2-3 2\"/><path d=\"M13 14h4\"/>", "context-engineering": "<path d=\"M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/>", "mcp-skills-hooks": "<path d=\"M9 3v5M15 3v5\"/><path d=\"M6 8h12v3a6 6 0 0 1-12 0V8Z\"/><path d=\"M12 17v4\"/>", "design-naar-code": "<path d=\"m8 8-4 4 4 4\"/><path d=\"m16 8 4 4-4 4\"/><path d=\"m13.5 5-3 14\"/>", "stackkeuze": "<path d=\"m12 3 9 4.5-9 4.5-9-4.5L12 3Z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/>", "kwaliteit-oplevering": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.5 2.5L16 9.5\"/>", "samenwerken": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M15 14.5a5 5 0 0 1 6 5.5\"/>"};
+  const icon = s => ICONS[s] ? `<span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[s]}</svg></span>` : '';
+  let data = null;
+  const mdCache = {};
+  let tocObserver = null;
+  let pendingScroll = false;
+
+  const themaNaam = s => data.themas.find(t => t.slug === s)?.naam || s;
+  const countFor = s => data.posts.filter(p => p.themas.includes(s)).length;
+  const tagHtml = (s, btn) => btn
+    ? `<button class="tag" data-thema="${esc(s)}">${esc(themaNaam(s))}</button>`
+    : `<span class="tag">${esc(themaNaam(s))}</span>`;
+
+  function route() {
+    if (!data) return;
+    if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
+    const h = decodeURIComponent(location.hash.slice(1));
+    const post = data.posts.find(p => p.slug === h);
+    if (post) return renderArticle(post);
+    const thema = h.startsWith('thema-') ? h.slice(6) : null;
+    renderOverview(data.themas.some(t => t.slug === thema) ? thema : null);
+  }
+
+  function renderOverview(active) {
+    const posts = active ? data.posts.filter(p => p.themas.includes(active)) : data.posts;
+    const covered = data.themas.filter(t => countFor(t.slug) > 0).length;
+    const last = data.posts[0]?.bijgewerkt;
+    const maxN = Math.max(3, ...data.themas.map(t => countFor(t.slug)));
+    const [feat, ...rest] = active ? [null, ...posts] : posts;
+
+    app.innerHTML = `
+      <section class="wrap intro">
+        <div>
+          <span class="label mono pill">Research / Hackathon</span>
+          <h1>Wat we uitzoeken, per thema.</h1>
+          <p class="lead">Bevindingen uit de hackathon als korte artikelen, gekoppeld aan de acht thema's. Door de dag heen aangevuld, dus kom vaker terug.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>${data.posts.length}</b><span>${data.posts.length === 1 ? 'artikel' : 'artikelen'}</span></div>
+          <div class="stat"><b>${covered}/${data.themas.length}</b><span>thema's gedekt</span></div>
+          <div class="stat"><b class="date" style="font-size:clamp(20px,2.4vw,26px);line-height:1.5">${last ? fmt(last) : 'Nog niets'}</b><span>laatst bijgewerkt</span></div>
+        </div>
+      </section>
+
+      <section class="wrap coverage" aria-labelledby="cov-h">
+        <div class="sec-head"><h2 id="cov-h">Themadekking</h2><p>Klik een thema om te filteren. Lege thema's zijn nog te onderzoeken.</p></div>
+        <div class="tiles">
+          ${data.themas.map(t => { const n = countFor(t.slug); return `
+            <button class="tile ${n ? 'has' : 'none'}" data-thema="${esc(t.slug)}" aria-pressed="${active === t.slug}">
+              <span class="tile-top">${icon(t.slug)}<span class="tn">${esc(t.naam)}</span></span>
+              <span><span class="meter" aria-hidden="true">${Array.from({ length: Math.min(maxN, 6) }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>
+              <span class="count">${n ? `${n} ${n === 1 ? 'artikel' : 'artikelen'}` : 'Nog leeg'}</span></span>
+            </button>`; }).join('')}
+        </div>
+      </section>
+
+      <section class="wrap posts-sec" id="lijst" aria-labelledby="list-h">
+        <div class="filterbar">
+          <div class="sec-head" style="margin:0"><h2 id="list-h">${active ? esc(themaNaam(active)) : 'Alle findings'}</h2></div>
+          <div class="chips" role="group" aria-label="Filter op thema">
+            <button class="chip" data-thema="" aria-pressed="${!active}">Alles <span class="n">${data.posts.length}</span></button>
+            ${data.themas.map(t => { const n = countFor(t.slug); return `<button class="chip ${n ? '' : 'empty'}" data-thema="${esc(t.slug)}" aria-pressed="${active === t.slug}">${esc(t.naam)} <span class="n">${n}</span></button>`; }).join('')}
+          </div>
+        </div>
+        ${posts.length === 0 ? `
+          <div class="empty-state">
+            <strong>Nog geen findings over ${esc(themaNaam(active))}</strong>
+            <p>Voeg een markdown-bestand toe in posts/ met dit thema, of vraag Claude om het uit te zoeken.</p>
+            <button class="btn" data-thema="">Toon alle findings</button>
+          </div>` : ''}
+        ${feat ? featureHtml(feat) : ''}
+        ${rest.length ? `<div class="grid">${rest.map(cardHtml).join('')}</div>` : ''}
+      </section>`;
+
+    if (pendingScroll) { pendingScroll = false; document.getElementById('lijst').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+
+    if (feat) loadMd(feat.slug).then(md => {
+      const el = app.querySelector('.toc-mini');
+      if (!el) return;
+      const hs = [...md.matchAll(/^## (.+)$/gm)].map(m => m[1]).slice(0, 6);
+      el.innerHTML = hs.map(h => `<li>${esc(h)}</li>`).join('');
+    }).catch(() => {});
+  }
+
+  const featureHtml = p => `
+    <a class="feature on-dark" href="#${esc(p.slug)}">
+      <div>
+        <span class="kicker mono"><span>Laatst bijgewerkt</span><span class="date">${fmt(p.bijgewerkt)}</span><span>${esc(p.leestijd)} min lezen</span></span>
+        <h3>${esc(p.titel)}</h3>
+        <p>${esc(p.samenvatting)}</p>
+      </div>
+      <div class="side">
+        <ul class="toc-mini" aria-label="Secties"></ul>
+        <div class="chips">${p.themas.map(s => tagHtml(s, false)).join('')}</div>
+        <span class="read">Lees het artikel <span class="arrow" aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>`;
+
+  const cardHtml = p => `
+    <a class="card" href="#${esc(p.slug)}">
+      <span class="meta mono"><span class="date">${fmt(p.bijgewerkt)}</span><span>${esc(p.leestijd)} min</span></span>
+      <h3>${esc(p.titel)}</h3>
+      <p>${esc(p.samenvatting)}</p>
+      <div class="chips">${p.themas.map(s => tagHtml(s, false)).join('')}</div>
+    </a>`;
+
+  async function loadMd(slug) {
+    if (mdCache[slug]) return mdCache[slug];
+    const res = await fetch(`posts/${encodeURIComponent(slug)}.md`);
+    if (!res.ok) throw new Error(res.status);
+    const text = await res.text();
+    return (mdCache[slug] = text.replace(/^---\n[\s\S]*?\n---\n/, ''));
+  }
+
+  async function renderArticle(p) {
+    const src = safeUrl(p.bron);
+    app.innerHTML = `
+      <article>
+        <header class="wrap art-head">
+          <a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>
+          <div class="chips">${p.themas.map(s => tagHtml(s, true)).join('')}</div>
+          <h1>${esc(p.titel)}</h1>
+          <p class="lead">${esc(p.samenvatting)}</p>
+          <div class="art-meta">
+            ${p.status ? `<span class="status ${esc(p.status)}">${esc(p.status)}</span>` : ''}
+            <span>Gestart <b class="date">${fmt(p.datum)}</b></span>
+            <span>Bijgewerkt <b class="date">${fmt(p.bijgewerkt)}</b></span>
+            <span>${esc(p.leestijd)} min lezen</span>
+            ${src ? `<a class="src-link" href="${esc(src)}" target="_blank" rel="noopener">Origineel document <span aria-hidden="true">&nearr;</span></a>` : ''}
+          </div>
+        </header>
+        <div class="wrap art-body">
+          <nav class="toc" aria-label="Inhoud"><span class="mono pill">Inhoud</span></nav>
+          <div class="prose"><p class="loading" style="padding:0">Artikel laden...</p></div>
+        </div>
+      </article>
+      ${relatedHtml(p)}`;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    const prose = app.querySelector('.prose');
+    try {
+      const md = await loadMd(p.slug);
+      if (location.hash.slice(1) !== p.slug) return;
+      prose.innerHTML = DOMPurify.sanitize(marked.parse(md, { gfm: true }));
+    } catch (e) {
+      prose.innerHTML = `<div class="empty-state"><strong>Artikel kon niet laden</strong><p>Het bestand posts/${esc(p.slug)}.md ontbreekt of is niet bereikbaar.</p></div>`;
+      return;
+    }
+    prose.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    prose.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
+    prose.querySelectorAll('input[type=checkbox]').forEach(c => c.setAttribute('aria-label', c.checked ? 'Beantwoord' : 'Open'));
+
+    const toc = app.querySelector('.toc');
+    const hs = [...prose.querySelectorAll('h2')];
+    hs.forEach((h, i) => {
+      h.id = `sectie-${i}`;
+      const b = document.createElement('button');
+      b.textContent = h.textContent;
+      b.addEventListener('click', () => h.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      toc.appendChild(b);
+    });
+    const btns = [...toc.querySelectorAll('button')];
+    const onScroll = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let i = atEnd ? hs.length - 1 : -1;
+      if (!atEnd) hs.forEach((h, j) => { if (h.getBoundingClientRect().top < 140) i = j; });
+      btns.forEach((b, j) => b.classList.toggle('active', i === j));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    tocObserver = { disconnect: () => window.removeEventListener('scroll', onScroll) };
+    onScroll();
+  }
+
+  function relatedHtml(p) {
+    const rel = data.posts.filter(q => q.slug !== p.slug && q.themas.some(t => p.themas.includes(t))).slice(0, 3);
+    if (!rel.length) return '';
+    return `<section class="wrap related" aria-labelledby="rel-h"><div class="sec-head"><h2 id="rel-h">Meer over deze thema's</h2></div><div class="grid">${rel.map(cardHtml).join('')}</div></section>`;
+  }
+
+  app.addEventListener('click', e => {
+    const t = e.target.closest('[data-thema]');
+    if (!t) return;
+    e.preventDefault();
+    const s = t.dataset.thema;
+    const isPressed = t.getAttribute('aria-pressed') === 'true';
+    const next = s && !isPressed ? `thema-${s}` : 'overzicht';
+    pendingScroll = true;
+    if (location.hash.slice(1) === next) route(); else location.hash = next;
+  });
+
+  window.addEventListener('hashchange', route);
+  fetch('posts.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => { data = j; route(); })
+    .catch(() => { app.innerHTML = '<div class="wrap" style="padding-block:96px"><div class="empty-state"><strong>Findings konden niet laden</strong><p>posts.json is niet bereikbaar. Open de pagina via een webserver, niet als los bestand.</p></div></div>'; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "themas": [
+    {
+      "slug": "git-github",
+      "naam": "Git en GitHub"
+    },
+    {
+      "slug": "agentic-tools",
+      "naam": "Agentic coding tools"
+    },
+    {
+      "slug": "context-engineering",
+      "naam": "Context engineering"
+    },
+    {
+      "slug": "mcp-skills-hooks",
+      "naam": "MCP, skills en hooks"
+    },
+    {
+      "slug": "design-naar-code",
+      "naam": "Design naar code"
+    },
+    {
+      "slug": "stackkeuze",
+      "naam": "Stackkeuze"
+    },
+    {
+      "slug": "kwaliteit-oplevering",
+      "naam": "Kwaliteit en oplevering"
+    },
+    {
+      "slug": "samenwerken",
+      "naam": "Samenwerken als duo"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "stacki-astro-claude",
+      "titel": "Onderzoek: Stacki, Astro en Claude",
+      "datum": "2026-12-07",
+      "bijgewerkt": "2026-12-07",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "mcp-skills-hooks",
+        "agentic-tools"
+      ],
+      "samenvatting": "Stacki is een gratis visuele builder bovenop Astro-code. Hoe verhoudt die workflow zich tot Webflow, en hoe goed werkt Astro met Claude?",
+      "bron": "https://claude.ai/artifact/KDgp1qvsJ5AGMG8n4MfWy7",
+      "status": "lopend",
+      "leestijd": 8
+    }
+  ]
+}

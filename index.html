@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackathon Studio Bakkie</title>
+<meta name="claude:search" content="Landingspagina met het programma van een tweedaagse AI-hackathon voor een kleine webdesignstudio: doelen, acht thema's, een tijdschema voor dag 1 en twee varianten voor dag 2. Bezoekers kunnen een variant kiezen en een voorbereidingschecklist afvinken. Warme koffiekleuren, crème en espresso met een oranje accent. Ook wel een event- of workshopagenda.">
+<meta name="color-scheme" content="light">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="Twee dagen AI-hackathon van Studio Bakkie: dag 1 orienteren, dag 2 bouwen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F4EDE2;
+  --paper: #FBF8F3;
+  --esp: #2A1D17;
+  --esp-card: #382921;
+  --esp-hover: #4A372C;
+  --muted: #6B5A4E;
+  --accent: #E4572E;
+  --accent-dark: #C9441F;
+  --line: #E2D7C7;
+  --foam: #F9D9A8;
+
+  --f-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --f-body: "DM Sans", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --pad-x: 120px;
+  --radius: 16px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { background: var(--cream); color: var(--esp); font-family: var(--f-body); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad-x); }
+.mono { font-family: var(--f-mono); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 17px 28px; border-radius: 999px; font-weight: 500; font-size: 16px;
+  border: 1.5px solid var(--esp);
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease);
+}
+.btn .arrow { display: inline-block; transition: transform .2s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--esp); color: var(--cream); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-primary:active { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-secondary { background: transparent; color: var(--esp); }
+.btn-secondary:hover { background: var(--esp); color: var(--cream); }
+.btn-secondary:active { background: var(--esp-hover); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* ---------- Nav ---------- */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cream) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-head); font-weight: 700; font-size: 22px; letter-spacing: -.01em; }
+.logo svg { transition: transform .3s var(--ease); }
+.logo:hover svg { transform: rotate(-10deg); }
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a { position: relative; font-weight: 500; font-size: 15px; padding: 4px 0; transition: color .2s; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--accent); }
+.badge { background: var(--foam); padding: 8px 14px; border-radius: 999px; font-size: 12px; }
+.nav-right { display: flex; align-items: center; gap: 32px; }
+
+/* Page switch (gedeeld met de research-pagina) */
+.switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
+.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
+.switch[data-active="research"]::before { transform: translateX(100%); }
+.switch[data-active="hackathon"]:has(a:last-child:hover)::before { transform: translateX(6px); }
+.switch[data-active="research"]:has(a:first-child:hover)::before { transform: translateX(calc(100% - 6px)); }
+.switch a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s var(--ease), transform .15s var(--ease); }
+.switch a:hover { color: var(--esp); }
+.switch a[aria-current="page"], .switch a[aria-current="page"]:hover { color: var(--cream); }
+.switch a:active { transform: scale(.95); }
+.switch a:focus-visible { outline-offset: 1px; border-radius: 999px; }
+.menu-btn { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--esp); align-items: center; justify-content: center; transition: background-color .2s; }
+.menu-btn:hover { background: var(--esp); color: var(--cream); }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 16px; height: 1.5px; background: currentColor; position: relative; transition: transform .25s var(--ease), background-color .2s; }
+.menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
+.menu-btn span::before { top: -5px; } .menu-btn span::after { top: 5px; }
+.menu-btn[aria-expanded="true"] span { background: transparent; }
+.menu-btn[aria-expanded="true"] span::before { transform: translateY(5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span::after { transform: translateY(-5px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero .wrap { display: grid; grid-template-columns: 1fr 400px; gap: 80px; align-items: center; padding-top: 104px; padding-bottom: 120px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+h1 { font-family: var(--f-head); font-weight: 800; font-size: clamp(48px, 6.3vw, 90px); line-height: .94; letter-spacing: -.04em; margin: 28px 0; }
+.hero-intro { font-size: 21px; color: var(--muted); max-width: 680px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+.ticket { background: var(--esp); color: var(--cream); border-radius: 24px; padding: 36px; display: grid; gap: 24px; }
+.ticket > .mono { color: var(--foam); }
+.day { display: block; border-radius: 12px; margin: -12px; padding: 12px; transition: background-color .2s var(--ease); }
+.day:hover { background: var(--esp-card); }
+.day .mono { color: var(--accent); font-size: 13px; }
+.day h3 { font-family: var(--f-head); font-weight: 700; font-size: 38px; letter-spacing: -.02em; line-height: 1.05; margin: 6px 0; display: flex; justify-content: space-between; align-items: center; }
+.day h3 .arrow { font-family: var(--f-mono); font-size: 20px; color: var(--foam); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s var(--ease); }
+.day:hover h3 .arrow { opacity: 1; transform: none; }
+.day p { font-size: 16px; opacity: .7; }
+.divider { height: 1px; background: rgba(244,237,226,.15); }
+.ticket .team { font-family: var(--f-mono); font-size: 13px; opacity: .6; }
+
+/* ---------- Sections ---------- */
+section { padding: 112px 0; }
+.bordered { border-top: 1px solid var(--line); }
+.bg-paper { background: var(--paper); }
+.bg-esp { background: var(--esp); color: var(--cream); }
+.head { display: grid; gap: 18px; margin-bottom: 56px; }
+.head .mono { color: var(--accent); }
+.bg-esp .head .mono { color: var(--foam); }
+h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -.025em; max-width: 860px; }
+.head p { font-size: 20px; color: var(--muted); max-width: 720px; }
+.bg-esp .head p { color: rgba(244,237,226,.72); }
+
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; align-content: start; gap: 12px; transition: border-color .2s var(--ease), transform .2s var(--ease), background-color .2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.bg-paper .card { background: var(--cream); }
+.card .num { font-family: var(--f-mono); font-weight: 500; font-size: 13px; color: var(--accent); letter-spacing: .04em; }
+.card h3 { font-family: var(--f-head); font-weight: 600; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; }
+.card p { font-size: 16px; color: var(--muted); }
+
+/* Dag 1 */
+.day1 { display: grid; grid-template-columns: 360px 1fr; gap: 80px; align-items: start; }
+.day1 .head { margin-bottom: 32px; }
+.day1-side { position: sticky; top: 120px; }
+.tip { background: var(--foam); border-radius: var(--radius); padding: 24px; display: grid; gap: 8px; font-size: 16px; }
+.tip .mono { font-size: 12px; }
+.schedule { list-style: none; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 110px 1fr; gap: 48px; padding: 28px 16px; margin: 0 -16px; border-bottom: 1px solid var(--line); border-radius: 0; transition: background-color .2s var(--ease); position: relative; }
+.row:hover { background: var(--paper); }
+.row time { font-family: var(--f-mono); font-weight: 500; font-size: 17px; color: var(--accent); }
+.row h3 { font-family: var(--f-head); font-weight: 600; font-size: 26px; letter-spacing: -.01em; line-height: 1.15; margin-bottom: 6px; display: flex; align-items: center; gap: 12px; }
+.row p { color: var(--muted); }
+.row.now { background: var(--paper); box-shadow: inset 3px 0 0 var(--accent); }
+.now-pill { display: none; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; background: var(--accent); color: var(--paper); padding: 4px 10px; border-radius: 999px; }
+.row.now .now-pill { display: inline-block; }
+
+/* Dag 2 */
+.variants { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.variant { text-align: left; background: var(--esp-card); color: var(--cream); border: 1.5px solid transparent; border-radius: 20px; padding: 40px; display: grid; gap: 14px; align-content: start; transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease); }
+.variant:hover { background: var(--esp-hover); }
+.variant:active { transform: scale(.99); }
+.variant[aria-pressed="true"] { border-color: var(--accent); background: var(--esp-hover); }
+.variant .top { display: flex; justify-content: space-between; align-items: center; }
+.variant .mono { color: var(--accent); }
+.variant h3 { font-family: var(--f-head); font-weight: 700; font-size: 36px; letter-spacing: -.02em; line-height: 1.05; }
+.variant p { font-size: 18px; color: rgba(244,237,226,.72); }
+.radio { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(244,237,226,.4); display: grid; place-items: center; transition: border-color .2s; }
+.radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform .2s var(--ease); }
+.variant:hover .radio { border-color: var(--cream); }
+.variant[aria-pressed="true"] .radio { border-color: var(--accent); }
+.variant[aria-pressed="true"] .radio::after { transform: scale(1); }
+.choice { margin-top: 24px; font-family: var(--f-mono); font-size: 13px; color: var(--foam); min-height: 20px; }
+
+/* Vooraf */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.list-card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 36px 36px 28px; }
+.list-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+.list-card h3 { font-family: var(--f-head); font-weight: 600; font-size: 26px; letter-spacing: -.01em; }
+.progress { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.progress-bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: 8px; }
+.progress-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s var(--ease); }
+.list { list-style: none; }
+.list li { border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+.check, .src { width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 8px; margin: 0 -8px; border-radius: 8px; text-align: left; font-size: 17px; transition: background-color .2s var(--ease), color .2s; width: calc(100% + 16px); }
+.check:hover, .src:hover { background: var(--cream); }
+.box { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--accent); border-radius: 6px; display: grid; place-items: center; transition: background-color .2s var(--ease); }
+.box svg { opacity: 0; transform: scale(.6); transition: opacity .2s, transform .2s var(--ease); }
+.check[aria-checked="true"] .box { background: var(--accent); }
+.check[aria-checked="true"] .box svg { opacity: 1; transform: none; }
+.check[aria-checked="true"] .label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.src { justify-content: space-between; }
+.src .arrow { font-family: var(--f-mono); color: var(--accent); transition: transform .2s var(--ease); }
+.src:hover .arrow { transform: translate(3px, -3px); }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
+footer .logo { font-size: 18px; }
+footer .mono { font-size: 12px; color: var(--muted); }
+.to-top { width: 44px; height: 44px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  :root { --pad-x: 48px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 56px; padding-top: 72px; padding-bottom: 88px; }
+  .ticket { max-width: 520px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .day1 { grid-template-columns: 1fr; gap: 24px; }
+  .day1-side { position: static; }
+  section { padding: 88px 0; }
+}
+@media (max-width: 820px) {
+  :root { --pad-x: 16px; }
+  .menu-btn { display: inline-flex; }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px 16px 20px; display: none; }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 14px 0; font-size: 18px; border-bottom: 1px solid var(--line); }
+  .nav-links a::after { display: none; }
+  .nav-right { gap: 10px; }
+  .switch a { padding: 0 12px; font-size: 14px; min-height: 36px; }
+}
+@media (max-width: 440px) {
+  .nav .logo-text { display: none; }
+  .hero-intro { font-size: 18px; }
+  .ctas .btn { flex: 1 1 auto; justify-content: center; }
+  .ticket { padding: 28px; }
+  .day h3 { font-size: 32px; }
+  .grid-4, .variants, .cols { grid-template-columns: 1fr; }
+  section { padding: 72px 0; }
+  .head { margin-bottom: 40px; }
+  .head p { font-size: 18px; }
+  .row { grid-template-columns: 1fr; gap: 6px; padding: 22px 16px; }
+  .row h3 { font-size: 22px; }
+  .variant { padding: 28px; }
+  .variant h3 { font-size: 30px; }
+  .list-card { padding: 28px 20px 20px; }
+  footer .wrap { flex-wrap: wrap; }
+}
+
+/* Pill-labels (eyebrows) */
+.mono.pill { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; padding: 7px 14px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; letter-spacing: .08em; line-height: 1.2; }
+.mono.pill.pill-dark { background: rgba(249,217,168,.14); color: var(--foam); }
+.mono.pill.pill-accent { background: var(--accent); color: var(--paper); }
+.mono.pill.pill-esp { background: var(--esp); color: var(--foam); }
+
+.foot-link { font-size: 15px; font-weight: 500; color: var(--esp); text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .2s, color .2s; }
+.foot-link:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+/* Thema-iconen */
+.ico { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--foam); color: var(--esp); display: grid; place-items: center; transition: background-color .2s var(--ease), color .2s, transform .2s var(--ease); }
+.card:hover .ico, .tile:hover .ico { background: var(--accent); color: var(--paper); transform: rotate(-6deg); }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+
+/* ---------- Thema-modal ---------- */
+.theme-card { position: relative; cursor: pointer; }
+.card-btn { text-align: left; font: inherit; color: inherit; line-height: inherit; letter-spacing: inherit; }
+.card-btn::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card-btn:focus-visible { outline: none; }
+.theme-card:has(.card-btn:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card-more { margin-top: auto; padding-top: 6px; font-family: var(--f-mono); font-size: 13px; font-weight: 500; color: var(--esp); letter-spacing: .02em; display: inline-flex; gap: 6px; }
+.card-more .arrow { transition: transform .2s var(--ease); }
+.theme-card:hover .card-more { color: var(--accent-dark); }
+.theme-card:hover .card-more .arrow { transform: translateX(4px); }
+.theme-card { grid-template-rows: auto auto 1fr auto; }
+
+html:has(.tm[open]) { overflow: hidden; }
+.tm { width: min(780px, calc(100% - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0; border-radius: 24px; background: var(--paper); color: var(--esp); overflow: hidden; display: none; }
+.tm[open] { display: flex; flex-direction: column; animation: tm-in .35s var(--ease); }
+.tm::backdrop { background: rgba(42,29,23,.55); backdrop-filter: blur(4px); animation: tm-fade .3s ease; }
+@keyframes tm-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes tm-fade { from { opacity: 0; } }
+
+.tm-cloud { position: relative; flex: none; background: var(--esp); color: var(--cream); padding: 64px 40px 36px; min-height: 230px; display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: hidden; }
+.tm-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 18px; }
+.tm-cloud::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(transparent, rgba(42,29,23,.6)); pointer-events: none; }
+.tm-word { line-height: 1.1; white-space: nowrap; animation: tm-word .5s var(--ease) backwards; transition: color .2s, transform .2s var(--ease); cursor: default; }
+.tm-word:hover { color: var(--accent); }
+@keyframes tm-word { from { opacity: 0; transform: translateY(8px); } }
+.tm-word.w4 { font-family: var(--f-head); font-weight: 700; font-size: 44px; letter-spacing: -.02em; color: var(--accent); }
+.tm-word.w3 { font-family: var(--f-head); font-weight: 600; font-size: 28px; letter-spacing: -.01em; color: var(--cream); }
+.tm-word.w2 { font-family: var(--f-body); font-weight: 500; font-size: 19px; color: var(--foam); }
+.tm-word.w1 { font-family: var(--f-mono); font-size: 13px; color: rgba(244,237,226,.55); letter-spacing: .02em; }
+.tm-head-bar { position: absolute; top: 16px; left: 20px; right: 16px; display: flex; justify-content: space-between; align-items: center; z-index: 1; }
+.tm-head-bar .ico { background: var(--foam); color: var(--esp); width: 40px; height: 40px; border-radius: 12px; }
+.tm-close { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; color: var(--cream); background: rgba(244,237,226,.1); transition: background-color .2s, transform .15s var(--ease); }
+.tm-close:hover { background: var(--accent); }
+.tm-close:active { transform: scale(.92); }
+
+.tm-body { overflow-y: auto; padding: 36px 40px 8px; display: grid; align-content: start; gap: 28px; overscroll-behavior: contain; }
+.tm-intro { display: grid; gap: 12px; }
+.tm-intro h2 { font-size: clamp(30px, 4vw, 40px); }
+.tm-intro p { font-size: 18px; color: var(--muted); }
+.tm-sec { display: grid; gap: 14px; }
+.tm-sec h3 { font-family: var(--f-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.tm-parts { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.tm-parts li { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; }
+.tm-parts li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tm-parts b { font-family: var(--f-head); font-weight: 600; font-size: 18px; }
+.tm-parts span { font-size: 15px; color: var(--muted); }
+.tm-q { list-style: none; display: grid; gap: 8px; }
+.tm-q li { position: relative; padding-left: 26px; font-size: 16px; }
+.tm-q li::before { content: "?"; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 999px; background: var(--foam); font-family: var(--f-mono); font-size: 11px; font-weight: 500; display: grid; place-items: center; }
+.tm-arts { display: grid; gap: 10px; }
+.tm-art { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: 22px 24px; border-radius: 18px; background: var(--esp); color: var(--cream); overflow: hidden; transition: background-color .25s var(--ease), transform .2s var(--ease); }
+.tm-art::before { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 999px; background: var(--accent); opacity: .14; transition: transform .4s var(--ease), opacity .3s; }
+.tm-art:hover { background: var(--esp-card); transform: translateY(-2px); }
+.tm-art:hover::before { transform: scale(1.4); opacity: .22; }
+.tm-art .txt { position: relative; display: grid; gap: 8px; }
+.tm-art .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 12px; color: rgba(244,237,226,.6); }
+.tm-art .tag { padding: 4px 10px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.tm-art b { font-family: var(--f-head); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+.tm-art p { font-size: 15px; color: rgba(244,237,226,.72); }
+.tm-art .go { position: relative; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: rgba(244,237,226,.1); color: var(--cream); transition: background-color .2s, transform .2s var(--ease); }
+.tm-art:hover .go { background: var(--accent); transform: rotate(-45deg); }
+.tm-empty { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: var(--foam); color: var(--esp); font-size: 15px; }
+.tm-empty svg { flex: none; }
+@media (max-width: 600px) { .tm-art { grid-template-columns: 1fr; padding: 20px; } .tm-art .go { display: none; } }
+.tm-foot { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: 18px 40px 24px; border-top: 1px solid var(--line); background: var(--paper); }
+.tm-nav { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 15px; font-weight: 500; transition: border-color .2s, background-color .2s, transform .15s var(--ease); }
+.tm-nav:hover { border-color: var(--esp); background: var(--cream); }
+.tm-nav:active { transform: scale(.97); }
+.tm-nav .lbl-short { display: none; }
+@media (max-width: 600px) {
+  .tm { width: calc(100% - 16px); max-height: calc(100dvh - 16px); border-radius: 20px; }
+  .tm-cloud { padding: 64px 20px 28px; min-height: 200px; }
+  .tm-row { gap: 2px 12px; }
+  .tm-word.extra { display: none; }
+  .tm-word.w4 { font-size: 32px; } .tm-word.w3 { font-size: 22px; } .tm-word.w2 { font-size: 16px; }
+  .tm-body { padding: 28px 20px 8px; }
+  .tm-parts { grid-template-columns: 1fr; }
+  .tm-foot { padding: 14px 20px 18px; }
+  .tm-nav .lbl-long { display: none; } .tm-nav .lbl-short { display: inline; }
+}
+
+/* ---------- Doel ---------- */
+.doel { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+.doel-intro { position: sticky; top: 120px; display: grid; gap: 20px; }
+.doel-intro h2 { text-wrap: balance; }
+.doel-intro p { font-size: 20px; color: var(--muted); max-width: 30em; }
+.doel-track { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.dt-day { padding: 7px 12px; border-radius: 999px; background: var(--esp); color: var(--cream); white-space: nowrap; }
+.dt-day.dt-2 { background: transparent; color: var(--esp); border: 1.5px dashed var(--esp); }
+.dt-line { flex: 1; height: 2px; background: var(--line); display: flex; justify-content: space-evenly; align-items: center; max-width: 260px; }
+.dt-line i { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px var(--cream); }
+.goals { list-style: none; border-top: 1px solid var(--line); }
+.goal { display: grid; grid-template-columns: 96px 1fr auto; gap: 24px; align-items: center; padding: 28px 20px 28px 8px; border-bottom: 1px solid var(--line); border-radius: 0; transition: background-color .25s var(--ease), padding .25s var(--ease); }
+.goal:hover { background: var(--paper); padding-left: 20px; }
+.goal-num { font-family: var(--f-head); font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--esp); transition: color .25s, -webkit-text-stroke-color .25s; }
+.goal:hover .goal-num { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+.goal-txt { display: grid; gap: 6px; }
+.goal-txt h3 { font-family: var(--f-head); font-weight: 600; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+.goal-txt p { font-size: 16px; color: var(--muted); max-width: 32em; }
+.goal-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--foam); font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.doel-next { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 24px; border-radius: var(--radius); background: var(--esp); color: var(--cream); transition: background-color .25s var(--ease); }
+.doel-next > span:first-child { display: grid; gap: 4px; }
+.doel-next .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--foam); }
+.doel-next b { font-family: var(--f-head); font-weight: 600; font-size: 21px; }
+.doel-next .go { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: rgba(244,237,226,.12); font-size: 18px; transition: background-color .2s, transform .25s var(--ease); }
+.doel-next:hover { background: var(--esp-hover); }
+.doel-next:hover .go { background: var(--accent); transform: translateY(3px); }
+@media (max-width: 1100px) {
+  .doel { grid-template-columns: 1fr; gap: 40px; }
+  .doel-intro { position: static; }
+}
+@media (max-width: 600px) {
+  .goal { grid-template-columns: 56px 1fr; gap: 8px 16px; padding: 22px 4px; align-items: start; }
+  .goal:hover { padding-left: 4px; }
+  .goal-num { font-size: 44px; }
+  .goal-txt h3 { font-size: 22px; }
+  .goal-tag { grid-column: 2; justify-self: start; }
+  .doel-intro p { font-size: 18px; }
+  .doel-next b { font-size: 18px; }
+}
+
+/* ---------- Dag 1: tijdlijn, live klok en blok-modal ---------- */
+.row { padding-left: 60px; grid-template-columns: 110px 1fr 32px; cursor: pointer; }
+.row.now { box-shadow: none; }
+.row .card-btn::after { border-radius: 0; }
+.row:has(.card-btn:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rail { position: absolute; left: 28px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.schedule .row:first-child .rail { top: 36px; }
+.rail .fill { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--fill, 0) * 100%); background: var(--accent); transition: height .4s linear; }
+.rail .dot { position: absolute; left: 50%; top: 36px; width: 14px; height: 14px; border-radius: 999px; transform: translate(-50%, -50%); background: var(--cream); border: 2px solid var(--line); transition: background-color .3s, border-color .3s; }
+.schedule .row:first-child .rail .dot { top: 0; }
+.row.past .rail .dot, .row.now .rail .dot { background: var(--accent); border-color: var(--accent); }
+.row.now .rail .dot { box-shadow: 0 0 0 0 rgba(228,87,46,.5); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(228,87,46,0); } 100% { box-shadow: 0 0 0 0 rgba(228,87,46,0); } }
+.rail .here { display: none; position: absolute; left: 50%; top: calc(var(--fill, 0) * 100%); width: 10px; height: 10px; border-radius: 999px; background: var(--esp); border: 2px solid var(--cream); transform: translate(-50%, -50%); transition: top .4s linear; }
+.row.now .rail .here { display: block; }
+.row.past time { color: var(--muted); }
+.row.past h3, .row.past p { opacity: .7; }
+.row-go { align-self: center; justify-self: end; width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; border: 1.5px solid var(--line); color: var(--esp); font-size: 15px; opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .25s var(--ease), background-color .2s, border-color .2s; }
+.row:hover .row-go, .row.now .row-go { opacity: 1; transform: none; }
+.row:hover .row-go { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+
+.live { margin-bottom: 20px; padding: 22px; border-radius: var(--radius); background: var(--esp); color: var(--cream); display: grid; gap: 10px; }
+.live-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.live-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--foam); }
+.live-badge i { width: 8px; height: 8px; border-radius: 999px; background: rgba(244,237,226,.35); }
+.live-badge.on i { background: var(--accent); box-shadow: 0 0 0 0 rgba(228,87,46,.5); animation: pulse 2s infinite; }
+.live-demo { font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(244,237,226,.25); color: var(--cream); transition: background-color .2s, border-color .2s, transform .15s var(--ease); }
+.live-demo:hover { border-color: var(--accent); background: var(--accent); }
+.live-demo:active { transform: scale(.95); }
+.live-time { font-family: var(--f-head); font-weight: 700; font-size: 52px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.live-label { font-size: 15px; color: rgba(244,237,226,.72); min-height: 1.5em; }
+.live-label b { color: var(--cream); font-weight: 600; }
+.live-bar { display: flex; gap: 3px; margin-top: 6px; }
+.live-bar button { position: relative; height: 10px; border-radius: 3px; background: rgba(244,237,226,.14); overflow: hidden; transition: transform .15s var(--ease); }
+.live-bar button:hover { transform: scaleY(1.5); }
+.live-bar button i { position: absolute; inset: 0 auto 0 0; width: calc(var(--fill, 0) * 100%); background: var(--accent); }
+.live-bar button.lunch { background: rgba(244,237,226,.07); }
+.live-scale { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; color: rgba(244,237,226,.5); }
+
+.bm-head { position: relative; flex: none; background: var(--esp); color: var(--cream); padding: 20px 40px 28px; display: grid; gap: 14px; }
+.bm-top { display: flex; justify-content: space-between; align-items: center; }
+.bm-time { font-family: var(--f-head); font-weight: 700; font-size: clamp(44px, 7vw, 68px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.bm-time span { color: var(--accent); }
+.bm-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.bm-chip { font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(244,237,226,.22); color: var(--cream); }
+.bm-chip.on { background: var(--accent); border-color: var(--accent); }
+.bm-day { display: flex; gap: 3px; margin-top: 4px; }
+.bm-day button { height: 8px; border-radius: 3px; background: rgba(244,237,226,.16); transition: background-color .2s, transform .15s var(--ease); }
+.bm-day button:hover { background: rgba(244,237,226,.4); transform: scaleY(1.5); }
+.bm-day button.cur { background: var(--accent); }
+.bm-agenda { list-style: none; display: grid; border-left: 2px solid var(--line); margin-left: 6px; }
+.bm-agenda li { position: relative; display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: baseline; padding: 10px 0 10px 22px; }
+.bm-agenda li::before { content: ""; position: absolute; left: -7px; top: 16px; width: 12px; height: 12px; border-radius: 999px; background: var(--paper); border: 2px solid var(--accent); }
+.bm-agenda time { font-family: var(--f-mono); font-size: 14px; color: var(--accent); }
+.bm-agenda span { font-size: 16px; }
+.bm-agenda small { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.bm-topics { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.bm-topics li { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--cream); border: 1px solid var(--line); font-size: 15px; }
+.bm-topics li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+.bm-ideas { list-style: none; display: grid; gap: 8px; }
+.bm-ideas li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+.bm-ideas li svg { flex: none; margin-top: 2px; color: var(--accent); }
+.bm-themes { display: flex; flex-wrap: wrap; gap: 8px; }
+.bm-theme { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 15px; font-weight: 500; transition: border-color .2s, background-color .2s, transform .15s var(--ease); }
+.bm-theme .ico { width: 28px; height: 28px; border-radius: 999px; }
+.bm-theme .ico svg { width: 16px; height: 16px; }
+.bm-theme:hover { border-color: var(--esp); background: var(--cream); }
+.bm-theme:hover .ico { background: var(--accent); color: var(--paper); transform: rotate(-6deg); }
+.bm-theme:active { transform: scale(.97); }
+.bm-out { display: grid; gap: 10px; padding: 20px 22px; border-radius: 16px; background: var(--foam); margin-bottom: 20px; }
+.bm-out p { font-family: var(--f-head); font-weight: 600; font-size: 20px; line-height: 1.3; }
+
+@media (max-width: 600px) {
+  .bm-head { padding: 16px 20px 22px; }
+  .bm-topics { grid-template-columns: 1fr; }
+  .bm-agenda li { grid-template-columns: 52px 1fr; }
+  .bm-agenda small { grid-column: 2; }
+}
+@media (max-width: 440px) {
+  .row { padding-left: 48px; grid-template-columns: 1fr; }
+  .rail { left: 22px; }
+  .schedule .row:first-child .rail { top: 30px; }
+  .rail .dot { top: 30px; }
+  .row-go { display: none; }
+  .live-time { font-size: 44px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hoofdmenu">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Studio Bakkie, naar boven">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" stroke="#E4572E" stroke-width="2" stroke-linejoin="round"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke="#E4572E" stroke-width="2"/><path d="M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5" stroke="#E4572E" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="logo-text">Studio Bakkie</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#doel">Doel</a></li>
+        <li><a href="#themas">Thema's</a></li>
+        <li><a href="#dag-1">Dag 1</a></li>
+        <li><a href="#dag-2">Dag 2</a></li>
+        <li><a href="#vooraf">Vooraf</a></li>
+      </ul>
+      <div class="switch" data-active="hackathon" role="navigation" aria-label="Wissel van pagina">
+        <a href="#top" aria-current="page">Hackathon</a>
+        <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" target="_blank" rel="noopener">Research</a>
+      </div>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow mono pill">AI hackathon &nbsp;/&nbsp; Studio Bakkie</span>
+        <h1>Van vibecoden<br>naar een<br>AI-gedreven studio.</h1>
+        <p class="hero-intro">Twee dagen om uit te zoeken hoe we met Claude, ChatGPT en slimme workflows websites en platformen bouwen. Dag 1 ori&euml;nteren, dag 2 testen door naast elkaar te bouwen.</p>
+        <div class="ctas">
+          <a href="#dag-1" class="btn btn-primary">Bekijk het programma <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="#vooraf" class="btn btn-secondary">Wat regelen we vooraf</a>
+        </div>
+      </div>
+      <aside class="ticket" aria-label="Programma in het kort">
+        <span class="mono pill pill-dark">Programma</span>
+        <a href="#dag-1" class="day">
+          <span class="mono">Dag 1</span>
+          <h3>Ori&euml;nteren <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+          <p>Tools vergelijken, context engineering, MCP en een stack kiezen.</p>
+        </a>
+        <div class="divider"></div>
+        <a href="#dag-2" class="day">
+          <span class="mono">Dag 2</span>
+          <h3>Bouwen <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+          <p>De kennis testen door naast elkaar te developen.</p>
+        </a>
+        <div class="divider"></div>
+        <span class="team">Team: twee makers, &eacute;&eacute;n studio</span>
+      </aside>
+    </div>
+  </header>
+
+  <section id="doel" class="bordered">
+    <div class="wrap doel">
+      <div class="doel-intro">
+        <span class="mono pill">01 / Doel</span>
+        <h2>Waar we na dag 1 mee naar huis gaan.</h2>
+        <p>Geen losse inzichten, maar vier dingen die we de volgende ochtend direct gebruiken.</p>
+        <div class="doel-track" aria-hidden="true">
+          <span class="dt-day">Dag 1</span><span class="dt-line"><i></i><i></i><i></i><i></i></span><span class="dt-day dt-2">Dag 2</span>
+        </div>
+      </div>
+      <div class="doel-list">
+        <ol class="goals">
+          <li class="goal">
+            <span class="goal-num" aria-hidden="true">01</span>
+            <div class="goal-txt"><h3>Een standaard-stack</h3><p>Per type klant een vaste keuze: Webflow voor brochure-sites, een code-stack voor platformen.</p></div>
+            <span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/></svg>Besluit</span>
+          </li>
+          <li class="goal">
+            <span class="goal-num" aria-hidden="true">02</span>
+            <div class="goal-txt"><h3>Een starter-repo</h3><p>Met CLAUDE.md of AGENTS.md, een mappenstructuur en een werkende deploy-pipeline.</p></div>
+            <span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10"/><path d="M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3"/></svg>Repo</span>
+          </li>
+          <li class="goal">
+            <span class="goal-num" aria-hidden="true">03</span>
+            <div class="goal-txt"><h3>Een workflow op papier</h3><p>Van klantvraag tot oplevering, met per stap welke AI-tool wat doet.</p></div>
+            <span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg>Schema</span>
+          </li>
+          <li class="goal">
+            <span class="goal-num" aria-hidden="true">04</span>
+            <div class="goal-txt"><h3>Een opdracht voor dag 2</h3><p>Concreet genoeg om de volgende ochtend meteen te kunnen bouwen.</p></div>
+            <span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Brief</span>
+          </li>
+        </ol>
+        <a class="doel-next" href="#dag-2"><span><span class="mono">Daarna</span><b>Op dag 2 bouwen we ermee verder</b></span><span class="go" aria-hidden="true">&darr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="themas" class="bg-paper">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono pill">02 / Thema's</span>
+        <h2>Acht onderwerpen om in te duiken.</h2>
+        <p>De grootste winst zit in de stap van AI als autocomplete naar AI als agent waaraan je taken delegeert.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card theme-card" data-theme="git-github"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10"/><path d="M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3"/></svg></span><span class="num">01</span></span><h3><button class="card-btn" type="button" aria-haspopup="dialog">Git en GitHub</button></h3><p>Agents werken het best in een repo: alles terug te draaien, branches, pull requests.</p><span class="card-more" aria-hidden="true">Meer context <span class="arrow">&rarr;</span></span></article>
+        <article class="card theme-card" data-theme="agentic-tools"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span><span class="num">02</span></span><h3><button class="card-btn" type="button" aria-haspopup="dialog">Agentic coding tools</button></h3><p>Claude Code, Codex, Cursor en Copilot agent mode naast elkaar. Plus v0, Lovable en Bolt voor prototypes.</p><span class="card-more" aria-hidden="true">Meer context <span class="arrow">&rarr;</span></span></article>
+        <article class="card theme-card" data-theme="context-engineering"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="num">03</span></span><h3><button class="card-btn" type="button" aria-haspopup="dialog">Context engineering</button></h3><p>CLAUDE.md, spec-first werken, plan mode, kleine taken en verificatieloops.</p><span class="card-more" aria-hidden="true">Meer context <span class="arrow">&rarr;</span></span></article>
+        <article class="card theme-card" data-theme="mcp-skills-hooks"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/></svg></span><span class="num">04</span></span><h3><button class="card-btn" type="button" aria-haspopup="dialog">MCP, skills en hooks</button></h3><p>Koppel Figma, Webflow, GitHub en de browser. Leg onze eigen methode vast in skills.</p><span class="card-more" aria-hidden="true">Meer context <span class="arrow">&rarr;</span></span></article>
+        <article class="card theme-card" data-theme="design-naar-code"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span><span class="num">05</span></span><h3><button class="card-btn" type="button" aria-haspopup="dialog">Design naar code</button></h3><p>Figma MCP, design tokens en vaste componenten. En de typische AI-look vermijden.</p><span class="card-more" aria-hidden="true">Meer context <span class="arrow">&rarr;</span></span></article>
+        <article class="card theme-card" data-theme="stackkeuze"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><span class="num">06</span></span><h3><button class="card-btn" type="button" aria-haspopup="dialog">Stackkeuze</button></h3><p>Low-code met Webflow, of code met Astro of Next.js, Tailwind, Supabase en Vercel.</p><span class="card-more" aria-hidden="true">Meer context <span class="arrow">&rarr;</span></span></article>
+        <article class="card theme-card" data-theme="kwaliteit-oplevering"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span><span class="num">07</span></span><h3><button class="card-btn" type="button" aria-haspopup="dialog">Kwaliteit en oplevering</button></h3><p>Toegankelijkheid, SEO en Core Web Vitals, grotendeels gecontroleerd door agents.</p><span class="card-more" aria-hidden="true">Meer context <span class="arrow">&rarr;</span></span></article>
+        <article class="card theme-card" data-theme="samenwerken"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 14.5a5 5 0 0 1 6 5.5"/></svg></span><span class="num">08</span></span><h3><button class="card-btn" type="button" aria-haspopup="dialog">Samenwerken als duo</button></h3><p>Gedeelde repo met skills, elkaars PR's reviewen en heldere afspraken over eigenaarschap.</p><span class="card-more" aria-hidden="true">Meer context <span class="arrow">&rarr;</span></span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="dag-1">
+    <div class="wrap day1">
+      <div class="day1-side">
+        <div class="head">
+          <span class="mono pill">03 / Dag 1 &middot; Ori&euml;nteren</span>
+          <h2>Het programma van morgen.</h2>
+          <p>Van 09:00 tot 17:00. Elk blok eindigt met iets dat je kunt laten zien.</p>
+        </div>
+        <div class="live" id="live">
+          <div class="live-top">
+            <span class="live-badge" id="live-badge"><i></i><span id="live-state">Live</span></span>
+            <button class="live-demo" type="button" id="live-demo">Speel de dag af</button>
+          </div>
+          <div class="live-time" id="live-time">--:--</div>
+          <p class="live-label" id="live-label"></p>
+          <div class="live-bar" id="live-bar"></div>
+          <div class="live-scale" aria-hidden="true"><span>09:00</span><span>13:00</span><span>17:00</span></div>
+        </div>
+        <div class="tip">
+          <span class="mono pill pill-esp">Tip</span>
+          <p>Doe de mini-opdracht van 09:45 om 11:15 opnieuw, nu met een spec. Het verschil is de les.</p>
+        </div>
+      </div>
+      <ol class="schedule" id="schedule">
+        <li class="row" data-start="09:00" data-end="09:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>09:00</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Kick-off</button> <span class="now-pill">Nu</span></h3><p>Wat is Studio Bakkie: type klanten, type projecten, ambitie. Wat werkt nu wel en niet in ons vibecoden?</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="09:45" data-end="11:15"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>09:45</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Tools hands-on</button> <span class="now-pill">Nu</span></h3><p>Zelfde mini-opdracht, ieder in een andere tool: Claude Code tegenover Codex of Cursor. Daarna wisselen en vergelijken.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="11:15" data-end="12:30"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>11:15</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Context engineering</button> <span class="now-pill">Nu</span></h3><p>Samen een CLAUDE.md schrijven, plan mode oefenen en de opdracht opnieuw doen met een spec.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="12:30" data-end="13:15"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>12:30</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Lunch</button> <span class="now-pill">Nu</span></h3><p>Even weg van het scherm.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="13:15" data-end="14:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>13:15</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Uitbreiden</button> <span class="now-pill">Nu</span></h3><p>MCP's koppelen (GitHub, Figma, browser), een eigen skill maken en parallelle sessies proberen.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="14:45" data-end="15:45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>14:45</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Design naar code</button> <span class="now-pill">Nu</span></h3><p>Een Figma-frame of referentiesite laten omzetten. Waar gaat het mis, en welke regels voorkomen dat?</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="15:45" data-end="16:30"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>15:45</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Beslissingen</button> <span class="now-pill">Nu</span></h3><p>Stack kiezen, de workflow uittekenen van intake tot overdracht, toolkosten op een rij.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+        <li class="row" data-start="16:30" data-end="17:00"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b><b class="here"></b></span><time>16:30</time><div><h3><button class="card-btn" type="button" aria-haspopup="dialog">Output</button> <span class="now-pill">Nu</span></h3><p>Starter-repo aanmaken, eerste deploy, de opdracht voor dag 2 vastleggen.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="dag-2" class="bg-esp">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono pill pill-dark">04 / Dag 2 &middot; Bouwen</span>
+        <h2>Bouw de website van Studio Bakkie zelf.</h2>
+        <p>Echt werk, meteen een portfoliostuk, en een test van de hele workflow van brief tot live.</p>
+      </div>
+      <div class="variants" role="group" aria-label="Kies een variant voor dag 2">
+        <button class="variant" aria-pressed="false" data-variant="A">
+          <span class="top"><span class="mono pill pill-accent">Variant A</span><span class="radio" aria-hidden="true"></span></span>
+          <h3>Taken verdelen</h3>
+          <p>Ieder bouwt eigen pagina's of features in dezelfde repo, via branches en pull requests. Aan het eind reviewen we elkaars werk.</p>
+        </button>
+        <button class="variant" aria-pressed="false" data-variant="B">
+          <span class="top"><span class="mono pill pill-accent">Variant B</span><span class="radio" aria-hidden="true"></span></span>
+          <h3>Sporen vergelijken</h3>
+          <p>E&eacute;n bouwt in Webflow met MCP, de ander in de code-stack. Aan het eind vergelijken we op snelheid, kwaliteit en onderhoud.</p>
+        </button>
+      </div>
+      <p class="choice" id="choice" aria-live="polite">Nog geen keuze gemaakt. Klik op een variant.</p>
+    </div>
+  </section>
+
+  <section id="vooraf">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono pill">05 / Vooraf</span>
+        <h2>Klaar voor de start.</h2>
+        <p>Zo zijn we de ochtend niet kwijt aan installeren.</p>
+      </div>
+      <div class="cols">
+        <div class="list-card">
+          <header><h3>Vanavond regelen</h3><span class="progress" id="progress">0 / 5 geregeld</span></header>
+          <div class="progress-bar" aria-hidden="true"><i id="bar"></i></div>
+          <ul class="list" id="checklist">
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="accounts"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Accounts: Claude, ChatGPT, GitHub, Vercel of Netlify</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="node"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Node.js, git en de GitHub CLI installeren</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="cli"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Claude Code en de Codex CLI installeren</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="refs"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Referentiesites verzamelen die we mooi vinden</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="positie"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Een ruwe positionering van Studio Bakkie</span></button></li>
+          </ul>
+        </div>
+        <div class="list-card">
+          <header><h3>Startpunten om te lezen</h3></header>
+          <ul class="list">
+            <li><a class="src" href="https://docs.claude.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Claude Code-documentatie en best practices <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+            <li><a class="src" href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy: gratis cursussen <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+            <li><a class="src" href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Anthropic engineering-blog over context engineering <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+            <li><a class="src" href="https://learn.chatgpt.com/docs" target="_blank" rel="noopener">ChatGPT- en Codex-documentatie <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+            <li><a class="src" href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+            <li><a class="src" href="https://help.figma.com/hc/en-us/articles/32132100833559" target="_blank" rel="noopener">Aan de slag met de Figma MCP-server <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" stroke="#2A1D17" stroke-width="2" stroke-linejoin="round"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke="#2A1D17" stroke-width="2"/><path d="M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5" stroke="#2A1D17" stroke-width="2" stroke-linecap="round"/></svg>
+      Studio Bakkie
+    </a>
+    <span class="mono">Hackathon / Dag 1 ori&euml;nteren + dag 2 bouwen</span>
+    <a class="foot-link" href="https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27" target="_blank" rel="noopener">Styleguide &nearr;</a>
+    <a href="#top" class="btn btn-secondary to-top" aria-label="Terug naar boven" style="padding:0;justify-content:center">&uarr;</a>
+  </div>
+</footer>
+
+<dialog class="tm" id="theme-modal" aria-labelledby="tm-title">
+  <div class="tm-cloud" id="tm-cloud" aria-hidden="true"></div>
+  <div class="tm-head-bar">
+    <span class="ico" id="tm-ico"></span>
+    <button class="tm-close" type="button" id="tm-close" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="tm-body">
+    <div class="tm-intro">
+      <span class="mono pill" id="tm-num"></span>
+      <h2 id="tm-title"></h2>
+      <p id="tm-lead"></p>
+    </div>
+    <div class="tm-sec"><h3>Onderdelen</h3><ul class="tm-parts" id="tm-parts"></ul></div>
+    <div class="tm-sec"><h3>Vragen voor de hackathon</h3><ul class="tm-q" id="tm-q"></ul></div>
+    <div class="tm-sec"><h3>Gekoppelde artikelen</h3><div class="tm-arts" id="tm-arts"></div></div>
+  </div>
+  <div class="tm-foot">
+    <button class="tm-nav" type="button" id="tm-prev"><span aria-hidden="true">&larr;</span> <span class="lbl-long" id="tm-prev-l"></span><span class="lbl-short">Vorige</span></button>
+    <button class="tm-nav" type="button" id="tm-next"><span class="lbl-long" id="tm-next-l"></span><span class="lbl-short">Volgende</span> <span aria-hidden="true">&rarr;</span></button>
+  </div>
+</dialog>
+
+<dialog class="tm bm" id="block-modal" aria-labelledby="bm-title">
+  <div class="bm-head">
+    <div class="bm-top">
+      <span class="mono pill" id="bm-num"></span>
+      <button class="tm-close" type="button" id="bm-close" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="bm-time" id="bm-time"></div>
+    <div class="bm-meta"><span class="bm-chip" id="bm-dur"></span><span class="bm-chip" id="bm-status"></span></div>
+    <div class="bm-day" id="bm-day" aria-hidden="true"></div>
+  </div>
+  <div class="tm-body">
+    <div class="tm-intro">
+      <h2 id="bm-title"></h2>
+      <p id="bm-lead"></p>
+    </div>
+    <div class="tm-sec"><h3>Programma</h3><ol class="bm-agenda" id="bm-agenda"></ol></div>
+    <div class="tm-sec"><h3>Onderwerpen om in te duiken</h3><ul class="bm-topics" id="bm-topics"></ul></div>
+    <div class="tm-sec"><h3>Ter inspiratie</h3><ul class="bm-ideas" id="bm-ideas"></ul></div>
+    <div class="tm-sec" id="bm-themes-sec"><h3>Gerelateerde thema&#39;s</h3><div class="bm-themes" id="bm-themes"></div></div>
+    <div class="bm-out"><span class="mono pill pill-esp">Oplevering</span><p id="bm-out"></p></div>
+  </div>
+  <div class="tm-foot">
+    <button class="tm-nav" type="button" id="bm-prev"><span aria-hidden="true">&larr;</span> <span class="lbl-long" id="bm-prev-l"></span><span class="lbl-short">Vorige</span></button>
+    <button class="tm-nav" type="button" id="bm-next"><span class="lbl-long" id="bm-next-l"></span><span class="lbl-short">Volgende</span> <span aria-hidden="true">&rarr;</span></button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  // Mobile menu
+  const menuBtn = document.querySelector('.menu-btn');
+  const links = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+    links.classList.toggle('open', open);
+  });
+  links.addEventListener('click', e => {
+    if (e.target.closest('a')) { menuBtn.setAttribute('aria-expanded', 'false'); links.classList.remove('open'); }
+  });
+
+  // Active nav link on scroll
+  const navMap = new Map([...links.querySelectorAll('a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        navMap.forEach(a => a.classList.remove('active'));
+        navMap.get(en.target.id)?.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  navMap.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+
+  // Day 2 variant choice
+  const variants = document.querySelectorAll('.variant');
+  const choice = document.getElementById('choice');
+  function setVariant(v) {
+    variants.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === v)));
+    const picked = [...variants].find(b => b.dataset.variant === v);
+    choice.textContent = picked ? `Gekozen: variant ${v}, ${picked.querySelector('h3').textContent.toLowerCase()}.` : 'Nog geen keuze gemaakt. Klik op een variant.';
+  }
+  variants.forEach(b => b.addEventListener('click', () => {
+    const v = b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.variant;
+    setVariant(v); store.set('sb-variant', v);
+  }));
+  setVariant(store.get('sb-variant'));
+
+  // Checklist
+  const checks = [...document.querySelectorAll('.check')];
+  const progress = document.getElementById('progress');
+  const bar = document.getElementById('bar');
+  const saved = store.get('sb-checks') || {};
+  function update() {
+    const done = checks.filter(c => c.getAttribute('aria-checked') === 'true').length;
+    progress.textContent = done === checks.length ? 'Alles geregeld' : `${done} / ${checks.length} geregeld`;
+    bar.style.width = `${(done / checks.length) * 100}%`;
+  }
+  checks.forEach(c => {
+    if (saved[c.dataset.id]) c.setAttribute('aria-checked', 'true');
+    c.addEventListener('click', () => {
+      const on = c.getAttribute('aria-checked') !== 'true';
+      c.setAttribute('aria-checked', String(on));
+      saved[c.dataset.id] = on; store.set('sb-checks', saved); update();
+    });
+  });
+  update();
+
+  // Thema-modal
+  const RESEARCH = 'https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha';
+  // ARTICLES:START (wordt geschreven door research/build.py, niet met de hand aanpassen)
+  const ARTICLES = [
+    {
+      "titel": "Onderzoek: Stacki, Astro en Claude",
+      "datum": "7 december 2026",
+      "leestijd": 8,
+      "status": "lopend",
+      "samenvatting": "Stacki is een gratis visuele builder bovenop Astro-code. Hoe verhoudt die workflow zich tot Webflow, en hoe goed werkt Astro met Claude?",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "mcp-skills-hooks",
+        "agentic-tools"
+      ]
+    }
+  ];
+  // ARTICLES:END
+  const THEMES = {
+    'git-github': {
+      lead: 'Een agent die in een repo werkt, kan veilig experimenteren. Elke stap is een commit, elke poging een branch, en alles is terug te draaien.',
+      parts: [
+        ['Repo per project', 'Code, content en afspraken op één plek, ook scripts en exports.'],
+        ['Branches en worktrees', 'Elke taak een eigen branch, zodat agents parallel werken zonder main te raken.'],
+        ['Pull requests', 'Een agent levert op als PR. Jij leest de diff en beslist.'],
+        ['Commits als checkpoints', 'Kleine commits maken terugdraaien goedkoop.'],
+        ['GitHub Actions', 'Automatische checks bij elke PR: build, lint en tests.'],
+      ],
+      q: ['Welke projecten zetten we als eerste in een repo?', 'Werken we met preview-deploys per branch?'],
+      words: [['git', 4], ['pull request', 3], ['branch', 3], ['commit', 3], ['diff', 2], ['review', 2], ['merge', 2], ['GitHub', 2], ['rollback', 2], ['worktree', 1], ['Actions', 1], ['main', 1], ['history', 1], ['checkpoint', 1], ['gh cli', 1]],
+    },
+    'agentic-tools': {
+      lead: 'Van autocomplete naar een agent die zelf bestanden leest, commando’s draait en een taak afmaakt. De tools verschillen vooral in waar ze draaien en hoeveel je ze laat doen.',
+      parts: [
+        ['Claude Code', 'Agent in terminal, desktop-app en editor. Leest de repo, draait commando’s, maakt PR’s.'],
+        ['Codex', 'De coding-agent van OpenAI, lokaal en in de cloud.'],
+        ['Cursor en Copilot', 'AI in de editor, met een agent-modus voor grotere taken.'],
+        ['v0, Lovable en Bolt', 'Van prompt naar werkend prototype in de browser. Snel, maar minder grip op de code.'],
+        ['Werkwijze', 'Plan eerst, laat de agent uitvoeren, controleer zelf.'],
+      ],
+      q: ['Welke tool past bij welk type klus?', 'Keuren we elke stap goed of laten we een agent doorwerken?'],
+      words: [['agent', 4], ['Claude Code', 3], ['Codex', 3], ['Cursor', 3], ['Copilot', 2], ['delegeren', 2], ['terminal', 2], ['v0', 2], ['Lovable', 2], ['Bolt', 1], ['autonomie', 1], ['prompt', 1], ['IDE', 1], ['taken', 1], ['plan', 1]],
+    },
+    'context-engineering': {
+      lead: 'Wat een agent maakt, hangt vooral af van wat hij weet. Context engineering is het bewust inrichten van die kennis: instructies, specs en feedback.',
+      parts: [
+        ['CLAUDE.md', 'Projectinstructies die de agent elke sessie leest: stack, conventies en wat niet mag.'],
+        ['Spec-first', 'Eerst een korte spec of plan, dan pas code.'],
+        ['Plan mode', 'De agent onderzoekt en stelt een plan voor zonder iets te wijzigen.'],
+        ['Kleine taken', 'Eén duidelijke taak per sessie werkt beter dan één grote opdracht.'],
+        ['Verificatieloops', 'Laat de agent zelf bouwen, testen en screenshots maken voordat hij klaar zegt.'],
+      ],
+      q: ['Wat zetten we standaard in een CLAUDE.md voor klantprojecten?', 'Hoe ziet een goede spec voor een landingspagina eruit?'],
+      words: [['context', 4], ['CLAUDE.md', 3], ['spec', 3], ['plan mode', 3], ['verificatie', 2], ['instructies', 2], ['feedback', 2], ['memory', 2], ['scope', 1], ['conventies', 1], ['tokens', 1], ['prompt', 1], ['taken', 1], ['review', 1]],
+    },
+    'mcp-skills-hooks': {
+      lead: 'MCP verbindt een agent met andere tools. Skills leggen vast hoe wij iets doen. Hooks draaien automatisch op vaste momenten. Samen maken ze van een algemene agent onze eigen werkwijze.',
+      parts: [
+        ['MCP-servers', 'Koppelingen met Figma, Webflow, GitHub en de browser, zodat de agent daar zelf kan lezen en schrijven.'],
+        ['Skills', 'Herbruikbare instructies met bestanden erbij, zoals onze manier van een site opleveren.'],
+        ['Hooks', 'Scripts die automatisch draaien, bijvoorbeeld formatteren na elke wijziging.'],
+        ['Plugins', 'Bundels van skills, MCP-servers en hooks die je kunt delen.'],
+        ['Rechten', 'Bepalen wat een agent zonder te vragen mag doen.'],
+      ],
+      q: ['Welke drie skills schrijven we als eerste?', 'Welke koppelingen gebruiken we echt dagelijks?'],
+      words: [['MCP', 4], ['skills', 3], ['hooks', 3], ['plugins', 2], ['Figma', 2], ['Webflow', 2], ['GitHub', 2], ['browser', 2], ['connectors', 1], ['server', 1], ['workflow', 1], ['rechten', 1], ['tools', 1], ['automatisering', 1]],
+    },
+    'design-naar-code': {
+      lead: 'Van Figma naar code zonder dat het resultaat er generiek uitziet. Het werkt het best als het ontwerp al gestructureerd is: tokens, componenten en duidelijke namen.',
+      parts: [
+        ['Figma MCP', 'De agent leest frames, variabelen en componenten rechtstreeks uit Figma.'],
+        ['Design tokens', 'Kleur, typografie en ruimte als variabelen, gedeeld door design en code.'],
+        ['Componenten', 'Vaste bouwstenen in plaats van elke keer nieuwe markup.'],
+        ['Visuele controle', 'Screenshots naast het ontwerp om afwijkingen te zien.'],
+        ['De AI-look vermijden', 'Geen standaard gradients en lege iconenrijen. Eigen keuzes in type en ritme.'],
+      ],
+      q: ['Hoe strak moet een Figma-bestand zijn voor een goede omzetting?', 'Welke tokens nemen we standaard mee?'],
+      words: [['Figma', 4], ['tokens', 3], ['componenten', 3], ['design system', 2], ['variabelen', 2], ['Auto Layout', 2], ['typografie', 2], ['AI-look', 2], ['spacing', 1], ['screenshot', 1], ['handoff', 1], ['CSS', 1], ['frames', 1], ['pixel', 1]],
+    },
+    'stackkeuze': {
+      lead: 'Welke stack past bij welk type klant? Webflow geeft de klant zelf controle. Code geeft ons meer vrijheid en werkt beter samen met agents.',
+      parts: [
+        ['Webflow', 'Visueel bouwen, CMS voor de klant, hosting inbegrepen.'],
+        ['Astro', 'Snelle content-sites met standaard weinig JavaScript.'],
+        ['Next.js', 'Voor sites met veel interactie of een app-gedeelte.'],
+        ['Tailwind', 'Styling in de markup, makkelijk voor agents om consistent te houden.'],
+        ['Supabase en Vercel', 'Database, auth en hosting zonder eigen server.'],
+      ],
+      q: ['Bij welk type klant kiezen we Webflow en wanneer code?', 'Wie onderhoudt de site na oplevering?'],
+      words: [['Astro', 4], ['Webflow', 3], ['Next.js', 3], ['Tailwind', 3], ['Supabase', 2], ['Vercel', 2], ['CMS', 2], ['Stacki', 2], ['low-code', 1], ['hosting', 1], ['deploy', 1], ['onderhoud', 1], ['performance', 1], ['klant', 1]],
+    },
+    'kwaliteit-oplevering': {
+      lead: 'Een site is pas af als hij toegankelijk, vindbaar en snel is. Veel van die controles kan een agent uitvoeren. Het oordeel blijft bij ons.',
+      parts: [
+        ['Toegankelijkheid', 'Contrast, toetsenbordnavigatie, alt-teksten en koppen volgens WCAG.'],
+        ['SEO', 'Titels, meta, structured data en een logische opbouw.'],
+        ['Core Web Vitals', 'LCP, INP en CLS meten met Lighthouse.'],
+        ['Cross-device', 'Controleren op mobiel, tablet en desktop.'],
+        ['Opleverchecklist', 'Een vaste lijst die een agent afloopt voor elke livegang.'],
+      ],
+      q: ['Wat staat er op onze opleverchecklist?', 'Welke controles automatiseren we en welke doen we zelf?'],
+      words: [['WCAG', 4], ['SEO', 3], ['Lighthouse', 3], ['contrast', 2], ['LCP', 2], ['INP', 2], ['CLS', 2], ['checklist', 2], ['alt-tekst', 1], ['meta', 1], ['schema', 1], ['mobiel', 1], ['livegang', 1], ['performance', 1]],
+    },
+    'samenwerken': {
+      lead: 'Met z’n tweeën en een paar agents aan één project. Dat vraagt om een gedeelde basis en heldere afspraken over wie wat doet.',
+      parts: [
+        ['Gedeelde repo', 'Code, skills en instructies op één plek, zodat onze agents hetzelfde weten.'],
+        ['Elkaars PR’s reviewen', 'Vier ogen op alles wat live gaat, ook als een agent het schreef.'],
+        ['Eigenaarschap', 'Per project één eindverantwoordelijke.'],
+        ['Vaste rituelen', 'Korte check-in, gedeelde takenlijst en een wekelijkse terugblik.'],
+        ['Kennis delen', 'Findings vastleggen op de research-pagina.'],
+      ],
+      q: ['Wie is eigenaar van welk deel van Studio Bakkie?', 'Hoe verdelen we het werk op dag 2?'],
+      words: [['duo', 4], ['review', 3], ['eigenaarschap', 3], ['afspraken', 2], ['Studio Bakkie', 2], ['PR', 2], ['repo', 2], ['check-in', 2], ['skills', 1], ['feedback', 1], ['kennis', 1], ['rituelen', 1], ['research', 1], ['taken', 1]],
+    },
+  };
+
+  const modal = document.getElementById('theme-modal');
+  const themeCards = [...document.querySelectorAll('.theme-card')];
+  const order = themeCards.map(c => c.dataset.theme);
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  // Grootste woorden in het midden, kleinere erboven en eronder
+  const centerOut = words => {
+    const out = [];
+    [...words].sort((a, b) => b[1] - a[1]).forEach((w, i) => (i % 2 ? out.push(w) : out.unshift(w)));
+    return out;
+  };
+  const cloudRows = words => {
+    const big = words.filter(w => w[1] >= 3), rest = words.filter(w => w[1] < 3).sort((a, b) => b[1] - a[1]);
+    const top = rest.filter((_, i) => i % 2 === 0), bottom = rest.filter((_, i) => i % 2 === 1);
+    return [top, big, bottom].map(centerOut);
+  };
+  let current = null, opener = null;
+
+  function render(slug) {
+    current = slug;
+    const t = THEMES[slug];
+    const card = themeCards.find(c => c.dataset.theme === slug);
+    const i = order.indexOf(slug);
+    const title = card.querySelector('.card-btn').textContent;
+    $('tm-ico').innerHTML = card.querySelector('.ico').innerHTML;
+    $('tm-num').textContent = `Thema ${String(i + 1).padStart(2, '0')} / 08`;
+    $('tm-title').textContent = title;
+    $('tm-lead').textContent = t.lead;
+    let n = 0;
+    $('tm-cloud').innerHTML = cloudRows(t.words).map(row => {
+      let small = 0;
+      return `<div class="tm-row">${row.map(w => {
+        const extra = w[1] === 1 && ++small > 2 ? ' extra' : '';
+        return `<span class="tm-word w${w[1]}${extra}" style="animation-delay:${60 + n++ * 35}ms">${esc(w[0])}</span>`;
+      }).join('')}</div>`;
+    }).join('');
+    $('tm-parts').innerHTML = t.parts.map(p => `<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('');
+    $('tm-q').innerHTML = t.q.map(q => `<li>${esc(q)}</li>`).join('');
+    const arts = ARTICLES.filter(a => a.themas.includes(slug));
+    $('tm-arts').innerHTML = arts.length
+      ? arts.map(a => `<a class="tm-art" href="${RESEARCH}" target="_blank" rel="noopener">
+          <span class="txt"><span class="meta"><span class="tag">Artikel</span>${esc(a.datum)} &middot; ${a.leestijd} min &middot; ${esc(a.status)}</span>
+          <b>${esc(a.titel)}</b><p>${esc(a.samenvatting)}</p></span>
+          <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join('')
+      : '<p class="tm-empty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg>Nog geen artikelen over dit thema. Findings verschijnen hier zodra ze op de research-pagina staan.</p>';
+    const prev = order[(i + order.length - 1) % order.length], next = order[(i + 1) % order.length];
+    const name = s => themeCards.find(c => c.dataset.theme === s).querySelector('.card-btn').textContent;
+    $('tm-prev-l').textContent = name(prev); $('tm-prev').dataset.go = prev;
+    $('tm-next-l').textContent = name(next); $('tm-next').dataset.go = next;
+    modal.querySelector('.tm-body').scrollTop = 0;
+  }
+  function openTheme(slug) {
+    opener = document.activeElement;
+    render(slug);
+    if (!modal.open) modal.showModal();
+    $('tm-close').focus();
+  }
+  themeCards.forEach(c => c.addEventListener('click', () => openTheme(c.dataset.theme)));
+  $('tm-close').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  modal.addEventListener('close', () => {
+    const card = themeCards.find(c => c.dataset.theme === current);
+    (card ? card.querySelector('.card-btn') : opener)?.focus({ preventScroll: true });
+  });
+  ['tm-prev', 'tm-next'].forEach(id => $(id).addEventListener('click', e => render(e.currentTarget.dataset.go)));
+  modal.addEventListener('keydown', e => {
+    if (e.target.closest('a, button') && !e.target.classList.contains('tm-close')) return;
+    if (e.key === 'ArrowRight') render($('tm-next').dataset.go);
+    if (e.key === 'ArrowLeft') render($('tm-prev').dataset.go);
+  });
+
+  // ---------- Dag 1: live tijdlijn ----------
+  const rows = [...document.querySelectorAll('#schedule .row')];
+  const blocks = rows.map(r => ({ row: r, start: toMin(r.dataset.start), end: toMin(r.dataset.end), title: r.querySelector('.card-btn').textContent }));
+  const DAY_START = blocks[0].start, DAY_END = blocks[blocks.length - 1].end;
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = m => `${pad(Math.floor(m / 60) % 24)}:${pad(Math.floor(m % 60))}`;
+  const dur = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} u${r ? ` ${r} min` : ''}` : `${r} min`; };
+  const liveBar = $('live-bar');
+  liveBar.innerHTML = blocks.map((b, i) => `<button type="button" style="flex:${b.end - b.start}" aria-label="${esc(b.title)}, ${fmt(b.start)}" data-i="${i}"${b.title === 'Lunch' ? ' class="lunch"' : ''}><i></i></button>`).join('');
+  const segs = [...liveBar.children];
+  let demo = null;
+  const nowMin = () => {
+    if (demo) return demo.min;
+    const d = new Date();
+    return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  };
+  function tick() {
+    const now = nowMin();
+    let current = -1;
+    blocks.forEach((b, i) => {
+      const fill = Math.min(1, Math.max(0, (now - b.start) / (b.end - b.start)));
+      const isNow = now >= b.start && now < b.end;
+      if (isNow) current = i;
+      b.row.style.setProperty('--fill', fill);
+      b.row.classList.toggle('now', isNow);
+      b.row.classList.toggle('past', now >= b.end);
+      segs[i].style.setProperty('--fill', fill);
+    });
+    $('live-time').textContent = fmt(now);
+    const badge = $('live-badge');
+    badge.classList.toggle('on', current > -1);
+    $('live-state').textContent = demo ? 'Voorbeeld' : current > -1 ? 'Live' : now < DAY_START ? 'Straks' : 'Afgerond';
+    const label = $('live-label');
+    if (current > -1) {
+      const b = blocks[current];
+      label.innerHTML = `<b>${esc(b.title)}</b> &middot; nog ${dur(b.end - now)}`;
+    } else if (now < DAY_START) {
+      label.innerHTML = `Dag 1 begint om <b>${fmt(DAY_START)}</b>`;
+    } else {
+      label.innerHTML = '<b>Dag 1 zit erop.</b> Tijd voor de opdracht van dag 2.';
+    }
+    if (modalBlock && bm.open) renderStatus();
+  }
+  segs.forEach(sg => sg.addEventListener('click', () => openBlock(+sg.dataset.i)));
+  $('live-demo').addEventListener('click', () => {
+    if (demo) { clearInterval(demo.timer); demo = null; $('live-demo').textContent = 'Speel de dag af'; tick(); return; }
+    demo = { min: DAY_START - 5, timer: null };
+    $('live-demo').textContent = 'Stop voorbeeld';
+    demo.timer = setInterval(() => {
+      demo.min += 2;
+      if (demo.min > DAY_END + 5) { clearInterval(demo.timer); demo = null; $('live-demo').textContent = 'Speel de dag af'; }
+      tick();
+    }, 80);
+  });
+
+  // ---------- Dag 1: blok-modal ----------
+  const IDEA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg>';
+  const BLOCKS = [
+    {
+      lead: 'Samen scherp krijgen wat Studio Bakkie is en waar AI ons het meest oplevert. Alles wat we de rest van de dag doen, toetsen we hieraan.',
+      agenda: [[10, 'Koffie en het doel van de dag'], [15, 'Studio Bakkie in één zin: klanten, projecten en ambitie'], [15, 'Eerlijk rondje: wat werkt nu in ons vibecoden en wat niet'], [5, 'Afspraken voor vandaag: tijden, notities en wie beslist']],
+      topics: ['Type klanten en projecten', 'Wat doen we zelf en wat geven we aan AI', 'Frustraties met de huidige tools', 'Wanneer zijn deze twee dagen geslaagd'],
+      ideas: ['Schrijf ieder op wat je over een jaar wilt kunnen, en vergelijk', 'Kies één echt oud project als testcase voor de rest van de dag', 'Start een gedeeld notitiebestand dat na elk blok groeit'],
+      themes: ['samenwerken'],
+      out: 'Eén zin positionering en een testcase voor de rest van de dag.',
+    },
+    {
+      lead: 'Dezelfde mini-opdracht, ieder in een andere tool. Zo voel je zelf waar de verschillen zitten in snelheid, controle en kwaliteit.',
+      agenda: [[10, 'Mini-opdracht kiezen, bijvoorbeeld een landingspagina met formulier'], [35, 'Ieder bouwt in een eigen tool'], [10, 'Wisselen en elkaars resultaat bekijken'], [35, 'Tweede ronde in de andere tool, dan vergelijken']],
+      topics: ['Claude Code in terminal en desktop-app', 'Codex of Cursor ernaast', 'Hoeveel vraagt de tool zelf aan jou', 'Kwaliteit van code en git-geschiedenis'],
+      ideas: ['Neem je scherm op, zodat je achteraf ziet waar het misging', 'Gooi dezelfde prompt in v0 of Lovable als referentie', 'Geef elke tool een cijfer voor snelheid, controle en kwaliteit'],
+      themes: ['agentic-tools', 'git-github'],
+      out: 'Een vergelijking van de tools op drie criteria.',
+    },
+    {
+      lead: 'De kwaliteit van wat een agent maakt, hangt af van wat hij weet. We schrijven samen de basis die elk project voortaan meekrijgt.',
+      agenda: [[20, 'Samen een CLAUDE.md schrijven voor een standaard klantproject'], [15, 'Plan mode: eerst laten onderzoeken, dan pas bouwen'], [30, 'De mini-opdracht opnieuw, nu met een spec'], [10, 'Het verschil bespreken']],
+      topics: ['Wat hoort er in een CLAUDE.md', 'Een spec-template voor een pagina', 'Taken klein houden', 'De agent zelf laten controleren met screenshots'],
+      ideas: ['Laat de agent een CLAUDE.md voorstellen en kort die daarna in', 'Schrijf de spec als acceptatiecriteria: wanneer is het af', 'Bewaar goede prompts meteen als kandidaat voor een skill'],
+      themes: ['context-engineering'],
+      out: 'Een eerste versie van onze CLAUDE.md en een spec-template.',
+    },
+    {
+      lead: 'Even weg van het scherm. De middag is voller dan de ochtend.',
+      agenda: [[45, 'Lunch en een rondje lopen']],
+      topics: ['Geen. Hooguit: wat viel je tot nu toe het meest op?'],
+      ideas: ['Loop een rondje en praat over iets anders', 'Schrijf na de lunch in één zin je grootste inzicht van de ochtend op'],
+      themes: [],
+      out: 'Nieuwe energie voor de middag.',
+    },
+    {
+      lead: 'Van een losse agent naar onze eigen werkomgeving: koppelingen met de tools die we al gebruiken, en vaste werkwijzen als skills.',
+      agenda: [[25, 'MCP-servers koppelen: GitHub, Figma en de browser'], [30, 'Een eigen skill schrijven voor iets wat we vaak doen'], [25, 'Parallelle sessies: twee agents aan twee taken'], [10, 'Wat houden we en wat niet']],
+      topics: ['Welke koppelingen we dagelijks nodig hebben', 'Skills tegenover CLAUDE.md', 'Hooks voor formatteren en checks', 'Rechten en veiligheid'],
+      ideas: ['Een skill "nieuwe klantsite" die de starter-repo klaarzet', 'Een hook die na elke wijziging de linter draait', 'Laat de agent in de browser zijn eigen resultaat testen'],
+      themes: ['mcp-skills-hooks'],
+      out: 'Werkende koppelingen en een eerste eigen skill.',
+    },
+    {
+      lead: 'Een echt ontwerp laten omzetten en kijken waar het misgaat. Daar halen we de regels uit die het de volgende keer voorkomen.',
+      agenda: [[10, 'Een Figma-frame of referentiesite kiezen'], [30, 'Laten omzetten via de Figma MCP'], [20, 'Vergelijken met het ontwerp en regels opstellen']],
+      topics: ['Een Figma-bestand voorbereiden', 'Design tokens doorgeven', 'Componenten hergebruiken', 'De generieke AI-look herkennen'],
+      ideas: ['Leg screenshot en ontwerp naast elkaar en laat de agent de verschillen noemen', 'Maak een lijst met verboden patronen, zoals standaard gradients', 'Probeer hetzelfde frame met en zonder tokens'],
+      themes: ['design-naar-code'],
+      out: 'Een lijst met regels voor design naar code.',
+    },
+    {
+      lead: 'Van ervaringen naar keuzes. Wat we hier besluiten, wordt de basis van de starter-repo en van dag 2.',
+      agenda: [[15, 'Stack kiezen per type klant'], [20, 'De workflow uittekenen van intake tot overdracht'], [10, 'Toolkosten op een rij']],
+      topics: ['Webflow of code', 'Hosting en onderhoud', 'Een opleverchecklist', 'Abonnementen en kosten per maand'],
+      ideas: ['Teken de workflow in banen: wij, de agent en de klant', 'Zet bij elke stap welke tool en welk bestand erbij horen', 'Reken uit wat de tools per project kosten'],
+      themes: ['stackkeuze', 'kwaliteit-oplevering'],
+      out: 'Een stackkeuze, een workflow-schema en een kostenoverzicht.',
+    },
+    {
+      lead: 'Afsluiten met iets dat echt bestaat. Morgen beginnen we niet bij nul.',
+      agenda: [[10, 'Starter-repo aanmaken met CLAUDE.md en skill'], [10, 'Eerste deploy'], [10, 'De opdracht voor dag 2 vastleggen']],
+      topics: ['Structuur van de repo', 'Deploy naar Vercel of Webflow', 'Wat we op dag 2 bouwen', 'Wie wat doet'],
+      ideas: ['Sluit af met een demo van twee minuten aan elkaar', 'Zet de findings van vandaag op de research-pagina', 'Kies hieronder de variant voor dag 2'],
+      themes: ['git-github', 'samenwerken'],
+      out: 'Een live starter-repo en een opdracht voor dag 2.',
+    },
+  ];
+  const bm = $('block-modal');
+  let modalBlock = null, bmIndex = 0;
+  function renderStatus() {
+    const b = blocks[bmIndex], now = nowMin(), st = $('bm-status');
+    const isNow = now >= b.start && now < b.end;
+    st.classList.toggle('on', isNow);
+    st.textContent = isNow ? `Nu bezig, nog ${dur(b.end - now)}` : now >= b.end ? 'Afgelopen' : now >= DAY_START - 600 ? `Begint over ${dur(b.start - now)}` : 'Gepland';
+  }
+  function renderBlock(i) {
+    bmIndex = i; modalBlock = BLOCKS[i];
+    const b = blocks[i], d = BLOCKS[i];
+    $('bm-num').textContent = `Blok ${pad(i + 1)} / ${pad(blocks.length)}`;
+    $('bm-time').innerHTML = `${fmt(b.start)}<span>&ndash;</span>${fmt(b.end)}`;
+    $('bm-dur').textContent = dur(b.end - b.start);
+    $('bm-day').innerHTML = blocks.map((x, j) => `<button type="button" tabindex="-1" style="flex:${x.end - x.start}" data-i="${j}"${j === i ? ' class="cur"' : ''}></button>`).join('');
+    $('bm-title').textContent = b.title;
+    $('bm-lead').textContent = d.lead;
+    let t = b.start;
+    $('bm-agenda').innerHTML = d.agenda.map(([m, txt]) => { const li = `<li><time>${fmt(t)}</time><span>${esc(txt)}</span><small>${m} min</small></li>`; t += m; return li; }).join('');
+    $('bm-topics').innerHTML = d.topics.map(x => `<li>${esc(x)}</li>`).join('');
+    $('bm-ideas').innerHTML = d.ideas.map(x => `<li>${IDEA}<span>${esc(x)}</span></li>`).join('');
+    $('bm-themes-sec').hidden = !d.themes.length;
+    $('bm-themes').innerHTML = d.themes.map(slug => {
+      const card = themeCards.find(c => c.dataset.theme === slug);
+      return `<button class="bm-theme" type="button" data-theme="${slug}"><span class="ico">${card.querySelector('.ico').innerHTML}</span>${esc(card.querySelector('.card-btn').textContent)}</button>`;
+    }).join('');
+    $('bm-out').textContent = d.out;
+    const prev = (i + blocks.length - 1) % blocks.length, next = (i + 1) % blocks.length;
+    $('bm-prev-l').textContent = blocks[prev].title; $('bm-prev').dataset.go = prev;
+    $('bm-next-l').textContent = blocks[next].title; $('bm-next').dataset.go = next;
+    renderStatus();
+    bm.querySelector('.tm-body').scrollTop = 0;
+  }
+  function openBlock(i) {
+    renderBlock(i);
+    if (!bm.open) bm.showModal();
+    $('bm-close').focus();
+  }
+  rows.forEach((r, i) => r.addEventListener('click', () => openBlock(i)));
+  $('bm-close').addEventListener('click', () => bm.close());
+  bm.addEventListener('click', e => {
+    if (e.target === bm) return bm.close();
+    const day = e.target.closest('.bm-day button');
+    if (day) renderBlock(+day.dataset.i);
+    const th = e.target.closest('.bm-theme');
+    if (th) { bm.close(); openTheme(th.dataset.theme); }
+  });
+  bm.addEventListener('close', () => rows[bmIndex].querySelector('.card-btn').focus({ preventScroll: true }));
+  ['bm-prev', 'bm-next'].forEach(id => $(id).addEventListener('click', e => renderBlock(+e.currentTarget.dataset.go)));
+  bm.addEventListener('keydown', e => {
+    if (e.target.closest('a, button') && !e.target.classList.contains('tm-close')) return;
+    if (e.key === 'ArrowRight') renderBlock(+$('bm-next').dataset.go);
+    if (e.key === 'ArrowLeft') renderBlock(+$('bm-prev').dataset.go);
+  });
+  tick(); setInterval(() => { if (!demo) tick(); }, 15000);
+})();
+</script>
+</body>
+</html>
