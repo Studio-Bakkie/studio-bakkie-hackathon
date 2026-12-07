@@ -497,9 +497,37 @@ html:has(.tm[open]) { overflow: hidden; }
   .bm-gantt .seg:first-child em { display: block; }
 }
 @media (max-width: 440px) {
-  .when { grid-auto-flow: column; align-items: center; gap: 10px; }
+  .when { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; }
   .rico { width: 28px; height: 28px; border-radius: 9px; }
   .rico svg { width: 15px; height: 15px; }
+}
+
+/* Speelse nu-rij, onderdeel-iconen en interactie */
+.row.now { background: linear-gradient(90deg, color-mix(in srgb, var(--foam) 55%, transparent) calc(var(--fill, 0) * 100%), var(--paper) 0); border-radius: 16px; }
+.row.now .rico { animation: wobble 2.6s ease-in-out infinite; }
+@keyframes wobble { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-12deg) scale(1.08); } 80% { transform: rotate(9deg) scale(1.08); } 90% { transform: rotate(-4deg); } }
+.row.now h3 { color: var(--esp); }
+.now-pill { display: none; align-items: center; gap: 7px; white-space: nowrap; text-transform: none; letter-spacing: .02em; transform: rotate(-3deg); }
+.now-pill::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--paper); animation: blink 1.2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.row.now .now-pill { display: inline-flex; animation: pop .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop { from { transform: rotate(-3deg) scale(.6); opacity: 0; } }
+.row.past .rail .dot::after { content: ""; position: absolute; left: 3.5px; top: 1px; width: 3px; height: 6px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+.parts { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.part { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); font-family: var(--f-mono); font-size: 12px; color: var(--muted); transition: transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s, background-color .2s, color .2s; }
+.part .pi { width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+.part:hover, .part:focus-visible { transform: translateY(-3px) rotate(-3deg); border-color: var(--esp); color: var(--esp); background: var(--paper); }
+.part:hover .pi { transform: rotate(-15deg) scale(1.1); }
+.part::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px); padding: 7px 10px; border-radius: 8px; background: var(--esp); color: var(--cream); font-family: var(--f-body); font-size: 13px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s, transform .2s var(--ease); z-index: 3; }
+.part:hover::after, .part:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.part.done { opacity: .55; }
+.part.on { border-color: var(--accent); color: var(--esp); background: var(--paper); }
+.part.on .pi { animation: wobble 2.6s ease-in-out infinite; }
+.bm-table tr.flash td { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 40% { background: color-mix(in srgb, var(--accent) 22%, transparent); } }
+@media (max-width: 440px) {
+  .part::after { display: none; }
 }
 </style>
 </head>
@@ -1056,6 +1084,12 @@ html:has(.tm[open]) { overflow: hidden; }
       b.row.classList.toggle('now', isNow);
       b.row.classList.toggle('past', now >= b.end);
       segs[i].style.setProperty('--fill', fill);
+      const pill = b.row.querySelector('.now-pill');
+      if (pill) pill.textContent = isNow ? `Nu \u00b7 nog ${dur(b.end - now)}` : 'Nu';
+    });
+    document.querySelectorAll('.part').forEach(p => {
+      p.classList.toggle('on', now >= +p.dataset.start && now < +p.dataset.end);
+      p.classList.toggle('done', now >= +p.dataset.end);
     });
     $('live-time').textContent = fmt(now);
     const badge = $('live-badge');
@@ -1218,12 +1252,34 @@ html:has(.tm[open]) { overflow: hidden; }
     renderStatus();
     bm.querySelector('.tm-body').scrollTop = 0;
   }
-  function openBlock(i) {
+  function openBlock(i, part) {
     renderBlock(i);
     if (!bm.open) bm.showModal();
     $('bm-close').focus();
+    if (part != null) {
+      const tr = $('bm-agenda').children[part];
+      requestAnimationFrame(() => {
+        tr.scrollIntoView({ block: 'center' });
+        tr.classList.add('flash');
+        setTimeout(() => tr.classList.remove('flash'), 1600);
+      });
+    }
   }
-  rows.forEach((r, i) => r.addEventListener('click', () => openBlock(i)));
+  rows.forEach((r, i) => r.addEventListener('click', e => {
+    const p = e.target.closest('.part');
+    openBlock(i, p ? +p.dataset.k : null);
+  }));
+  // Iconen van de onderdelen in elke rij van het programma
+  rows.forEach((r, i) => {
+    let t = blocks[i].start;
+    const wrap = document.createElement('div');
+    wrap.className = 'parts';
+    wrap.innerHTML = BLOCKS[i].agenda.map(([m, txt, ic], k) => {
+      const html = `<button type="button" class="part" data-k="${k}" data-start="${t}" data-end="${t + m}" data-tip="${esc(fmt(t) + ' ' + txt)}" aria-label="${esc(fmt(t) + ', ' + txt + ', ' + m + ' minuten')}"><span class="pi ${TONES[k % TONES.length]}">${svg(ic, 14)}</span>${m}m</button>`;
+      t += m; return html;
+    }).join('');
+    r.querySelector('div').appendChild(wrap);
+  });
   $('bm-close').addEventListener('click', () => bm.close());
   bm.addEventListener('click', e => {
     if (e.target === bm) return bm.close();
