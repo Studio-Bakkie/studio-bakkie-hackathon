@@ -394,9 +394,9 @@ a.ref:hover::after { transform: rotate(90deg) scale(1.15); }
 /* Meta-regels op kaarten als labels */
 .feature .kicker { gap: 6px; }
 .feature .kicker > span { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: rgba(249,217,168,.14); color: var(--foam); font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
-.card .meta, .deck-txt .meta, .sr-head .meta { gap: 6px; }
-.card .meta > span, .deck-txt .meta > span, .sr-head .meta > span { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
-.card .meta > span + span, .deck-txt .meta > span + span, .sr-head .meta > span + span { background: var(--cream); border: 1px solid var(--line); padding: 4px 10px; }
+.card .meta, .deck-txt .meta, .sr-head .meta, .instr-card .meta { gap: 6px; }
+.card .meta > span, .deck-txt .meta > span, .sr-head .meta > span, .instr-card .meta > span { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.card .meta > span + span, .deck-txt .meta > span + span, .sr-head .meta > span + span, .instr-card .meta > span + span { background: var(--cream); border: 1px solid var(--line); padding: 4px 10px; }
 
 /* ---------- Weergave als bullets ---------- */
 html:not(.bullets) body .as-bullets.as-bullets, html.bullets body .as-text.as-text { display: none !important; }
@@ -723,7 +723,7 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 .instr-card { display: grid; gap: 14px; align-content: start; padding: 28px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
 .instr-card:hover { border-color: var(--esp); transform: translateY(-3px); }
 .instr-card:active { transform: scale(.99); }
-.instr-card .meta { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); }
+.instr-card .meta { display: flex; gap: 6px; flex-wrap: wrap; color: var(--muted); }
 .instr-card h3 { font-family: var(--f-head); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -.015em; }
 .instr-card p { color: var(--muted); font-size: 16px; }
 .instr-meter { display: flex; gap: 4px; }
