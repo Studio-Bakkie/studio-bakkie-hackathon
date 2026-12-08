@@ -62,10 +62,30 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav .logo:hover { background: var(--accent); color: var(--paper); }
 .nav .logo:active { transform: scale(.97); }
 @media (max-width: 440px) { .nav .logo { padding: 9px 12px; } }
-.nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
-.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; transition: background-color .2s var(--ease); }
-.nav-links a:hover { background: var(--paper); }
-.nav-links a[aria-current="page"] { background: var(--esp); color: var(--cream); }
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a { position: relative; font-weight: 500; font-size: 15px; padding: 4px 0; text-decoration: none; transition: color .2s; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-right { display: flex; align-items: center; gap: 32px; }
+.menu-btn { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--esp); background: var(--esp); color: var(--foam); align-items: center; justify-content: center; transition: background-color .2s, border-color .2s, color .2s; }
+.menu-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 16px; height: 1.5px; background: currentColor; position: relative; transition: transform .25s var(--ease), background-color .2s; }
+.menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
+.menu-btn span::before { top: -5px; } .menu-btn span::after { top: 5px; }
+.menu-btn[aria-expanded="true"] span { background: transparent; }
+.menu-btn[aria-expanded="true"] span::before { transform: translateY(5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span::after { transform: translateY(-5px) rotate(-45deg); }
+#app section[id] { scroll-margin-top: 110px; }
+/* Met drie ankerlinks en de wissel past de nav vanaf 1100px; daaronder gaan de links in het menu */
+@media (max-width: 1100px) {
+  .menu-btn { display: inline-flex; flex: none; }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px var(--pad-x) 20px; display: none; }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 14px 0; font-size: 18px; border-bottom: 1px solid var(--line); }
+  .nav-links a::after { display: none; }
+  .nav-right { gap: 10px; }
+}
 
 /* Page switch (gedeeld met de hackathonpagina) */
 .switch { position: relative; display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
@@ -217,7 +237,6 @@ footer .logo:active { transform: scale(.97); }
   .toc { position: static; display: none; }
 }
 @media (max-width: 600px) {
-  .nav-links a { padding: 0 10px; font-size: 14px; }
   .lead { font-size: 18px; }
   .stat b { font-size: 32px; }
   .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -695,6 +714,8 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 }
 
 @media (max-width: 440px) { .switch a { padding: 0 11px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
+.sw-long { white-space: pre; }
+@media (max-width: 560px) { .sw-long { display: none; } }
 </style>
 </head>
 <body>
@@ -704,10 +725,18 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" stroke="#E4572E" stroke-width="2" stroke-linejoin="round"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke="#E4572E" stroke-width="2"/><path d="M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5" stroke="#E4572E" stroke-width="2" stroke-linecap="round"/></svg>
       <span class="logo-text">Studio Bakkie</span>
     </a>
-    <div class="switch" data-active="research" role="navigation" aria-label="Wissel van pagina">
-      <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon</a>
-      <a href="#overzicht" aria-current="page">Research</a>
-      <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
+    <div class="nav-right">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#overzicht" data-goto="themadekking">Thema's</a></li>
+        <li><a href="#overzicht" data-goto="lijst">Findings</a></li>
+        <li><a href="#overzicht" data-goto="slides">Slides</a></li>
+      </ul>
+      <div class="switch" data-active="research" role="navigation" aria-label="Wissel van pagina">
+        <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon<span class="sw-long"> overzicht</span></a>
+        <a href="#overzicht" aria-current="page">Research</a>
+        <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen"><span></span></button>
     </div>
   </div>
 </nav>
@@ -797,7 +826,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
       <section class="wrap sr" id="zoekres" aria-live="polite" hidden></section>
       <div class="ov-rest">
-      <section class="wrap coverage" aria-labelledby="cov-h">
+      <section class="wrap coverage" id="themadekking" aria-labelledby="cov-h">
         <div class="sec-head"><h2 id="cov-h"><span class="sec-n" aria-hidden="true">01</span>Themadekking</h2><p>Klik een thema om te filteren. Lege thema's zijn nog te onderzoeken.</p></div>
         <div class="tiles">
           ${data.themas.map(t => { const n = countFor(t.slug); return `
@@ -1591,6 +1620,22 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     const next = s && !isPressed ? `thema-${s}` : 'overzicht';
     pendingScroll = true;
     if (location.hash.slice(1) === next) route(); else location.hash = next;
+  });
+
+  // Navigatie: ankerlinks naar het overzicht, ook vanuit een artikel of deck
+  const menuBtn = document.querySelector('.menu-btn'), navLinks = document.getElementById('nav-links');
+  const closeMenu = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Menu openen'); navLinks.classList.remove('open'); };
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+    navLinks.classList.toggle('open', open);
+  });
+  navLinks.addEventListener('click', e => {
+    const a = e.target.closest('a[data-goto]'); if (!a) return;
+    e.preventDefault(); closeMenu();
+    const go = () => document.getElementById(a.dataset.goto)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (document.getElementById(a.dataset.goto)) go();
+    else { location.hash = 'overzicht'; setTimeout(go, 80); }
   });
 
   window.addEventListener('hashchange', route);

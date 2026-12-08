@@ -97,8 +97,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .switch a[aria-current="page"], .switch a[aria-current="page"]:hover { color: var(--cream); }
 .switch a:active { transform: scale(.95); }
 .switch a:focus-visible { outline-offset: 1px; border-radius: 999px; }
-.menu-btn { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--esp); align-items: center; justify-content: center; transition: background-color .2s; }
-.menu-btn:hover { background: var(--esp); color: var(--cream); }
+.menu-btn { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--esp); background: var(--esp); color: var(--foam); align-items: center; justify-content: center; transition: background-color .2s, border-color .2s, color .2s; }
+.menu-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 16px; height: 1.5px; background: currentColor; position: relative; transition: transform .25s var(--ease), background-color .2s; }
 .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
 .menu-btn span::before { top: -5px; } .menu-btn span::after { top: 5px; }
@@ -651,6 +651,18 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   .notes { grid-template-columns: 1fr; }
   .log-item { grid-template-columns: 1fr; gap: 6px; }
 }
+.sw-long { white-space: pre; }
+@media (max-width: 560px) { .sw-long { display: none; } }
+/* Met vijf ankerlinks en de langere wissel past de nav vanaf 1280px; daaronder gaan de links in het menu */
+@media (max-width: 1280px) {
+  .menu-btn { display: inline-flex; flex: none; }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px var(--pad-x) 20px; display: none; }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 14px 0; font-size: 18px; border-bottom: 1px solid var(--line); }
+  .nav-links a::after { display: none; }
+  .nav-right { gap: 10px; }
+}
 </style>
 </head>
 <body>
@@ -670,7 +682,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <li><a href="#dag-2">Dag 2</a></li>
       </ul>
       <div class="switch" data-active="hackathon" role="navigation" aria-label="Wissel van pagina">
-        <a href="#top" aria-current="page">Hackathon</a>
+        <a href="#top" aria-current="page">Hackathon<span class="sw-long"> overzicht</span></a>
         <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="research/" target="_blank" rel="noopener">Research</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills</a>
       </div>
