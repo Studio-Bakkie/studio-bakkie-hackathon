@@ -52,6 +52,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Componenten (zelfde code als de site) ---------- */
 .mono.pill { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; padding: 7px 14px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.mono.pill .num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; margin: -2px 2px -2px -9px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 10.5px; letter-spacing: 0; }
+.mono.pill.pill-dark .num, .mono.pill.pill-esp .num { background: var(--foam); color: var(--esp); }
 .mono.pill.pill-dark { background: rgba(249,217,168,.14); color: var(--foam); }
 .mono.pill.pill-accent { background: var(--accent); color: var(--paper); }
 .mono.pill.pill-esp { background: var(--esp); color: var(--foam); }
@@ -69,15 +71,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn.is-focus { outline: 2px solid var(--accent); outline-offset: 3px; }
 .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
 
-.switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
-.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
-.switch[data-active="b"]::before { transform: translateX(100%); }
-.switch[data-active="a"]:has(button:last-child:hover)::before { transform: translateX(6px); }
-.switch[data-active="b"]:has(button:first-child:hover)::before { transform: translateX(calc(100% - 6px)); }
-.switch button, .switch a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s var(--ease), transform .15s var(--ease); }
-.switch button:hover { color: var(--esp); }
-.switch [aria-current="page"], .switch [aria-current="page"]:hover { color: var(--cream); }
-.switch button:active { transform: scale(.95); }
+.switch { position: relative; display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
+.switch button, .switch a { display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s var(--ease), background-color .2s var(--ease), transform .15s var(--ease); }
+.switch [aria-current="page"] { background: var(--esp); color: var(--cream); }
+.switch :is(button, a):not([aria-current]):hover { background: var(--cream); color: var(--esp); }
+.switch :is(button, a):active { transform: scale(.95); }
 
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); font-size: 15px; font-weight: 500; transition: border-color .2s var(--ease), background-color .2s, color .2s, transform .15s var(--ease); }
 .chip:hover, .chip.is-hover { border-color: var(--esp); }
@@ -475,6 +473,111 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 .nav .logo:hover, footer .logo:hover { background: var(--accent); color: var(--paper); }
 .nav .logo:active, footer .logo:active { transform: scale(.97); }
 @media (max-width: 440px) { .nav .logo { padding: 9px 12px; } }
+/* ---------- Nieuw sinds dag 1: verslag, focus, dag 2, skills, slides ---------- */
+.st { justify-self: start; display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--esp); }
+.st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.st.ok { color: #9BE3A8; } .st.half { color: var(--foam); } .st.open { color: #FF9C7A; }
+.who { font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--foam); color: var(--esp); }
+.who.esp { background: var(--esp); color: var(--foam); }
+.log-time { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.log-time::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.lvl { display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+.lvl.kern { background: var(--accent); color: var(--paper); }
+.lvl.handig { background: var(--esp); color: var(--foam); }
+.lvl.optioneel { border: 1px solid var(--muted); color: var(--muted); }
+:is(.lvl, .level h3, .pk-item) .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.lvl.kern .dot { background: var(--paper); } .lvl.handig .dot { background: var(--foam); }
+.lvl.optioneel .dot { border: 1.5px solid var(--muted); }
+.src { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 5px 11px; border-radius: 999px; background: var(--cream); }
+.pick { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px 0 8px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--cream); font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
+.pick:hover { border-color: var(--esp); color: var(--esp); }
+.pick:has(input:checked) { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+.pick:has(input:focus-visible), .pk-item:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick input, .pk-item input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.tick { width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid currentColor; display: grid; place-items: center; flex: none; }
+.tick svg { opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s var(--ease); }
+input:checked + .tick { background: var(--foam); border-color: var(--foam); color: var(--esp); }
+input:checked + .tick svg { opacity: 1; transform: none; }
+.pick-none { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--cream); border: 1.5px dashed var(--line); font-size: 13px; font-weight: 500; color: var(--muted); cursor: help; }
+.lg-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.lg-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); text-decoration: none; transition: border-color .2s, color .2s, background-color .2s; }
+.lg-link:hover { border-color: var(--accent); color: var(--accent-dark); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat-tile { background: var(--esp); border: 1px solid var(--esp); border-radius: 16px; padding: 18px 20px; display: grid; gap: 2px; }
+.stat-tile b { font-family: var(--f-head); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; color: var(--foam); }
+.stat-tile span { font-size: 14px; color: rgba(249,217,168,.75); }
+.plan { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.plan-step { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.plan-step h4 { font-family: var(--f-head); font-weight: 600; font-size: 21px; letter-spacing: -.01em; line-height: 1.2; }
+.plan-step p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+.slide-back { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--esp); color: var(--foam); text-decoration: none; transition: transform .2s var(--ease); }
+.slide-back:hover { transform: translateY(-2px); }
+.panel.dark .slide-back { background: rgba(249,217,168,.14); }
+.log { list-style: none; border-top: 1px solid var(--line); }
+.log-item { display: grid; grid-template-columns: 110px 1fr; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.log-item .log-time { justify-self: start; align-self: start; margin-top: 3px; }
+.log-item h4 { font-family: var(--f-head); font-weight: 600; font-size: 24px; letter-spacing: -.01em; line-height: 1.15; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.log-item p { color: var(--muted); }
+.log-item .lg-links { margin-top: 14px; }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.note { background: #F9E27D; border-radius: 4px 4px 18px 4px; padding: 26px 26px 22px; display: grid; gap: 12px; align-content: start; transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+.note:nth-child(3n+1) { --r: -1deg; } .note:nth-child(3n+2) { --r: .8deg; } .note:nth-child(3n) { --r: -.4deg; }
+.note:hover { transform: rotate(0) translateY(-3px); }
+.note.blue { background: #8FD3EE; } .note.pink { background: #F27BB5; }
+.note h4 { font-family: var(--f-head); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -.01em; }
+.note p { font-size: 15.5px; color: rgba(42,29,23,.82); }
+.note .lg-link { justify-self: start; background: rgba(251,248,243,.65); border-color: transparent; }
+.note .lg-link:hover { background: var(--paper); }
+.goal-status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.goal-status .st { flex: none; }
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.level { border-radius: 16px; padding: 24px 28px; display: grid; gap: 8px; border: 1px solid var(--line); background: var(--paper); }
+.level h3 { font-family: var(--f-head); font-weight: 600; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.level h3 .dot { width: 10px; height: 10px; }
+.level p { color: var(--muted); font-size: 16px; }
+.dot.kern { background: var(--accent); } .dot.handig { background: var(--esp); } .dot.optioneel { background: transparent; border: 1.5px solid var(--muted); }
+.plugin { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .2s var(--ease); }
+.plugin:hover { border-color: var(--esp); }
+.p-top { padding: 28px 28px 20px; display: grid; gap: 10px; }
+.p-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.p-meta .pick, .p-meta .pick-none { margin-left: auto; }
+.plugin h4 { font-family: var(--f-head); font-weight: 700; font-size: 26px; letter-spacing: -.015em; line-height: 1.1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.plugin h4 small { font-family: var(--f-body); font-weight: 400; font-size: 15px; color: var(--muted); letter-spacing: 0; }
+.p-wat { color: var(--muted); font-size: 16px; }
+.p-install { font-family: var(--f-mono); font-size: 12.5px; color: var(--esp); background: var(--cream); border-radius: 10px; padding: 8px 12px; overflow-wrap: anywhere; }
+.p-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid var(--line); font-weight: 500; font-size: 15px; text-align: left; transition: background-color .2s; }
+.p-toggle:hover { background: var(--cream); }
+.p-toggle .chev { transition: transform .25s var(--ease); color: var(--accent); }
+.p-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.p-skills { display: none; border-top: 1px solid var(--line); }
+.plugin.open .p-skills { display: block; }
+.sk { display: grid; grid-template-columns: minmax(130px, 200px) 1fr 1fr; gap: 20px; padding: 14px 28px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.sk:last-child { border-bottom: 0; }
+.sk-head { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--cream); }
+.sk .name { font-family: var(--f-mono); font-size: 13px; color: var(--accent-dark); }
+.sk .wanneer { color: var(--muted); }
+.picker { background: var(--esp-card); border-radius: 20px; padding: 28px; display: grid; gap: 22px; color: var(--cream); }
+.pk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pk-preset { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(249,217,168,.25); color: var(--foam); font-size: 14px; font-weight: 500; transition: background-color .2s, color .2s, border-color .2s; }
+.pk-preset:hover { background: var(--foam); color: var(--esp); border-color: var(--foam); }
+.pk-count { margin-left: auto; font-family: var(--f-mono); font-size: 12px; color: var(--foam); letter-spacing: .04em; }
+.pk-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pk-item { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 9px; border-radius: 999px; border: 1.5px solid rgba(249,217,168,.2); color: rgba(244,237,226,.8); font-size: 14px; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
+.pk-item:hover { border-color: var(--foam); color: var(--cream); }
+.pk-item:has(input:checked) { background: rgba(249,217,168,.12); border-color: var(--foam); color: var(--cream); }
+.pk-item .dot.handig { background: var(--foam); }
+.pk-item .dot.optioneel { border: 1.5px solid rgba(244,237,226,.6); }
+.snippet { border-radius: 16px; background: #1E1410; color: var(--cream); overflow: hidden; border: 1px solid rgba(249,217,168,.14); }
+.snippet-bar { display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 16px; border-bottom: 1px solid rgba(249,217,168,.14); }
+.snippet-dots { display: inline-flex; gap: 6px; }
+.snippet-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(249,217,168,.22); }
+.snippet-dots i:first-child { background: var(--accent); }
+.snippet-lang { flex: 1; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--foam); opacity: .8; }
+.snippet-copy { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--accent); color: var(--paper); font: 500 12px/1.2 var(--f-mono); letter-spacing: .04em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.snippet-copy:hover, .snippet-copy.done { background: var(--foam); color: var(--esp); }
+.snippet pre { margin: 0; padding: 18px 20px; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .notes, .levels { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .notes, .levels, .plan, .stats { grid-template-columns: 1fr; } .log-item { grid-template-columns: 1fr; gap: 12px; } .sk { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 </head>
 <body>
@@ -500,9 +603,9 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 
 <main>
   <header class="wrap intro">
-    <span class="mono pill">Styleguide / v1</span>
+    <span class="mono pill">Styleguide / v2</span>
     <h1>De huisstijl van Studio Bakkie.</h1>
-    <p class="lead">Alle kleuren, letters, componenten en iconen van de hackathon- en research-pagina op één plek. Klik een kleur om de hexwaarde te kopiëren, en probeer de componenten gewoon uit.</p>
+    <p class="lead">Alle kleuren, letters, componenten en iconen van de hackathon-, research- en skills-pagina op één plek. Klik een kleur om de hexwaarde te kopiëren, en probeer de componenten gewoon uit.</p>
   </header>
 
   <div class="wrap" id="kleur">
@@ -512,7 +615,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section class="sg">
     <div class="wrap">
       <div class="sg-head">
-        <span class="mono pill">01 / Kleur</span>
+        <span class="mono pill"><span class="num">01</span>Kleur</span>
         <h2>Vijf hoofdkleuren, vijf hulpkleuren.</h2>
         <p>Crème is de grond, espresso de tekst en de donkere vlakken, oranje het enige accent. Foam gebruiken we voor labels en tips. Gebruik geen andere kleuren.</p>
       </div>
@@ -524,7 +627,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section class="sg" id="type">
     <div class="wrap">
       <div class="sg-head">
-        <span class="mono pill">02 / Typografie</span>
+        <span class="mono pill"><span class="num">02</span>Typografie</span>
         <h2>Drie letters, elk met één taak.</h2>
         <p>Bricolage Grotesque voor koppen, DM Sans voor lopende tekst en knoppen, JetBrains Mono voor tijden, getallen en labels. Alles via Google Fonts.</p>
       </div>
@@ -540,7 +643,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section class="sg" id="ruimte">
     <div class="wrap">
       <div class="sg-head">
-        <span class="mono pill">03 / Ruimte en vorm</span>
+        <span class="mono pill"><span class="num">03</span>Ruimte en vorm</span>
         <h2>Ruim, rond en vlak.</h2>
         <p>Geen schaduwen. Diepte maken we met vlakken en randen van 1 tot 1,5 pixel. Elementen die je kunt aanklikken zijn rond; vlakken hebben zachte hoeken.</p>
       </div>
@@ -566,7 +669,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section class="sg" id="knoppen">
     <div class="wrap">
       <div class="sg-head">
-        <span class="mono pill">04 / Knoppen</span>
+        <span class="mono pill"><span class="num">04</span>Knoppen</span>
         <h2>Twee knoppen, vijf states.</h2>
         <p>Primair voor de belangrijkste actie per scherm, secundair voor de rest. De bovenste rij is live: hover, klik en tab er gerust doorheen.</p>
       </div>
@@ -598,8 +701,9 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <div class="switch" data-active="a" id="demo-switch" role="group" aria-label="Voorbeeld schakelaar">
           <button aria-current="page" data-v="a">Hackathon</button>
           <button data-v="b">Research</button>
+          <button data-v="c">Skills</button>
         </div>
-        <span class="spec" style="margin:0">Klik om te wisselen. Bij hover schuift het donkere vlak een stukje naar de andere kant.</span>
+        <span class="spec" style="margin:0">Klik om te wisselen. Elke knop is zo breed als zijn tekst. De huidige pagina is espresso, hover geeft een crème vlak.</span>
       </div>
     </div>
   </section>
@@ -607,7 +711,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section class="sg" id="labels">
     <div class="wrap">
       <div class="sg-head">
-        <span class="mono pill">05 / Labels, chips en tags</span>
+        <span class="mono pill"><span class="num">05</span>Labels, chips en tags</span>
         <h2>Alles wat een label is, is een pill.</h2>
         <p>Pill-labels staan boven koppen en in kaarten. Chips zijn filters die je aan en uit zet. Tags tonen bij welk thema iets hoort.</p>
       </div>
@@ -615,7 +719,8 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <div>
           <h3 class="sub">Pill-labels op licht</h3>
           <div class="panel demo">
-            <span class="mono pill">01 / Doel</span>
+            <span class="mono pill"><span class="num">01</span>Doel</span>
+            <span class="mono pill">Zonder nummer</span>
             <span class="mono pill pill-accent">Variant A</span>
             <span class="mono pill pill-esp">Tip</span>
           </div>
@@ -624,11 +729,11 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
           <h3 class="sub">Pill-labels op donker</h3>
           <div class="panel dark demo">
             <span class="mono pill pill-dark">Programma</span>
-            <span class="mono pill pill-dark">04 / Dag 2</span>
+            <span class="mono pill pill-dark"><span class="num">06</span>Dag 2 &middot; Bouwen</span>
           </div>
         </div>
       </div>
-      <p class="spec">JetBrains Mono 500, 12px, hoofdletters, letterspatie <code>0.08em</code>, padding <code>7px 14px</code>. Crème op lichte vlakken, transparant foam op donkere vlakken, oranje voor varianten, espresso op een foam-vlak. Uitzondering: de dag-labels in de programmakaart zijn gewone oranje mono-tekst zonder pill, zodat de kaart rustig blijft.</p>
+      <p class="spec">JetBrains Mono 500, 12px, hoofdletters, letterspatie <code>0.08em</code>, padding <code>7px 14px</code>. Crème op lichte vlakken, transparant foam op donkere vlakken, oranje voor varianten, espresso op een foam-vlak. Een nummer staat in een cirkel van <code>22px</code>: espresso met foam-cijfer op een lichte pill, foam met espresso-cijfer op een donkere. Pills met een nummer zijn daardoor <code>32px</code> hoog. Uitzondering: de dag-labels in de programmakaart zijn gewone oranje mono-tekst zonder pill, zodat de kaart rustig blijft.</p>
 
       <h3 class="sub">Filter-chips</h3>
       <div class="panel demo" id="chips">
@@ -644,13 +749,41 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <span class="tag">Stackkeuze</span>
         <button class="tag">Design naar code (klikbaar)</button>
       </div>
+
+      <div class="two" style="margin-top:40px">
+        <div>
+          <h3 class="sub">Statuslabels</h3>
+          <div class="panel demo">
+            <span class="st ok">Gehaald</span><span class="st half">Deels</span><span class="st open">Open</span>
+            <span class="who">Lars</span><span class="who esp">Samen</span>
+          </div>
+          <p class="spec">Status staat altijd op espresso. De kleur van de stip en de tekst geeft de stand: groen gehaald, foam deels, zalm open. <code>.who</code> toont wie iets deed.</p>
+        </div>
+        <div>
+          <h3 class="sub">Tijdlabel</h3>
+          <div class="panel demo"><span class="log-time">ca. 09:00</span><span class="log-time">ca. 13:30</span></div>
+          <p class="spec">Voor tijden in het verslag. Espresso met foam-tekst en een oranje stip.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Niveau, bron en installeren</h3>
+      <div class="panel demo">
+        <span class="lvl kern"><span class="dot"></span>Essentieel</span>
+        <span class="lvl handig"><span class="dot"></span>Handig</span>
+        <span class="lvl optioneel"><span class="dot"></span>Optioneel</span>
+        <span class="src">Plugin</span>
+        <label class="pick"><input type="checkbox" checked><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Installeren</span></label>
+        <label class="pick"><input type="checkbox"><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Installeren</span></label>
+        <span class="pick-none" title="Deze skills zitten standaard in Claude. Je hoeft niets te installeren.">Standaard in Claude</span>
+      </div>
+      <p class="spec">Van de skills-pagina. Niveau: oranje essentieel, espresso handig, omlijnd optioneel. De bron is een crème label. De kiesknop is live: aangevinkt wordt hij espresso met een foam-vinkje. Wat al in Claude zit, krijgt een gestippeld label zonder vinkje.</p>
     </div>
   </section>
 
   <section class="sg" id="componenten">
     <div class="wrap">
       <div class="sg-head">
-        <span class="mono pill">06 / Componenten</span>
+        <span class="mono pill"><span class="num">06</span>Componenten</span>
         <h2>De bouwstenen van de pagina's.</h2>
         <p>Allemaal live. Iconen en kaarten reageren op hover, kaarten komen omhoog, regels lichten op, varianten en checklist-items kun je aanklikken.</p>
       </div>
@@ -687,13 +820,34 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <button class="check" role="checkbox" aria-checked="true"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Afgevinkt item</span></button>
         <button class="check" role="checkbox" aria-checked="false"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Nog te doen, klik om af te vinken</span></button>
       </div>
+
+      <div class="two" style="margin-top:40px">
+        <div>
+          <h3 class="sub">Stat-tegels</h3>
+          <div class="stats"><div class="stat-tile"><b>48</b><span>praatplaten</span></div><div class="stat-tile"><b>5</b><span>artikelen</span></div></div>
+          <p class="spec">Espresso met een foam-getal in Bricolage 800 40px en een label in foam op 75%.</p>
+        </div>
+        <div>
+          <h3 class="sub">Linkpills</h3>
+          <div class="panel"><div class="lg-links"><a class="lg-link" href="#componenten">Artikel <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="#componenten">Slides <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="#componenten">Vercel en Supabase <span aria-hidden="true">&rarr;</span></a></div></div>
+          <p class="spec">Onder een verslagregel of post-it. Bij hover wordt de rand oranje.</p>
+          <h3 class="sub">Terug naar overzicht</h3>
+          <div class="panel demo"><a class="slide-back" href="#componenten" aria-label="Terug naar het overzicht" title="Terug naar het overzicht"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a><span class="spec" style="margin:0">Ronde knop van <code>42px</code> rechtsboven in de slides. Op donkere slides transparant foam.</span></div>
+        </div>
+      </div>
+
+      <h3 class="sub">Stapkaarten</h3>
+      <div class="plan">
+        <div class="plan-step"><span class="mono pill"><span class="num">01</span>Ochtend</span><h4>Brein vullen</h4><p>Eén stap van de dag: een genummerd label, een kop en een korte toelichting.</p></div>
+        <div class="plan-step"><span class="mono pill"><span class="num">02</span>Middag</span><h4>Bouwen vanuit één brein</h4><p>Op de hackathon-pagina staan er vier naast elkaar, onder 1080px twee.</p></div>
+      </div>
     </div>
   </section>
 
   <section class="sg" id="iconen">
     <div class="wrap">
       <div class="sg-head">
-        <span class="mono pill">07 / Iconen</span>
+        <span class="mono pill"><span class="num">07</span>Iconen</span>
         <h2>Eén set, overal dezelfde lijn.</h2>
         <p>Alle iconen die op de hackathon- en research-pagina staan. Zoek op naam en klik een icoon om de SVG te kopiëren.</p>
       </div>
@@ -709,7 +863,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section class="sg" id="patronen">
     <div class="wrap">
       <div class="sg-head">
-        <span class="mono pill">08 / Patronen</span>
+        <span class="mono pill"><span class="num">08</span>Patronen</span>
         <h2>Grotere stukken, zoals ze op de site staan.</h2>
         <p>Samengestelde onderdelen uit de hackathon- en research-pagina. Alles is live: hover er gerust overheen.</p>
       </div>
@@ -815,6 +969,65 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <button class="tile none"><span class="tile-top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span><span class="tn">Agentic coding tools</span></span><span><span class="meter"><i></i><i></i><i></i></span><span class="count">Nog leeg</span></span></button>
       </div>
 
+
+      <h3 class="sub">Verslagregel</h3>
+      <ol class="log">
+        <li class="log-item"><span class="log-time">ca. 11:00</span><div><h4>Beslisgids geschreven <span class="who esp">Samen</span></h4><p>Wat we deden, in een of twee zinnen. Daaronder links naar het materiaal.</p><div class="lg-links"><a class="lg-link" href="#patronen">Artikel <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="#patronen">Slides <span aria-hidden="true">&rarr;</span></a></div></div></li>
+      </ol>
+      <p class="spec">Kolom van <code>110px</code> voor de tijd, <code>40px</code> ruimte, scheidingslijnen tussen de regels. Op mobiel staat de tijd boven de tekst.</p>
+
+      <h3 class="sub">Focusbord</h3>
+      <div class="notes">
+        <div class="note"><span class="st ok">Gehaald</span><h4>Workflow op papier</h4><p>Post-it in geel, licht gekanteld. Bij hover recht en iets omhoog.</p></div>
+        <div class="note blue"><span class="st half">Deels</span><h4>Deploy-pipeline</h4><p>Blauw en roze voor afwisseling, net als op het echte bord.</p></div>
+        <div class="note pink"><span class="st open">Open</span><h4>Tokens meten</h4><p>Een linkpill kan erbij.</p><a class="lg-link" href="#patronen">Begin hier <span aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <p class="spec">De enige plek met kleuren buiten het palet: <code>#F9E27D</code>, <code>#8FD3EE</code> en <code>#F27BB5</code>, overgenomen van het bord. Hoeken <code>4px</code>, rechtsonder <code>18px</code>.</p>
+
+      <h3 class="sub">Doelstatus</h3>
+      <div class="panel"><span class="goal-status"><span class="st half">Deels</span>Vier routes in de beslisgids. De stack per route is nog een voorstel.</span></div>
+      <p class="spec">Onder elke doelregel: een statuslabel en een zin over waar het staat.</p>
+
+      <h3 class="sub">Niveau-uitleg</h3>
+      <div class="levels">
+        <div class="level"><h3><span class="dot kern"></span>Essentieel</h3><p>Hoort bij elke Multi-Mind-installatie.</p></div>
+        <div class="level"><h3><span class="dot handig"></span>Handig</h3><p>Maakt specifiek werk sneller.</p></div>
+        <div class="level"><h3><span class="dot optioneel"></span>Optioneel</h3><p>Alleen als je het nodig hebt.</p></div>
+      </div>
+
+      <h3 class="sub">Pluginkaart</h3>
+      <article class="plugin" id="demo-plugin">
+        <div class="p-top">
+          <div class="p-meta"><span class="lvl kern"><span class="dot"></span>Essentieel</span><span class="src">Plugin</span><label class="pick"><input type="checkbox" checked><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Installeren</span></label></div>
+          <h4>Figma <small>Figma &middot; 17 skills</small></h4>
+          <p class="p-wat">Wat de plugin doet, in een zin.</p>
+          <div class="p-install">figma@claude-plugins-official</div>
+        </div>
+        <button class="p-toggle" type="button" aria-expanded="false"><span>Waarvoor en wanneer</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="p-skills">
+          <div class="sk sk-head"><span>Skill</span><span>Waarvoor</span><span>Wanneer</span></div>
+          <div class="sk"><span class="name">figma-use</span><span>Schrijven in een Figma-bestand.</span><span class="wanneer">Voor elke wijziging in Figma.</span></div>
+        </div>
+      </article>
+      <p class="spec">Rand <code>--line</code>, bij hover espresso. De toggle onderaan klapt een tabel met skills open en de chevron draait mee. Brede kaarten (<code>.wide</code>) beslaan beide kolommen.</p>
+
+      <h3 class="sub">Skillkiezer en prompt</h3>
+      <div class="picker">
+        <div class="pk-head"><button type="button" class="pk-preset">Alleen essentieel</button><button type="button" class="pk-preset">Alles</button><span class="pk-count">2 van 3 gekozen</span></div>
+        <div class="pk-list">
+          <label class="pk-item"><input type="checkbox" checked><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="dot kern"></span>Figma</label>
+          <label class="pk-item"><input type="checkbox" checked><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="dot handig"></span>GitHub</label>
+          <label class="pk-item"><input type="checkbox"><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="dot optioneel"></span>Meshy</label>
+        </div>
+        <div class="snippet">
+          <div class="snippet-bar"><span class="snippet-dots"><i></i><i></i><i></i></span><span class="snippet-lang">Prompt</span><button type="button" class="snippet-copy" id="demo-copy">Kopieer</button></div>
+          <pre id="demo-prompt">Installeer deze plugins voor me:
+1. figma@claude-plugins-official
+2. github@claude-plugins-official</pre>
+        </div>
+      </div>
+      <p class="spec">Op een <code>--esp-card</code>-vlak. Gekozen items krijgen een foam-rand en een foam-vinkje, de stip toont het niveau. Het codeblok is bijna zwart (<code>#1E1410</code>) met een oranje kopieerknop die foam wordt als het kopiëren gelukt is.</p>
+
       <h3 class="sub">Artikeltekst</h3>
       <div class="panel prose">
         <p>De eerste alinea staat als intro in een foam-vlak, groter dan de rest.</p>
@@ -836,6 +1049,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     <nav class="links" aria-label="Pagina's">
       <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon</a>
       <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="../research/" target="_blank" rel="noopener">Research</a>
+      <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
       <a href="#kleur" aria-current="page">Styleguide</a>
     </nav>
   </div>
@@ -909,6 +1123,17 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   });
   document.querySelectorAll('.check').forEach(c => c.addEventListener('click', () => c.setAttribute('aria-checked', String(c.getAttribute('aria-checked') !== 'true'))));
 
+  const dp = document.getElementById('demo-plugin');
+  dp.querySelector('.p-toggle').addEventListener('click', e => {
+    const open = dp.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
+  const dc = document.getElementById('demo-copy');
+  dc.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('demo-prompt').textContent); dc.textContent = 'Gekopieerd'; dc.classList.add('done'); }
+    catch { dc.textContent = 'Lukte niet'; }
+    setTimeout(() => { dc.textContent = 'Kopieer'; dc.classList.remove('done'); }, 1800);
+  });
 
   // ICONS:START
   const ICON_SETS = {"names": {"git-github": "Git en GitHub", "agentic-tools": "Agentic coding tools", "context-engineering": "Context engineering", "mcp-skills-hooks": "MCP, skills en hooks", "design-naar-code": "Design naar code", "stackkeuze": "Stackkeuze", "kwaliteit-oplevering": "Kwaliteit en oplevering", "samenwerken": "Samenwerken als duo"}, "sets": [{"naam": "Thema's", "waar": "Themakaarten, research-tags, tegels", "icons": [["git-github", "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M6 7v10\"/><path d=\"M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3\"/>"], ["agentic-tools", "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 10 3 2-3 2\"/><path d=\"M13 14h4\"/>"], ["context-engineering", "<path d=\"M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/>"], ["mcp-skills-hooks", "<path d=\"M9 3v5M15 3v5\"/><path d=\"M6 8h12v3a6 6 0 0 1-12 0V8Z\"/><path d=\"M12 17v4\"/>"], ["design-naar-code", "<path d=\"m8 8-4 4 4 4\"/><path d=\"m16 8 4 4-4 4\"/><path d=\"m13.5 5-3 14\"/>"], ["stackkeuze", "<path d=\"m12 3 9 4.5-9 4.5-9-4.5L12 3Z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/>"], ["kwaliteit-oplevering", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.5 2.5L16 9.5\"/>"], ["samenwerken", "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M15 14.5a5 5 0 0 1 6 5.5\"/>"]]}, {"naam": "Programmablokken", "waar": "Dag 1-tijdlijn en blok-modal", "icons": [["flag", "<path d=\"M5 21V4\"/><path d=\"M5 4h11l-2 4 2 4H5\"/>"], ["food", "<path d=\"M6 3v7a3 3 0 0 0 6 0V3M9 10v11\"/><path d=\"M17 21V3c-2 1.5-3 4-3 7s1 3 3 3\"/>"], ["frame", "<path d=\"M7 3v18M17 3v18M3 7h18M3 17h18\"/>"], ["sign", "<path d=\"M12 3v18\"/><path d=\"M5 6h11l3 3-3 3H5Z\"/>"], ["upload", "<path d=\"M12 15V3\"/><path d=\"m7 8 5-5 5 5\"/><path d=\"M5 21h14\"/>"]]}, {"naam": "Onderdelen en agenda", "waar": "Thema-modals, agendatabel, chips", "icons": [["coffee", "<path d=\"M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z\"/><path d=\"M16 10h1.5a2.5 2.5 0 0 1 0 5H16\"/><path d=\"M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5\"/>"], ["target", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>"], ["chat", "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z\"/>"], ["list", "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>"], ["swap", "<path d=\"M7 4 3 8l4 4\"/><path d=\"M3 8h14\"/><path d=\"m17 12 4 4-4 4\"/><path d=\"M21 16H7\"/>"], ["chart", "<path d=\"M3 20h18\"/><path d=\"M6 16v-5M12 16V5M18 16v-8\"/>"], ["map", "<path d=\"m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z\"/><path d=\"M9 4v14M15 6v14\"/>"], ["pen", "<path d=\"m15 4 5 5L9 20H4v-5L15 4Z\"/><path d=\"m13 6 5 5\"/>"], ["split", "<rect x=\"3\" y=\"4\" width=\"7.5\" height=\"16\" rx=\"2\"/><rect x=\"13.5\" y=\"4\" width=\"7.5\" height=\"16\" rx=\"2\"/>"], ["eye", "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"], ["flow", "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><path d=\"M10 6.5h4a3 3 0 0 1 3 3V14\"/>"], ["coins", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2\"/>"], ["folder", "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z\"/>"], ["pr", "<circle cx=\"6\" cy=\"6\" r=\"2\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"M6 8v8\"/><path d=\"M18 16V9a3 3 0 0 0-3-3h-4\"/><path d=\"m13 4-2 2 2 2\"/>"], ["commit", "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 12h6M15 12h6\"/>"], ["play", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m10 8.5 5 3.5-5 3.5Z\"/>"], ["cloud", "<path d=\"M7 18a4 4 0 0 1-.6-8 6 6 0 0 1 11.4 1.5A3.5 3.5 0 0 1 17.5 18Z\"/>"], ["cursor", "<path d=\"m5 3 6 16 2.2-6.8L20 10 5 3Z\"/>"], ["bolt", "<path d=\"M13 3 5 14h6l-1 7 8-11h-6l1-7Z\"/>"], ["blocks", "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>"], ["loop", "<path d=\"M20 11a8 8 0 0 0-14.3-4.9L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14.3 4.9L20 16\"/><path d=\"M20 20v-4h-4\"/>"], ["book", "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11\"/>"], ["hook", "<circle cx=\"15\" cy=\"4\" r=\"1.5\"/><path d=\"M15 5.5V12a5 5 0 0 1-10 0v-1\"/><path d=\"m2 13 3-3 3 3\"/>"], ["box", "<path d=\"M12 3 4 7v10l8 4 8-4V7l-8-4Z\"/><path d=\"m4 7 8 4 8-4M12 11v10\"/>"], ["shield", "<path d=\"M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z\"/>"], ["drop", "<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z\"/>"], ["ban", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m5.6 5.6 12.8 12.8\"/>"], ["window", "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M7 6.5h.01M10 6.5h.01\"/>"], ["star", "<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z\"/>"], ["wind", "<path d=\"M3 8h11a3 3 0 1 0-3-3\"/><path d=\"M3 16h14a3 3 0 1 1-3 3\"/><path d=\"M3 12h17\"/>"], ["db", "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13\"/><path d=\"M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>"], ["access", "<circle cx=\"12\" cy=\"5\" r=\"2\"/><path d=\"m5 9 7 1.5L19 9M12 10.5V15m0 0-3 6m3-6 3 6\"/>"], ["search", "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/>"], ["gauge", "<path d=\"M4 18a8 8 0 1 1 16 0\"/><path d=\"m12 18 3.5-5\"/>"], ["devices", "<rect x=\"2\" y=\"4\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M6 19h6\"/><rect x=\"17\" y=\"9\" width=\"5\" height=\"11\" rx=\"1.5\"/>"], ["key", "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m10.8 12.2 8.7-8.7M17 6l2 2M14.5 8.5l2 2\"/>"], ["calendar", "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>"]]}]};

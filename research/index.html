@@ -524,15 +524,15 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 /* ---------- Praatplaten: hoofdstukken, meta en vaste blokken ---------- */
 .slide-n { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .slide-n .ch { padding: 5px 12px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 12px; letter-spacing: .04em; }
-.slide-back { margin-left: auto; color: inherit; opacity: .7; font-size: 12px; text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid currentColor; transition: opacity .2s, background-color .2s; }
-.slide-back:hover { opacity: 1; }
+.slide-back { margin-left: auto; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--esp); color: var(--foam); text-decoration: none; transition: transform .2s var(--ease), background-color .2s; }
+.slide-back:hover { transform: translateY(-2px); }
+.s-titel .slide-back, .s-donker .slide-back, .s-hoofdstuk .slide-back { background: rgba(249,217,168,.14); }
 .s-titel .slide-n .ch, .s-donker .slide-n .ch, .s-hoofdstuk .slide-n .ch { background: var(--accent); color: var(--paper); }
 .slide-n .cnt { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
 .s-foam .slide-n .cnt, .s-cijfer .slide-n .cnt, .s-overzicht .slide-n .cnt, .s-bord .slide-n .cnt { background: var(--esp); color: var(--foam); }
 .s-titel .slide-n .cnt, .s-donker .slide-n .cnt, .s-hoofdstuk .slide-n .cnt { background: rgba(249,217,168,.14); color: var(--foam); }
 .s-oranje .slide-n .cnt { background: var(--esp); color: var(--foam); }
 .slide-n .cnt, .slide-n .ch { padding: 9px 18px; font-size: 15px; letter-spacing: .06em; }
-.slide-back { padding: 8px 16px; font-size: 14px; }
 @media (max-width: 600px) { .slide-n .cnt, .slide-n .ch { padding: 7px 14px; font-size: 13px; } }
 
 .s-hoofdstuk { background: var(--esp); color: var(--cream); border-bottom-color: var(--esp-card); }
@@ -1304,7 +1304,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       const meta = metas[i];
       const st = meta.stijl || (i === 0 ? 'titel' : 'licht');
       const html = DOMPurify.sanitize(marked.parse(md.replace(/<!--[\s\S]*?-->/g, ''), { gfm: true }));
-      const back = overviewAt && i + 1 !== overviewAt ? `<a class="slide-back mono" href="#ga-${overviewAt}">Overzicht <span aria-hidden="true">&uarr;</span></a>` : '';
+      const back = overviewAt && i + 1 !== overviewAt ? `<a class="slide-back" href="#ga-${overviewAt}" aria-label="Terug naar het overzicht" title="Terug naar het overzicht"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>` : '';
       const top = meta.hoofdstuk
         ? `<span class="slide-n mono"><span class="ch">${esc(meta.hoofdstuk.replace(/^(\d+)\s+/, '$1 · '))}</span><span class="cnt">Slide ${esc(meta.nr || pad(i + 1))}${lastNr ? ` / ${esc(lastNr)}` : ''}</span>${back}</span>`
         : `<span class="slide-n mono"><span class="cnt">${pad(i + 1)} / ${pad(total)}</span>${back}</span>`;
