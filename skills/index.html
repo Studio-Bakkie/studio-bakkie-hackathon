@@ -318,8 +318,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
   footer .wrap { flex-wrap: wrap; }
 }
 
-/* Met vijf ankerlinks en de wissel past de nav pas vanaf 1180px; daaronder gaan de links in het menu */
-@media (max-width: 1180px) {
+/* Met zes ankerlinks en de wissel past de nav pas vanaf 1400px; daaronder gaan de links in het menu */
+@media (max-width: 1400px) {
   .menu-btn { display: inline-flex; flex: none; }
   .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px var(--pad-x) 20px; display: none; }
   .nav-links.open { display: flex; }
@@ -329,6 +329,43 @@ footer .mono { font-size: 12px; color: var(--muted); }
   .nav-right { gap: 12px; }
 }
 @media (max-width: 440px) { .switch a { padding: 0 11px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
+/* Skills uitgelegd: kaarten en modal */
+.ex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.ex-card { position: relative; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; align-content: start; gap: 12px; cursor: pointer; transition: border-color .2s var(--ease), transform .25s var(--ease); }
+.ex-card:hover { border-color: var(--esp); transform: translateY(-3px); }
+.ex-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ex-ico { width: 48px; height: 48px; border-radius: 14px; background: var(--foam); color: var(--esp); display: grid; place-items: center; transition: background-color .2s, color .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.ex-card:hover .ex-ico { background: var(--esp); color: var(--foam); transform: rotate(-6deg); }
+.ex-q { justify-self: start; width: fit-content; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--esp); }
+.ex-card h3 { font-family: var(--f-head); font-weight: 600; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; }
+.ex-card p { font-size: 16px; color: var(--muted); }
+.ex-card code { font-family: var(--f-mono); font-size: .86em; background: var(--cream); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+.ex-more { margin-top: 4px; font-weight: 500; font-size: 15px; color: var(--esp); display: inline-flex; gap: 6px; }
+.ex-card:hover .ex-more span { transform: translateX(3px); }
+.ex-more span { transition: transform .2s var(--ease); }
+.ex-modal { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); margin: auto; padding: 0; border: 0; border-radius: 24px; background: var(--paper); color: var(--esp); overflow: auto; }
+.ex-modal::backdrop { background: rgba(42,29,23,.7); backdrop-filter: blur(3px); }
+.ex-close { position: sticky; top: 16px; float: right; margin: 16px 16px 0 0; width: 40px; height: 40px; border-radius: 999px; background: var(--cream); color: var(--esp); font-size: 24px; line-height: 1; display: grid; place-items: center; z-index: 2; transition: background-color .2s; }
+.ex-close:hover { background: var(--foam); }
+.ex-body { padding: 40px 44px 44px; display: grid; gap: 16px; }
+.ex-body h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(28px, 4vw, 38px); line-height: 1.05; letter-spacing: -.02em; margin-top: -6px; }
+.ex-body h3 { font-family: var(--f-head); font-weight: 600; font-size: 21px; margin-top: 12px; }
+.ex-body p, .ex-body li, .ex-body dd { font-size: 16.5px; line-height: 1.6; }
+.ex-body .ex-lead { font-size: 18px; background: var(--foam); border-radius: 16px; padding: 18px 22px; }
+.ex-body ul, .ex-body ol { margin-left: 20px; display: grid; gap: 8px; }
+.ex-body ul li::marker { color: var(--accent); }
+.ex-body ol li::marker { font-family: var(--f-mono); color: var(--accent); }
+.ex-body code { font-family: var(--f-mono); font-size: .86em; background: var(--cream); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+.ex-body a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.ex-code { margin: 0; border-radius: 16px; background: #1E1410; color: var(--cream); padding: 18px 20px; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ex-tools { display: grid; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.ex-tools > div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.ex-tools > div:last-child { border-bottom: 0; }
+.ex-tools dt { font-weight: 600; }
+.ex-tools dd { color: var(--muted); }
+.ex-src { font-size: 14px !important; color: var(--muted); }
+@media (max-width: 1000px) { .ex-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .ex-grid { grid-template-columns: 1fr; } .ex-body { padding: 28px 22px 32px; } .ex-tools > div { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 </head>
 <body>
@@ -341,6 +378,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
     </a>
     <div class="nav-right">
       <ul class="nav-links" id="nav-links">
+        <li><a href="#uitleg">Uitleg</a></li>
         <li><a href="#begrippen">Begrippen</a></li>
         <li><a href="#overzicht">Overzicht</a></li>
         <li><a href="#connectors">Connectors</a></li>
@@ -382,10 +420,141 @@ footer .mono { font-size: 12px; color: var(--muted); }
     </div>
   </header>
 
+  <section id="uitleg" class="bordered">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono pill"><span class="num">01</span>Skills uitgelegd</span>
+        <h2>Wat een skill is, en waarom we ze gebruiken.</h2>
+        <p>Zes vragen die we onszelf ook stelden. Klik een kaart voor de hele uitleg.</p>
+      </div>
+      <div class="ex-grid">
+        <button type="button" class="ex-card" data-ex="wat"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span><span class="ex-q mono">Wat is het?</span><h3>Een map met een vaste werkwijze</h3><p>Een SKILL.md met instructies die een AI pas leest als je klus erom vraagt.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+        <button type="button" class="ex-card" data-ex="waarom"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="ex-q mono">Waarom?</span><h3>Eén keer uitleggen, altijd zo werken</h3><p>Elke AI doet ons werk op dezelfde manier, bij Mike en bij Lars.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+        <button type="button" class="ex-card" data-ex="llm"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="ex-q mono">Per AI</span><h3>Eén standaard voor elke tool</h3><p>Claude, Copilot, Codex en ChatGPT lezen hetzelfde SKILL.md-formaat.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+        <button type="button" class="ex-card" data-ex="hoe"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5Z"/></svg></span><span class="ex-q mono">Hoe gebruik je ze?</span><h3>Installeren en gewoon vragen</h3><p>De AI kiest zelf de juiste skill. Je kunt er ook een starten met <code>/naam</code>.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+        <button type="button" class="ex-card" data-ex="effect"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span><span class="ex-q mono">Wat levert het op?</span><h3>Minder uitleg, vaste kwaliteit</h3><p>Alleen wat nodig is komt in de context. Dat scheelt tokens en geeft voorspelbaar werk.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+        <button type="button" class="ex-card" data-ex="usecases"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="ex-q mono">Voorbeelden</span><h3>Zeven klussen voor een skill</h3><p>Van design review en Figma naar code tot deployen en kennis vastleggen.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+      </div>
+    </div>
+  </section>
+
+<template id="ex-wat">
+  <span class="ex-q mono">Wat is het?</span>
+  <h2>Een map met een vaste werkwijze</h2>
+  <p class="ex-lead">Een skill is een map met daarin een bestand <code>SKILL.md</code>. Bovenin staan een naam en een beschrijving, daaronder de instructies in gewone tekst. Naast dat bestand kunnen scripts, voorbeelden en naslagbestanden staan.</p>
+  <pre class="ex-code">---
+name: design-review
+description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
+  Gebruik dit als iemand om feedback op een ontwerp vraagt.
+---
+
+# Design review
+1. Benoem eerst wat de gebruiker op dit scherm moet doen.
+2. Loop hiërarchie, ruimte, contrast en tekst langs.
+3. Geef de vijf belangrijkste punten, de grootste eerst.</pre>
+  <h3>Het verschil met wat je al kent</h3>
+  <ul>
+    <li><b>Een prompt</b> typ je elke keer opnieuw. Een skill schrijf je één keer en de AI pakt hem zelf als hij past.</li>
+    <li><b>CLAUDE.md of AGENTS.md</b> leest de AI altijd, bij elke vraag. Een skill leest hij alleen als de klus erom vraagt.</li>
+    <li><b>Een connector</b> geeft toegang tot een dienst, zoals Figma of Gmail. Een skill zegt hoe je met die dienst werkt.</li>
+    <li><b>Een plugin</b> is een pakket met een of meer skills, soms met commando's en een connector erbij.</li>
+  </ul>
+  <p class="ex-src">Bron: <a href="https://agentskills.io/what-are-skills" target="_blank" rel="noopener">agentskills.io, What are skills</a></p>
+</template>
+
+<template id="ex-waarom">
+  <span class="ex-q mono">Waarom?</span>
+  <h2>Eén keer uitleggen, altijd zo werken</h2>
+  <p class="ex-lead">Zonder skills leg je elke sessie opnieuw uit hoe wij iets doen. Met een skill staat die werkwijze vast, en gebruikt elke AI hem op het moment dat het nodig is.</p>
+  <ul>
+    <li><b>Geen herhaling.</b> Hoe we een design reviewen of een site opleveren, schrijven we één keer op.</li>
+    <li><b>Dezelfde kwaliteit bij Mike en Lars.</b> Wie de klus ook doet en in welke tool, de stappen zijn hetzelfde.</li>
+    <li><b>Kennis die blijft.</b> In de Multi-Mind zijn skills de laag met onze werkwijze. Knowledge Pull en Push zijn zelf ook skills.</li>
+    <li><b>Zuinig met context.</b> De AI kent van elke skill alleen de naam en beschrijving, tot hij hem nodig heeft. Zo kun je veel skills hebben zonder dat elke vraag zwaarder wordt.</li>
+    <li><b>Te delen als bestand.</b> Een skill is een map. Die zet je in git, review je in een pull request en deel je met het team.</li>
+  </ul>
+</template>
+
+<template id="ex-llm">
+  <span class="ex-q mono">Per AI</span>
+  <h2>Eén standaard voor elke tool</h2>
+  <p class="ex-lead">Agent Skills is een open standaard, gestart door Anthropic en gepubliceerd op agentskills.io. Steeds meer tools lezen hetzelfde formaat. Een skill die we voor Claude schrijven, werkt dus ook in andere tools.</p>
+  <dl class="ex-tools">
+    <div><dt>Claude</dt><dd>In claude.ai via plugins en de skills-instellingen. In Claude Code ook als map in <code>~/.claude/skills</code> of <code>.claude/skills</code> in een repo.</dd></div>
+    <div><dt>GitHub Copilot</dt><dd>Leest skills uit <code>.github/skills</code>, <code>.claude/skills</code> en <code>.agents/skills</code> in de repo, en persoonlijk uit <code>~/.copilot/skills</code>.</dd></div>
+    <div><dt>OpenAI Codex</dt><dd>In de CLI, de IDE-extensie en de app. Persoonlijk in <code>~/.codex/skills</code>, per repo in <code>.agents/skills</code>.</dd></div>
+    <div><dt>ChatGPT</dt><dd>Skills zijn er voor de Business-, Enterprise-, Healthcare- en Edu-abonnementen.</dd></div>
+    <div><dt>Andere modellen</dt><dd>Kent een tool geen skills, plak dan de inhoud van <code>SKILL.md</code> in de projectinstructies. Dan mis je wel het automatisch laden: de instructies staan er altijd.</dd></div>
+  </dl>
+  <p>Meer over Copilot en ChatGPT staat verderop onder <a href="#andere-tools" data-close>Andere tools</a>.</p>
+  <p class="ex-src">Bronnen: <a href="https://agentskills.io/" target="_blank" rel="noopener">agentskills.io</a>, <a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener">OpenAI Codex: Agent Skills</a></p>
+</template>
+
+<template id="ex-hoe">
+  <span class="ex-q mono">Hoe gebruik je ze?</span>
+  <h2>Installeren en gewoon vragen</h2>
+  <p class="ex-lead">Je hoeft een skill niet aan te roepen. Je stelt je vraag zoals altijd en de AI kiest de skill waarvan de beschrijving past.</p>
+  <ol>
+    <li><b>Installeer de skills</b> die je nodig hebt. Kies ze op deze pagina en plak de prompt uit <a href="#installeren" data-close>Installeren</a> in Claude.</li>
+    <li><b>Stel je vraag gewoon.</b> "Kijk eens naar dit scherm" laat Claude zelf een review-skill pakken.</li>
+    <li><b>Wil je een bepaalde skill?</b> Start hem met <code>/naam</code>, bijvoorbeeld <code>/design:design-critique</code>.</li>
+    <li><b>Zelf een skill maken?</b> Vraag het aan Claude: de skill-creator helpt je met de opzet en de beschrijving.</li>
+  </ol>
+  <h3>Tip voor een eigen skill</h3>
+  <p>De beschrijving bepaalt of een skill gekozen wordt. Zeg daarin wat hij doet en wanneer, bijvoorbeeld "Gebruik dit als iemand om feedback op een ontwerp vraagt."</p>
+</template>
+
+<template id="ex-effect">
+  <span class="ex-q mono">Wat levert het op?</span>
+  <h2>Minder uitleg, vaste kwaliteit</h2>
+  <p class="ex-lead">Het grote voordeel zit in hoe een skill geladen wordt. De AI leest een skill in drie stappen, en alleen wat nodig is.</p>
+  <ol>
+    <li><b>Bij de start</b> kent de AI van elke skill alleen de naam en beschrijving.</li>
+    <li><b>Past je vraag bij een skill,</b> dan leest hij het hele <code>SKILL.md</code>.</li>
+    <li><b>Tijdens het werk</b> opent hij pas de scripts of bestanden die erbij horen, als de instructies dat vragen.</li>
+  </ol>
+  <h3>Wat je merkt</h3>
+  <ul>
+    <li>Je kunt veel skills installeren zonder dat elke vraag trager of duurder wordt.</li>
+    <li>Het resultaat is voorspelbaarder, omdat de AI vaste stappen volgt.</li>
+    <li>Een script in een skill doet rekenwerk of controles altijd op dezelfde manier.</li>
+  </ul>
+  <h3>Waar je op let</h3>
+  <ul>
+    <li>Een skill met een vage beschrijving wordt niet gekozen.</li>
+    <li>Skills die op elkaar lijken, zitten elkaar in de weg. Liever één goede dan drie halve.</li>
+    <li>Skills kunnen scripts draaien. Lees een skill van een ander eerst na voor je hem installeert.</li>
+    <li>agentskills.io raadt aan een <code>SKILL.md</code> onder de 500 regels te houden en naslag in losse bestanden te zetten.</li>
+  </ul>
+  <p class="ex-src">Bron: <a href="https://agentskills.io/what-are-skills" target="_blank" rel="noopener">agentskills.io, What are skills</a></p>
+</template>
+
+<template id="ex-usecases">
+  <span class="ex-q mono">Voorbeelden</span>
+  <h2>Zeven klussen voor een skill</h2>
+  <p class="ex-lead">Voorbeelden uit ons eigen werk, met de skill die het doet. Ze staan allemaal in het overzicht hieronder.</p>
+  <dl class="ex-tools">
+    <div><dt>Een scherm laten reviewen</dt><dd>UI Design Review of <code>/design:design-critique</code> geeft de verbeterpunten, de belangrijkste eerst.</dd></div>
+    <div><dt>Van Figma naar code</dt><dd>De Figma-skills lezen het ontwerp met tokens en componenten, en bouwen het na in onze code.</dd></div>
+    <div><dt>SEO voor de oplevering</dt><dd><code>/seo-check</code> loopt titel, meta, koppen, afbeeldingen en structured data langs.</dd></div>
+    <div><dt>Snelheid meten</dt><dd><code>/perf-audit</code> meet een pagina met Lighthouse en legt uit wat het betekent.</dd></div>
+    <div><dt>Live zetten</dt><dd>De Vercel-skills maken een preview of zetten de site in productie.</dd></div>
+    <div><dt>Kennis vastleggen</dt><dd>Knowledge Pull haalt kennis uit de Multi-Mind, Knowledge Push zet wat we leerden in de inbox.</dd></div>
+    <div><dt>Documenten maken</dt><dd>De Anthropic-skills maken een Word-bestand, pdf, spreadsheet of presentatie op een vaste manier.</dd></div>
+  </dl>
+  <h3>Een idee voor een eigen skill</h3>
+  <p>Een <b>oplevercheck van Studio Bakkie</b>: onze vaste lijst voor een site live gaat, met SEO, snelheid, toegankelijkheid en de overdracht aan de klant. Nog niet gemaakt.</p>
+</template>
+
+<dialog class="ex-modal" id="ex-modal" aria-labelledby="ex-title">
+  <button type="button" class="ex-close" aria-label="Sluiten">&times;</button>
+  <div class="ex-body" id="ex-body"></div>
+</dialog>
+
   <section id="begrippen" class="bordered bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill"><span class="num">01</span>Begrippen</span>
+        <span class="mono pill"><span class="num">02</span>Begrippen</span>
         <h2>Vier woorden die je moet kennen.</h2>
         <p>Claude kiest een skill meestal zelf op basis van je vraag. Je kunt er ook een afdwingen met <code>/naam</code>, bijvoorbeeld <code>/design:design-critique</code>.</p>
       </div>
@@ -406,7 +575,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="overzicht" class="bordered">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill"><span class="num">02</span>Overzicht</span>
+        <span class="mono pill"><span class="num">03</span>Overzicht</span>
         <h2>Per categorie: waarvoor en wanneer.</h2>
         <p>Klik op een plugin om de skills te zien. Zoek op een woord als &ldquo;Figma&rdquo;, &ldquo;traag&rdquo; of &ldquo;migratie&rdquo; om direct de juiste skill te vinden.</p>
       </div>
@@ -434,7 +603,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="connectors" class="bordered bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill"><span class="num">03</span>Connectors</span>
+        <span class="mono pill"><span class="num">04</span>Connectors</span>
         <h2>Zonder koppeling geen toegang.</h2>
         <p>Veel skills werken pas als de connector aan staat. Die zet je aan in claude.ai, onder Instellingen &gt; Connectors. Daarna log je in bij de dienst zelf.</p>
       </div>
@@ -460,7 +629,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="andere-tools" class="bordered">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill"><span class="num">04</span>Copilot en ChatGPT</span>
+        <span class="mono pill"><span class="num">05</span>Copilot en ChatGPT</span>
         <h2>E&eacute;n skill, drie tools.</h2>
         <p>Claude, GitHub Copilot en ChatGPT volgen dezelfde open standaard: Agent Skills. Een skill is een map met een <code>SKILL.md</code> met naam, beschrijving en instructies. De tool leest eerst alleen de naam en beschrijving, en laadt de rest als je vraag erbij past. Onze eigen skills schrijven we dus &eacute;&eacute;n keer.</p>
       </div>
@@ -526,7 +695,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="installeren" class="bg-esp">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill pill-dark"><span class="num">05</span>Installeren</span>
+        <span class="mono pill pill-dark"><span class="num">06</span>Installeren</span>
         <h2>E&eacute;n prompt, alle skills.</h2>
         <p>Kies wat je wilt installeren, hier of met de vinkjes in het overzicht. De prompt past zich direct aan. Kopieer hem en plak hem in de Code-tab van de Claude desktop-app.</p>
       </div>
@@ -950,6 +1119,18 @@ footer .mono { font-size: 12px; color: var(--muted); }
     catch { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges(); }
     btn.classList.add('done'); label.textContent = 'Gekopieerd';
     clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove('done'); label.textContent = 'Kopieer'; }, 1800);
+  });
+
+  // Skills uitgelegd: kaart opent modal met de hele uitleg
+  const exModal = document.getElementById('ex-modal');
+  const exBody = document.getElementById('ex-body');
+  document.querySelectorAll('.ex-card').forEach(card => card.addEventListener('click', () => {
+    exBody.replaceChildren(document.getElementById('ex-' + card.dataset.ex).content.cloneNode(true));
+    exBody.querySelector('h2').id = 'ex-title';
+    exModal.showModal(); exModal.scrollTop = 0;
+  }));
+  exModal.addEventListener('click', e => {
+    if (e.target === exModal || e.target.closest('.ex-close') || e.target.closest('[data-close]')) exModal.close();
   });
 
   // Mobiel menu
