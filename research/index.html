@@ -925,6 +925,14 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     if (tool && (data.tools || []).some(t => t.slug === tool)) return renderOverview(null, '', tool);
     const thema = h.startsWith('thema-') ? h.slice(6) : null;
     renderOverview(data.themas.some(t => t.slug === thema) ? thema : null);
+    // Een sectie van het overzicht als anker, zoals #instructies of #slides.
+    if (['themadekking', 'tools', 'lijst', 'slides', 'instructies'].includes(h)) {
+      // Blijf het anker volgen terwijl afbeeldingen erboven nog laden; stop zodra de bezoeker zelf scrolt.
+      const go = () => document.getElementById(h)?.scrollIntoView({ block: 'start' });
+      const ro = new ResizeObserver(go); ro.observe(document.body); requestAnimationFrame(go);
+      const stop = () => { ro.disconnect(); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+      addEventListener('wheel', stop, { once: true }); addEventListener('touchstart', stop, { once: true }); setTimeout(stop, 4000);
+    }
   }
 
   function renderOverview(active, query = '', tool = null) {
