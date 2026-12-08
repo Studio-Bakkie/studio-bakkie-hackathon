@@ -88,14 +88,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-right { display: flex; align-items: center; gap: 32px; }
 
 /* Page switch (gedeeld met de research-pagina) */
-.switch { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
-.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
-.switch[data-active="research"]::before { transform: translateX(100%); }
-.switch[data-active="skills"]::before { transform: translateX(200%); }
-.switch[data-active="hackathon"]:has(a:not(:first-child):hover)::before { transform: translateX(6px); }
-.switch[data-active="research"]:has(a:first-child:hover)::before { transform: translateX(calc(100% - 6px)); }
-.switch[data-active="research"]:has(a:last-child:hover)::before { transform: translateX(calc(100% + 6px)); }
-.switch[data-active="skills"]:has(a:not(:last-child):hover)::before { transform: translateX(calc(200% - 6px)); }
+.switch { position: relative; display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
+.switch a[aria-current="page"] { background: var(--esp); }
+.switch a:not([aria-current]):hover { background: var(--cream); }
+.switch a { transition: color .25s var(--ease), background-color .2s var(--ease), transform .15s var(--ease) !important; }
 .switch a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s var(--ease), transform .15s var(--ease); }
 .switch a:hover { color: var(--esp); }
 .switch a[aria-current="page"], .switch a[aria-current="page"]:hover { color: var(--cream); }
@@ -184,6 +180,12 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 5
 .choice { margin-top: 24px; font-family: var(--f-mono); font-size: 13px; color: var(--foam); min-height: 20px; }
 
 /* Vooraf */
+.plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.plan-step { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.plan-step h3 { font-family: var(--f-head); font-weight: 600; font-size: 21px; letter-spacing: -.01em; line-height: 1.2; }
+.plan-step p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+@media (max-width: 1080px) { .plan { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .plan { grid-template-columns: 1fr; } }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .list-card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 36px 36px 28px; }
 .list-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; }
@@ -578,19 +580,20 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 .nav .logo:active, footer .logo:active { transform: scale(.97); }
 @media (max-width: 440px) { .nav .logo { padding: 9px 12px; } }
 
-@media (max-width: 440px) { .switch a { padding: 0 7px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
+@media (max-width: 440px) { .switch a { padding: 0 11px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
 
 /* ---------- Verslag dag 1 ---------- */
 .verslag { display: grid; grid-template-columns: 360px 1fr; gap: 80px; align-items: start; }
 .verslag-side { position: sticky; top: 120px; display: grid; gap: 20px; }
 .verslag-side .head { margin-bottom: 12px; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.stat-tile { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: grid; gap: 2px; }
-.stat-tile b { font-family: var(--f-head); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
-.stat-tile span { font-size: 14px; color: var(--muted); }
+.stat-tile { background: var(--esp); border: 1px solid var(--esp); border-radius: var(--radius); padding: 18px 20px; display: grid; gap: 2px; }
+.stat-tile b { font-family: var(--f-head); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; color: var(--foam); }
+.stat-tile span { font-size: 14px; color: rgba(249,217,168,.75); }
 .log { list-style: none; border-top: 1px solid var(--line); }
 .log-item { display: grid; grid-template-columns: 110px 1fr; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-.log-item time { font-family: var(--f-mono); font-weight: 500; font-size: 15px; color: var(--accent); padding-top: 4px; }
+.log-item time { justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: 7px; margin-top: 3px; padding: 6px 12px; border-radius: 999px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.log-item time::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .log-item h3 { font-family: var(--f-head); font-weight: 600; font-size: 24px; letter-spacing: -.01em; line-height: 1.15; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .log-item p { color: var(--muted); }
 .log-item ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 16px; display: grid; gap: 4px; }
@@ -940,31 +943,54 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="vooraf">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">07 / Vooraf</span>
-        <h2>Klaar voor de start.</h2>
-        <p>Zo zijn we de ochtend niet kwijt aan installeren.</p>
+        <span class="mono pill">07 / Klaar voor dag 2</span>
+        <h2>De opzet voor dag 2.</h2>
+        <p>Dag 1 liep anders dan gepland. In plaats van de vijf blokken bouwden we de beslisgids, de Multi-Mind en een gedeelde skillset. Dag 2 zet dat aan het werk: we bouwen de Studio Bakkie-site met het brein erbij en testen meteen of het werkt.</p>
+      </div>
+      <div class="plan">
+        <div class="plan-step">
+          <span class="mono pill">01 &middot; Ochtend</span>
+          <h3>Brein vullen</h3>
+          <p>Multi-Mind-pilot: Mike zet met Claude vijf requirements voor de Studio Bakkie-site in het Project Mind. Samen reviewen en mergen.</p>
+        </div>
+        <div class="plan-step">
+          <span class="mono pill">02 &middot; Ochtend</span>
+          <h3>Route kiezen</h3>
+          <p>Route A of B uit de beslisgids. Voorstel: Astro met Stacki, GitHub met Copilot, live via Vercel. Zo wordt de stack van een voorstel een keuze.</p>
+        </div>
+        <div class="plan-step">
+          <span class="mono pill">03 &middot; Middag</span>
+          <h3>Bouwen vanuit &eacute;&eacute;n brein</h3>
+          <p>Claude Code en Copilot bouwen de code, ChatGPT of Codex maakt een homepageconcept en content. Allemaal met dezelfde requirements. De deploy-pipeline van de starter-repo maken we af.</p>
+        </div>
+        <div class="plan-step">
+          <span class="mono pill">04 &middot; Eind</span>
+          <h3>Terugkoppelen en meten</h3>
+          <p>Wat we leren gaat via Knowledge Push naar de inbox. We toetsen aan de acceptatielijst, meten tokens en kijken of Figma en de site gelijk blijven.</p>
+        </div>
       </div>
       <div class="cols">
         <div class="list-card">
-          <header><h3>Vanavond regelen</h3><span class="progress" id="progress">0 / 5 geregeld</span></header>
+          <header><h3>Vanavond regelen</h3><span class="progress" id="progress">0 / 6 geregeld</span></header>
           <div class="progress-bar" aria-hidden="true"><i id="bar"></i></div>
           <ul class="list" id="checklist">
-            <li><button class="check" role="checkbox" aria-checked="false" data-id="accounts"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Accounts: Claude, ChatGPT, GitHub, Vercel of Netlify</span></button></li>
-            <li><button class="check" role="checkbox" aria-checked="false" data-id="node"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Node.js, git en de GitHub CLI installeren</span></button></li>
-            <li><button class="check" role="checkbox" aria-checked="false" data-id="cli"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Claude Code en de Codex CLI installeren</span></button></li>
-            <li><button class="check" role="checkbox" aria-checked="false" data-id="refs"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Referentiesites verzamelen die we mooi vinden</span></button></li>
-            <li><button class="check" role="checkbox" aria-checked="false" data-id="positie"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Een ruwe positionering van Studio Bakkie</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="repos"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Toegang tot de repo's multi-mind en project-demo, lokaal gecloned</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="skills"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Skills ge&iuml;nstalleerd via de skills-pagina</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="context"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Contextprompt in je ChatGPT- of Claude-project gezet</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="copilot"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">GitHub Copilot actief in VS Code</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="vercel"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Vercel-account gekoppeld aan GitHub</span></button></li>
+            <li><button class="check" role="checkbox" aria-checked="false" data-id="positie"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Ruwe positionering en referentiesites voor de Studio Bakkie-site</span></button></li>
           </ul>
         </div>
         <div class="list-card">
-          <header><h3>Startpunten om te lezen</h3></header>
+          <header><h3>Om op te bouwen</h3></header>
           <ul class="list">
-            <li><a class="src" href="https://docs.claude.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Claude Code-documentatie en best practices <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-            <li><a class="src" href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy: gratis cursussen <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-            <li><a class="src" href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Anthropic engineering-blog over context engineering <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-            <li><a class="src" href="https://learn.chatgpt.com/docs" target="_blank" rel="noopener">ChatGPT- en Codex-documentatie <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-            <li><a class="src" href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
-            <li><a class="src" href="https://help.figma.com/hc/en-us/articles/32132100833559" target="_blank" rel="noopener">Aan de slag met de Figma MCP-server <span class="arrow" aria-hidden="true">&nearr;</span></a></li>
+            <li><a class="src" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#beslisgids-productlevering/wat-dit-betekent-voor-studio-bakkie" data-local="research/#beslisgids-productlevering/wat-dit-betekent-voor-studio-bakkie" target="_blank" rel="noopener">Beslisgids: route A of B voor onze site <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="src" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#shared-organisational-memory" data-local="research/#shared-organisational-memory" target="_blank" rel="noopener">Multi-Mind en gedeeld geheugen <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="src" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#contextprompt" data-local="research/#contextprompt" target="_blank" rel="noopener">Contextprompt voor elke AI <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="src" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills voor Claude, Copilot en ChatGPT <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="src" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#stacki-astro-claude" data-local="research/#stacki-astro-claude" target="_blank" rel="noopener">Stacki, Astro en Claude <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="src" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#vercel-supabase" data-local="research/#vercel-supabase" target="_blank" rel="noopener">Vercel en Supabase <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </div>
       </div>
@@ -1087,7 +1113,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   const checks = [...document.querySelectorAll('.check')];
   const progress = document.getElementById('progress');
   const bar = document.getElementById('bar');
-  const saved = store.get('sb-checks') || {};
+  const saved = store.get('sb-checks-dag2') || {};
   function update() {
     const done = checks.filter(c => c.getAttribute('aria-checked') === 'true').length;
     progress.textContent = done === checks.length ? 'Alles geregeld' : `${done} / ${checks.length} geregeld`;
@@ -1098,7 +1124,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     c.addEventListener('click', () => {
       const on = c.getAttribute('aria-checked') !== 'true';
       c.setAttribute('aria-checked', String(on));
-      saved[c.dataset.id] = on; store.set('sb-checks', saved); update();
+      saved[c.dataset.id] = on; store.set('sb-checks-dag2', saved); update();
     });
   });
   update();
