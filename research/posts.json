@@ -35,6 +35,21 @@
   ],
   "posts": [
     {
+      "slug": "beslisgids-productlevering",
+      "titel": "Beslisgids: van idee naar live product",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Mike bracht onze workflow terug tot vier routes, van een eenvoudige website tot een complexe app. Twee vragen bepalen de route, en elke route loopt via begrijpen, bouwen en testen naar live.",
+      "bron": "https://www.figma.com/board/h1etuURnko1bT7nWLbhqcB/December-2026-Hackathon?node-id=3-65",
+      "status": "lopend",
+      "leestijd": 6
+    },
+    {
       "slug": "stacki-astro-claude",
       "titel": "Onderzoek: Stacki, Astro en Claude",
       "datum": "2026-12-07",
@@ -70,6 +85,20 @@
       "slides": 60
     },
     {
+      "slug": "beslisgids-in-slides",
+      "titel": "Beslisgids productlevering in slides",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Van idee naar live product in vier routes. Twee vragen kiezen de route, drie fasen brengen hem live. De uitkomst van Mike uit ronde 1.",
+      "artikel": "beslisgids-productlevering",
+      "slides": 9
+    },
+    {
       "slug": "stacki-in-slides",
       "titel": "Stacki, Astro en Claude in slides",
       "datum": "2026-12-08",
@@ -96,7 +125,7 @@
       ],
       "samenvatting": "Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.",
       "artikel": "",
-      "slides": 3
+      "slides": 4
     }
   ]
 }

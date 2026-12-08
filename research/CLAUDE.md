@@ -51,6 +51,20 @@ Een deck is de kern van een onderzoek als één lange pagina met slides, om same
 6. Houd een slide kort: een kop en maximaal vier tot zes punten.
 7. Draai `python3 build.py`. Het controleert de stijlen en het artikel, en zet het deck in `posts.json`.
 
+## Verwijzen naar andere bestanden
+
+Een interne link in een slide of artikel opent een modal met het stuk waar hij naar wijst, met een knop om verder te lezen. Drie vormen:
+
+- `[tekst](#artikel-slug)`: de samenvatting van het artikel.
+- `[tekst](#artikel-slug/sectie-slug)`: één `##`-sectie uit het artikel. De sectie-slug is de kop in kleine letters, accenten weg, alles behalve letters en cijfers wordt een koppelteken. `## Route B · Website met CMS` wordt `route-b-website-met-cms`.
+- `[tekst](#slides-deck-slug)` of `[tekst](#slides-deck-slug/4)`: de samenvatting van het deck, of slide 4 (zonder toelichting en afbeeldingen).
+
+Zo gebruik je het:
+
+- **Uitkomst beantwoordt een vraag:** maak de post-it op een bordslide een link naar de sectie met het antwoord. De post-it krijgt een oranje rand en een +.
+- **Gerelateerde bestanden:** zet onderaan een slide een `### Gerelateerd` met een lijst links. Die worden klikbare chips onder de inhoud.
+- **Linkt een sectie niet meer?** Na het hernoemen van een `##`-kop werkt de oude sectie-link niet meer; de modal meldt dat. Zoek dan op de oude slug en werk de links bij.
+
 ## Schrijfregels
 
 - Nederlands, kort en feitelijk. Geen em-dashes, geen emoji.

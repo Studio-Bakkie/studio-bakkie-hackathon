@@ -99,6 +99,46 @@ def parse_deck(path: Path, post_slugs: set) -> dict:
     }
 
 
+def slugify(text: str) -> str:
+    """Zelfde regel als slugify() in index.html."""
+    import unicodedata
+    t = unicodedata.normalize("NFD", text.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def check_refs(posts: list, decks: list) -> int:
+    """Meldt interne links naar artikelen, secties of slides die niet bestaan."""
+    sections = {}
+    for p in posts:
+        body = (POSTS / f"{p['slug']}.md").read_text(encoding="utf-8")
+        sections[p["slug"]] = {slugify(h) for h in re.findall(r"^## (.+)$", body, re.M)}
+    counts = {d["slug"]: d["slides"] for d in decks}
+    files = list(POSTS.glob("*.md")) + (list(SLIDES.glob("*.md")) if SLIDES.exists() else [])
+    bad = 0
+    for f in files:
+        for ref in re.findall(r"\]\(#([^)\s]+)\)", f.read_text(encoding="utf-8")):
+            if ref in ("overzicht",) or ref.startswith("thema-") or ref.startswith("ga-"):
+                continue
+            fout = None
+            if ref.startswith("slides-"):
+                deck, _, nr = ref[7:].partition("/")
+                if deck not in counts:
+                    fout = "deck bestaat niet"
+                elif nr and not (nr.isdigit() and 1 <= int(nr) <= counts[deck]):
+                    fout = f"deck heeft {counts[deck]} slides"
+            else:
+                slug, _, sec = ref.partition("/")
+                if slug not in sections:
+                    fout = "artikel bestaat niet"
+                elif sec and sec not in sections[slug]:
+                    fout = "sectie bestaat niet"
+            if fout:
+                bad += 1
+                print(f"Let op: {f.relative_to(ROOT)} linkt naar #{ref}: {fout}")
+    return bad
+
+
 def nl_datum(iso: str) -> str:
     j, m, d = (int(x) for x in iso.split("-"))
     return f"{d} {MAANDEN[m - 1]} {j}"
@@ -149,6 +189,8 @@ def main():
     out = {"themas": themas, "posts": posts, "decks": decks}
     (ROOT / "posts.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"posts.json geschreven: {len(posts)} artikel(en), {len(decks)} slide-deck(s)")
+    bad = check_refs(posts, decks)
+    print(f"Verwijzingen gecontroleerd: {'alles klopt' if not bad else f'{bad} kapot'}")
     write_hackathon(posts)
 
 

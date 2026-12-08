@@ -19,12 +19,14 @@ Dit deck groeit mee: na elke ronde komt er een slide bij.
 
 Wat halen we uit deze hackathon dat ons als ontwerpers in onze huidige banen meerwaarde geeft? Het doel: deze onderdelen samenbrengen in een landingspagina voor Studio Bakkie, inclusief het brein.
 
+Post-its met een oranje rand en een + hebben al een antwoord in een van de bestanden. Klik erop om het te lezen.
+
 ![De exploratiemap met post-its](slides/img/exploratiemap.jpg)
 
 #### Workflow en tools
 
-- Beste workflow voor het developen van sites of apps
-- Per product: de meest efficiënte workflow en toolbase, en de goedkoopste aanpak
+- [Beste workflow voor het developen van sites of apps](#beslisgids-productlevering/drie-fasen-in-elke-route)
+- [Per product: de meest efficiënte workflow en toolbase, en de goedkoopste aanpak](#beslisgids-productlevering/twee-vragen-bepalen-de-route)
 - Zelf bouwen of tools gebruiken?
 - Inspirational concepting workflow
 - Een MCP-stack voor designinspiratie, zoals Mobbin
@@ -32,17 +34,17 @@ Wat halen we uit deze hackathon dat ons als ontwerpers in onze huidige banen mee
 #### Van design naar live
 
 - Figma MCP naar AI naar live, en weer terug
-- Figma en Claude voor design, GitHub en Copilot naar live
-- Figma en website lopen uit elkaar: updates zijn niet consistent
-- Van CMS naar een (visuele) builder
+- [Figma en Claude voor design, GitHub en Copilot naar live](#beslisgids-productlevering/route-c2-complexe-app-ontwerp-eerst)
+- [Figma en website lopen uit elkaar: updates zijn niet consistent](#beslisgids-productlevering/wat-dit-betekent-voor-studio-bakkie)
+- [Van CMS naar een (visuele) builder](#beslisgids-productlevering/route-b-website-met-cms)
 
 #### Stack en techniek
 
-- Stacki (Astro) als basis
+- [Stacki (Astro) als basis](#stacki-astro-claude)
 - GitHub Actions naar MCP, met oog op budget
 - skills.md en instructions.md inzetten
 - Tokenoptimalisatie
-- Veiligheid: testen op een preview of op live
+- [Veiligheid: testen op een preview of op live](#beslisgids-productlevering/drie-fasen-in-elke-route)
 
 #### Organisatie
 
@@ -76,6 +78,12 @@ Een skills.md en instructions.md leggen vast hoe wij werken, zodat de agent mind
 #### Organisatie
 
 Een gedeeld geheugen voorkomt dat kennis in losse chats verdwijnt. De structuur (mappen, eigenaarschap, review) is belangrijker dan de tool. White label is het model daarachter: een herbruikbaar design system, CRM en datadashboard die we per klant opnieuw inzetten. Zie [Single Source of Truth](#slides-ai-exploration/36) en [Reusable Organization Starter Kit](#slides-ai-exploration/54).
+
+### Gerelateerd
+
+- [Beslisgids productlevering](#beslisgids-productlevering)
+- [Stacki, Astro en Claude](#stacki-astro-claude)
+- [Exploratiemap in de praatplaten](#slides-ai-exploration/5)
 
 ---
 
@@ -123,3 +131,62 @@ Startpunten: [Figma to Astro](#slides-ai-exploration/31), [Astro vs. Webflow vs.
 #### Wat we na 30 minuten hebben
 
 Per persoon één visualisatie en drie bevindingen, genoteerd als besluit, hypothese of open vraag. Die komen als nieuwe slide in dit deck.
+
+### Gerelateerd
+
+- [Uitkomst Mike: beslisgids](#beslisgids-productlevering)
+- [Uitkomst Mike in slides](#slides-beslisgids-in-slides)
+- [Shared memory: Single Source of Truth](#slides-ai-exploration/36)
+- [Figma to Astro](#slides-ai-exploration/31)
+
+---
+
+<!-- stijl: bord -->
+## Uitkomst Mike: beslisgids productlevering
+
+Kies de kleinste route die het doel haalt. Twee vragen kiezen een van vier routes, en elke route loopt via begrijpen, bouwen en testen naar live.
+
+#### Twee vragen
+
+- [Inloggen of eigen app-processen nodig?](#beslisgids-productlevering/twee-vragen-bepalen-de-route)
+- [Website: past de klant zelf content aan?](#beslisgids-productlevering/twee-vragen-bepalen-de-route)
+- [App: maatwerk-flows of veel rollen?](#beslisgids-productlevering/twee-vragen-bepalen-de-route)
+
+#### Vier routes
+
+- [A · Eenvoudige website](#beslisgids-productlevering/route-a-eenvoudige-website)
+- [B · Website met CMS](#beslisgids-productlevering/route-b-website-met-cms)
+- [C1 · Kleine MVP, code eerst](#beslisgids-productlevering/route-c1-kleine-mvp-code-eerst)
+- [C2 · Complexe app, ontwerp eerst](#beslisgids-productlevering/route-c2-complexe-app-ontwerp-eerst)
+
+#### Drie fasen
+
+- [Begrijpen en akkoord](#beslisgids-productlevering/drie-fasen-in-elke-route)
+- [Bouwen wat nodig is](#beslisgids-productlevering/drie-fasen-in-elke-route)
+- [Testen op preview, dan live](#beslisgids-productlevering/drie-fasen-in-elke-route)
+
+#### Optioneel
+
+- [AI alleen bij meetbare waarde](#beslisgids-productlevering/optionele-keuzes)
+- [Opsplitsen alleen waar nodig](#beslisgids-productlevering/optionele-keuzes)
+
+### Toelichting
+
+#### De routes
+
+A is de snelste route met het minste onderhoud, maar wijzigen loopt via een developer. B laat de klant zelf publiceren, met CMS-kosten erbij. C1 test één taak met een werkende app. C2 stemt rollen en flows eerst af in Figma. Indicatieve toolkosten lopen van $30 tot ongeveer $95 per maand voor één maker.
+
+#### Antwoord op de exploratiemap
+
+Figma komt alleen terug in C2, met GitHub als bron voor code en tokens. Dat pakt het knelpunt aan dat Figma en de website uit elkaar lopen. De keten is Stacki of Astro, GitHub met Copilot, Vercel en Supabase waar nodig.
+
+#### Verder lezen
+
+Het volledige [artikel](#beslisgids-productlevering) en de [slides](#slides-beslisgids-in-slides). Bron: het [FigJam-bord](https://www.figma.com/board/h1etuURnko1bT7nWLbhqcB/December-2026-Hackathon?node-id=3-65).
+
+### Gerelateerd
+
+- [Artikel: beslisgids](#beslisgids-productlevering)
+- [Slides: beslisgids](#slides-beslisgids-in-slides)
+- [Wat het betekent voor ons](#beslisgids-productlevering/wat-dit-betekent-voor-studio-bakkie)
+- [Open vragen](#beslisgids-productlevering/open-vragen)

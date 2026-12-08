@@ -327,6 +327,38 @@ footer .logo { font-size: 18px; color: var(--esp); }
   .sec-n { width: 34px; height: 34px; font-size: 12px; }
 }
 
+/* ---------- Verwijzingen en peek-modal ---------- */
+a.ref { text-decoration-style: dotted; text-decoration-color: var(--accent); text-underline-offset: 4px; cursor: zoom-in; }
+a.ref::after { content: "+"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 5px; border-radius: 999px; background: var(--accent); color: var(--paper); font-family: var(--f-mono); font-size: 11px; line-height: 1; vertical-align: 2px; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+a.ref:hover::after { transform: rotate(90deg) scale(1.15); }
+.s-bord .pp-main > ul li.has-ref { position: relative; box-shadow: inset 0 -3px 0 var(--accent); }
+.s-bord .pp-main > ul li.has-ref a.ref { text-decoration: none; color: inherit; }
+.s-bord .pp-main > ul li.has-ref a.ref::after { position: absolute; right: 8px; bottom: 9px; margin: 0; }
+.pp-rel { display: grid; gap: 10px; }
+.pp-rel .pp-label { color: var(--accent); }
+.pp-rel ul { list-style: none; padding: 0; display: flex !important; flex-wrap: wrap; gap: 8px !important; }
+.pp-rel ul li { display: block !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 15px !important; }
+.pp-rel ul li::before { display: none !important; }
+.pp-rel a.ref { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 8px 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--esp); font-weight: 500; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.pp-rel a.ref:hover { border-color: var(--esp); }
+.pp-rel a.ref::after { margin-left: 2px; vertical-align: 0; width: 20px; height: 20px; }
+.peek { position: fixed; inset: 0; margin: auto; width: min(720px, 94vw); max-height: 86vh; padding: 0; border: 0; border-radius: 24px; background: var(--cream); color: var(--esp); overflow: hidden; }
+.peek::backdrop { background: rgba(42,29,23,.7); backdrop-filter: blur(3px); }
+.peek[open] { animation: peek-in .3s cubic-bezier(.2,.7,.2,1); }
+@keyframes peek-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.peek-in { display: grid; gap: 14px; max-height: 86vh; overflow: auto; padding: 28px 32px 0; }
+.peek-head { display: flex; justify-content: space-between; align-items: center; }
+.peek-close { width: 40px; height: 40px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 24px; line-height: 1; display: grid; place-items: center; transition: background-color .2s; }
+.peek-close:hover { background: var(--foam); }
+.peek-src { color: var(--muted); font-size: 12px; }
+.peek-title { font-family: var(--f-head); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.05; letter-spacing: -.02em; }
+.peek-title:empty { display: none; }
+.peek-body { max-width: none; }
+.peek-body > p:first-child { font-size: 17px; padding: 16px 18px; }
+.peek-body h2 { font-size: 24px; }
+.peek-foot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; padding: 16px 0 24px; background: linear-gradient(transparent, var(--cream) 30%); }
+@media (max-width: 600px) { .peek-in { padding: 22px 20px 0; } }
+
 /* ---------- Kennis in slides ---------- */
 .decks-sec { padding-block: 8px 112px; }
 .deck-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
@@ -396,6 +428,12 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .s-titel .slide-body p, .s-donker .slide-body p { color: rgba(244,237,226,.75); }
 .s-donker ul.cards li { background: rgba(244,237,226,.05); border-color: rgba(244,237,226,.14); }
 .s-donker ul.cards li::before { background: var(--accent); color: var(--paper); }
+.slide-body li.has-label { flex-direction: column; gap: 8px; }
+.slide-body ul.cards li.has-label { display: grid; align-content: start; gap: 10px; }
+.slide-body .li-label { display: inline-flex; align-items: center; width: fit-content; padding: 5px 12px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; font-weight: 500; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; }
+.s-foam .slide-body ul:not(.cards) .li-label { background: var(--esp); color: var(--foam); }
+.s-titel .li-label, .s-donker .li-label { background: rgba(249,217,168,.14); color: var(--foam); }
+.s-oranje .li-label { background: var(--esp); color: var(--foam); }
 .s-donker ul.cards li:hover { border-color: var(--foam); }
 .s-oranje { background: var(--accent); color: var(--paper); border-bottom-color: var(--accent-dark); }
 .s-oranje .slide-n { color: var(--esp); }
@@ -406,19 +444,22 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .s-titel .slide-n, .s-donker .slide-n { color: var(--foam); }
 
 .slide-end { display: flex; flex-wrap: wrap; gap: 10px; }
+.slide:not(.s-titel):not(.s-donker):not(.s-oranje):not(.s-hoofdstuk) .btn-ghost { border-color: var(--esp); color: var(--esp); }
+.slide:not(.s-titel):not(.s-donker):not(.s-oranje):not(.s-hoofdstuk) .btn-ghost:hover { background: var(--esp); color: var(--cream); }
 .btn-ghost { border-color: rgba(244,237,226,.3); color: var(--cream); }
 .btn-ghost:hover { background: var(--cream); color: var(--esp); border-color: var(--cream); }
 .slide-next { position: absolute; left: 50%; bottom: 24px; z-index: 2; width: 44px; height: 44px; margin-left: -22px; border-radius: 999px; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 18px; opacity: .55; transition: opacity .2s, transform .3s cubic-bezier(.34,1.56,.64,1); animation: nudge 2.6s ease-in-out infinite; }
 .slide-next:hover { opacity: 1; transform: translateY(3px); }
 @keyframes nudge { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 0 5px; } 90% { translate: 0 0; } }
 
-.deck-dots { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 16; display: grid; gap: 6px; }
-.deck-dots button { position: relative; width: 12px; height: 12px; border-radius: 999px; border: 1.5px solid var(--esp); background: transparent; transition: background-color .2s, transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s; }
-.deck-dots button span { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); font-family: var(--f-mono); font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--esp); color: var(--foam); opacity: 0; pointer-events: none; transition: opacity .15s; }
-.deck-dots button:hover { transform: scale(1.3); }
+.deck-dots { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 16; display: grid; gap: 0; justify-items: end; }
+.deck-dots button { position: relative; width: 40px; height: 14px; border: 0; background: none; display: flex; align-items: center; justify-content: flex-end; }
+.deck-dots button::before { content: ""; width: var(--w, 8px); height: 2px; border-radius: 2px; background: var(--esp); opacity: var(--o, .3); transition: width .35s cubic-bezier(.34,1.56,.64,1), opacity .25s, height .2s, background-color .2s; }
+.deck-dots button span { position: absolute; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); font-family: var(--f-mono); font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--esp); color: var(--foam); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.deck-dots button:hover::before { width: 30px; opacity: 1; }
 .deck-dots button:hover span { opacity: 1; }
-.deck-dots button.on { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
-.deck-dots.on-dark button:not(.on) { border-color: var(--foam); }
+.deck-dots button.on::before { height: 3px; background: var(--accent); opacity: 1; }
+.deck-dots.on-dark button:not(.on)::before { background: var(--foam); }
 
 @media (prefers-reduced-motion: reduce) { .slide-next { animation: none; } html.deck-mode { scroll-snap-type: none; } }
 @media (max-width: 1000px) {
@@ -442,6 +483,10 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .slide-back { margin-left: auto; color: inherit; opacity: .7; font-size: 12px; text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid currentColor; transition: opacity .2s, background-color .2s; }
 .slide-back:hover { opacity: 1; }
 .s-titel .slide-n .ch, .s-donker .slide-n .ch, .s-hoofdstuk .slide-n .ch { background: var(--accent); color: var(--paper); }
+.slide-n .cnt { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.s-foam .slide-n .cnt, .s-cijfer .slide-n .cnt, .s-overzicht .slide-n .cnt, .s-bord .slide-n .cnt { background: var(--esp); color: var(--foam); }
+.s-titel .slide-n .cnt, .s-donker .slide-n .cnt, .s-hoofdstuk .slide-n .cnt { background: rgba(249,217,168,.14); color: var(--foam); }
+.s-oranje .slide-n .cnt { background: var(--esp); color: var(--foam); }
 
 .s-hoofdstuk { background: var(--esp); color: var(--cream); border-bottom-color: var(--esp-card); }
 .s-hoofdstuk:nth-of-type(4n+1) { background: var(--accent); border-bottom-color: var(--accent-dark); }
@@ -597,8 +642,9 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     const [dslug, dat] = h.startsWith('slides-') ? h.slice(7).split('/') : [];
     const deck = dslug && (data.decks || []).find(d => d.slug === dslug);
     if (deck) return renderDeck(deck, +dat || 0);
-    const post = data.posts.find(p => p.slug === h);
-    if (post) return renderArticle(post);
+    const [pslug, psec] = h.split('/');
+    const post = data.posts.find(p => p.slug === pslug);
+    if (post) return renderArticle(post, psec);
     const thema = h.startsWith('thema-') ? h.slice(6) : null;
     renderOverview(data.themas.some(t => t.slug === thema) ? thema : null);
   }
@@ -721,7 +767,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     return (mdCache[slug] = text.replace(/^---\n[\s\S]*?\n---\n/, ''));
   }
 
-  async function renderArticle(p) {
+  async function renderArticle(p, sec) {
     const src = safeUrl(p.bron);
     app.innerHTML = `
       <div class="read-progress" aria-hidden="true"><i></i></div>
@@ -752,20 +798,21 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     const prose = app.querySelector('.prose');
     try {
       const md = await loadMd(p.slug);
-      if (location.hash.slice(1) !== p.slug) return;
+      if (decodeURIComponent(location.hash.slice(1)).split('/')[0] !== p.slug) return;
       prose.innerHTML = DOMPurify.sanitize(marked.parse(md, { gfm: true }));
     } catch (e) {
       prose.innerHTML = `<div class="empty-state"><strong>Artikel kon niet laden</strong><p>Het bestand posts/${esc(p.slug)}.md ontbreekt of is niet bereikbaar.</p></div>`;
       return;
     }
-    prose.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    markRefs(prose);
     prose.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
     prose.querySelectorAll('input[type=checkbox]').forEach(c => c.setAttribute('aria-label', c.checked ? 'Beantwoord' : 'Open'));
 
     const toc = app.querySelector('.toc');
     const hs = [...prose.querySelectorAll('h2')];
     hs.forEach((h, i) => {
-      h.id = `sectie-${i}`;
+      h.id = slugify(h.textContent);
       const b = document.createElement('button');
       b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span>${esc(h.textContent)}</span>`;
       b.addEventListener('click', () => h.scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -785,7 +832,115 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     window.addEventListener('scroll', onScroll, { passive: true });
     tocObserver = { disconnect: () => window.removeEventListener('scroll', onScroll) };
     onScroll();
+    const target = sec && hs.find(h => h.id === sec);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }));
   }
+
+  // ---------- Verwijzingen: een interne link opent een modal met het stuk waar hij naar wijst ----------
+  // #artikel                 samenvatting van het artikel
+  // #artikel/sectie-slug     die ##-sectie uit het artikel
+  // #slides-deck/nr          die slide uit het deck
+  const slugify = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  function parseRef(href) {
+    if (!href || !href.startsWith('#') || !data) return null;
+    const h = decodeURIComponent(href.slice(1));
+    if (h.startsWith('slides-')) {
+      const [d, n] = h.slice(7).split('/');
+      const deck = (data.decks || []).find(x => x.slug === d);
+      return deck ? { type: 'deck', deck, nr: +n || 0, href } : null;
+    }
+    const [slug, sec] = h.split('/');
+    const post = data.posts.find(x => x.slug === slug);
+    return post ? { type: 'post', post, sec, href } : null;
+  }
+  function markRefs(root) {
+    root.querySelectorAll('a[href^="#"]').forEach(a => {
+      if (a.closest('.slide-end, .head-actions') || a.classList.contains('btn')) return;
+      const ref = parseRef(a.getAttribute('href'));
+      if (!ref) return;
+      a.classList.add('ref');
+      a.dataset.peek = '';
+      a.closest('.s-bord .pp-main > ul > li')?.classList.add('has-ref');
+    });
+  }
+  function sectionOf(html, sec) {
+    const tmp = document.createElement('div'); tmp.innerHTML = html;
+    const hs = [...tmp.querySelectorAll('h2')];
+    const h = hs.find(x => slugify(x.textContent) === sec);
+    if (!h) return null;
+    const out = document.createElement('div');
+    for (let n = h.nextElementSibling; n && n.tagName !== 'H2'; n = n.nextElementSibling) out.appendChild(n.cloneNode(true));
+    return { titel: h.textContent, el: out };
+  }
+  async function openPeek(ref) {
+    let dlg = document.getElementById('peek');
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.id = 'peek'; dlg.className = 'peek';
+      dlg.innerHTML = `<div class="peek-in">
+        <div class="peek-head"><span class="mono pill peek-kind"></span><button type="button" class="peek-close" aria-label="Sluiten">&times;</button></div>
+        <p class="peek-src mono"></p><h2 class="peek-title"></h2>
+        <div class="peek-body prose"></div>
+        <div class="peek-foot"><a class="btn btn-foam peek-open"></a></div></div>`;
+      dlg.addEventListener('click', e => {
+        if (e.target === dlg || e.target.closest('.peek-close')) { dlg.close(); return; }
+        if (e.target.closest('.peek-open')) dlg.close();
+      });
+      document.body.appendChild(dlg);
+    }
+    const q = c => dlg.querySelector(c);
+    const body = q('.peek-body');
+    const isDeck = ref.type === 'deck';
+    q('.peek-kind').textContent = isDeck ? (ref.nr ? `Slide ${String(ref.nr).padStart(2, '0')}` : 'Slides') : (ref.sec ? 'Uit het artikel' : 'Artikel');
+    q('.peek-src').textContent = isDeck ? (ref.nr ? ref.deck.titel : `${ref.deck.slides} slides`) : ref.post.titel;
+    q('.peek-title').textContent = '';
+    q('.peek-open').href = ref.href;
+    q('.peek-open').innerHTML = `${isDeck ? (ref.nr ? 'Naar de slide' : 'Bekijk de slides') : (ref.sec ? 'Lees verder in het artikel' : 'Open het artikel')} <span class="arrow" aria-hidden="true">&rarr;</span>`;
+    body.innerHTML = '<p class="loading" style="padding:0">Laden...</p>';
+    if (!dlg.open) dlg.showModal();
+    body.scrollTop = 0; q('.peek-in').scrollTop = 0;
+    try {
+      if (isDeck && !ref.nr) {
+        q('.peek-title').textContent = ref.deck.titel;
+        const lead = document.createElement('p'); lead.textContent = ref.deck.samenvatting;
+        body.replaceChildren(lead);
+      } else if (isDeck) {
+        const slides = await loadDeck(ref.deck.slug);
+        const md = (slides[ref.nr - 1] || '').replace(/<!--[\s\S]*?-->/g, '');
+        const tmp = document.createElement('div');
+        tmp.innerHTML = DOMPurify.sanitize(marked.parse(md, { gfm: true }));
+        const kids = [...tmp.children];
+        const cut = kids.findIndex(el => el.tagName === 'H3' && PARTS[el.textContent.trim().toLowerCase()]);
+        (cut >= 0 ? kids.slice(cut) : []).forEach(el => el.remove());
+        const h = tmp.querySelector('h1, h2');
+        q('.peek-title').textContent = h ? h.textContent : '';
+        if (h) h.remove();
+        tmp.querySelectorAll('img').forEach(i => i.remove());
+        body.replaceChildren(...tmp.childNodes);
+      } else {
+        const html = DOMPurify.sanitize(marked.parse(await loadMd(ref.post.slug), { gfm: true }));
+        const part = sectionOf(html, ref.sec || 'samenvatting');
+        q('.peek-title').textContent = ref.sec && part ? part.titel : ref.post.titel;
+        body.innerHTML = '';
+        if (!ref.sec) { const lead = document.createElement('p'); lead.textContent = ref.post.samenvatting; body.appendChild(lead); }
+        if (part) body.append(...part.el.childNodes);
+        if (!part && ref.sec) body.insertAdjacentHTML('beforeend', '<p>Deze sectie bestaat niet (meer) in het artikel.</p>');
+      }
+      body.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
+      body.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      markRefs(body);
+    } catch {
+      body.innerHTML = '<p>Kon dit bestand niet laden.</p>';
+    }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-peek]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const ref = parseRef(a.getAttribute('href'));
+    if (!ref) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openPeek(ref);
+  }, true);
 
   const deckCache = {};
   const splitSlides = body => {
@@ -817,6 +972,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     verdieping: ['Verdieping', '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h12"/>'],
     bronnen: ['Bronnen', '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'],
     toelichting: ['Toelichting', '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>'],
+    gerelateerd: ['Gerelateerd', '<path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="m9 15 6-6M11 9h4v4"/>'],
     discussie: ['Discussie', '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>'],
   };
   const partIco = k => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PARTS[k][1]}</svg>`;
@@ -839,6 +995,12 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       d.innerHTML = `<summary>${partIco('verdieping')}<span>Verdieping</span><i aria-hidden="true">+</i></summary><div></div>`;
       groups.verdieping.forEach(el => d.lastElementChild.appendChild(el));
       main.appendChild(d);
+    }
+    if (groups.gerelateerd) {
+      const r = document.createElement('div'); r.className = 'pp-rel';
+      r.innerHTML = `<span class="pp-label mono">${partIco('gerelateerd')}Gerelateerd</span>`;
+      groups.gerelateerd.forEach(el => r.appendChild(el));
+      main.appendChild(r);
     }
     if (groups.bronnen) {
       const b = document.createElement('div'); b.className = 'pp-src';
@@ -920,8 +1082,8 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       const html = DOMPurify.sanitize(marked.parse(md.replace(/<!--[\s\S]*?-->/g, ''), { gfm: true }));
       const back = overviewAt && i + 1 !== overviewAt ? `<a class="slide-back mono" href="#ga-${overviewAt}">Overzicht <span aria-hidden="true">&uarr;</span></a>` : '';
       const top = meta.hoofdstuk
-        ? `<span class="slide-n mono"><span class="ch">${esc(meta.hoofdstuk.replace(/^(\d+)\s+/, '$1 · '))}</span><span>Slide ${esc(meta.nr || pad(i + 1))}${lastNr ? ` / ${esc(lastNr)}` : ''}</span>${back}</span>`
-        : `<span class="slide-n mono"><span>${pad(i + 1)} / ${pad(total)}</span>${back}</span>`;
+        ? `<span class="slide-n mono"><span class="ch">${esc(meta.hoofdstuk.replace(/^(\d+)\s+/, '$1 · '))}</span><span class="cnt">Slide ${esc(meta.nr || pad(i + 1))}${lastNr ? ` / ${esc(lastNr)}` : ''}</span>${back}</span>`
+        : `<span class="slide-n mono"><span class="cnt">${pad(i + 1)} / ${pad(total)}</span>${back}</span>`;
       return `<section class="slide s-${esc(st)}" id="slide-${i + 1}" aria-label="Slide ${i + 1} van ${total}">
         ${st === 'hoofdstuk' && meta.nr ? `<span class="ch-nr" aria-hidden="true">${esc(meta.nr)}</span>` : ''}
         <div class="wrap slide-in">
@@ -937,7 +1099,17 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     deckEl.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
     deckEl.querySelectorAll('input[type=checkbox]').forEach(c => c.setAttribute('aria-label', c.checked ? 'Beantwoord' : 'Open'));
     deckEl.querySelectorAll('.slide-body').forEach(structure);
+    markRefs(deckEl);
     deckEl.querySelectorAll('.slide:not(.s-overzicht):not(.s-hoofdstuk):not(.s-bord) .slide-body > ul, .slide:not(.s-bord) .pp-main > ul').forEach(ul => { if (ul.children.length >= 3 && !ul.querySelector('input')) ul.classList.add('cards'); });
+    // Een vetgedrukte opening van een lijstpunt (**Naam:** tekst) wordt een label boven de tekst.
+    deckEl.querySelectorAll('.slide:not(.s-hoofdstuk):not(.s-bord) .slide-body li').forEach(li => {
+      const f = li.firstChild;
+      if (!f || f.nodeName !== 'STRONG') return;
+      f.textContent = f.textContent.replace(/:\s*$/, '');
+      if (f.nextSibling?.nodeType === 3) f.nextSibling.textContent = f.nextSibling.textContent.replace(/^\s*:?\s*/, '').replace(/^\p{Ll}/u, c => c.toUpperCase());
+      f.classList.add('li-label', 'mono');
+      li.classList.add('has-label');
+    });
 
     deckEl.querySelectorAll('.slide-body img').forEach(img => {
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'zoom';
@@ -975,14 +1147,14 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       secs.forEach((s2, j) => { if (s2.getBoundingClientRect().top < mid) i = j; });
       cur = i + 1;
       app.querySelector('.deck-count b').textContent = pad(cur);
-      dots.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+      dots.querySelectorAll('button').forEach((b, j) => { const d = Math.abs(j - i); b.classList.toggle('on', d === 0); b.style.setProperty('--w', ([28, 18, 12][d] || 8) + 'px'); b.style.setProperty('--o', [1, .75, .5][d] || .3); });
       dots.classList.toggle('on-dark', /s-(titel|donker|oranje|hoofdstuk)/.test(secs[i].className));
       const max = document.documentElement.scrollHeight - innerHeight;
       const bar = app.querySelector('.read-progress i');
       if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 1})`;
     };
     const onKey = e => {
-      if (document.getElementById('lightbox')?.open) return;
+      if (document.getElementById('lightbox')?.open || document.getElementById('peek')?.open) return;
       if (e.target.closest?.('input, textarea, select, summary') || e.metaKey || e.ctrlKey || e.altKey) return;
       if (['ArrowDown', 'PageDown', 'j'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
       else if (['ArrowUp', 'PageUp', 'k'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
