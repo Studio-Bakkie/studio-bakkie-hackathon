@@ -623,7 +623,18 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 .st.half { background: var(--esp); color: var(--foam); }
 .st.open { background: var(--esp); color: #FF9C7A; }
 .focus-photo { position: sticky; top: 120px; display: grid; gap: 12px; }
-.focus-photo img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+.focus-photo img { width: 100%; height: auto; display: block; transition: transform .4s ease; }
+.zoom { position: relative; display: block; width: 100%; padding: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; background: var(--cream); }
+.zoom:hover img { transform: scale(1.015); }
+.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.zoom-hint { position: absolute; right: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: var(--esp); color: var(--cream); font-size: 11px; letter-spacing: .06em; opacity: 0; transition: opacity .2s ease; }
+.zoom:hover .zoom-hint, .zoom:focus-visible .zoom-hint { opacity: 1; }
+@media (hover: none) { .zoom-hint { opacity: 1; } }
+.lightbox { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 90vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(42,29,23,.88); }
+.lightbox img { display: block; max-width: 94vw; max-height: 90vh; width: auto; height: auto; border-radius: 12px; }
+.lb-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 999px; background: var(--cream); color: var(--esp); font-size: 24px; line-height: 1; display: grid; place-items: center; }
+.lb-close:hover { background: var(--foam); }
 .focus-photo figcaption { font-size: 14px; color: var(--muted); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -819,7 +830,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
           </article>
         </div>
         <figure class="focus-photo">
-          <img src="research/slides/img/focus-dag-1.jpg" alt="Het bord aan het eind van dag 1: ronde 1, en de focuspunten Vercel, Figma en website, skills.md en instructions.md, tokenoptimalisatie en Copilot met skills" width="1600" height="1200" loading="lazy">
+          <button type="button" class="zoom" id="focus-zoom" aria-label="Vergroot de foto van het bord"><img src="research/slides/img/focus-dag-1.jpg" alt="Het bord aan het eind van dag 1: ronde 1, en de focuspunten Vercel, Figma en website, skills.md en instructions.md, tokenoptimalisatie en Copilot met skills" width="1600" height="1200" loading="lazy"><span class="zoom-hint mono" aria-hidden="true">Vergroot +</span></button>
           <figcaption>Het bord aan het eind van dag 1.</figcaption>
         </figure>
       </div>
@@ -1013,6 +1024,8 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   </div>
 </footer>
 
+<dialog class="lightbox" id="lightbox" aria-label="Foto van het bord"><img alt=""><button type="button" class="lb-close" aria-label="Sluiten">&times;</button></dialog>
+
 <dialog class="tm" id="theme-modal" aria-labelledby="tm-title">
   <div class="tm-cloud" id="tm-cloud" aria-hidden="true"></div>
   <div class="tm-head-bar">
@@ -1110,6 +1123,15 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     setVariant(v); store.set('sb-variant', v);
   }));
   setVariant(store.get('sb-variant'));
+
+  // Lightbox voor de foto van het bord
+  const lb = document.getElementById('lightbox');
+  document.getElementById('focus-zoom').addEventListener('click', e => {
+    const img = e.currentTarget.querySelector('img');
+    const big = lb.querySelector('img'); big.src = img.src; big.alt = img.alt;
+    lb.showModal();
+  });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) lb.close(); });
 
   // Checklist
   const checks = [...document.querySelectorAll('.check')];
