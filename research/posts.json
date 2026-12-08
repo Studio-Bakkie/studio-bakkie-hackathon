@@ -50,6 +50,21 @@
       "leestijd": 6
     },
     {
+      "slug": "contextprompt",
+      "titel": "Contextprompt: waar we vandaag mee bezig zijn",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "context-engineering",
+        "samenwerken",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Eén korte prompt die elke AI in één keer bijpraat over de hackathon van vandaag: het doel, de thema's, de beslisgids, de Multi-Mind-opzet met skills en wat nog voorstel is.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 2
+    },
+    {
       "slug": "shared-organisational-memory",
       "titel": "Shared organisational memory",
       "datum": "2026-12-08",
@@ -63,20 +78,6 @@
       "bron": "",
       "status": "lopend",
       "leestijd": 14
-    },
-    {
-      "slug": "studio-bakkie-in-een-pagina",
-      "titel": "Studio Bakkie in één pagina",
-      "datum": "2026-12-08",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "context-engineering",
-        "samenwerken"
-      ],
-      "samenvatting": "Wie Studio Bakkie is, wat we maken, hoe we werken en wat we nu opzetten om samen met AI te werken. Bedoeld als vaste context voor elke AI-sessie in ChatGPT, Claude of een ander model.",
-      "bron": "",
-      "status": "lopend",
-      "leestijd": 3
     },
     {
       "slug": "vercel-supabase",
