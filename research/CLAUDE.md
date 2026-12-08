@@ -67,7 +67,7 @@ themas: git-github, samenwerken
 samenvatting: Wat je na afloop hebt, in één zin.
 artikel: slug-van-het-artikel (optioneel, geeft een knop heen en terug)
 duur: 10 min (optioneel)
-nodig: Eigen GitHub-account, GitHub Desktop (optioneel, komma-gescheiden)
+nodig: Eigen GitHub-account, Claude Code (optioneel, komma-gescheiden)
 ---
 ```
 

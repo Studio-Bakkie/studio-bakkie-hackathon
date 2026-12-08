@@ -2,62 +2,78 @@
 titel: Een GitHub-repository clonen
 datum: 2026-12-08
 themas: git-github, samenwerken
-samenvatting: Haal een repository van Studio Bakkie naar je eigen computer met GitHub Desktop, zodat je er lokaal en met AI in kunt werken.
+samenvatting: Haal een repository van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.
 artikel: shared-organisational-memory
 duur: 10 min
-nodig: Eigen GitHub-account, Lid van de organisatie Studio-Bakkie, GitHub Desktop
+nodig: Eigen GitHub-account, Lid van de organisatie Studio-Bakkie, Terminal of VS Code, git en GitHub CLI
 ---
 
-## Log in bij GitHub Desktop
+## Log in bij GitHub
 
-- Installeer [GitHub Desktop](https://desktop.github.com/) als je het nog niet hebt.
-- Open GitHub Desktop en log in met je eigen GitHub-account.
-- Al ingelogd? Controleer het via Instellingen > Accounts.
+- Open Terminal en log in met je eigen GitHub-account:
+
+```bash
+gh auth login
+```
+
+- Kies **GitHub.com**, **HTTPS** en log in via de browser.
+- Controleer met `gh auth status`.
 
 > **Let op:** gebruik je eigen account, nooit een gedeeld wachtwoord.
 
 ## Maak de werkmap
 
 - Maak in je thuismap een map `StudioBakkie`. Alle repositories komen hier naast elkaar.
-- Of in Terminal:
 
 ```bash
 mkdir -p ~/StudioBakkie
 ```
 
-## Clone de repository
-
-1. Kies **File > Clone repository**.
-2. Open het tabblad **GitHub.com**.
-3. Zoek de repository, bijvoorbeeld `Studio-Bakkie/multi-mind`.
-4. Zet **Local path** op `~/StudioBakkie/multi-mind`.
-5. Klik **Clone**.
-
-> **Let op:** staat de repository niet in de lijst? Vraag de beheerder van Studio-Bakkie om toegang. De repositories zijn privé.
-
-### Of in Terminal
+## Clone beide repositories
 
 ```bash
 cd ~/StudioBakkie
-git clone https://github.com/Studio-Bakkie/multi-mind.git
-git clone https://github.com/Studio-Bakkie/project-demo.git
+gh repo clone Studio-Bakkie/multi-mind
+gh repo clone Studio-Bakkie/project-demo
 ```
 
-Daarmee heb je ook stap 4 gedaan.
+> **Let op:** krijg je "not found"? Vraag de beheerder van Studio-Bakkie om toegang. De repositories zijn privé.
 
-## Herhaal voor het project
+### Of in VS Code
 
-- Clone `Studio-Bakkie/project-demo` op dezelfde manier naar `~/StudioBakkie/project-demo`.
-- De twee mappen staan nu naast elkaar.
+1. Open het Command Palette met **Cmd+Shift+P**.
+2. Kies **Git: Clone** en daarna **Clone from GitHub**.
+3. Log in met je eigen account als VS Code daarom vraagt.
+4. Kies `Studio-Bakkie/multi-mind` en als map `~/StudioBakkie`.
+5. Herhaal voor `Studio-Bakkie/project-demo`.
+
+## Open het project
+
+- Open `project-demo` in VS Code of in Terminal:
+
+```bash
+code ~/StudioBakkie/project-demo
+```
+
+- Of start Claude Code direct in het project:
+
+```bash
+cd ~/StudioBakkie/project-demo && claude
+```
 
 ## Haal de laatste versie op
 
-- Kies de repository linksboven in GitHub Desktop.
-- Controleer dat **Current branch** op `main` staat.
-- Klik **Fetch origin**. Verschijnt **Pull origin**, klik die dan ook.
+- Doe dit voor je begint, in beide repositories:
+
+```bash
+git switch main && git pull
+```
+
+- In VS Code: kies `main` linksonder in de statusbalk en klik **Sync Changes** in het paneel Source Control.
+- Of vraag Claude Code: "Haal de laatste versie van main op."
 
 ## Klaar als
 
 - `~/StudioBakkie/` bevat `multi-mind/` en `project-demo/`.
-- Beide repositories staan in GitHub Desktop.
-- **Fetch origin** geeft geen foutmelding.
+- `git pull` geeft geen foutmelding.
+- `gh auth status` toont je eigen account.

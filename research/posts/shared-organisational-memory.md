@@ -215,7 +215,7 @@ Iedere medewerker clonet de toegestane bedrijfsrepositories lokaal. PersonalMind
 | Obsidian | Editor en navigatie op dezelfde lokale Markdown-bestanden | Optioneel, als menselijke interface |
 | Dropbox | Originele PDF's, presentaties, media en grote assets | Zodra gedeeld documentbeheer nodig is |
 
-Open de lokale repository als Obsidian-vault. Obsidian is geen extra kennisbron; het bewerkt dezelfde bestanden. Gebruik GitHub Desktop of Git voor synchronisatie. Zet een Git-repository niet in een Dropbox-map en gebruik geen tweede automatische syncdienst voor dezelfde bestanden. Verwijs vanuit Markdown naar afgeschermde originele documenten met een bron-ID en toegestane link. Zie [Obsidian opslag](https://help.obsidian.md/files-and-folders/manage-notes), [GitHub Desktop](https://docs.github.com/en/desktop) en [Dropbox conflicterende kopieën](https://help.dropbox.com/organize/conflicted-copy).
+Open de lokale repository als Obsidian-vault. Obsidian is geen extra kennisbron; het bewerkt dezelfde bestanden. Synchroniseer met Git, via Claude Code, de terminal of het paneel Source Control in VS Code. Zet een Git-repository niet in een Dropbox-map en gebruik geen tweede automatische syncdienst voor dezelfde bestanden. Verwijs vanuit Markdown naar afgeschermde originele documenten met een bron-ID en toegestane link. Zie [Obsidian opslag](https://help.obsidian.md/files-and-folders/manage-notes) en [Dropbox conflicterende kopieën](https://help.dropbox.com/organize/conflicted-copy).
 
 ## Context Router: drie Minds in één chat
 
@@ -294,12 +294,25 @@ Voor Claude Code kan CLAUDE.md verwijzen naar AGENTS.md via `@AGENTS.md`. Zie [C
 
 ![Lars werkt op branch lars/homepage en Mike op branch mike/strategy. Beide branches gaan via een review in een pull request naar project-demo/main, waarna beiden de laatste wijzigingen ophalen.](slides/img/branches-and-pull-requests.png)
 
-1. Beiden clonen de organisatie- en projectrepository via GitHub Desktop en loggen in met hun eigen account.
-2. Begin met Fetch/Pull en Knowledge Pull. Maak een taakbranch.
-3. Werk onafhankelijk aan ontwerp, code, strategie of requirements.
-4. Controleer de diff, commit en push de taakbranch.
-5. Open een pull request; de ander controleert en voegt goedgekeurde wijzigingen samen.
-6. Synchroniseer main en actualiseer de context voordat een nieuwe taak begint.
+We werken niet met GitHub Desktop maar met Claude Code in de terminal, of in VS Code. Claude Code voert de Git-stappen uit als je erom vraagt; VS Code is het venster om bestanden en diffs te bekijken.
+
+1. **Clonen:** beiden clonen `multi-mind` en `project-demo` naast elkaar in `~/StudioBakkie/`, met `gh repo clone` en hun eigen account. Zie [de instructie](#instructie-github-repository-clonen).
+2. **Starten:** `cd ~/StudioBakkie/project-demo && claude`. De gecommitte `.claude/settings.json` geeft Claude leestoegang tot `../multi-mind/organization-mind` en blokkeert bewerkingen daarin.
+3. **Bijwerken en branch:** vraag Claude om main bij te werken en een taakbranch te maken, zoals `lars/homepage`. Daarna Knowledge Pull.
+4. **Werken:** ontwerp, code, strategie of requirements, in dezelfde sessie. Volg in VS Code mee wat er verandert.
+5. **Afsluiten:** Knowledge Push. Klantkennis gaat naar `project-demo/inbox/`. Een herbruikbare methode zet je met een korte sessie in `multi-mind` in `organization-mind/inbox/`, omdat het project daar niet mag schrijven.
+6. **Review:** laat Claude de diff tonen, committen, pushen en een pull request openen met `gh pr create`. De ander reviewt op GitHub en merget na goedkeuring.
+7. **Opnieuw:** `git switch main && git pull` en de volgende taak begint weer met Knowledge Pull.
+
+| Stap | Claude Code | VS Code |
+| --- | --- | --- |
+| Bijwerken | "Werk main bij" | Sync Changes in Source Control |
+| Branch | "Maak branch lars/homepage" | Branchnaam linksonder in de statusbalk |
+| Diff bekijken | "Laat de diff zien" | Source Control, klik op een bestand |
+| Commit en push | "Commit en push deze branch" | Commit, daarna Publish Branch |
+| Pull request | `gh pr create` | Via GitHub of de terminal |
+
+Zie [Claude Code-instellingen](https://code.claude.com/docs/en/settings), [gh pr create](https://cli.github.com/manual/gh_pr_create) en [Source Control in VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview). De volledige stappen staan in de instructie [Je Multi-Mind inrichten](#instructie-multi-mind-inrichten).
 
 Zie [GitHub pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). Gebruik voor wijzigingen in de Organizational Mind een aparte pull request. Er is geen automatische atomaire merge over meerdere repositories. Een projectbesluit kan dus verwijzen naar de gebruikte versie van de organisatiestandaard.
 
@@ -336,3 +349,4 @@ De pilot slaagt wanneer beide medewerkers vanuit verschillende AI-omgevingen aan
 - **2026-12-08:** aangevuld met waarom, de mappen, een notitiesjabloon, afspraken, toepassingen en een eerste stap.
 - **2026-12-08:** Multi-Mind Architecture, Context Router, GitHub-samenwerking, opslagkeuzes en pilot toegevoegd als voorstel.
 - **2026-12-08:** ASCII-diagrammen vervangen door vijf visualisaties in de huisstijl.
+- **2026-12-08:** samenwerken beschreven met Claude Code en VS Code in plaats van GitHub Desktop.

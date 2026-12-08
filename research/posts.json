@@ -64,7 +64,7 @@
       "samenvatting": "Eén plek waar de kennis van Studio Bakkie staat, zodat Lars, Mike en elke AI ermee verder kunnen. Waarom we het willen, wat het is, hoe we het gebruiken en waarvoor, met een eerste stap voor deze week.",
       "bron": "",
       "status": "lopend",
-      "leestijd": 14
+      "leestijd": 15
     },
     {
       "slug": "vercel-supabase",
@@ -217,19 +217,20 @@
       "slug": "github-repository-clonen",
       "titel": "Een GitHub-repository clonen",
       "datum": "2026-12-08",
-      "tijd": "",
+      "tijd": "22:27",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "git-github",
         "samenwerken"
       ],
-      "samenvatting": "Haal een repository van Studio Bakkie naar je eigen computer met GitHub Desktop, zodat je er lokaal en met AI in kunt werken.",
+      "samenvatting": "Haal een repository van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.",
       "artikel": "shared-organisational-memory",
       "duur": "10 min",
       "nodig": [
         "Eigen GitHub-account",
         "Lid van de organisatie Studio-Bakkie",
-        "GitHub Desktop"
+        "Terminal of VS Code",
+        "git en GitHub CLI"
       ],
       "stappen": 5
     },
@@ -237,21 +238,21 @@
       "slug": "multi-mind-inrichten",
       "titel": "Je Multi-Mind inrichten",
       "datum": "2026-12-08",
-      "tijd": "",
+      "tijd": "22:27",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "context-engineering",
         "samenwerken",
         "git-github"
       ],
-      "samenvatting": "Zet de Organizational, Project en Personal Mind op je eigen computer klaar en koppel je AI eraan, zodat elke sessie start met dezelfde gevalideerde kennis.",
+      "samenvatting": "Zet de Organizational, Project en Personal Mind op je eigen computer klaar en werk ermee in Claude Code, zodat elke sessie start met dezelfde gevalideerde kennis.",
       "artikel": "shared-organisational-memory",
       "duur": "45 min",
       "nodig": [
         "Toegang tot Studio-Bakkie/multi-mind en project-demo",
-        "GitHub Desktop",
-        "VS Code",
-        "Claude Code of Codex"
+        "Claude Code",
+        "VS Code (optioneel)",
+        "GitHub CLI"
       ],
       "stappen": 9
     }
