@@ -147,17 +147,7 @@ De volgende verdieping is een architectuurvoorstel uit de sparringsessie, nog ge
 | Project Mind | Wat bouwen we? | Klantbriefing, merkidentiteit, research, requirements, feedback, besluiten en voortgang | Projectteam |
 | Personal Mind | Hoe werk ik? | Persoonlijke voorkeuren, expertise, individuele Skills en werkstijl | Individuele medewerker |
 
-```text
-Organizational Mind   Project Mind   Personal Mind
-         |                 |              |
-         +-----------------+--------------+
-                           |
-                    Context Router
-                           |
-                   Actieve AI-sessie
-                           |
-                    Projectresultaat
-```
+![Drie Minds komen samen: Organizational Mind (hoe wij werken, gedeeld door het bedrijf), Project Mind (wat we bouwen, gedeeld door het projectteam) en Personal Mind (hoe ik werk, van de medewerker). Context Assembly kiest de relevante kennis uit alle drie voor de actieve AI-sessie voor design, research, strategie en development.](slides/img/three-minds-architecture.png)
 
 De drie Minds blijven afzonderlijke bronnen. De AI krijgt alleen toegang tot de informatie die voor de taak relevant en toegestaan is. De persoonlijke chatgeschiedenis wordt niet automatisch gesynchroniseerd.
 
@@ -165,13 +155,7 @@ De drie Minds blijven afzonderlijke bronnen. De AI krijgt alleen toegang tot de 
 
 Maak een GitHub Organization voor Studio Bakkie. Beide medewerkers houden hun eigen login, worden lid van de organisatie en werken met hun eigen identiteit. Deel geen wachtwoord. De organisatie bezit de repositories en bepaalt de rechten per repository. Zie [GitHub Organizations](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/about-organizations) en [repositoryrollen](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/repository-roles-for-an-organization).
 
-```text
-Studio Bakkie (GitHub Organization)
-  organization-mind/       private
-  project-demo/            private
-  project-client-a/        private
-  project-client-b/        private
-```
+![Lars en Mike loggen ieder in met een eigen persoonlijk GitHub-account en dragen bij aan de Studio Bakkie GitHub Organization. Die bezit vier private repositories: organization-mind, project-demo, project-client-a en project-client-b. Rechten worden per repository beheerd.](slides/img/github-organization-and-personal-accounts.png)
 
 Begin met twee repositories: organization-mind en project-demo. Houd gedeelde Skills, designstandaarden en developmentmethodieken voorlopig in organization-mind. Splits deze pas uit wanneer onafhankelijk versiebeheer of hergebruik dat nodig maakt. Per klant een aparte repository voorkomt dat toegang tot één klant automatisch toegang tot alle andere klantmappen geeft. GitHub-rechten gelden normaal op repositoryniveau, niet per map.
 
@@ -223,6 +207,8 @@ Iedere medewerker clonet de toegestane bedrijfsrepositories lokaal. PersonalMind
 
 ## GitHub, Obsidian en Dropbox
 
+![GitHub (kennislaag), Obsidian (kennisinterface) en Dropbox (laag voor documenten en assets) komen samen in één lokale Studio Bakkie-werkplek. Daaruit werken Obsidian, VS Code en AI-agents met dezelfde kennis en bestanden.](slides/img/layered-knowledge-workspace.png)
+
 | Tool | Rol | Wanneer gebruiken? |
 | --- | --- | --- |
 | GitHub | Tekstuele kennis, code, Skills, versiebeheer en review | Direct voor de pilot |
@@ -234,6 +220,8 @@ Open de lokale repository als Obsidian-vault. Obsidian is geen extra kennisbron;
 ## Context Router: drie Minds in één chat
 
 De Context Router is eerst een gedeelde procedure, geen nieuwe applicatie. Bij een opdracht voor een klantwebsite leest de AI de korte organisatiecontext, de actuele projectbrief en de toegestane persoonlijke voorkeuren. Daarna zoekt hij alleen taakrelevante standaarden, Skills en besluiten.
+
+![Een actieve projectsessie (ontwerp een nieuwe homepage voor Restaurant A) gaat naar de Context Router. Die haalt uit Organization design-standards, astro-workflow en quality-checklist, uit Project client-brief, brand-identity en latest-decisions, en uit Personal working-style en design-preferences alleen wat nodig is. Het AI-contextvenster bevat daardoor alleen relevante informatie en levert projectspecifieke output.](slides/img/context-router-focused-ai-knowledge-flow.png)
 
 Voorbeeld: een restaurantwebsite. De Organizational Mind bevat de componentarchitectuur, spacing, responsive breakpoints, toegankelijkheid en animatieprincipes. De Project Mind bevat de kleuren, typografie, tone of voice en specifieke klantrequirements. De Personal Mind bevat bijvoorbeeld de voorkeur om eerst drie concepten te verkennen. Het klantontwerp erft de technische standaarden zonder dezelfde visuele identiteit te krijgen.
 
@@ -304,15 +292,7 @@ Voor Claude Code kan CLAUDE.md verwijzen naar AGENTS.md via `@AGENTS.md`. Zie [C
 
 ## Samenwerken via branches en pull requests
 
-```text
-Lars: lars/homepage     Mike: mike/strategy
-          |                    |
-          +------ Review ------+
-                     |
-             project-demo/main
-                     |
-             Beide halen op
-```
+![Lars werkt op branch lars/homepage en Mike op branch mike/strategy. Beide branches gaan via een review in een pull request naar project-demo/main, waarna beiden de laatste wijzigingen ophalen.](slides/img/branches-and-pull-requests.png)
 
 1. Beiden clonen de organisatie- en projectrepository via GitHub Desktop en loggen in met hun eigen account.
 2. Begin met Fetch/Pull en Knowledge Pull. Maak een taakbranch.
@@ -355,3 +335,4 @@ De pilot slaagt wanneer beide medewerkers vanuit verschillende AI-omgevingen aan
 - **2026-12-08:** eerste versie, uitkomst van Lars uit ronde 1.
 - **2026-12-08:** aangevuld met waarom, de mappen, een notitiesjabloon, afspraken, toepassingen en een eerste stap.
 - **2026-12-08:** Multi-Mind Architecture, Context Router, GitHub-samenwerking, opslagkeuzes en pilot toegevoegd als voorstel.
+- **2026-12-08:** ASCII-diagrammen vervangen door vijf visualisaties in de huisstijl.
