@@ -7,6 +7,9 @@ Statische pagina's voor de tweedaagse hackathon van Studio Bakkie. Geen build-st
 | `/` | Hackathon: doel, thema's, dag 1, dag 2, vooraf | https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX |
 | `research/` | Research findings per thema, plus kennis in slides | https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha |
 | `styleguide/` | Kleuren, typografie, componenten, iconen en patronen | https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27 |
+| `skills/` | Alle Claude-skills voor de Multi-Mind per categorie, met installatieprompt | (alleen op GitHub Pages) |
+
+De skills-data staan in `skills/index.html` in de arrays `CATS` en `PLUGINS`. Pas daar een skill, label (kern, handig, optioneel) of installatieregel aan, en werk de prompt onderaan dezelfde pagina mee bij.
 
 Overige mappen:
 
