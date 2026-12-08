@@ -197,7 +197,10 @@ h1 { font-family: var(--f-head); font-weight: 800; font-size: clamp(44px, 6vw, 8
 .loading { padding-block: 120px; color: var(--muted); font-family: var(--f-mono); font-size: 14px; }
 footer { border-top: 1px solid var(--line); }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 32px; padding-bottom: 32px; color: var(--muted); }
-footer .logo { font-size: 18px; color: var(--esp); }
+footer .logo { font-size: 15px; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--esp); color: var(--foam); transition: background-color .2s var(--ease), transform .15s var(--ease); }
+footer .logo svg path { stroke: currentColor; }
+footer .logo:hover { background: var(--accent); color: var(--paper); }
+footer .logo:active { transform: scale(.97); }
 
 @media (max-width: 1000px) {
   .intro { grid-template-columns: 1fr; gap: 32px; }
