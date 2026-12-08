@@ -18,7 +18,7 @@ MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
            "augustus", "september", "oktober", "november", "december"]
 POSTS = ROOT / "posts"
 SLIDES = ROOT / "slides"
-STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer"}
+STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer", "hoofdstuk", "overzicht"}
 REQUIRED = ["titel", "datum", "themas", "samenvatting"]
 
 
@@ -50,6 +50,21 @@ def parse(path: Path) -> dict:
     }
 
 
+def split_slides(body: str) -> list:
+    """Splitst op regels met alleen ---, maar niet binnen een codeblok."""
+    slides, cur, fence = [], [], False
+    for line in body.splitlines():
+        if line.startswith("```"):
+            fence = not fence
+        if not fence and line.strip() == "---":
+            slides.append("\n".join(cur).strip())
+            cur = []
+        else:
+            cur.append(line)
+    slides.append("\n".join(cur).strip())
+    return [s for s in slides if s]
+
+
 def parse_deck(path: Path, post_slugs: set) -> dict:
     """Een deck: frontmatter plus slides, gescheiden door een regel met alleen ---."""
     text = path.read_text(encoding="utf-8")
@@ -64,9 +79,9 @@ def parse_deck(path: Path, post_slugs: set) -> dict:
     for key in ["titel", "datum", "themas", "samenvatting"]:
         if not meta.get(key):
             sys.exit(f"slides/{path.name}: veld '{key}' ontbreekt")
-    slides = [s.strip() for s in re.split(r"^---\s*$", m.group(2), flags=re.M) if s.strip()]
+    slides = split_slides(m.group(2))
     for i, sl in enumerate(slides, 1):
-        st = re.match(r"<!--\s*stijl:\s*([\w-]+)\s*-->", sl)
+        st = re.match(r"<!--\s*stijl:\s*([\w-]+)", sl)
         if st and st.group(1) not in STIJLEN:
             sys.exit(f"slides/{path.name}, slide {i}: onbekende stijl '{st.group(1)}'. Kies uit {sorted(STIJLEN)}")
     artikel = meta.get("artikel", "")
