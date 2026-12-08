@@ -50,6 +50,36 @@
       "leestijd": 6
     },
     {
+      "slug": "shared-organisational-memory",
+      "titel": "Shared organisational memory",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "context-engineering",
+        "samenwerken",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Van losse AI-gesprekken naar gedeelde kennis. Hoe maken we inzichten uit ChatGPT en Claude herbruikbaar voor ons allebei, en voor elk model dat we later gebruiken?",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 3
+    },
+    {
+      "slug": "vercel-supabase",
+      "titel": "Vercel en Supabase: waar draait de app, waar leeft de data",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "git-github",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Vercel en Supabase zijn twee lagen van één stack. Vercel host de site of app, Supabase bewaart de data. Wanneer heb je welke nodig, en hoe loopt de keten van lokaal naar productie?",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 3
+    },
+    {
       "slug": "stacki-astro-claude",
       "titel": "Onderzoek: Stacki, Astro en Claude",
       "datum": "2026-12-07",
@@ -99,6 +129,20 @@
       "slides": 9
     },
     {
+      "slug": "shared-memory-in-slides",
+      "titel": "Shared organisational memory in slides",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "context-engineering",
+        "samenwerken",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Van losse AI-gesprekken naar gedeelde kennis, in vier stappen. Met één kennislaag voor meerdere modellen. De uitkomst van Lars uit ronde 1.",
+      "artikel": "shared-organisational-memory",
+      "slides": 9
+    },
+    {
       "slug": "stacki-in-slides",
       "titel": "Stacki, Astro en Claude in slides",
       "datum": "2026-12-08",
@@ -125,7 +169,21 @@
       ],
       "samenvatting": "Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.",
       "artikel": "",
-      "slides": 4
+      "slides": 5
+    },
+    {
+      "slug": "vercel-supabase-in-slides",
+      "titel": "Vercel en Supabase in slides",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "git-github",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Twee lagen van één stack: Vercel host de app, Supabase bewaart de data. Met de keten van lokaal naar productie en wanneer we wat nodig hebben.",
+      "artikel": "vercel-supabase",
+      "slides": 8
     }
   ]
 }

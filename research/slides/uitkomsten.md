@@ -190,3 +190,56 @@ Het volledige [artikel](#beslisgids-productlevering) en de [slides](#slides-besl
 - [Slides: beslisgids](#slides-beslisgids-in-slides)
 - [Wat het betekent voor ons](#beslisgids-productlevering/wat-dit-betekent-voor-studio-bakkie)
 - [Open vragen](#beslisgids-productlevering/open-vragen)
+
+---
+
+<!-- stijl: bord -->
+## Uitkomst Lars: shared organisational memory
+
+Van losse AI-gesprekken naar kennis voor de hele organisatie. Verzamelen, valideren, bewaren en ophalen, in één kennislaag die elk model kan gebruiken.
+
+![Shared organizational memory: bronnen, geheugen en de vier stappen](slides/img/shared-memory.jpg)
+
+#### Vier stappen
+
+- [Verzamelen wat belangrijk is](#shared-organisational-memory/zo-werkt-het-vier-stappen)
+- [Samen valideren](#shared-organisational-memory/zo-werkt-het-vier-stappen)
+- [Bewaren in gedeelde bestanden](#shared-organisational-memory/zo-werkt-het-vier-stappen)
+- [Ophalen in volgende AI-sessies](#shared-organisational-memory/zo-werkt-het-vier-stappen)
+
+#### Eén laag, meerdere modellen
+
+- [ChatGPT, Claude, Gemini, lokaal](#shared-organisational-memory/een-werkplek-meerdere-modellen)
+- [Markdown, GitHub, Dropbox, skills](#shared-organisational-memory/een-werkplek-meerdere-modellen)
+- [Concept: Claude vragen vanuit ChatGPT](#shared-organisational-memory/claude-vragen-vanuit-chatgpt)
+
+#### Waar het draait
+
+- [Vercel host de app](#vercel-supabase/vercel-waar-de-app-draait)
+- [Supabase bewaart de data](#vercel-supabase/supabase-waar-de-data-leeft)
+- [Eerste versie: GitHub, Markdown en Obsidian](#shared-organisational-memory/eerste-versie-voor-studio-bakkie)
+
+### Toelichting
+
+#### Het idee
+
+Lars werkt vooral met ChatGPT, Mike met Claude. Wat we daar leren, blijft nu in persoonlijke chats. Een gedeeld geheugen maakt er context, besluiten en kennis van die we allebei, en elk model, kunnen gebruiken. Valideren is de belangrijkste stap: anders wordt het een tweede chatgeschiedenis.
+
+#### De volgorde
+
+Eerst gedeelde bestanden, dan een gedeeld protocol (waar staat wat, wie werkt het bij), dan verbonden intelligentie. Claude aanroepen vanuit ChatGPT via een eigen tool is een latere stap, met API-kosten en zonder automatisch gedeeld geheugen.
+
+#### Vercel en Supabase
+
+Vercel beantwoordt "waar draait onze app?", Supabase "waar leeft onze data?". Voor websites zijn Astro, GitHub en Vercel genoeg. Supabase komt pas in beeld bij inlog, gedeelde data of een eigen kennisplatform. Dat sluit aan op route C1 en C2 uit de beslisgids van Mike.
+
+#### Verder lezen
+
+De artikelen [Shared organisational memory](#shared-organisational-memory) en [Vercel en Supabase](#vercel-supabase), elk met slides.
+
+### Gerelateerd
+
+- [Artikel: shared memory](#shared-organisational-memory)
+- [Slides: shared memory](#slides-shared-memory-in-slides)
+- [Artikel: Vercel en Supabase](#vercel-supabase)
+- [Slides: Vercel en Supabase](#slides-vercel-supabase-in-slides)
