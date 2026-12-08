@@ -137,6 +137,211 @@ Het werkt als na twee weken een nieuwe AI-sessie start zonder uitleg over wie we
 
 Wat we nog niet doen: geen eigen app, geen database en geen automatische koppeling. Een eigen online app met accounts en gedeelde gesprekken komt pas als bestanden te beperkt blijken. Hoe dat technisch zou werken, staat in het [praktijkvoorbeeld met Vercel en Supabase](#vercel-supabase/praktijkvoorbeeld-studio-bakkie-workspace).
 
+## Multi-Mind Architecture
+
+De volgende verdieping is een architectuurvoorstel uit de sparringsessie, nog geen gezamenlijk goedgekeurd besluit. We onderscheiden drie geheugens die tijdens één AI-sessie samenkomen.
+
+| Mind | Centrale vraag | Inhoud | Eigendom |
+| --- | --- | --- | --- |
+| Organizational Mind | Hoe werken wij? | Strategie, designstandaarden, workflows, Skills, tokenoptimalisatie, kwaliteitscriteria | Studio Bakkie |
+| Project Mind | Wat bouwen we? | Klantbriefing, merkidentiteit, research, requirements, feedback, besluiten en voortgang | Projectteam |
+| Personal Mind | Hoe werk ik? | Persoonlijke voorkeuren, expertise, individuele Skills en werkstijl | Individuele medewerker |
+
+```text
+Organizational Mind   Project Mind   Personal Mind
+         |                 |              |
+         +-----------------+--------------+
+                           |
+                    Context Router
+                           |
+                   Actieve AI-sessie
+                           |
+                    Projectresultaat
+```
+
+De drie Minds blijven afzonderlijke bronnen. De AI krijgt alleen toegang tot de informatie die voor de taak relevant en toegestaan is. De persoonlijke chatgeschiedenis wordt niet automatisch gesynchroniseerd.
+
+## GitHub: één organisatie, twee persoonlijke accounts
+
+Maak een GitHub Organization voor Studio Bakkie. Beide medewerkers houden hun eigen login, worden lid van de organisatie en werken met hun eigen identiteit. Deel geen wachtwoord. De organisatie bezit de repositories en bepaalt de rechten per repository. Zie [GitHub Organizations](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/about-organizations) en [repositoryrollen](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/repository-roles-for-an-organization).
+
+```text
+Studio Bakkie (GitHub Organization)
+  organization-mind/       private
+  project-demo/            private
+  project-client-a/        private
+  project-client-b/        private
+```
+
+Begin met twee repositories: organization-mind en project-demo. Houd gedeelde Skills, designstandaarden en developmentmethodieken voorlopig in organization-mind. Splits deze pas uit wanneer onafhankelijk versiebeheer of hergebruik dat nodig maakt. Per klant een aparte repository voorkomt dat toegang tot één klant automatisch toegang tot alle andere klantmappen geeft. GitHub-rechten gelden normaal op repositoryniveau, niet per map.
+
+De bestaande hackathonwebsite is publiek en is geschikt voor algemene research, niet voor echte klantgegevens, privénotities of vertrouwelijke bedrijfskennis. Ook branches in een publieke repository zijn niet privé.
+
+## Mappenstructuur per Mind
+
+```text
+~/StudioBakkie/
+  organization-mind/
+    README.md
+    INDEX.md
+    AGENTS.md
+    CLAUDE.md
+    context/
+    strategy/
+    workflows/
+    design-standards/
+    development-standards/
+    ai-optimization/
+    knowledge/
+    decisions/
+    skills/
+      knowledge-pull/SKILL.md
+      knowledge-push/SKILL.md
+    inbox/
+  project-demo/
+    AGENTS.md
+    CLAUDE.md
+    context.yaml
+    context/
+      brief.md
+      status.md
+    research/
+    brand/
+    design/
+    requirements/
+    conversations/
+    decisions/
+    inbox/
+    src/
+~/PersonalMind/
+  preferences.md
+  working-style.md
+  skills/
+```
+
+Iedere medewerker clonet de toegestane bedrijfsrepositories lokaal. PersonalMind staat buiten de bedrijfsrepositories en wordt niet gezamenlijk gesynchroniseerd. De persoonlijke map is optioneel; geef een agent alleen toegang tot expliciet geselecteerde professionele voorkeuren, niet tot alle privébestanden.
+
+## GitHub, Obsidian en Dropbox
+
+| Tool | Rol | Wanneer gebruiken? |
+| --- | --- | --- |
+| GitHub | Tekstuele kennis, code, Skills, versiebeheer en review | Direct voor de pilot |
+| Obsidian | Editor en navigatie op dezelfde lokale Markdown-bestanden | Optioneel, als menselijke interface |
+| Dropbox | Originele PDF's, presentaties, media en grote assets | Zodra gedeeld documentbeheer nodig is |
+
+Open de lokale repository als Obsidian-vault. Obsidian is geen extra kennisbron; het bewerkt dezelfde bestanden. Gebruik GitHub Desktop of Git voor synchronisatie. Zet een Git-repository niet in een Dropbox-map en gebruik geen tweede automatische syncdienst voor dezelfde bestanden. Verwijs vanuit Markdown naar afgeschermde originele documenten met een bron-ID en toegestane link. Zie [Obsidian opslag](https://help.obsidian.md/files-and-folders/manage-notes), [GitHub Desktop](https://docs.github.com/en/desktop) en [Dropbox conflicterende kopieën](https://help.dropbox.com/organize/conflicted-copy).
+
+## Context Router: drie Minds in één chat
+
+De Context Router is eerst een gedeelde procedure, geen nieuwe applicatie. Bij een opdracht voor een klantwebsite leest de AI de korte organisatiecontext, de actuele projectbrief en de toegestane persoonlijke voorkeuren. Daarna zoekt hij alleen taakrelevante standaarden, Skills en besluiten.
+
+Voorbeeld: een restaurantwebsite. De Organizational Mind bevat de componentarchitectuur, spacing, responsive breakpoints, toegankelijkheid en animatieprincipes. De Project Mind bevat de kleuren, typografie, tone of voice en specifieke klantrequirements. De Personal Mind bevat bijvoorbeeld de voorkeur om eerst drie concepten te verkennen. Het klantontwerp erft de technische standaarden zonder dezelfde visuele identiteit te krijgen.
+
+Een project kan een eigen manifest gebruiken:
+
+```yaml
+organization: studio-bakkie
+project: project-demo
+context:
+  organization_mind:
+    path: ../organization-mind
+    access: read
+  project_mind:
+    path: ./
+    access: read-write
+  personal_mind:
+    enabled: true
+    path: configured-locally
+protocol:
+  retrieval: selective
+  validation: human-review
+  publication: explicit-approval
+```
+
+Dit is een eigen voorgesteld formaat. De Skill moet het manifest interpreteren; de velden access zijn geen afdwingbare beveiligingsrechten. Configureer echte filesystem- en repositoryrechten afzonderlijk. Persoonlijke voorkeuren mogen bedrijfsveiligheid of goedgekeurde klantafspraken niet overschrijven. Bij strijdige eisen meldt de agent het conflict.
+
+## Context engineering en tokenoptimalisatie
+
+- Altijd: korte kerninstructies, projectidentiteit en toegestane werkvoorkeuren.
+- Taakgericht: relevante Skills, designstandaarden, requirements en actuele besluiten.
+- Op verzoek: volledige research, historische chats en uitgebreide bronbestanden.
+
+Gebruik INDEX.md als wegwijzer, korte documenten met metadata en progressive disclosure. Laad niet alle bestanden standaard. Meet echte inputtokens en antwoordkwaliteit in de pilot; minder bestanden betekent niet automatisch een evenredige tokenbesparing. Houd bij welke versie of commit van de organisatiekennis is gebruikt.
+
+## Shared Protocol: Knowledge Pull en Push
+
+Knowledge Pull: synchroniseer de juiste repositories, identificeer de actieve organisatie en het project, lees de indexen en relevante bronnen, controleer goedgekeurde besluiten en geef een korte contextbrief met bronpaden. Meld ontbrekende of verouderde informatie. Wijzig niets zonder opdracht.
+
+Knowledge Push: analyseer de beschikbare sessie, selecteer nieuwe inzichten, vergelijk met bestaande kennis, scheid feiten van aannames, verwijder niet-toegestane informatie en stel per Mind een update voor. Publiceer pas na menselijke beoordeling.
+
+| Nieuw inzicht | Bestemming |
+| --- | --- |
+| Betere responsive componentmethode | Organizational Mind, na controle op klant-IP |
+| Verbeterde tokenoptimalisatie | Organizational Mind |
+| Goedgekeurde homepage of klantfeedback | Project Mind |
+| Individuele creatieve werkvoorkeur | Personal Mind, alleen lokaal |
+
+Gebruik een inbox per repository voor voorstellen. Een inbox in een gedeelde repository is niet privé. Leg auteur, datum, bron, scope, type en status vast. Bewaar ruwe chats alleen indien noodzakelijk en toegestaan. Markeer vervangen besluiten en verwijs naar hun opvolger.
+
+## AI-instructies en toegang
+
+Voorstel voor het projectbestand AGENTS.md:
+
+```markdown
+# Project context instructions
+
+1. Identify the active project and read context.yaml.
+2. Read the relevant organization and project indexes.
+3. Load only permitted personal preferences.
+4. Retrieve task-specific skills and approved decisions.
+5. Cite source paths and flag conflicting information.
+6. Classify new insights by Mind and propose updates.
+7. Do not copy confidential client data to organization memory.
+8. Do not publish changes without explicit approval.
+```
+
+Voor Claude Code kan CLAUDE.md verwijzen naar AGENTS.md via `@AGENTS.md`. Zie [Claude Code memory](https://code.claude.com/docs/en/memory) en [Codex AGENTS.md](https://developers.openai.com/codex/guides/agents-md). Lokale agents kunnen meerdere geautoriseerde mappen lezen mits geconfigureerd. Reguliere webchats hebben niet automatisch toegang tot lokale mappen of alle persoonlijke herinneringen. Gebruik daar een beschikbare connector, geselecteerde uploads of later een eigen MCP-tool. Controleer per client de ondersteunde rechten en Skill-locaties.
+
+## Samenwerken via branches en pull requests
+
+```text
+Lars: lars/homepage     Mike: mike/strategy
+          |                    |
+          +------ Review ------+
+                     |
+             project-demo/main
+                     |
+             Beide halen op
+```
+
+1. Beiden clonen de organisatie- en projectrepository via GitHub Desktop en loggen in met hun eigen account.
+2. Begin met Fetch/Pull en Knowledge Pull. Maak een taakbranch.
+3. Werk onafhankelijk aan ontwerp, code, strategie of requirements.
+4. Controleer de diff, commit en push de taakbranch.
+5. Open een pull request; de ander controleert en voegt goedgekeurde wijzigingen samen.
+6. Synchroniseer main en actualiseer de context voordat een nieuwe taak begint.
+
+Zie [GitHub pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). Gebruik voor wijzigingen in de Organizational Mind een aparte pull request. Er is geen automatische atomaire merge over meerdere repositories. Een projectbesluit kan dus verwijzen naar de gebruikte versie van de organisatiestandaard.
+
+## Connected Intelligence
+
+Later kan een MCP-server functies aanbieden zoals search_knowledge, get_project_context, get_decisions en propose_update. MCP is de toegangspoort, niet het geheugen zelf. De server moet per gebruiker en project autoriseren. Zie [Model Context Protocol](https://modelcontextprotocol.io/). Supabase kan later een zoekindex, gebruikersbeheer of applicatiedata leveren; de Markdown-bronnen blijven leidend zolang we daarvoor kiezen. Een eigen portaal of modelorkestratie is geen vereiste voor de eerste pilot.
+
+## Implementatie en acceptatietest
+
+- [ ] Maak de GitHub Organization en voeg beide persoonlijke accounts toe.
+- [ ] Maak twee private repositories: organization-mind en project-demo.
+- [ ] Clone beide op beide computers; maak ieder een aparte lokale Personal Mind.
+- [ ] Voeg korte kernbestanden, indexen, contextmanifest en AI-instructies toe.
+- [ ] Configureer Knowledge Pull en Knowledge Push voor twee verschillende AI-clients.
+- [ ] Laat de ene medewerker met Claude een fictieve klantbriefing en requirements vastleggen en via PR goedkeuren.
+- [ ] Laat de andere medewerker met Codex of ChatGPT (via geschikte toegang) een ontwerpvoorstel maken dat de goedgekeurde klantcontext en organisatiestandaarden combineert.
+- [ ] Laat die medewerker één herbruikbare methode en één projectbesluit terugschrijven naar de juiste inboxen.
+- [ ] Test met fictieve gegevens dat een niet-geautoriseerde klantmap en persoonlijke notities niet worden gelezen of gepubliceerd.
+- [ ] Meet brontraceerbaarheid, actualiteit, kwaliteit, benodigde contexttokens en tijd voor kennisoverdracht.
+
+De pilot slaagt wanneer beide medewerkers vanuit verschillende AI-omgevingen aantoonbaar dezelfde goedgekeurde kennis gebruiken, nieuwe kennis correct classificeren en geen informatie over scopegrenzen delen. De uiteindelijke mapnamen, rechten, automatisering en reviewregels blijven ontwerpkeuzes totdat de pilot is beoordeeld.
+
 ## Open vragen
 
 - [ ] Klopt de mappenindeling, of missen we iets?
@@ -149,3 +354,4 @@ Wat we nog niet doen: geen eigen app, geen database en geen automatische koppeli
 
 - **2026-12-08:** eerste versie, uitkomst van Lars uit ronde 1.
 - **2026-12-08:** aangevuld met waarom, de mappen, een notitiesjabloon, afspraken, toepassingen en een eerste stap.
+- **2026-12-08:** Multi-Mind Architecture, Context Router, GitHub-samenwerking, opslagkeuzes en pilot toegevoegd als voorstel.
