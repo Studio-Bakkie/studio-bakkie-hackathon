@@ -238,11 +238,6 @@ footer .logo { font-size: 18px; color: var(--esp); }
 .art-hero { position: relative; overflow: hidden; background: var(--esp); color: var(--cream); }
 .art-hero::before { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 999px; background: var(--accent); opacity: .16; }
 .art-hero::after { content: ""; position: absolute; left: -80px; bottom: -200px; width: 360px; height: 360px; border-radius: 999px; background: var(--foam); opacity: .06; }
-.hero-art { position: absolute; right: max(var(--pad-x), calc((100% - 1440px) / 2 + var(--pad-x))); top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(2, 120px); gap: 18px; color: var(--foam); opacity: .22; pointer-events: none; }
-.hero-art svg { width: 120px; height: 120px; }
-.hero-art svg:nth-child(1) { grid-column: 1 / -1; justify-self: center; width: 170px; height: 170px; transform: rotate(-8deg); }
-.hero-art svg:nth-child(2) { transform: rotate(6deg); }
-.hero-art svg:nth-child(3) { transform: rotate(-4deg); }
 .art-hero .art-head { position: relative; z-index: 1; border-bottom: 0; padding-block: clamp(40px, 6vw, 72px) clamp(40px, 5vw, 64px); }
 .art-hero .btn { border-color: rgba(244,237,226,.3); color: var(--cream); }
 .art-hero .btn:hover { background: var(--cream); border-color: var(--cream); color: var(--esp); }
@@ -279,11 +274,7 @@ footer .logo { font-size: 18px; color: var(--esp); }
 .prose tbody tr:hover { background: var(--cream); }
 .prose blockquote { border-left: 0; padding: 20px 22px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); color: var(--esp); position: relative; }
 .prose blockquote::before { content: "\201C"; position: absolute; top: -18px; left: 18px; font-family: var(--f-head); font-size: 64px; line-height: 1; color: var(--accent); }
-@media (max-width: 1000px) {
-  .hero-art { opacity: .1; right: -40px; }
-}
 @media (max-width: 600px) {
-  .hero-art { display: none; }
   .art-stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
   .art-stats div { min-width: 0; padding: 12px 14px; }
   .art-stats dd { font-size: 15px; }
@@ -293,12 +284,6 @@ footer .logo { font-size: 18px; color: var(--esp); }
 
 /* ---------- Overzicht in dezelfde stijl ---------- */
 .ov-hero .intro { position: relative; z-index: 1; }
-.ov-art { top: 48px; transform: none; display: flex; gap: 22px; grid-template-columns: none; opacity: .16; }
-.ov-art svg, .ov-art svg:nth-child(1) { width: 84px; height: 84px; grid-column: auto; }
-.ov-art svg:nth-child(1) { transform: rotate(-10deg); }
-.ov-art svg:nth-child(2) { transform: rotate(8deg) translateY(26px); }
-.ov-art svg:nth-child(3) { transform: rotate(-4deg); }
-.ov-art svg:nth-child(4) { transform: rotate(12deg) translateY(30px); }
 .ov-hero .stats { border-top: 0; gap: 10px; }
 .ov-hero .stat { padding: 18px; border-radius: 16px; border: 1px solid rgba(244,237,226,.16); background: rgba(244,237,226,.04); display: grid; gap: 10px; align-content: space-between; transition: transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s; }
 .ov-hero .stat:hover { transform: rotate(-2deg); border-color: var(--foam); }
@@ -314,8 +299,6 @@ footer .logo { font-size: 18px; color: var(--esp); }
 .feature::before { content: ""; position: absolute; right: -90px; bottom: -150px; width: 340px; height: 340px; border-radius: 999px; background: var(--accent); opacity: .14; pointer-events: none; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
 .feature:hover::before { transform: scale(1.12); }
 .feature > div { position: relative; z-index: 1; }
-.feat-art { position: absolute; right: 28px; bottom: 24px; width: 150px; height: 150px; color: var(--foam); opacity: .08; transform: rotate(-10deg); pointer-events: none; }
-.feat-art svg { width: 100%; height: 100%; }
 .feat-pill { margin-bottom: 18px; }
 .toc-mini { counter-reset: tm; }
 .toc-mini li { display: flex; gap: 10px; align-items: baseline; }
@@ -325,14 +308,9 @@ footer .logo { font-size: 18px; color: var(--esp); }
 .card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .card .tag { white-space: nowrap; }
 .card:hover .go { background: var(--esp); border-color: var(--esp); color: var(--foam); transform: rotate(-45deg); }
-@media (max-width: 1000px) {
-  .ov-art { opacity: .1; }
-}
 @media (max-width: 600px) {
-  .ov-art { display: none; }
   .ov-hero .stat:last-child { padding-top: 18px; }
   .sec-n { width: 34px; height: 34px; font-size: 12px; }
-  .feat-art { display: none; }
 }
 </style>
 </head>
@@ -403,7 +381,6 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
     app.innerHTML = `
       <header class="art-hero ov-hero">
-      <span class="hero-art ov-art" aria-hidden="true">${['stackkeuze', 'design-naar-code', 'agentic-tools', 'mcp-skills-hooks'].map(t => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[t] || ''}</svg>`).join('')}</span>
       <section class="wrap intro">
         <div>
           <span class="label mono pill pill-dark">Research / Hackathon</span>
@@ -461,7 +438,6 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
   const featureHtml = p => `
     <a class="feature on-dark" href="#${esc(p.slug)}">
-      <span class="feat-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[p.themas[0]] || ''}</svg></span>
       <div>
         <span class="mono pill pill-accent feat-pill">Uitgelicht</span>
         <span class="kicker mono"><span>Laatst bijgewerkt</span><span class="date">${fmt(p.bijgewerkt)}</span><span>${esc(p.leestijd)} min lezen</span></span>
@@ -498,7 +474,6 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       <div class="read-progress" aria-hidden="true"><i></i></div>
       <article>
         <header class="art-hero">
-          <span class="hero-art" aria-hidden="true">${p.themas.slice(0, 3).map(t => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[t] || ''}</svg>`).join('')}</span>
           <div class="wrap art-head">
             <a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>
             <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>

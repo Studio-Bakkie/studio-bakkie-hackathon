@@ -219,6 +219,240 @@ footer .links a[aria-current="page"] { color: var(--accent); }
 .icon-cell .cap { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
 @media (max-width: 600px) { .icon-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 440px) { .nav .logo-text { display: none; } }
+
+/* ---------- Kaart-varianten ---------- */
+.card-more { margin-top: auto; padding-top: 6px; font-family: var(--f-mono); font-size: 13px; font-weight: 500; color: var(--esp); letter-spacing: .02em; display: inline-flex; gap: 6px; }
+.card-more .arrow { transition: transform .2s var(--ease); }
+.card:hover .card-more { color: var(--accent-dark); }
+.card:hover .card-more .arrow { transform: translateX(4px); }
+.art-card { text-decoration: none; margin-top: 0; }
+.art-card .ico { width: 40px; height: 40px; border-radius: 12px; }
+.art-card .meta { color: var(--muted); }
+.art-card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.art-card .tag { white-space: nowrap; }
+.card .go { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--esp); transition: background-color .2s, color .2s, border-color .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+.card:hover .go { background: var(--esp); border-color: var(--esp); color: var(--foam); transform: rotate(-45deg); }
+.tip + h3.sub { margin-top: 28px; }
+
+/* ---------- Tijdlijn ---------- */
+.schedule { list-style: none; border-top: 1px solid var(--line); }
+.schedule .row { position: relative; grid-template-columns: 110px 1fr 32px; padding: 28px 16px 28px 60px; border-top: 0; }
+.schedule .row h3 { font-size: 24px; }
+.rail { position: absolute; left: 28px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.schedule .row:first-child .rail { top: 36px; }
+.rail .fill { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--fill, 0) * 100%); background: var(--accent); }
+.rail .dot { position: absolute; left: 50%; top: 40px; width: 34px; height: 34px; border-radius: 999px; transform: translate(-50%, -50%); display: grid; place-items: center; background: var(--cream); border: 1.5px solid var(--line); color: var(--muted); font-family: var(--f-mono); font-size: 11px; font-weight: 500; transition: transform .35s cubic-bezier(.34,1.56,.64,1), background-color .25s, border-color .25s, color .25s; z-index: 1; }
+.schedule .row:first-child .rail .dot { top: 4px; }
+.rail .dot span, .rail .dot svg { grid-area: 1 / 1; position: relative; transition: opacity .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.rail .dot svg { opacity: 0; transform: scale(.4) rotate(-30deg); }
+.row:hover .rail .dot { transform: translate(-50%, -50%) rotate(-10deg) scale(1.08); border-color: var(--esp); color: var(--esp); }
+.row.past .rail .dot { background: var(--esp); border-color: var(--esp); color: var(--foam); }
+.row.past .rail .dot span { opacity: 0; transform: scale(.4); }
+.row.past .rail .dot svg { opacity: 1; transform: none; }
+.row.past:hover .rail .dot span { opacity: 1; transform: none; }
+.row.past:hover .rail .dot svg { opacity: 0; transform: scale(.4) rotate(30deg); }
+.row.now { background: var(--paper); border-radius: 16px; }
+.row.now .rail .dot { width: 42px; height: 42px; border: 0; color: var(--esp); font-size: 12px; font-weight: 700; background: conic-gradient(var(--accent) calc(var(--fill, 0) * 1turn), color-mix(in srgb, var(--accent) 18%, var(--cream)) 0); animation: bob 2.4s ease-in-out infinite; }
+.row.now .rail .dot::before { content: ""; position: absolute; inset: 5px; border-radius: 999px; background: var(--foam); }
+@keyframes bob { 50% { transform: translate(-50%, -50%) scale(1.08); } }
+.row.past time { color: var(--muted); }
+.row.past h3, .row.past p { opacity: .7; }
+.when { display: grid; gap: 12px; align-content: start; justify-items: start; }
+.rico { width: 36px; height: 36px; border-radius: 11px; background: var(--foam); color: var(--esp); display: grid; place-items: center; transition: background-color .25s, color .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.row:hover .rico { background: var(--accent); color: var(--paper); transform: rotate(-8deg); }
+.row.now .rico { background: var(--accent); color: var(--paper); }
+.row.past .rico { opacity: .6; }
+.now-pill { display: none; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; background: var(--accent); color: var(--paper); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.row.now .now-pill { display: inline-block; }
+.row-go { align-self: center; justify-self: end; width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; border: 1.5px solid var(--line); color: var(--esp); font-size: 15px; opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .25s var(--ease), background-color .2s, border-color .2s, color .2s; }
+.row:hover .row-go, .row.now .row-go { opacity: 1; transform: none; }
+.row:hover .row-go { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+
+/* ---------- Iconenbibliotheek ---------- */
+.ic-tools { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.ic-search { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--muted); width: min(100%, 360px); transition: border-color .2s; }
+.ic-search:focus-within { border-color: var(--esp); }
+.ic-search input { flex: 1; border: 0; background: none; font: inherit; color: var(--esp); outline: none; }
+.ic-count { color: var(--muted); font-size: 12px; }
+.ic-set { margin-bottom: 32px; }
+.ic-set h3.sub { margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; }
+.ic-set h3.sub .mono { font-size: 12px; color: var(--muted); font-weight: 500; }
+.ic-set .where { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.ic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.ic { display: grid; justify-items: center; gap: 10px; padding: 18px 8px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); transition: border-color .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+.ic .ico { width: 44px; height: 44px; border-radius: 12px; }
+.ic.dark .ico { background: var(--esp); color: var(--foam); }
+.ic:hover { border-color: var(--esp); transform: translateY(-2px); }
+.ic:hover .ico { background: var(--accent); color: var(--paper); transform: rotate(-8deg); }
+.ic span.k { font-family: var(--f-mono); font-size: 11px; color: var(--muted); text-align: center; overflow-wrap: anywhere; line-height: 1.3; }
+.ic-empty { color: var(--muted); padding: 12px 0; }
+
+/* ---------- Patronen ---------- */
+.p-hero { position: relative; overflow: hidden; background: var(--esp); color: var(--cream); border-radius: 24px; padding: clamp(28px, 4vw, 48px); display: grid; gap: 16px; }
+.p-hero::before { content: ""; position: absolute; right: -100px; top: -140px; width: 380px; height: 380px; border-radius: 999px; background: var(--accent); opacity: .16; }
+.p-hero::after { content: ""; position: absolute; left: -60px; bottom: -160px; width: 280px; height: 280px; border-radius: 999px; background: var(--foam); opacity: .06; }
+.p-hero > * { position: relative; z-index: 1; }
+.p-h1 { font-family: var(--f-head); font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1; letter-spacing: -.03em; max-width: 13em; }
+.p-lead { color: rgba(244,237,226,.75); font-size: 18px; max-width: 34em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag-ico { gap: 7px; }
+.p-hero .tag { background: rgba(249,217,168,.14); color: var(--foam); transition: background-color .2s, color .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+.p-hero .tag:hover { background: var(--foam); color: var(--esp); transform: rotate(-3deg); }
+.p-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.p-stats div { display: grid; gap: 6px; min-width: 120px; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(244,237,226,.16); background: rgba(244,237,226,.04); }
+.p-stats dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.55); }
+.p-stats dd { font-family: var(--f-head); font-weight: 600; font-size: 18px; }
+.p-stats a { color: var(--foam); text-decoration: none; }
+.status { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; background: var(--accent); color: var(--paper); }
+
+.p-sec { display: flex; align-items: center; gap: 14px; font-family: var(--f-head); font-weight: 700; font-size: 28px; letter-spacing: -.015em; }
+.p-sec + .p-sec { margin-top: 16px; }
+.sec-n { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 13px; font-weight: 500; transform: rotate(-4deg); }
+.toc { display: grid; gap: 2px; justify-items: start; }
+.toc .mono.pill { margin-bottom: 10px; }
+.toc button { display: flex; gap: 10px; align-items: baseline; text-align: left; padding: 8px 12px; border-radius: 8px; font-size: 15px; color: var(--muted); border-left: 2px solid transparent; transition: background-color .2s var(--ease), color .2s; }
+.toc button:hover { background: var(--cream); color: var(--esp); }
+.toc button.active { color: var(--esp); border-left-color: var(--accent); border-radius: 0 8px 8px 0; font-weight: 500; }
+.toc button .n { font-family: var(--f-mono); font-size: 11px; color: var(--accent); }
+.p-progress { margin-top: 16px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.p-progress i { display: block; height: 100%; width: 38%; background: var(--accent); }
+
+.goals { list-style: none; border-top: 1px solid var(--line); }
+.goal { display: grid; grid-template-columns: 96px 1fr auto; gap: 24px; align-items: center; padding: 28px 20px; border-bottom: 1px solid var(--line); transition: background-color .25s var(--ease); }
+.goal:hover { background: var(--paper); }
+.goal-num { font-family: var(--f-head); font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--esp); transition: color .25s, -webkit-text-stroke-color .25s; }
+.goal:hover .goal-num { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+.goal-txt { display: grid; gap: 6px; }
+.goal-txt h4 { font-family: var(--f-head); font-weight: 600; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+.goal-txt p { font-size: 16px; color: var(--muted); max-width: 32em; }
+.goal-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--foam); font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; transition: transform .35s cubic-bezier(.34,1.56,.64,1), background-color .25s; }
+.goal-tag svg { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.goal:hover .goal-tag { transform: rotate(-4deg); background: #F6CB8A; }
+.goal:hover .goal-tag svg { transform: rotate(-18deg) scale(1.1); }
+
+.tm-parts { list-style: none; display: grid; gap: 10px; }
+.tm-parts li { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 16px 16px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; transition: border-color .2s, background-color .2s; }
+.tm-parts li:hover { border-color: var(--esp); }
+.tm-parts .pico { width: 40px; height: 40px; border-radius: 12px; background: var(--esp); color: var(--foam); display: grid; place-items: center; transition: background-color .2s, color .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.tm-parts li:hover .pico { background: var(--foam); color: var(--esp); transform: rotate(-8deg) scale(1.05); }
+.tm-parts .pt { display: grid; gap: 4px; }
+.tm-parts b { font-family: var(--f-head); font-weight: 600; font-size: 18px; }
+.tm-parts .pt span { font-size: 15px; color: var(--muted); }
+.tm-q { list-style: none; display: grid; gap: 8px; }
+.tm-q li { position: relative; padding-left: 26px; font-size: 16px; }
+.tm-q li::before { content: "?"; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 999px; background: var(--foam); font-family: var(--f-mono); font-size: 11px; font-weight: 500; display: grid; place-items: center; }
+.tm-art { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: 22px 24px; border-radius: 18px; background: var(--esp); color: var(--cream); overflow: hidden; text-decoration: none; transition: background-color .25s var(--ease), transform .2s var(--ease); }
+.tm-art::before { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 999px; background: var(--accent); opacity: .14; transition: transform .4s var(--ease), opacity .3s; }
+.tm-art:hover { background: var(--esp-card); transform: translateY(-2px); }
+.tm-art:hover::before { transform: scale(1.4); opacity: .22; }
+.tm-art .txt { position: relative; display: grid; gap: 8px; }
+.tm-art .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 12px; color: rgba(244,237,226,.6); }
+.tm-art .tag { min-height: 0; padding: 4px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.tm-art b { font-family: var(--f-head); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+.tm-art p { font-size: 15px; color: rgba(244,237,226,.72); }
+.tm-art .go { position: relative; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: rgba(244,237,226,.1); transition: background-color .2s, transform .2s var(--ease); }
+.tm-art:hover .go { background: var(--accent); transform: rotate(-45deg); }
+.tm-empty { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: var(--foam); font-size: 15px; }
+.tm-empty svg { flex: none; }
+
+.live { padding: 22px; border-radius: 16px; background: var(--esp); color: var(--cream); display: grid; gap: 10px; }
+.live-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.live-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--foam); }
+.live-badge i { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(228,87,46,.5); } 70% { box-shadow: 0 0 0 10px rgba(228,87,46,0); } 100% { box-shadow: 0 0 0 0 rgba(228,87,46,0); } }
+.live-demo { font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(244,237,226,.25); transition: background-color .2s, border-color .2s, transform .15s var(--ease); }
+.live-demo:hover { border-color: var(--accent); background: var(--accent); }
+.live-time { font-family: var(--f-head); font-weight: 700; font-size: 52px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.live-label { font-size: 15px; color: rgba(244,237,226,.72); }
+.live-label b { color: var(--cream); font-weight: 600; }
+.live-bar { display: flex; gap: 3px; margin-top: 6px; }
+.live-bar button { position: relative; height: 10px; border-radius: 3px; background: rgba(244,237,226,.14); overflow: hidden; transition: transform .15s var(--ease); }
+.live-bar button:hover { transform: scaleY(1.5); }
+.live-bar button i { position: absolute; inset: 0 auto 0 0; width: calc(var(--fill, 0) * 100%); background: var(--accent); }
+.live-bar button.lunch { background: rgba(244,237,226,.07); }
+.live-scale { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; color: rgba(244,237,226,.5); }
+
+.t1, .t2, .t3, .t4 { background: var(--esp); color: var(--foam); transition: background-color .2s, color .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.parts { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 34px; }
+.part { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); font-family: var(--f-mono); font-size: 12px; color: var(--muted); cursor: default; transition: transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s, background-color .2s, color .2s; }
+.part .pi { width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; }
+.part:hover { transform: translateY(-3px) rotate(-3deg); border-color: var(--esp); color: var(--esp); background: var(--paper); }
+.part:hover .pi, .part.on .pi { background: var(--foam); color: var(--esp); }
+.part::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px); padding: 7px 10px; border-radius: 8px; background: var(--esp); color: var(--cream); font-family: var(--f-body); font-size: 13px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s, transform .2s var(--ease); z-index: 3; }
+.part:hover::after { opacity: 1; transform: translate(-50%, 0); }
+.part.done { opacity: .55; }
+.part.on { border-color: var(--accent); color: var(--esp); background: var(--paper); }
+.part.on .pi { animation: wobble 2.6s ease-in-out infinite; }
+@keyframes wobble { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-12deg) scale(1.08); } 80% { transform: rotate(9deg) scale(1.08); } 90% { transform: rotate(-4deg); } }
+
+.bm-table { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 15px; }
+.bm-table th { text-align: left; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 12px 10px; border-bottom: 1.5px solid var(--esp); }
+.bm-table th:first-child, .bm-table td:first-child { padding-left: 0; }
+.bm-table th:last-child, .bm-table td:last-child { padding-right: 0; text-align: right; }
+.bm-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.bm-table tbody tr:hover { background: var(--cream); }
+.bm-table td.t { font-family: var(--f-mono); font-size: 14px; color: var(--accent); width: 64px; white-space: nowrap; }
+.bm-table .item { display: flex; align-items: center; gap: 12px; }
+.aico { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; }
+.bm-table tbody tr:hover .aico { transform: rotate(-8deg); }
+.bm-table tbody tr:hover .aico, .bm-table tr.now .aico { background: var(--foam); color: var(--esp); }
+.bm-table td.d { width: 120px; white-space: nowrap; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.mbar { display: inline-block; vertical-align: middle; width: 48px; height: 6px; margin-right: 10px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.mbar i { display: block; height: 100%; background: var(--esp); border-radius: 3px; }
+.bm-table tr.now td { background: color-mix(in srgb, var(--foam) 45%, transparent); }
+.bm-table tr.now td.t { font-weight: 700; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.tile { text-align: left; background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; display: grid; gap: 14px; min-height: 128px; align-content: space-between; transition: border-color .2s var(--ease), transform .2s var(--ease), background-color .2s; }
+.tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tile-top { display: grid; gap: 12px; justify-items: start; }
+.tile .ico { width: 40px; height: 40px; border-radius: 12px; }
+.tile .tn { font-family: var(--f-head); font-weight: 600; font-size: 19px; line-height: 1.2; }
+.tile .meter { display: flex; gap: 4px; margin-bottom: 6px; }
+.tile .meter i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.tile .meter i.on { background: var(--accent); }
+.tile .count { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.tile.none .tn { color: var(--muted); }
+.tile.none .ico { background: var(--line); color: var(--muted); }
+.tile[aria-pressed="true"] { border-color: var(--esp); background: var(--esp); color: var(--cream); }
+.tile[aria-pressed="true"] .count { color: var(--cream); }
+.tile[aria-pressed="true"] .meter i { background: rgba(244,237,226,.2); }
+.tile[aria-pressed="true"] .meter i.on { background: var(--accent); }
+.tile[aria-pressed="true"] .ico { background: var(--accent); color: var(--paper); }
+
+.prose { display: grid; gap: 16px; }
+.prose > p:first-child { font-size: 20px; line-height: 1.55; padding: 22px 24px; border-radius: 16px; background: var(--foam); }
+.prose ul { list-style: none; display: grid; gap: 6px; }
+.prose li { position: relative; padding-left: 26px; }
+.prose li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
+.prose blockquote { position: relative; margin-top: 12px; padding: 20px 22px; border-radius: 16px; background: var(--cream); border: 1px solid var(--line); }
+.prose blockquote::before { content: "\201C"; position: absolute; top: -18px; left: 18px; font-family: var(--f-head); font-size: 64px; line-height: 1; color: var(--accent); }
+.prose .scroll { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prose th, .prose td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.prose th { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; background: var(--esp); color: var(--foam); }
+.prose tbody tr:last-child td { border-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) { .row.now .rail .dot, .part.on .pi, .live-badge i { animation: none; } }
+@media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) {
+  .schedule .row { grid-template-columns: 1fr; padding-left: 56px; gap: 10px; }
+  .row-go { display: none; }
+  .rail .dot { top: 32px; width: 28px; height: 28px; font-size: 10px; }
+  .row.now .rail .dot { width: 34px; height: 34px; }
+  .row.now .rail .dot::before { inset: 4px; }
+  .schedule .row:first-child .rail .dot { top: 2px; }
+  .when { grid-auto-flow: column; align-items: center; justify-content: start; }
+  .goal { grid-template-columns: 56px 1fr; gap: 14px; padding: 22px 8px; }
+  .goal-num { font-size: 40px; }
+  .goal-tag { grid-column: 2; justify-self: start; }
+  .p-stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .p-stats div { min-width: 0; padding: 12px 14px; }
+  .p-stats dd { font-size: 15px; }
+  .tiles { grid-template-columns: 1fr; }
+  .live-time { font-size: 44px; }
+  .ic-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
 </style>
 </head>
 <body>
@@ -235,6 +469,8 @@ footer .links a[aria-current="page"] { color: var(--accent); }
       <a href="#knoppen">Knoppen</a>
       <a href="#labels">Labels</a>
       <a href="#componenten">Componenten</a>
+      <a href="#iconen">Iconen</a>
+      <a href="#patronen">Patronen</a>
     </div>
     <a class="btn btn-primary btn-back" href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&larr;</span> Terug naar overzicht</a>
   </div>
@@ -244,7 +480,7 @@ footer .links a[aria-current="page"] { color: var(--accent); }
   <header class="wrap intro">
     <span class="mono pill">Styleguide / v1</span>
     <h1>De huisstijl van Studio Bakkie.</h1>
-    <p class="lead">Alle kleuren, letters en componenten van de hackathon- en research-pagina op één plek. Klik een kleur om de hexwaarde te kopiëren, en probeer de componenten gewoon uit.</p>
+    <p class="lead">Alle kleuren, letters, componenten en iconen van de hackathon- en research-pagina op één plek. Klik een kleur om de hexwaarde te kopiëren, en probeer de componenten gewoon uit.</p>
   </header>
 
   <div class="wrap" id="kleur">
@@ -403,16 +639,20 @@ footer .links a[aria-current="page"] { color: var(--accent); }
       <div class="two">
         <div>
           <h3 class="sub">Kaart</h3>
-          <article class="card"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><span class="num">06</span></span><h3>Stackkeuze</h3><p>Low-code met Webflow, of code met Astro of Next.js, Tailwind, Supabase en Vercel.</p></article>
+          <article class="card"><span class="card-top"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><span class="num">06</span></span><h3>Stackkeuze</h3><p>Low-code met Webflow, of code met Astro of Next.js, Tailwind, Supabase en Vercel.</p><span class="card-more">Meer context <span class="arrow" aria-hidden="true">&rarr;</span></span></article>
+          <p class="spec">Themakaart op de hackathon-pagina. De hele kaart is klikbaar en opent de thema-modal.</p>
         </div>
         <div>
           <h3 class="sub">Tipkaart</h3>
           <div class="tip"><span class="mono pill pill-esp">Tip</span><p>Doe de mini-opdracht opnieuw, nu met een spec. Het verschil is de les.</p></div>
+          <h3 class="sub">Artikelkaart</h3>
+          <a class="card art-card" href="#patronen"><span class="card-top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><span class="go" aria-hidden="true">&rarr;</span></span><span class="meta mono">7 december 2026 &middot; 8 min</span><h3>Onderzoek: Stacki, Astro en Claude</h3><span class="chips"><span class="tag">Stackkeuze</span><span class="tag">Design naar code</span></span></a>
         </div>
       </div>
 
-      <h3 class="sub">Programmaregel</h3>
-      <div class="row"><time>09:00</time><div><h3>Kick-off</h3><p>Wat is Studio Bakkie: type klanten, type projecten, ambitie.</p></div></div>
+      <h3 class="sub">Tijdlijn met kralen</h3>
+      <ol class="schedule"><li class="row past" style="--fill:1"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"><span>01</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b></span><span class="when"><time>09:00</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="now-pill">nog 23 min</span></span><div><h3>Kick-off</h3><p>Klaar: de kraal wordt espresso met een vinkje. Hover toont het nummer weer.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li><li class="row now" style="--fill:.45"><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"><span>02</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b></span><span class="when"><time>09:45</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span><span class="now-pill">nog 23 min</span></span><div><h3>Tools hands-on</h3><p>Nu bezig: de kraal is een voortgangsring en dobbert. Het lopende blok krijgt een papieren vlak.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li><li class="row "><span class="rail" aria-hidden="true"><i class="fill"></i><b class="dot"><span>03</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b></span><span class="when"><time>11:15</time><span class="rico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="now-pill">nog 23 min</span></span><div><h3>Context engineering</h3><p>Gepland: een lege kraal met het nummer. Bij hover kantelt hij en wordt het icoon oranje.</p></div><span class="row-go" aria-hidden="true">&rarr;</span></li></ol>
+      <p class="spec">De rail loopt mee met de tijd (<code>--fill</code> van 0 tot 1). Kraal <code>34px</code>, het lopende blok <code>42px</code> met een <code>conic-gradient</code>. De aftelling staat onder het blokicoon, zodat de titel niet verschuift.</p>
 
       <h3 class="sub">Keuzekaarten</h3>
       <div class="panel dark two" id="variants">
@@ -424,6 +664,141 @@ footer .links a[aria-current="page"] { color: var(--accent); }
       <div class="panel" style="padding-block:12px">
         <button class="check" role="checkbox" aria-checked="true"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Afgevinkt item</span></button>
         <button class="check" role="checkbox" aria-checked="false"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#FBF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">Nog te doen, klik om af te vinken</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg" id="iconen">
+    <div class="wrap">
+      <div class="sg-head">
+        <span class="mono pill">07 / Iconen</span>
+        <h2>Eén set, overal dezelfde lijn.</h2>
+        <p>Alle iconen die op de hackathon- en research-pagina staan. Zoek op naam en klik een icoon om de SVG te kopiëren.</p>
+      </div>
+      <div class="ic-tools">
+        <label class="ic-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="ic-q" placeholder="Zoek een icoon" aria-label="Zoek een icoon"></label>
+        <span class="mono ic-count" id="ic-count"></span>
+      </div>
+      <div id="ic-sets"></div>
+      <p class="spec">Raster <code>24px</code>, lijndikte <code>1.75</code>, ronde uiteinden, kleur via <code>currentColor</code>. Vlakken: foam <code>48px</code> voor thema's, espresso met foam-icoon <code>40px</code> in modals, <code>34-36px</code> in tabellen en de tijdlijn. Deze lijst wordt gevuld door <code>styleguide/build.py</code>, die de iconen uit beide pagina's haalt.</p>
+    </div>
+  </section>
+
+  <section class="sg" id="patronen">
+    <div class="wrap">
+      <div class="sg-head">
+        <span class="mono pill">08 / Patronen</span>
+        <h2>Grotere stukken, zoals ze op de site staan.</h2>
+        <p>Samengestelde onderdelen uit de hackathon- en research-pagina. Alles is live: hover er gerust overheen.</p>
+      </div>
+
+      <h3 class="sub">Donkere kop met statblokken</h3>
+      <div class="p-hero">
+        <span class="mono pill pill-dark">Research / Hackathon</span>
+        <h3 class="p-h1">Onderzoek: Stacki, Astro en Claude</h3>
+        <p class="p-lead">Gebruikt bovenaan het research-overzicht en elk artikel. Espresso vlak, oranje cirkel rechtsboven, foam-cirkel linksonder.</p>
+        <div class="chips"><button class="tag tag-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>Stackkeuze</button><button class="tag tag-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg>Design naar code</button></div>
+        <dl class="p-stats">
+          <div><dt>Status</dt><dd><span class="status">lopend</span></dd></div>
+          <div><dt>Gestart</dt><dd>7 december 2026</dd></div>
+          <div><dt>Leestijd</dt><dd>8 min</dd></div>
+          <div><dt>Bron</dt><dd><a href="#patronen">Origineel &nearr;</a></dd></div>
+        </dl>
+      </div>
+      <p class="spec">Tags op donker zijn transparant foam met icoon en kantelen <code>-3deg</code> bij hover. Statblokken: mono-label van 11px, waarde in Bricolage 600 18px, rand <code>rgba(cream, .16)</code>.</p>
+
+      <div class="two" style="margin-top:40px">
+        <div>
+          <h3 class="sub">Sectienummer</h3>
+          <div class="panel">
+            <h4 class="p-sec"><span class="sec-n">01</span>Themadekking</h4>
+            <h4 class="p-sec"><span class="sec-n">02</span>Alle findings</h4>
+          </div>
+          <p class="spec">Espresso blokje van <code>40px</code>, radius 12, foam mono-cijfer, <code>-4deg</code> gekanteld. Ook voor de <code>h2</code>'s in een artikel.</p>
+        </div>
+        <div>
+          <h3 class="sub">Inhoudsopgave</h3>
+          <div class="panel toc">
+            <span class="mono pill">Inhoud</span>
+            <button><span class="n">01</span><span>Samenvatting</span></button>
+            <button class="active"><span class="n">02</span><span>Stacki</span></button>
+            <button><span class="n">03</span><span>Astro voor kleine projecten</span></button>
+          </div>
+          <p class="spec">Plakt naast het artikel. Het actieve kopje krijgt een oranje streep links. Bovenaan de pagina loopt een oranje leesbalk van <code>4px</code> mee.</p>
+          <div class="p-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+
+      <h3 class="sub">Doelregel</h3>
+      <ol class="goals">
+        <li class="goal"><span class="goal-num">01</span><span class="goal-txt"><h4>Een stack kiezen</h4><p>Bij hover vult het cijfer zich oranje en kantelt het label met een veer.</p></span><span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Besluit</span></li>
+      </ol>
+
+      <div class="two" style="margin-top:40px">
+        <div>
+          <h3 class="sub">Thema-onderdelen</h3>
+          <ul class="tm-parts">
+            <li><span class="pico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span><span class="pt"><b>Claude Code</b><span>Agent in de terminal, werkt in je repo.</span></span></li>
+            <li><span class="pico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="pt"><b>CLAUDE.md</b><span>Vaste afspraken die elke sessie leest.</span></span></li>
+          </ul>
+          <h3 class="sub">Vragen</h3>
+          <ul class="tm-q"><li>Welke tool past bij welk type project?</li><li>Wat kost het per maand?</li></ul>
+        </div>
+        <div>
+          <h3 class="sub">Gekoppeld artikel</h3>
+          <a class="tm-art" href="#patronen"><span class="txt"><span class="meta"><span class="tag">Lopend</span>7 december 2026 &middot; 8 min</span><b>Onderzoek: Stacki, Astro en Claude</b><p>Hoe verhoudt Stacki zich tot Webflow?</p></span><span class="go" aria-hidden="true">&rarr;</span></a>
+          <h3 class="sub">Lege staat</h3>
+          <div class="tm-empty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>Nog geen artikelen bij dit thema. Ze verschijnen hier zodra ze er zijn.</span></div>
+        </div>
+      </div>
+
+      <div class="two" style="margin-top:40px">
+        <div>
+          <h3 class="sub">Live klok</h3>
+          <div class="live">
+            <div class="live-top"><span class="live-badge on"><i></i>Live</span><button class="live-demo" type="button">Speel de dag af</button></div>
+            <div class="live-time">10:22</div>
+            <div class="live-label">Nu: <b>Tools hands-on</b>, nog 53 min</div>
+            <div class="live-bar"><button style="flex:45;--fill:1" aria-label="Kick-off"><i></i></button><button style="flex:90;--fill:.4" aria-label="Tools hands-on"><i></i></button><button style="flex:75" aria-label="Context engineering"><i></i></button><button class="lunch" style="flex:45" aria-label="Lunch"><i></i></button><button style="flex:90" aria-label="Uitbreiden"><i></i></button></div>
+            <div class="live-scale"><span>09:00</span><span>17:00</span></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Programma-chips</h3>
+          <div class="panel"><div class="parts">
+            <span class="part done" data-tip="Klaar"><span class="pi t1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>Opening</span>
+            <span class="part on" data-tip="Nu bezig"><span class="pi t2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span>Opdracht</span>
+            <span class="part" data-tip="Om 10:45"><span class="pi t3"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>Vergelijken</span>
+          </div></div>
+          <p class="spec">Onder elk programmablok. Klaar is half doorzichtig, het lopende onderdeel heeft een oranje rand en een wiebelend icoon. Hover toont een tooltip.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Agendatabel</h3>
+      <div class="panel" style="overflow-x:auto">
+        <table class="bm-table">
+          <thead><tr><th>Tijd</th><th>Onderdeel</th><th>Duur</th></tr></thead>
+          <tbody>
+            <tr><td class="t">09:45</td><td><span class="item"><span class="aico t1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>Opening en uitleg opdracht</span></td><td class="d"><span class="mbar"><i style="width:25%"></i></span>15 min</td></tr>
+            <tr class="now"><td class="t">10:00</td><td><span class="item"><span class="aico t2"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span>Ieder in een eigen tool</span></td><td class="d"><span class="mbar"><i style="width:75%"></i></span>45 min</td></tr>
+            <tr><td class="t">10:45</td><td><span class="item"><span class="aico t3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>Wisselen en vergelijken</span></td><td class="d"><span class="mbar"><i style="width:50%"></i></span>30 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">Thema-tegels</h3>
+      <div class="tiles">
+        <button class="tile"><span class="tile-top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><span class="tn">Stackkeuze</span></span><span><span class="meter"><i class="on"></i><i></i><i></i></span><span class="count">1 artikel</span></span></button>
+        <button class="tile" aria-pressed="true"><span class="tile-top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span><span class="tn">Design naar code</span></span><span><span class="meter"><i class="on"></i><i class="on"></i><i></i></span><span class="count">2 artikelen</span></span></button>
+        <button class="tile none"><span class="tile-top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span><span class="tn">Agentic coding tools</span></span><span><span class="meter"><i></i><i></i><i></i></span><span class="count">Nog leeg</span></span></button>
+      </div>
+
+      <h3 class="sub">Artikeltekst</h3>
+      <div class="panel prose">
+        <p>De eerste alinea staat als intro in een foam-vlak, groter dan de rest.</p>
+        <ul><li>Lijsten krijgen oranje bolletjes.</li><li>Elke claim heeft een bron als link.</li></ul>
+        <blockquote>Citaten staan in een papieren kaart met een groot oranje aanhalingsteken.</blockquote>
+        <div class="scroll"><table><thead><tr><th>Tool</th><th>Prijs</th></tr></thead><tbody><tr><td>Stacki</td><td>$0 per maand</td></tr><tr><td>Webflow</td><td>vanaf $14 per maand</td></tr></tbody></table></div>
       </div>
     </div>
   </section>
@@ -511,6 +886,33 @@ footer .links a[aria-current="page"] { color: var(--accent); }
     });
   });
   document.querySelectorAll('.check').forEach(c => c.addEventListener('click', () => c.setAttribute('aria-checked', String(c.getAttribute('aria-checked') !== 'true'))));
+
+
+  // ICONS:START
+  const ICON_SETS = {"names": {"git-github": "Git en GitHub", "agentic-tools": "Agentic coding tools", "context-engineering": "Context engineering", "mcp-skills-hooks": "MCP, skills en hooks", "design-naar-code": "Design naar code", "stackkeuze": "Stackkeuze", "kwaliteit-oplevering": "Kwaliteit en oplevering", "samenwerken": "Samenwerken als duo"}, "sets": [{"naam": "Thema's", "waar": "Themakaarten, research-tags, tegels", "icons": [["git-github", "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M6 7v10\"/><path d=\"M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3\"/>"], ["agentic-tools", "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 10 3 2-3 2\"/><path d=\"M13 14h4\"/>"], ["context-engineering", "<path d=\"M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/>"], ["mcp-skills-hooks", "<path d=\"M9 3v5M15 3v5\"/><path d=\"M6 8h12v3a6 6 0 0 1-12 0V8Z\"/><path d=\"M12 17v4\"/>"], ["design-naar-code", "<path d=\"m8 8-4 4 4 4\"/><path d=\"m16 8 4 4-4 4\"/><path d=\"m13.5 5-3 14\"/>"], ["stackkeuze", "<path d=\"m12 3 9 4.5-9 4.5-9-4.5L12 3Z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/>"], ["kwaliteit-oplevering", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.5 2.5L16 9.5\"/>"], ["samenwerken", "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M15 14.5a5 5 0 0 1 6 5.5\"/>"]]}, {"naam": "Programmablokken", "waar": "Dag 1-tijdlijn en blok-modal", "icons": [["flag", "<path d=\"M5 21V4\"/><path d=\"M5 4h11l-2 4 2 4H5\"/>"], ["food", "<path d=\"M6 3v7a3 3 0 0 0 6 0V3M9 10v11\"/><path d=\"M17 21V3c-2 1.5-3 4-3 7s1 3 3 3\"/>"], ["frame", "<path d=\"M7 3v18M17 3v18M3 7h18M3 17h18\"/>"], ["sign", "<path d=\"M12 3v18\"/><path d=\"M5 6h11l3 3-3 3H5Z\"/>"], ["upload", "<path d=\"M12 15V3\"/><path d=\"m7 8 5-5 5 5\"/><path d=\"M5 21h14\"/>"]]}, {"naam": "Onderdelen en agenda", "waar": "Thema-modals, agendatabel, chips", "icons": [["coffee", "<path d=\"M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z\"/><path d=\"M16 10h1.5a2.5 2.5 0 0 1 0 5H16\"/><path d=\"M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5\"/>"], ["target", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>"], ["chat", "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z\"/>"], ["list", "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>"], ["swap", "<path d=\"M7 4 3 8l4 4\"/><path d=\"M3 8h14\"/><path d=\"m17 12 4 4-4 4\"/><path d=\"M21 16H7\"/>"], ["chart", "<path d=\"M3 20h18\"/><path d=\"M6 16v-5M12 16V5M18 16v-8\"/>"], ["map", "<path d=\"m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z\"/><path d=\"M9 4v14M15 6v14\"/>"], ["pen", "<path d=\"m15 4 5 5L9 20H4v-5L15 4Z\"/><path d=\"m13 6 5 5\"/>"], ["split", "<rect x=\"3\" y=\"4\" width=\"7.5\" height=\"16\" rx=\"2\"/><rect x=\"13.5\" y=\"4\" width=\"7.5\" height=\"16\" rx=\"2\"/>"], ["eye", "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"], ["flow", "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><path d=\"M10 6.5h4a3 3 0 0 1 3 3V14\"/>"], ["coins", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2\"/>"], ["folder", "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z\"/>"], ["pr", "<circle cx=\"6\" cy=\"6\" r=\"2\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"M6 8v8\"/><path d=\"M18 16V9a3 3 0 0 0-3-3h-4\"/><path d=\"m13 4-2 2 2 2\"/>"], ["commit", "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 12h6M15 12h6\"/>"], ["play", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m10 8.5 5 3.5-5 3.5Z\"/>"], ["cloud", "<path d=\"M7 18a4 4 0 0 1-.6-8 6 6 0 0 1 11.4 1.5A3.5 3.5 0 0 1 17.5 18Z\"/>"], ["cursor", "<path d=\"m5 3 6 16 2.2-6.8L20 10 5 3Z\"/>"], ["bolt", "<path d=\"M13 3 5 14h6l-1 7 8-11h-6l1-7Z\"/>"], ["blocks", "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>"], ["loop", "<path d=\"M20 11a8 8 0 0 0-14.3-4.9L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14.3 4.9L20 16\"/><path d=\"M20 20v-4h-4\"/>"], ["book", "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11\"/>"], ["hook", "<circle cx=\"15\" cy=\"4\" r=\"1.5\"/><path d=\"M15 5.5V12a5 5 0 0 1-10 0v-1\"/><path d=\"m2 13 3-3 3 3\"/>"], ["box", "<path d=\"M12 3 4 7v10l8 4 8-4V7l-8-4Z\"/><path d=\"m4 7 8 4 8-4M12 11v10\"/>"], ["shield", "<path d=\"M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z\"/>"], ["drop", "<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z\"/>"], ["ban", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m5.6 5.6 12.8 12.8\"/>"], ["window", "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M7 6.5h.01M10 6.5h.01\"/>"], ["star", "<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z\"/>"], ["wind", "<path d=\"M3 8h11a3 3 0 1 0-3-3\"/><path d=\"M3 16h14a3 3 0 1 1-3 3\"/><path d=\"M3 12h17\"/>"], ["db", "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13\"/><path d=\"M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>"], ["access", "<circle cx=\"12\" cy=\"5\" r=\"2\"/><path d=\"m5 9 7 1.5L19 9M12 10.5V15m0 0-3 6m3-6 3 6\"/>"], ["search", "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/>"], ["gauge", "<path d=\"M4 18a8 8 0 1 1 16 0\"/><path d=\"m12 18 3.5-5\"/>"], ["devices", "<rect x=\"2\" y=\"4\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M6 19h6\"/><rect x=\"17\" y=\"9\" width=\"5\" height=\"11\" rx=\"1.5\"/>"], ["key", "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m10.8 12.2 8.7-8.7M17 6l2 2M14.5 8.5l2 2\"/>"], ["calendar", "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>"]]}]};
+  // ICONS:END
+  const icSvg = p => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const icWrap = document.getElementById('ic-sets');
+  const renderIcons = q => {
+    q = (q || '').trim().toLowerCase();
+    let total = 0;
+    icWrap.innerHTML = ICON_SETS.sets.map((set, si) => {
+      const list = set.icons.filter(([k]) => !q || k.includes(q) || (ICON_SETS.names[k] || '').toLowerCase().includes(q));
+      total += list.length;
+      if (!list.length) return '';
+      return `<div class="ic-set"><h3 class="sub">${set.naam} <span class="mono">${list.length}</span></h3><p class="where">${set.waar}</p><div class="ic-grid">${list.map(([k, p]) =>
+        `<button class="ic${si === 2 ? ' dark' : ''}" data-k="${k}" aria-label="Kopieer icoon ${k}"><span class="ico">${icSvg(p)}</span><span class="k">${k}</span></button>`).join('')}</div></div>`;
+    }).join('') || '<p class="ic-empty">Geen icoon met die naam.</p>';
+    document.getElementById('ic-count').textContent = `${total} iconen`;
+  };
+  renderIcons('');
+  document.getElementById('ic-q').addEventListener('input', e => renderIcons(e.target.value));
+  icWrap.addEventListener('click', async e => {
+    const b = e.target.closest('.ic'); if (!b) return;
+    const svgEl = b.querySelector('svg').outerHTML.replace(' aria-hidden="true"', '').replace('width="22" height="22"', 'width="24" height="24"');
+    try { await navigator.clipboard.writeText(svgEl); show(`${b.dataset.k}.svg gekopieerd`); }
+    catch { show(`Kopiëren lukte niet`); }
+  });
 
   const links = [...document.querySelectorAll('#toc a')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href')));
