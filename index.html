@@ -255,6 +255,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
 
 /* Pill-labels (eyebrows) */
 .mono.pill { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; padding: 7px 14px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; letter-spacing: .08em; line-height: 1.2; }
+.mono.pill .num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; margin: -2px 2px -2px -9px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 10.5px; letter-spacing: 0; }
+.mono.pill.pill-dark .num, .mono.pill.pill-esp .num { background: var(--foam); color: var(--esp); }
 .mono.pill.pill-dark { background: rgba(249,217,168,.14); color: var(--foam); }
 .mono.pill.pill-accent { background: var(--accent); color: var(--paper); }
 .mono.pill.pill-esp { background: var(--esp); color: var(--foam); }
@@ -701,7 +703,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     <div class="wrap verslag">
       <div class="verslag-side">
         <div class="head">
-          <span class="mono pill">01 / Verslag dag 1</span>
+          <span class="mono pill"><span class="num">01</span>Verslag dag 1</span>
           <h2>Wat we echt gedaan hebben.</h2>
           <p>Niet het programma, maar onze eigen vragen. Na de opening kozen we onderwerpen van de exploratiemap en werkten die uit tot artikelen, slides, repo's en een skills-pagina.</p>
         </div>
@@ -772,7 +774,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="focus" class="bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">02 / Focus</span>
+        <span class="mono pill"><span class="num">02</span>Focus</span>
         <h2>De laatste focus van vandaag.</h2>
         <p>De vragen die aan het eind van dag 1 op tafel liggen, met waar we staan. Een deel is al beantwoord, de rest nemen we mee naar dag 2.</p>
         <div class="legend"><span class="st ok">Beantwoord</span><span class="st half">Deels</span><span class="st open">Open</span></div>
@@ -827,7 +829,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="doel" class="bordered">
     <div class="wrap doel">
       <div class="doel-intro">
-        <span class="mono pill">03 / Doel</span>
+        <span class="mono pill"><span class="num">03</span>Doel</span>
         <h2>Waar we na dag 1 mee naar huis gaan.</h2>
         <p>Geen losse inzichten, maar vier dingen die we de volgende ochtend direct gebruiken. Per doel staat erbij waar we aan het eind van dag 1 staan.</p>
         <div class="doel-track" aria-hidden="true">
@@ -865,7 +867,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="themas" class="bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">04 / Thema's</span>
+        <span class="mono pill"><span class="num">04</span>Thema's</span>
         <h2>Acht onderwerpen om in te duiken.</h2>
         <p>De grootste winst zit in de stap van AI als autocomplete naar AI als agent waaraan je taken delegeert.</p>
       </div>
@@ -886,7 +888,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     <div class="wrap day1">
       <div class="day1-side">
         <div class="head">
-          <span class="mono pill">05 / Dag 1 &middot; Zoals gepland</span>
+          <span class="mono pill"><span class="num">05</span>Dag 1 &middot; Zoals gepland</span>
           <h2>Het programma zoals we het gepland hadden.</h2>
           <p>Van 09:00 tot 17:00, met de AI Exploration-slides als praatplaten. We zijn ervan afgeweken: wat we echt deden staat bij <a class="foot-link" href="#verslag">Verslag</a>.</p>
         </div>
@@ -920,7 +922,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="dag-2" class="bg-esp">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill pill-dark">06 / Dag 2 &middot; Bouwen</span>
+        <span class="mono pill pill-dark"><span class="num">06</span>Dag 2 &middot; Bouwen</span>
         <h2>Bouw de website van Studio Bakkie zelf.</h2>
         <p>Echt werk, meteen een portfoliostuk, en een test van de hele workflow van brief tot live.</p>
       </div>
@@ -943,28 +945,28 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="vooraf">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">07 / Klaar voor dag 2</span>
+        <span class="mono pill"><span class="num">07</span>Klaar voor dag 2</span>
         <h2>De opzet voor dag 2.</h2>
         <p>Dag 1 liep anders dan gepland. In plaats van de vijf blokken bouwden we de beslisgids, de Multi-Mind en een gedeelde skillset. Dag 2 zet dat aan het werk: we bouwen de Studio Bakkie-site met het brein erbij en testen meteen of het werkt.</p>
       </div>
       <div class="plan">
         <div class="plan-step">
-          <span class="mono pill">01 &middot; Ochtend</span>
+          <span class="mono pill"><span class="num">01</span>Ochtend</span>
           <h3>Brein vullen</h3>
           <p>Multi-Mind-pilot: Mike zet met Claude vijf requirements voor de Studio Bakkie-site in het Project Mind. Samen reviewen en mergen.</p>
         </div>
         <div class="plan-step">
-          <span class="mono pill">02 &middot; Ochtend</span>
+          <span class="mono pill"><span class="num">02</span>Ochtend</span>
           <h3>Route kiezen</h3>
           <p>Route A of B uit de beslisgids. Voorstel: Astro met Stacki, GitHub met Copilot, live via Vercel. Zo wordt de stack van een voorstel een keuze.</p>
         </div>
         <div class="plan-step">
-          <span class="mono pill">03 &middot; Middag</span>
+          <span class="mono pill"><span class="num">03</span>Middag</span>
           <h3>Bouwen vanuit &eacute;&eacute;n brein</h3>
           <p>Claude Code en Copilot bouwen de code, ChatGPT of Codex maakt een homepageconcept en content. Allemaal met dezelfde requirements. De deploy-pipeline van de starter-repo maken we af.</p>
         </div>
         <div class="plan-step">
-          <span class="mono pill">04 &middot; Eind</span>
+          <span class="mono pill"><span class="num">04</span>Eind</span>
           <h3>Terugkoppelen en meten</h3>
           <p>Wat we leren gaat via Knowledge Push naar de inbox. We toetsen aan de acceptatielijst, meten tokens en kijken of Figma en de site gelijk blijven.</p>
         </div>
@@ -1321,7 +1323,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     const i = order.indexOf(slug);
     const title = card.querySelector('.card-btn').textContent;
     $('tm-ico').innerHTML = card.querySelector('.ico').innerHTML;
-    $('tm-num').textContent = `Thema ${String(i + 1).padStart(2, '0')} / 08`;
+    $('tm-num').innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span>Thema van 08`;
     $('tm-title').textContent = title;
     $('tm-lead').textContent = t.lead;
     let n = 0;

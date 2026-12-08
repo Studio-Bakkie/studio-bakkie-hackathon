@@ -46,6 +46,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad-x); }
 .mono { font-family: var(--f-mono); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .mono.pill { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; padding: 7px 14px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; letter-spacing: .08em; line-height: 1.2; }
+.mono.pill .num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; margin: -2px 2px -2px -9px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 10.5px; letter-spacing: 0; }
+.mono.pill.pill-dark .num, .mono.pill.pill-esp .num { background: var(--foam); color: var(--esp); }
 .mono.pill.pill-dark { background: rgba(249,217,168,.14); color: var(--foam); }
 .mono.pill.pill-esp { background: var(--esp); color: var(--foam); }
 .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -157,7 +159,7 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 5
 .cat-head .count:empty { display: none; }
 .plugins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
 .plugin { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .2s var(--ease); }
-.plugin:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.plugin:hover { border-color: var(--esp); }
 .plugin.wide { grid-column: 1 / -1; }
 .p-top { padding: 28px 28px 20px; display: grid; gap: 10px; }
 .p-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -223,10 +225,9 @@ td:first-child { font-weight: 500; white-space: nowrap; }
 .pick input, .pk-item input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .tick { width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid currentColor; display: grid; place-items: center; flex: none; }
 .tick svg { opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s var(--ease); }
-input:checked + .tick { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+input:checked + .tick { background: var(--foam); border-color: var(--foam); color: var(--esp); }
 input:checked + .tick svg { opacity: 1; transform: none; }
-.pick-none { margin-left: auto; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.plugin.picked { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.pick-none { margin-left: auto; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--cream); border: 1.5px dashed var(--line); font-size: 13px; font-weight: 500; color: var(--muted); cursor: help; }
 .picker { background: var(--esp-card); border-radius: 20px; padding: 28px; display: grid; gap: 22px; margin-bottom: 24px; }
 .pk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pk-presets { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -362,7 +363,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
       <div>
         <span class="eyebrow mono pill">Multi-Mind &nbsp;/&nbsp; Skills</span>
         <h1>Alle skills,<br>op &eacute;&eacute;n plek.</h1>
-        <p class="hero-intro">Welke Claude-skills we gebruiken, waarvoor ze zijn en wanneer je ze inzet. Per categorie, met een label voor wat de kern is van de Multi-Mind. Onderaan staat een prompt die alles in &eacute;&eacute;n keer installeert.</p>
+        <p class="hero-intro">Welke Claude-skills we gebruiken, waarvoor ze zijn en wanneer je ze inzet. Per categorie, met een label voor wat essentieel is voor de Multi-Mind. Onderaan staat een prompt die alles in &eacute;&eacute;n keer installeert.</p>
         <div class="ctas">
           <a href="#overzicht" class="btn btn-primary">Bekijk het overzicht <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a href="#installeren" class="btn btn-secondary">Naar de installatieprompt</a>
@@ -384,7 +385,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="begrippen" class="bordered bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">01 / Begrippen</span>
+        <span class="mono pill"><span class="num">01</span>Begrippen</span>
         <h2>Vier woorden die je moet kennen.</h2>
         <p>Claude kiest een skill meestal zelf op basis van je vraag. Je kunt er ook een afdwingen met <code>/naam</code>, bijvoorbeeld <code>/design:design-critique</code>.</p>
       </div>
@@ -395,7 +396,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <div class="card"><span class="mono pill">Connector</span><h3>Toegang tot een dienst</h3><p>De koppeling met Figma, Webflow of Gmail. Zet je aan in claude.ai en daarna log je in bij de dienst zelf.</p></div>
       </div>
       <div class="levels" aria-label="Labels voor de Multi-Mind">
-        <div class="level"><h3><span class="dot kern"></span>Kern</h3><p>Hoort bij elke Multi-Mind-installatie. Hier draait ons dagelijkse werk op.</p></div>
+        <div class="level"><h3><span class="dot kern"></span>Essentieel</h3><p>Hoort bij elke Multi-Mind-installatie. Hier draait ons dagelijkse werk op.</p></div>
         <div class="level"><h3><span class="dot handig"></span>Handig</h3><p>Installeren, maar je gebruikt ze per project of per type klus.</p></div>
         <div class="level"><h3><span class="dot optioneel"></span>Optioneel</h3><p>Alleen als je er een concrete klus voor hebt. Mag ook weg.</p></div>
       </div>
@@ -405,7 +406,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="overzicht" class="bordered">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">02 / Overzicht</span>
+        <span class="mono pill"><span class="num">02</span>Overzicht</span>
         <h2>Per categorie: waarvoor en wanneer.</h2>
         <p>Klik op een plugin om de skills te zien. Zoek op een woord als &ldquo;Figma&rdquo;, &ldquo;traag&rdquo; of &ldquo;migratie&rdquo; om direct de juiste skill te vinden.</p>
       </div>
@@ -418,7 +419,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
           </label>
           <span class="tb-label">Label</span>
           <button class="chip" type="button" data-lvl="alle" aria-pressed="true">Alles</button>
-          <button class="chip" type="button" data-lvl="kern" aria-pressed="false"><span class="dot kern"></span>Kern</button>
+          <button class="chip" type="button" data-lvl="kern" aria-pressed="false"><span class="dot kern"></span>Essentieel</button>
           <button class="chip" type="button" data-lvl="handig" aria-pressed="false"><span class="dot handig"></span>Handig</button>
           <button class="chip" type="button" data-lvl="optioneel" aria-pressed="false"><span class="dot optioneel"></span>Optioneel</button>
           <span class="result" id="result" aria-live="polite"></span>
@@ -433,7 +434,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="connectors" class="bordered bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">03 / Connectors</span>
+        <span class="mono pill"><span class="num">03</span>Connectors</span>
         <h2>Zonder koppeling geen toegang.</h2>
         <p>Veel skills werken pas als de connector aan staat. Die zet je aan in claude.ai, onder Instellingen &gt; Connectors. Daarna log je in bij de dienst zelf.</p>
       </div>
@@ -459,7 +460,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="andere-tools" class="bordered">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">04 / Copilot en ChatGPT</span>
+        <span class="mono pill"><span class="num">04</span>Copilot en ChatGPT</span>
         <h2>E&eacute;n skill, drie tools.</h2>
         <p>Claude, GitHub Copilot en ChatGPT volgen dezelfde open standaard: Agent Skills. Een skill is een map met een <code>SKILL.md</code> met naam, beschrijving en instructies. De tool leest eerst alleen de naam en beschrijving, en laadt de rest als je vraag erbij past. Onze eigen skills schrijven we dus &eacute;&eacute;n keer.</p>
       </div>
@@ -525,7 +526,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <section id="installeren" class="bg-esp">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill pill-dark">05 / Installeren</span>
+        <span class="mono pill pill-dark"><span class="num">05</span>Installeren</span>
         <h2>E&eacute;n prompt, alle skills.</h2>
         <p>Kies wat je wilt installeren, hier of met de vinkjes in het overzicht. De prompt past zich direct aan. Kopieer hem en plak hem in de Code-tab van de Claude desktop-app.</p>
       </div>
@@ -533,8 +534,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <div class="pk-head">
           <span class="mono pill pill-dark">Kies wat je installeert</span>
           <div class="pk-presets">
-            <button type="button" class="pk-preset" data-preset="kern">Alleen kern</button>
-            <button type="button" class="pk-preset" data-preset="handig">Kern en handig</button>
+            <button type="button" class="pk-preset" data-preset="kern">Alleen essentieel</button>
+            <button type="button" class="pk-preset" data-preset="handig">Essentieel en handig</button>
             <button type="button" class="pk-preset" data-preset="alles">Alles</button>
             <button type="button" class="pk-preset" data-preset="niets">Niets</button>
           </div>
@@ -792,11 +793,11 @@ footer .mono { font-size: 12px; color: var(--muted); }
   const pickable = p => INST[p.naam] && INST[p.naam].t !== 'none';
   const TICK = '<span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>';
   function pickHtml(p) {
-    if (!pickable(p)) return '<span class="pick-none">Zit er al in</span>';
+    if (!pickable(p)) return '<span class="pick-none" title="Deze skills zitten standaard in Claude. Je hoeft niets te installeren.">Standaard in Claude</span>';
     return `<label class="pick"><input type="checkbox" data-pick="${esc(p.naam)}" aria-label="${esc(p.naam)} installeren">${TICK}<span>Installeren</span></label>`;
   }
 
-  const LVL = { kern: 'Kern', handig: 'Handig', optioneel: 'Optioneel' };
+  const LVL = { kern: 'Essentieel', handig: 'Handig', optioneel: 'Optioneel' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
