@@ -47,7 +47,7 @@ De architecturen zijn voorstellen, geen geteste implementaties. Productfuncties 
 - 14:30 experimenten
 - 16:15 roadmap
 
-Tijden zijn indicatief; kies de platen die je nodig hebt. De uitkomsten van de exploratiemap staan op [slide 60](#ga-60).
+Tijden zijn indicatief; kies de platen die je nodig hebt. De uitkomsten van de sessies staan in het deck [Uitkomsten van de hackathon](#slides-uitkomsten).
 
 ---
 
@@ -1298,71 +1298,6 @@ Prioriteer eerst het echte samenwerkingsprobleem. Leg per experiment vast: hypot
 ### Discussie
 
 Wie doet wat als eerstvolgende stap, en wanneer besluiten we of de pilot geslaagd is?
-
----
-
-<!-- stijl: bord -->
-## Uitkomsten exploratiemap
-
-Wat halen we uit deze hackathon dat ons als ontwerpers in onze huidige banen meerwaarde geeft? Het doel: deze onderdelen samenbrengen in een landingspagina voor Studio Bakkie, inclusief het brein.
-
-![De exploratiemap met post-its](slides/img/exploratiemap.jpg)
-
-#### Workflow en tools
-
-- Beste workflow voor het developen van sites of apps
-- Per product: de meest efficiënte workflow en toolbase, en de goedkoopste aanpak
-- Zelf bouwen of tools gebruiken?
-- Inspirational concepting workflow
-- Een MCP-stack voor designinspiratie, zoals Mobbin
-
-#### Van design naar live
-
-- Figma MCP naar AI naar live, en weer terug
-- Figma en Claude voor design, GitHub en Copilot naar live
-- Figma en website lopen uit elkaar: updates zijn niet consistent
-- Van CMS naar een (visuele) builder
-
-#### Stack en techniek
-
-- Stacki (Astro) als basis
-- GitHub Actions naar MCP, met oog op budget
-- skills.md en instructions.md inzetten
-- Tokenoptimalisatie
-- Veiligheid: testen op een preview of op live
-
-#### Organisatie
-
-- Shared organisational memory: structuren
-- White label: design system, CRM en datadashboard
-
-### Toelichting
-
-#### Het doel
-
-De post-its beantwoorden één vraag: wat levert dit ons als ontwerpers op in ons huidige werk? Het tastbare eindproduct is een landingspagina voor Studio Bakkie waarin alle onderdelen samenkomen, inclusief het brein: het gedeelde geheugen uit [hoofdstuk 05](#ga-34).
-
-#### Workflow en tools
-
-De rode draad is kiezen per product in plaats van één stack voor alles. Leg per type product vast welke workflow het snelst is, welke tools erbij horen en wat het per maand kost. Zelf bouwen of tools gebruiken is daarmee geen principekeuze maar een rekensom: bouwtijd en onderhoud tegenover abonnementen.
-
-Concepting en inspiratie verdienen een eigen stap vóór het bouwen. Open vraag: kunnen we een inspiratiebron als Mobbin via MCP aansluiten, of blijft dat handwerk? Zie [Choosing the right intelligence](#ga-11) en [Astro vs. Webflow vs. Next.js](#ga-30).
-
-#### Van design naar live
-
-Twee routes kwamen op tafel: Figma MCP naar AI naar live, en Figma met Claude voor het ontwerp en GitHub met Copilot naar productie. Het knelpunt zit in de terugweg: verandert de website, dan loopt Figma achter en zijn updates niet meer consistent.
-
-Spreek af wat de bron is, bijvoorbeeld design tokens in code als waarheid die terug naar Figma gaan. Een CMS of visuele builder laat klanten zelf wijzigen zonder die keten te breken. Zie [Figma to Astro](#ga-31) en [CMS, rendering & content management](#ga-32).
-
-#### Stack en techniek
-
-Stacki (Astro) is de voorlopige basis; het onderzoek staat in het [Stacki-artikel](#stacki-astro-claude). GitHub Actions kunnen checks en deploys automatiseren. De vraag is welke stappen een agent via MCP mag aansturen en wat dat aan runtime en tokens kost.
-
-Een skills.md en instructions.md leggen vast hoe wij werken, zodat de agent minder hoeft te raden en minder tokens verbruikt. Veiligheid: eerst testen op een preview-omgeving, nooit direct op live. Zie [Teach AI how we work](#ga-13) en [Local to production](#ga-33).
-
-#### Organisatie
-
-Een gedeeld geheugen voorkomt dat kennis in losse chats verdwijnt. De structuur (mappen, eigenaarschap, review) is belangrijker dan de tool. White label is het model daarachter: een herbruikbaar design system, CRM en datadashboard die we per klant opnieuw inzetten. Zie [Single Source of Truth](#ga-36) en [Reusable Organization Starter Kit](#ga-54).
 
 ---
 

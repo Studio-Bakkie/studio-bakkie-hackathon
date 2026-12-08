@@ -67,7 +67,7 @@
       ],
       "samenvatting": "48 praatplaten om de hackathon mee te openen: van AI-landschap en Skills tot collectief geheugen, infrastructuur en een roadmap. Elke plaat heeft een visualisatie-idee, verdieping en een discussievraag.",
       "artikel": "",
-      "slides": 61
+      "slides": 60
     },
     {
       "slug": "stacki-in-slides",
@@ -82,6 +82,21 @@
       "samenvatting": "De kern van het Stacki-onderzoek om samen doorheen te scrollen: wat het is, hoe het werkt met Claude en waar het tegenover Webflow staat.",
       "artikel": "stacki-astro-claude",
       "slides": 9
+    },
+    {
+      "slug": "uitkomsten",
+      "titel": "Uitkomsten van de hackathon",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "samenwerken",
+        "design-naar-code",
+        "stackkeuze",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.",
+      "artikel": "",
+      "slides": 3
     }
   ]
 }

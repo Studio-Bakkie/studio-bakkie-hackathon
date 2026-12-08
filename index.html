@@ -1273,7 +1273,7 @@ html:has(.tm[open]) { overflow: hidden; }
       ideas: ['Sluit af met een demo van twee minuten aan elkaar', 'Zet de findings van vandaag op de research-pagina', 'Kies hieronder de variant voor dag 2'],
       themes: ['samenwerken'],
       out: 'Toolmatrix, Skill-backlog, designworkflow en developmentstack, met elke uitkomst als besluit, hypothese of open vraag.',
-      deck: 60,
+      deck: 'uitkomsten',
     },
   ];
   const bm = $('block-modal');
@@ -1310,7 +1310,7 @@ html:has(.tm[open]) { overflow: hidden; }
     }).join('');
     $('bm-out').textContent = d.out;
     $('bm-deck').hidden = !d.deck;
-    if (d.deck) $('bm-deck').href = `${RESEARCH}#slides-ai-exploration/${d.deck}`;
+    if (d.deck) $('bm-deck').href = `${RESEARCH}#slides-${typeof d.deck === 'string' ? d.deck : `ai-exploration/${d.deck}`}`;
     const prev = (i + blocks.length - 1) % blocks.length, next = (i + 1) % blocks.length;
     $('bm-prev-l').textContent = blocks[prev].title; $('bm-prev').dataset.go = prev;
     $('bm-next-l').textContent = blocks[next].title; $('bm-next').dataset.go = next;
