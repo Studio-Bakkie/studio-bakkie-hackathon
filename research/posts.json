@@ -491,6 +491,31 @@
         "github",
         "claude"
       ]
+    },
+    {
+      "slug": "multi-mind-v1-opzetten",
+      "titel": "Multi-Mind V1 opzetten met Claude Code",
+      "datum": "2026-12-08",
+      "tijd": "",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "context-engineering",
+        "agentic-tools",
+        "git-github"
+      ],
+      "samenvatting": "Laat Claude Code de V1-structuur bouwen: de Organizational Mind, een projectrepository met Project Mind en je lokale Personal Mind, via een branch en een review.",
+      "artikel": "multi-mind-architecture-v1",
+      "duur": "60 min",
+      "nodig": [
+        "Schrijfrechten op Studio-Bakkie/multi-mind",
+        "Claude Code",
+        "GitHub CLI",
+        "Een collega voor de review"
+      ],
+      "stappen": 8,
+      "tools": [
+        "claude"
+      ]
     }
   ]
 }

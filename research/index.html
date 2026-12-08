@@ -786,7 +786,7 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 .step-body > * { margin: 0 !important; }
 .step-body p, .step-body li { font-size: 17px; }
 .step-body .snippet { margin: 4px 0 !important; }
-.step-body pre:has(> code.language-prompt), .step-body code.language-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.step-body .snippet pre:has(> code.language-prompt), .prose.step-body .snippet pre code.language-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
 .step-body blockquote { display: flex; gap: 12px; padding: 14px 18px; border-radius: 14px; background: color-mix(in srgb, var(--foam) 45%, var(--paper)); border: 0; color: var(--esp); }
 .step-body blockquote::before { content: "!"; position: static; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--accent); color: var(--paper); font-family: var(--f-mono); font-size: 13px; font-weight: 500; line-height: 1; }
 .step-body blockquote p { font-size: 16px; }
