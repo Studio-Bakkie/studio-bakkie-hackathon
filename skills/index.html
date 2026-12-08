@@ -70,14 +70,23 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 .logo:hover { background: var(--accent); color: var(--paper); }
 .logo:active { transform: scale(.97); }
 .nav-right { display: flex; align-items: center; gap: 32px; }
-.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a { white-space: nowrap; }
 .nav-links a { position: relative; font-weight: 500; font-size: 15px; padding: 4px 0; }
 .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
 .nav-links a:hover::after { transform: scaleX(1); }
-.switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
-.switch a { display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; color: var(--muted); transition: color .2s var(--ease), background-color .2s var(--ease); }
-.switch a:hover { color: var(--esp); background: var(--cream); }
-.switch a[aria-current="page"] { background: var(--esp); color: var(--cream); }
+.switch { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
+.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
+.switch[data-active="research"]::before { transform: translateX(100%); }
+.switch[data-active="skills"]::before { transform: translateX(200%); }
+.switch[data-active="hackathon"]:has(a:not(:first-child):hover)::before { transform: translateX(6px); }
+.switch[data-active="research"]:has(a:first-child:hover)::before { transform: translateX(calc(100% - 6px)); }
+.switch[data-active="research"]:has(a:last-child:hover)::before { transform: translateX(calc(100% + 6px)); }
+.switch[data-active="skills"]:has(a:not(:last-child):hover)::before { transform: translateX(calc(200% - 6px)); }
+.switch a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; color: var(--muted); transition: color .25s var(--ease), transform .15s var(--ease); }
+.switch a:hover { color: var(--esp); }
+.switch a[aria-current="page"], .switch a[aria-current="page"]:hover { color: var(--cream); }
+.switch a:active { transform: scale(.95); }
 .menu-btn { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--esp); align-items: center; justify-content: center; }
 .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 16px; height: 1.5px; background: currentColor; position: relative; transition: transform .25s var(--ease), background-color .2s; }
 .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
@@ -181,7 +190,8 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 5
 .empty.show { display: block; }
 
 /* Tables */
-.table-card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.table-card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow-x: auto; }
+#andere-tools table { min-width: 640px; }
 .bg-paper .table-card { background: var(--cream); }
 table { width: 100%; border-collapse: collapse; font-size: 16px; }
 th, td { text-align: left; padding: 16px 24px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -241,6 +251,23 @@ input:checked + .tick svg { opacity: 1; transform: none; }
 .snippet-copy:disabled { opacity: .4; cursor: not-allowed; }
 @media (max-width: 1100px) { .pk-groups { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .pk-groups { grid-template-columns: 1fr; } .picker { padding: 20px; } .pk-count { margin-left: 0; width: 100%; } }
+/* Andere tools */
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.tool { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 30px; display: grid; gap: 18px; align-content: start; }
+.tool header { display: grid; gap: 10px; }
+.tool h3 { font-family: var(--f-head); font-weight: 700; font-size: 30px; letter-spacing: -.02em; line-height: 1.05; }
+.tool .role { color: var(--muted); font-size: 16px; }
+.tool dl { display: grid; gap: 14px; }
+.tool dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 4px; }
+.tool dd { font-size: 15.5px; }
+.tool code { font-family: var(--f-mono); font-size: .84em; background: var(--cream); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.tool .warn { background: var(--foam); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+.tool .warn b { font-weight: 500; }
+.tools-sub { font-family: var(--f-head); font-weight: 700; font-size: 28px; letter-spacing: -.015em; margin: 64px 0 20px; }
+.sources { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.sources a { font-size: 14px; color: var(--muted); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); transition: border-color .2s, color .2s; }
+.sources a:hover { border-color: var(--accent); color: var(--accent-dark); }
+@media (max-width: 1100px) { .tools { grid-template-columns: 1fr; } }
 .snippet pre { margin: 0; padding: 20px 22px; font-family: var(--f-mono); font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--cream); }
 
 /* Footer */
@@ -293,6 +320,18 @@ footer .mono { font-size: 12px; color: var(--muted); }
   .result { margin-left: 0; }
   footer .wrap { flex-wrap: wrap; }
 }
+
+/* Met vijf ankerlinks en de wissel past de nav pas vanaf 1180px; daaronder gaan de links in het menu */
+@media (max-width: 1180px) {
+  .menu-btn { display: inline-flex; flex: none; }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px var(--pad-x) 20px; display: none; }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 14px 0; font-size: 18px; border-bottom: 1px solid var(--line); }
+  .nav-links a::after { display: none; }
+  .nav-right { gap: 12px; }
+}
+@media (max-width: 440px) { .switch a { padding: 0 7px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
 </style>
 </head>
 <body>
@@ -308,9 +347,10 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <li><a href="#begrippen">Begrippen</a></li>
         <li><a href="#overzicht">Overzicht</a></li>
         <li><a href="#connectors">Connectors</a></li>
+        <li><a href="#andere-tools">Andere tools</a></li>
         <li><a href="#installeren">Installeren</a></li>
       </ul>
-      <div class="switch" role="navigation" aria-label="Wissel van pagina">
+      <div class="switch" data-active="skills" role="navigation" aria-label="Wissel van pagina">
         <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon</a>
         <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="../research/" target="_blank" rel="noopener">Research</a>
         <a href="#top" aria-current="page">Skills</a>
@@ -420,10 +460,76 @@ footer .mono { font-size: 12px; color: var(--muted); }
     </div>
   </section>
 
+  <section id="andere-tools" class="bordered">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono pill">04 / Copilot en ChatGPT</span>
+        <h2>E&eacute;n skill, drie tools.</h2>
+        <p>Claude, GitHub Copilot en ChatGPT volgen dezelfde open standaard: Agent Skills. Een skill is een map met een <code>SKILL.md</code> met naam, beschrijving en instructies. De tool leest eerst alleen de naam en beschrijving, en laadt de rest als je vraag erbij past. Onze eigen skills schrijven we dus &eacute;&eacute;n keer.</p>
+      </div>
+
+      <div class="tools">
+        <article class="tool">
+          <header><span class="mono pill">Claude</span><h3>Design en Figma</h3><p class="role">Ontwerpen, design systems, Webflow en de Multi-Mind-workflow.</p></header>
+          <dl>
+            <div><dt>Waar skills staan</dt><dd>In een plugin, in <code>~/.claude/skills/</code> (persoonlijk) of <code>.claude/skills/</code> in een repo.</dd></div>
+            <div><dt>Aanroepen</dt><dd>Claude kiest zelf, of je typt <code>/naam</code>.</dd></div>
+            <div><dt>Koppelingen</dt><dd>Connectors in claude.ai en MCP in Claude Code.</dd></div>
+          </dl>
+        </article>
+        <article class="tool">
+          <header><span class="mono pill">GitHub Copilot</span><h3>Backend-code</h3><p class="role">API's, tests, refactoring en code review in de repo.</p></header>
+          <dl>
+            <div><dt>Waar skills staan</dt><dd>In de repo in <code>.github/skills/&lt;naam&gt;/SKILL.md</code>, persoonlijk in <code>~/.copilot/skills/</code>. Copilot vindt volgens GitHub ook skills in <code>.claude/skills/</code> en <code>.agents/skills/</code>.</dd></div>
+            <div><dt>Aanroepen</dt><dd>In agent mode kiest Copilot zelf. Werkt in VS Code, Visual Studio, JetBrains, Copilot CLI, de cloud agent en code review op GitHub.</dd></div>
+            <div><dt>Delen</dt><dd><code>gh skill</code> installeert en publiceert skills vanuit GitHub-repo's (GitHub CLI 2.90 of hoger, nog in preview).</dd></div>
+          </dl>
+          <p class="warn"><b>Let op:</b> ondersteuning verschilt per editor en versie. Werk je editor en de Copilot-extensie bij.</p>
+        </article>
+        <article class="tool">
+          <header><span class="mono pill">ChatGPT</span><h3>Creatief en content</h3><p class="role">Teksten, tone of voice, campagnes en beeldideeen.</p></header>
+          <dl>
+            <div><dt>Waar skills staan</dt><dd>In ChatGPT onder Skills. Maak er een met Create, laat ChatGPT er een maken in de chat, of upload een skill die je elders hebt gemaakt.</dd></div>
+            <div><dt>Aanroepen</dt><dd>ChatGPT kiest zelf, of je typt <code>@</code> en de naam.</dd></div>
+            <div><dt>Context</dt><dd>ChatGPT kan je lokale repo's niet lezen. Geef Multi-Mind-kennis mee als upload of via een koppeling.</dd></div>
+          </dl>
+          <p class="warn"><b>Let op:</b> skills zijn er volgens OpenAI voor Business, Enterprise, Healthcare en Edu. Persoonlijke skills synchroniseren niet tussen de desktop-app en web/mobiel.</p>
+        </article>
+      </div>
+
+      <h3 class="tools-sub">Zo zetten we het op</h3>
+      <div class="table-card">
+        <table>
+          <thead><tr><th scope="col">Wat</th><th scope="col">Claude</th><th scope="col">Copilot</th><th scope="col">ChatGPT</th></tr></thead>
+          <tbody>
+            <tr><td>Bron van onze skills</td><td colspan="3">E&eacute;n plek: <code>organization-mind/skills/</code> in de multi-mind-repo. Daar passen we ze aan.</td></tr>
+            <tr><td>Wrapper per tool</td><td><code>~/.claude/skills/</code> of <code>.claude/skills/</code></td><td><code>.github/skills/</code> in de projectrepo, of dezelfde <code>.claude/skills/</code></td><td>De map als skill uploaden. Na een wijziging opnieuw uploaden.</td></tr>
+            <tr><td>Plugins uit dit overzicht</td><td>Installeren met de prompt hieronder</td><td>Niet als plugin. De <code>SKILL.md</code> eruit kan wel in <code>.github/skills/</code></td><td>Niet als plugin. Een losse <code>SKILL.md</code> kan wel als upload</td></tr>
+            <tr><td>Koppelingen</td><td>Connectors en MCP</td><td>Eigen instellingen van Copilot</td><td>Eigen koppelingen van ChatGPT</td></tr>
+            <tr><td>Past bij</td><td>Design, Figma, Webflow, SEO, Multi-Mind</td><td>Backend: API-ontwerp, tests, review</td><td>Content: tone of voice, content-brief, teksten</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <span class="mono">Vuistregel</span>
+        <p>Schrijf een skill zo dat hij niet afhangt van &eacute;&eacute;n tool: gewone instructies in markdown, geen tool-specifieke commando's. Dan werkt dezelfde <code>SKILL.md</code> in alle drie.</p>
+      </div>
+
+      <div class="sources">
+        <span class="tb-label">Bronnen</span>
+        <a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills" target="_blank" rel="noopener">GitHub: About Agent Skills &nearr;</a>
+        <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills" target="_blank" rel="noopener">GitHub: skills toevoegen &nearr;</a>
+        <a href="https://code.visualstudio.com/docs/agents/reference/agent-skills-reference" target="_blank" rel="noopener">VS Code: Agent Skills &nearr;</a>
+        <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener">OpenAI: Skills in ChatGPT &nearr;</a>
+        <a href="https://openai.com/academy/skills" target="_blank" rel="noopener">OpenAI Academy: Skills &nearr;</a>
+      </div>
+    </div>
+  </section>
+
   <section id="installeren" class="bg-esp">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill pill-dark">04 / Installeren</span>
+        <span class="mono pill pill-dark">05 / Installeren</span>
         <h2>E&eacute;n prompt, alle skills.</h2>
         <p>Kies wat je wilt installeren, hier of met de vinkjes in het overzicht. De prompt past zich direct aan. Kopieer hem en plak hem in de Code-tab van de Claude desktop-app.</p>
       </div>

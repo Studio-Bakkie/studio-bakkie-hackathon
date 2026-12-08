@@ -68,11 +68,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-links a[aria-current="page"] { background: var(--esp); color: var(--cream); }
 
 /* Page switch (gedeeld met de hackathonpagina) */
-.switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
-.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
+.switch { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
+.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
 .switch[data-active="research"]::before { transform: translateX(100%); }
-.switch[data-active="hackathon"]:has(a:last-child:hover)::before { transform: translateX(6px); }
+.switch[data-active="skills"]::before { transform: translateX(200%); }
+.switch[data-active="hackathon"]:has(a:not(:first-child):hover)::before { transform: translateX(6px); }
 .switch[data-active="research"]:has(a:first-child:hover)::before { transform: translateX(calc(100% - 6px)); }
+.switch[data-active="research"]:has(a:last-child:hover)::before { transform: translateX(calc(100% + 6px)); }
+.switch[data-active="skills"]:has(a:not(:last-child):hover)::before { transform: translateX(calc(200% - 6px)); }
 .switch a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s var(--ease), transform .15s var(--ease); }
 .switch a:hover { color: var(--esp); }
 .switch a[aria-current="page"], .switch a[aria-current="page"]:hover { color: var(--cream); }
@@ -694,6 +697,8 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
   .sr-hits .arrow { grid-row: 1 / 3; grid-column: 2; align-self: center; }
   .sr-head { padding: 20px 20px 16px; }
 }
+
+@media (max-width: 440px) { .switch a { padding: 0 7px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
 </style>
 </head>
 <body>
@@ -706,6 +711,7 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
     <div class="switch" data-active="research" role="navigation" aria-label="Wissel van pagina">
       <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon</a>
       <a href="#overzicht" aria-current="page">Research</a>
+      <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
     </div>
   </div>
 </nav>

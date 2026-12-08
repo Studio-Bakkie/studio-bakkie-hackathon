@@ -88,11 +88,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-right { display: flex; align-items: center; gap: 32px; }
 
 /* Page switch (gedeeld met de research-pagina) */
-.switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
-.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
+.switch { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
+.switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--esp); transition: transform .35s var(--ease); }
 .switch[data-active="research"]::before { transform: translateX(100%); }
-.switch[data-active="hackathon"]:has(a:last-child:hover)::before { transform: translateX(6px); }
+.switch[data-active="skills"]::before { transform: translateX(200%); }
+.switch[data-active="hackathon"]:has(a:not(:first-child):hover)::before { transform: translateX(6px); }
 .switch[data-active="research"]:has(a:first-child:hover)::before { transform: translateX(calc(100% - 6px)); }
+.switch[data-active="research"]:has(a:last-child:hover)::before { transform: translateX(calc(100% + 6px)); }
+.switch[data-active="skills"]:has(a:not(:last-child):hover)::before { transform: translateX(calc(200% - 6px)); }
 .switch a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s var(--ease), transform .15s var(--ease); }
 .switch a:hover { color: var(--esp); }
 .switch a[aria-current="page"], .switch a[aria-current="page"]:hover { color: var(--cream); }
@@ -574,6 +577,8 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 .nav .logo:hover, footer .logo:hover { background: var(--accent); color: var(--paper); }
 .nav .logo:active, footer .logo:active { transform: scale(.97); }
 @media (max-width: 440px) { .nav .logo { padding: 9px 12px; } }
+
+@media (max-width: 440px) { .switch a { padding: 0 7px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
 </style>
 </head>
 <body>
@@ -595,6 +600,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
       <div class="switch" data-active="hackathon" role="navigation" aria-label="Wissel van pagina">
         <a href="#top" aria-current="page">Hackathon</a>
         <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="research/" target="_blank" rel="noopener">Research</a>
+        <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills</a>
       </div>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen"><span></span></button>
     </div>
@@ -790,7 +796,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
       Studio Bakkie
     </a>
     <span class="mono">Hackathon / Dag 1 ori&euml;nteren + dag 2 bouwen</span>
-    <span class="foot-links" style="display:flex;gap:24px"><a class="foot-link" href="skills/" data-local="skills/">Skills &nearr;</a>
+    <span class="foot-links" style="display:flex;gap:24px"><a class="foot-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills &nearr;</a>
     <a class="foot-link" href="https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27" data-local="styleguide/" target="_blank" rel="noopener">Styleguide &nearr;</a></span>
     <a href="#top" class="btn btn-secondary to-top" aria-label="Terug naar boven" style="padding:0;justify-content:center">&uarr;</a>
   </div>
