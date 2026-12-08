@@ -302,7 +302,8 @@ footer .logo { font-size: 18px; color: var(--esp); }
 .ov-hero .stat { padding: 18px; border-radius: 16px; border: 1px solid rgba(244,237,226,.16); background: rgba(244,237,226,.04); display: grid; gap: 10px; align-content: space-between; transition: transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s; }
 .ov-hero .stat:hover { transform: rotate(-2deg); border-color: var(--foam); }
 .ov-hero .stat b { color: var(--foam); }
-.ov-hero .stat b.small { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.2; color: var(--cream); }
+.ov-hero .stat b.small { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.2; color: var(--cream); white-space: normal; }
+@media (min-width: 601px) { .ov-hero .stats { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr); } }
 .ov-hero .stat span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.55); }
 .ov-hero + .coverage { border-top: 0; padding-top: 56px; }
 
