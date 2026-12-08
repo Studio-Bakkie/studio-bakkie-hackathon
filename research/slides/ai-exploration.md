@@ -810,7 +810,13 @@ Willen we een bestaande gedeelde interface, of alleen een gezamenlijke kennislaa
 <!-- stijl: licht; hoofdstuk: 05 Shared Organizational Memory; nr: 30 -->
 ## From raw conversations to validated knowledge
 
-Drie lagen: 1. originele geselecteerde chat voor traceerbaarheid; 2. samenvatting met inzichten, hypotheses, acties en bronnen; 3. goedgekeurde kennis als actuele organisatiecontext. Brainstorms zijn geen besluiten. Een AI-samenvatting is geen bewijs op zichzelf.
+Drie lagen:
+
+1. **Originele chat:** geselecteerd, voor traceerbaarheid
+2. **Samenvatting:** inzichten, hypotheses, acties en bronnen
+3. **Goedgekeurde kennis:** actuele organisatiecontext
+
+Brainstorms zijn geen besluiten. Een AI-samenvatting is geen bewijs op zichzelf.
 
 ### Praatplaat
 
