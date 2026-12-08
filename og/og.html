@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>OG preview</title>
+<!-- Bron van de link-previews (1200x630). Render met: python3 og/render.py -->
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
-body { background: #F4EDE2; color: #2A1D17; font-family: "DM Sans", sans-serif; display: grid; grid-template-columns: 1fr 360px; gap: 56px; padding: 64px 72px; align-items: center; position: relative; }
+body { background: #F4EDE2; color: #2A1D17; font-family: "DM Sans", sans-serif; display: grid; grid-template-columns: 1fr 380px; gap: 56px; padding: 64px 72px; align-items: center; position: relative; }
 body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #E4572E; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque"; font-weight: 700; font-size: 26px; letter-spacing: -.01em; }
+.logo .sub { font-family: "JetBrains Mono"; font-weight: 500; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #E4572E; margin-left: 8px; padding: 5px 10px; border-radius: 999px; background: #F9D9A8; color: #2A1D17; }
 .mono { font-family: "JetBrains Mono"; font-weight: 500; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
 h1 { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 76px; line-height: .95; letter-spacing: -.04em; margin: 36px 0 28px; }
 p { font-size: 22px; color: #6B5A4E; line-height: 1.45; max-width: 680px; }
@@ -19,22 +21,66 @@ p { font-size: 22px; color: #6B5A4E; line-height: 1.45; max-width: 680px; }
 .day h2 { font-family: "Bricolage Grotesque"; font-weight: 700; font-size: 40px; letter-spacing: -.02em; line-height: 1.05; margin-top: 6px; }
 .day span.d { display: block; font-size: 16px; opacity: .7; margin-top: 4px; }
 .hr { height: 1px; background: rgba(244,237,226,.15); }
+.stat { display: flex; align-items: baseline; gap: 14px; }
+.stat b { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 56px; letter-spacing: -.03em; line-height: 1; color: #F9D9A8; min-width: 84px; }
+.stat span { font-size: 18px; line-height: 1.3; opacity: .85; }
+.sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.sw i { display: block; aspect-ratio: 1; border-radius: 14px; border: 1px solid rgba(244,237,226,.15); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(244,237,226,.25); font-size: 15px; }
+.chips span.on { background: #E4572E; border-color: #E4572E; }
+.type { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 64px; letter-spacing: -.03em; line-height: 1; }
+.type small { display: block; font-family: "DM Sans"; font-weight: 400; font-size: 16px; letter-spacing: 0; opacity: .7; margin-top: 8px; }
 </style>
 </head>
 <body>
   <div>
     <div class="logo">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" stroke="#E4572E" stroke-width="2" stroke-linejoin="round"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke="#E4572E" stroke-width="2"/><path d="M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5" stroke="#E4572E" stroke-width="2" stroke-linecap="round"/></svg>
-      Studio Bakkie
+      Studio Bakkie <span class="sub" id="sub" hidden></span>
     </div>
-    <h1>Van vibecoden<br>naar een<br>AI-gedreven studio.</h1>
-    <p>Twee dagen hackathon: tools, workflows en een eigen stack.</p>
+    <h1 id="h1"></h1>
+    <p id="p"></p>
   </div>
-  <div class="ticket">
-    <span class="mono">AI hackathon / 2 dagen</span>
-    <div class="day"><span class="mono">Dag 1</span><h2>Ori&euml;nteren</h2><span class="d">Tools, context, MCP, stack kiezen</span></div>
-    <div class="hr"></div>
-    <div class="day"><span class="mono">Dag 2</span><h2>Bouwen</h2><span class="d">Naast elkaar developen</span></div>
-  </div>
+  <div class="ticket" id="ticket"></div>
+<script>
+const V = {
+  hackathon: {
+    h1: 'Van vibecoden<br>naar een<br>AI-gedreven studio.',
+    p: 'Twee dagen hackathon: tools, workflows en een eigen stack.',
+    ticket: `<span class="mono">AI hackathon / 2 dagen</span>
+      <div class="day"><span class="mono">Dag 1</span><h2>Ori&euml;nteren</h2><span class="d">AI-landschap, Skills, design en development</span></div>
+      <div class="hr"></div>
+      <div class="day"><span class="mono">Dag 2</span><h2>Bouwen</h2><span class="d">Naast elkaar developen</span></div>`,
+  },
+  research: {
+    sub: 'Research',
+    h1: 'Wat we<br>uitzochten, en<br>wat we leerden.',
+    p: 'Artikelen per thema en kennis in slides, om samen doorheen te scrollen.',
+    ticket: `<span class="mono">Research / kennisbank</span>
+      <div class="stat"><b>61</b><span>slides in het deck<br>AI Exploration</span></div>
+      <div class="hr"></div>
+      <div class="stat"><b>8</b><span>thema's, van stackkeuze<br>tot context engineering</span></div>
+      <div class="hr"></div>
+      <div class="chips"><span class="on">Artikelen</span><span>Slides</span><span>Thema's</span></div>`,
+  },
+  styleguide: {
+    sub: 'Styleguide',
+    h1: 'Koffiekleuren,<br>componenten<br>en iconen.',
+    p: 'Tokens, typografie en alle componenten van de hackathon-site, live te testen.',
+    ticket: `<span class="mono">Design system</span>
+      <div class="sw"><i style="background:#F4EDE2"></i><i style="background:#FBF8F3"></i><i style="background:#F9D9A8"></i><i style="background:#E4572E"></i><i style="background:#4A372C"></i></div>
+      <div class="hr"></div>
+      <div class="type">Aa<small>Bricolage Grotesque, DM Sans, JetBrains Mono</small></div>
+      <div class="hr"></div>
+      <div class="chips"><span class="on">50 iconen</span><span>Knoppen</span><span>Kaarten</span></div>`,
+  },
+};
+const v = V[new URLSearchParams(location.search).get('p')] || V.hackathon;
+document.getElementById('h1').innerHTML = v.h1;
+document.getElementById('p').textContent = v.p;
+document.getElementById('ticket').innerHTML = v.ticket;
+if (v.sub) { const s = document.getElementById('sub'); s.textContent = v.sub; s.hidden = false; }
+</script>
 </body>
 </html>

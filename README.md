@@ -46,3 +46,13 @@ Dat haalt alle iconen uit `index.html` en `research/index.html` en zet ze in de 
 De site staat op GitHub Pages en wordt bij elke push naar `main` opnieuw gepubliceerd. Daar linken de pagina's naar elkaar binnen de site.
 
 Daarnaast staan de pagina's als artifacts op claude.ai. Na een wijziging publiceert Claude ze opnieuw vanuit deze map.
+
+## Link-previews
+
+Elke pagina heeft Open Graph-tags met een eigen afbeelding (1200x630) in `og/`. De bron is `og/og.html` (variant via `?p=hackathon|research|styleguide`). Na een wijziging, met de lokale server op poort 8768:
+
+```
+python3 og/render.py
+```
+
+Dat schrijft `og/<pagina>.png` en kopieert ze als `thumb.png` voor de artifacts.
