@@ -440,6 +440,32 @@
   ],
   "instructies": [
     {
+      "slug": "obsidian-met-multi-mind",
+      "titel": "Obsidian gebruiken met je Multi-Mind en Claude Code",
+      "datum": "2026-12-08",
+      "tijd": "23:40",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "context-engineering",
+        "samenwerken",
+        "agentic-tools"
+      ],
+      "samenvatting": "Open elke Mind als Obsidian-vault, houd Obsidian buiten Git, en werk zo dat je in Obsidian leest en beoordeelt terwijl Claude Code ophaalt, voorstelt en deelt.",
+      "artikel": "obsidian",
+      "duur": "30 min",
+      "nodig": [
+        "multi-mind en een projectrepository lokaal gecloned",
+        "Claude Code",
+        "Obsidian"
+      ],
+      "stappen": 9,
+      "tools": [
+        "obsidian",
+        "github",
+        "claude"
+      ]
+    },
+    {
       "slug": "multi-mind-v1-opzetten",
       "titel": "Multi-Mind V1 opzetten met Claude Code",
       "datum": "2026-12-08",
@@ -513,32 +539,6 @@
       "stappen": 9,
       "tools": [
         "vscode",
-        "github",
-        "claude"
-      ]
-    },
-    {
-      "slug": "obsidian-met-multi-mind",
-      "titel": "Obsidian gebruiken met je Multi-Mind en Claude Code",
-      "datum": "2026-12-08",
-      "tijd": "",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "context-engineering",
-        "samenwerken",
-        "agentic-tools"
-      ],
-      "samenvatting": "Open elke Mind als Obsidian-vault, houd Obsidian buiten Git, en werk zo dat je in Obsidian leest en beoordeelt terwijl Claude Code ophaalt, voorstelt en deelt.",
-      "artikel": "obsidian",
-      "duur": "30 min",
-      "nodig": [
-        "multi-mind en een projectrepository lokaal gecloned",
-        "Claude Code",
-        "Obsidian"
-      ],
-      "stappen": 9,
-      "tools": [
-        "obsidian",
         "github",
         "claude"
       ]
