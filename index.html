@@ -566,6 +566,14 @@ html:has(.tm[open]) { overflow: hidden; }
   .schedule .row:first-child .rail .dot { top: 2px; }
   .now-pill { margin-top: 0; }
 }
+
+/* Logo als label (gelijk aan de research-pagina) */
+.nav .logo { flex: none; gap: 10px; padding: 9px 20px 9px 14px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 20px; text-decoration: none; transition: background-color .2s var(--ease), color .2s, transform .15s var(--ease); }
+footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 15px; text-decoration: none; transition: background-color .2s var(--ease), color .2s, transform .15s var(--ease); }
+.nav .logo svg path, footer .logo svg path { stroke: currentColor; }
+.nav .logo:hover, footer .logo:hover { background: var(--accent); color: var(--paper); }
+.nav .logo:active, footer .logo:active { transform: scale(.97); }
+@media (max-width: 440px) { .nav .logo { padding: 9px 12px; } }
 </style>
 </head>
 <body>
