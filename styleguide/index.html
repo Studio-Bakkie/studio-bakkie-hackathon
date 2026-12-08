@@ -472,7 +472,7 @@ footer .links a[aria-current="page"] { color: var(--accent); }
       <a href="#iconen">Iconen</a>
       <a href="#patronen">Patronen</a>
     </div>
-    <a class="btn btn-primary btn-back" href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&larr;</span> Terug naar overzicht</a>
+    <a class="btn btn-primary btn-back" href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&larr;</span> Terug naar overzicht</a>
   </div>
 </nav>
 
@@ -812,8 +812,8 @@ footer .links a[aria-current="page"] { color: var(--accent); }
       Studio Bakkie
     </a>
     <nav class="links" aria-label="Pagina's">
-      <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" target="_blank" rel="noopener">Hackathon</a>
-      <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" target="_blank" rel="noopener">Research</a>
+      <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon</a>
+      <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="../research/" target="_blank" rel="noopener">Research</a>
       <a href="#kleur" aria-current="page">Styleguide</a>
     </nav>
   </div>
@@ -924,6 +924,10 @@ footer .links a[aria-current="page"] { color: var(--accent); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
+</script>
+<script>
+// Op GitHub Pages en lokaal blijven de links tussen de pagina's binnen de site.
+if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
 </script>
 </body>
 </html>

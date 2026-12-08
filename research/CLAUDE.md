@@ -31,6 +31,24 @@ status: lopend | afgerond
 - Vink beantwoorde open vragen af (`- [x]`) en schrijf het antwoord erbij.
 - Draai daarna `python3 build.py`.
 
+## Kennis in slides
+
+Een deck is de kern van een onderzoek als één lange pagina met slides, om samen doorheen te scrollen. Elk deck is een markdown-bestand in `slides/`.
+
+1. Maak `slides/<slug>.md`. De slug mag niet gelijk zijn aan die van een artikel.
+2. Frontmatter: `titel`, `datum`, `themas`, `samenvatting`, en optioneel `artikel: <slug van het artikel>` (dan linkt het deck naar het artikel en andersom).
+3. Scheid slides met een regel met alleen `---`.
+4. Zet bovenaan een slide de stijl: `<!-- stijl: titel -->`. Kies uit:
+   - `titel`: donker, grote `#`-kop. Voor de eerste slide.
+   - `licht`: crème, de standaard.
+   - `donker`: espresso.
+   - `foam`: lichtgeel.
+   - `oranje`: een stelling of conclusie in grote letters.
+   - `cijfer`: één groot getal; zet het als `**40%**` op de eerste regel.
+5. Lijsten met drie of meer punten worden genummerde kaarten. Tabellen en `- [ ]`-vragen werken ook.
+6. Houd een slide kort: een kop en maximaal vier tot zes punten.
+7. Draai `python3 build.py`. Het controleert de stijlen en het artikel, en zet het deck in `posts.json`.
+
 ## Schrijfregels
 
 - Nederlands, kort en feitelijk. Geen em-dashes, geen emoji.
@@ -39,6 +57,6 @@ status: lopend | afgerond
 
 ## Publiceren
 
-De pagina staat als artifact op claude.ai. Na een wijziging publiceer je opnieuw: `index.html`, `posts.json`, `themas.json` en alle bestanden in `posts/`, onder hetzelfde pad.
+De pagina staat als artifact op claude.ai. Na een wijziging publiceer je opnieuw: `index.html`, `posts.json`, `themas.json` en alle bestanden in `posts/` en `slides/`, onder hetzelfde pad.
 
 Publiceer daarna ook de hackathon-pagina opnieuw (`../index.html`, artifact `e0cd3fec-72e5-4245-9b9f-90b9416ed3f0`, staat publiek), zodat de modals de nieuwe artikelen tonen.

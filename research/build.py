@@ -17,6 +17,8 @@ HACKATHON = ROOT.parent / "index.html"
 MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
            "augustus", "september", "oktober", "november", "december"]
 POSTS = ROOT / "posts"
+SLIDES = ROOT / "slides"
+STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer"}
 REQUIRED = ["titel", "datum", "themas", "samenvatting"]
 
 
@@ -45,6 +47,40 @@ def parse(path: Path) -> dict:
         "bron": meta.get("bron", ""),
         "status": meta.get("status", ""),
         "leestijd": max(1, round(words / 220)),
+    }
+
+
+def parse_deck(path: Path, post_slugs: set) -> dict:
+    """Een deck: frontmatter plus slides, gescheiden door een regel met alleen ---."""
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        sys.exit(f"slides/{path.name}: geen frontmatter gevonden")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            key, val = line.split(":", 1)
+            meta[key.strip()] = val.strip()
+    for key in ["titel", "datum", "themas", "samenvatting"]:
+        if not meta.get(key):
+            sys.exit(f"slides/{path.name}: veld '{key}' ontbreekt")
+    slides = [s.strip() for s in re.split(r"^---\s*$", m.group(2), flags=re.M) if s.strip()]
+    for i, sl in enumerate(slides, 1):
+        st = re.match(r"<!--\s*stijl:\s*([\w-]+)\s*-->", sl)
+        if st and st.group(1) not in STIJLEN:
+            sys.exit(f"slides/{path.name}, slide {i}: onbekende stijl '{st.group(1)}'. Kies uit {sorted(STIJLEN)}")
+    artikel = meta.get("artikel", "")
+    if artikel and artikel not in post_slugs:
+        sys.exit(f"slides/{path.name}: artikel '{artikel}' bestaat niet in posts/")
+    return {
+        "slug": path.stem,
+        "titel": meta["titel"],
+        "datum": meta["datum"],
+        "bijgewerkt": meta.get("bijgewerkt", meta["datum"]),
+        "themas": [t.strip() for t in meta["themas"].split(",") if t.strip()],
+        "samenvatting": meta["samenvatting"],
+        "artikel": artikel,
+        "slides": len(slides),
     }
 
 
@@ -86,9 +122,18 @@ def main():
         if unknown:
             sys.exit(f"{p['slug']}: onbekend thema {unknown}. Voeg het toe aan themas.json.")
     posts.sort(key=lambda p: (p["bijgewerkt"], p["datum"]), reverse=True)
-    out = {"themas": themas, "posts": posts}
+    slugs = {p["slug"] for p in posts}
+    decks = [parse_deck(d, slugs) for d in sorted(SLIDES.glob("*.md"))] if SLIDES.exists() else []
+    for d in decks:
+        unknown = [t for t in d["themas"] if t not in known]
+        if unknown:
+            sys.exit(f"slides/{d['slug']}: onbekend thema {unknown}. Voeg het toe aan themas.json.")
+        if d["slug"] in slugs:
+            sys.exit(f"slides/{d['slug']}: zelfde slug als een artikel, kies een andere naam")
+    decks.sort(key=lambda d: (d["bijgewerkt"], d["datum"]), reverse=True)
+    out = {"themas": themas, "posts": posts, "decks": decks}
     (ROOT / "posts.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"posts.json geschreven: {len(posts)} artikel(en)")
+    print(f"posts.json geschreven: {len(posts)} artikel(en), {len(decks)} slide-deck(s)")
     write_hackathon(posts)
 
 

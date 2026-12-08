@@ -50,5 +50,21 @@
       "status": "lopend",
       "leestijd": 8
     }
+  ],
+  "decks": [
+    {
+      "slug": "stacki-in-slides",
+      "titel": "Stacki, Astro en Claude in slides",
+      "datum": "2026-12-08",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "agentic-tools"
+      ],
+      "samenvatting": "De kern van het Stacki-onderzoek om samen doorheen te scrollen: wat het is, hoe het werkt met Claude en waar het tegenover Webflow staat.",
+      "artikel": "stacki-astro-claude",
+      "slides": 9
+    }
   ]
 }

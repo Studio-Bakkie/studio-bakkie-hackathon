@@ -312,6 +312,115 @@ footer .logo { font-size: 18px; color: var(--esp); }
   .ov-hero .stat:last-child { padding-top: 18px; }
   .sec-n { width: 34px; height: 34px; font-size: 12px; }
 }
+
+/* ---------- Kennis in slides ---------- */
+.decks-sec { padding-block: 8px 112px; }
+.deck-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.deck-card { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: center; padding: 28px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.deck-card:hover { border-color: var(--esp); transform: translateY(-3px); }
+.deck-stack { position: relative; height: 120px; }
+.deck-stack i { position: absolute; inset: 0; border-radius: 14px; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+.deck-stack i:nth-child(1) { background: var(--foam); transform: rotate(-8deg); }
+.deck-stack i:nth-child(2) { background: var(--accent); transform: rotate(4deg); }
+.deck-stack i:nth-child(3) { background: var(--esp); color: var(--foam); display: grid; place-content: center; text-align: center; font-style: normal; }
+.deck-stack b { font-family: var(--f-head); font-weight: 800; font-size: 44px; line-height: 1; }
+.deck-stack span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.6); }
+.deck-card:hover .deck-stack i:nth-child(1) { transform: rotate(-14deg) translateX(-8px); }
+.deck-card:hover .deck-stack i:nth-child(2) { transform: rotate(9deg) translateX(8px); }
+.deck-txt { display: grid; gap: 10px; }
+.deck-txt .meta { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); }
+.deck-txt h3 { font-family: var(--f-head); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -.015em; }
+.deck-txt p { color: var(--muted); font-size: 16px; }
+.deck-txt .read { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.deck-txt .read .arrow { transition: transform .2s var(--ease); }
+.deck-card:hover .read .arrow { transform: translateX(5px); }
+
+.head-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-foam { background: var(--foam); border-color: var(--foam); color: var(--esp); }
+.btn-foam:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn-foam:hover .arrow { transform: translateX(4px); }
+.art-hero .btn-foam { border-color: var(--foam); color: var(--esp); }
+.art-hero .btn-foam:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn-sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+
+html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-top, 140px); }
+.deck-bar { position: sticky; top: 0; z-index: 15; background: color-mix(in srgb, var(--cream) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.deck-bar .wrap { display: flex; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+.deck-title { flex: 1; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.deck-count { font-size: 13px; color: var(--muted); }
+.deck-count b { color: var(--accent); }
+.slide { position: relative; overflow: hidden; min-height: calc(100svh - var(--deck-top, 140px)); display: grid; align-items: center; scroll-snap-align: start; border-bottom: 1px solid var(--line); }
+.slide-in { position: relative; z-index: 1; display: grid; gap: 28px; padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(72px, 9vw, 112px); width: 100%; }
+.slide-n { color: var(--accent); font-size: 13px; }
+.slide-body { display: grid; gap: 24px; max-width: 1040px; }
+.slide-body h1 { font-family: var(--f-head); font-weight: 800; font-size: clamp(48px, 8vw, 112px); line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
+.slide-body h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 5vw, 68px); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.slide-body p { font-size: clamp(19px, 2vw, 26px); line-height: 1.45; max-width: 36em; }
+.slide-body a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.slide-body ul { list-style: none; display: grid; gap: 10px; }
+.slide-body ul.cards { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; counter-reset: c; }
+.slide-body ul.cards li { counter-increment: c; position: relative; padding: 22px 22px 22px 66px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); font-size: 18px; transition: transform .35s cubic-bezier(.34,1.56,.64,1), border-color .2s; }
+.slide-body ul.cards li::before { content: counter(c, decimal-leading-zero); position: absolute; left: 18px; top: 20px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 12px; transform: rotate(-4deg); }
+.slide-body ul.cards li:hover { transform: rotate(-1deg) translateY(-2px); border-color: var(--esp); }
+.slide-body ul:not(.cards) li { display: flex; gap: 14px; align-items: flex-start; font-size: clamp(18px, 1.8vw, 22px); padding: 14px 0; border-bottom: 1px solid var(--line); }
+.slide-body ul:not(.cards) li:has(input) { list-style: none; }
+.slide-body input[type=checkbox] { flex: none; appearance: none; width: 22px; height: 22px; margin-top: 4px; border-radius: 6px; border: 1.5px solid var(--accent); }
+.slide-body input[type=checkbox]:checked { background: var(--accent); }
+.slide-body .scroll { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--paper); }
+.slide-body table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 17px; }
+.slide-body th, .slide-body td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.slide-body th { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; background: var(--esp); color: var(--foam); }
+.slide-body tbody tr:last-child td { border-bottom: 0; }
+.slide-body td:first-child { font-weight: 600; }
+
+.s-licht { background: var(--cream); }
+.s-foam { background: var(--foam); }
+.s-foam ul.cards li { background: var(--paper); border-color: transparent; }
+.s-titel, .s-donker { background: var(--esp); color: var(--cream); border-bottom-color: var(--esp-card); }
+.s-titel::before, .s-donker::before { content: ""; position: absolute; right: -140px; top: -180px; width: 560px; height: 560px; border-radius: 999px; background: var(--accent); opacity: .16; }
+.s-titel::after { content: ""; position: absolute; left: -100px; bottom: -220px; width: 420px; height: 420px; border-radius: 999px; background: var(--foam); opacity: .06; }
+.s-titel .slide-body p, .s-donker .slide-body p { color: rgba(244,237,226,.75); }
+.s-donker ul.cards li { background: rgba(244,237,226,.05); border-color: rgba(244,237,226,.14); }
+.s-donker ul.cards li::before { background: var(--accent); color: var(--paper); }
+.s-donker ul.cards li:hover { border-color: var(--foam); }
+.s-oranje { background: var(--accent); color: var(--paper); border-bottom-color: var(--accent-dark); }
+.s-oranje .slide-n { color: var(--esp); }
+.s-oranje .slide-body h2 { color: var(--esp); }
+.s-oranje .slide-body p { font-family: var(--f-head); font-weight: 600; font-size: clamp(24px, 3vw, 40px); line-height: 1.2; letter-spacing: -.015em; max-width: 24em; }
+.s-cijfer { background: var(--paper); }
+.s-cijfer .slide-body > p:first-child strong { display: block; font-family: var(--f-head); font-weight: 800; font-size: clamp(110px, 22vw, 300px); line-height: .85; letter-spacing: -.05em; color: var(--accent); }
+.s-titel .slide-n, .s-donker .slide-n { color: var(--foam); }
+
+.slide-end { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-ghost { border-color: rgba(244,237,226,.3); color: var(--cream); }
+.btn-ghost:hover { background: var(--cream); color: var(--esp); border-color: var(--cream); }
+.slide-next { position: absolute; left: 50%; bottom: 24px; z-index: 2; width: 44px; height: 44px; margin-left: -22px; border-radius: 999px; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 18px; opacity: .55; transition: opacity .2s, transform .3s cubic-bezier(.34,1.56,.64,1); animation: nudge 2.6s ease-in-out infinite; }
+.slide-next:hover { opacity: 1; transform: translateY(3px); }
+@keyframes nudge { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 0 5px; } 90% { translate: 0 0; } }
+
+.deck-dots { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 16; display: grid; gap: 6px; }
+.deck-dots button { position: relative; width: 12px; height: 12px; border-radius: 999px; border: 1.5px solid var(--esp); background: transparent; transition: background-color .2s, transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s; }
+.deck-dots button span { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); font-family: var(--f-mono); font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--esp); color: var(--foam); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.deck-dots button:hover { transform: scale(1.3); }
+.deck-dots button:hover span { opacity: 1; }
+.deck-dots button.on { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+.deck-dots.on-dark button:not(.on) { border-color: var(--foam); }
+
+@media (prefers-reduced-motion: reduce) { .slide-next { animation: none; } html.deck-mode { scroll-snap-type: none; } }
+@media (max-width: 1000px) {
+  .deck-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .deck-card { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+  .deck-stack { width: 120px; height: 96px; }
+  .deck-stack b { font-size: 36px; }
+  .deck-title { display: none; }
+  .deck-bar .wrap { justify-content: space-between; }
+  .slide-body ul.cards { grid-template-columns: 1fr; }
+  .slide-body ul.cards li { font-size: 16px; padding: 18px 18px 18px 60px; }
+  .deck-dots { display: none; }
+  .slide-next { display: none; }
+}
 </style>
 </head>
 <body>
@@ -322,7 +431,7 @@ footer .logo { font-size: 18px; color: var(--esp); }
       <span class="logo-text">Studio Bakkie</span>
     </a>
     <div class="switch" data-active="research" role="navigation" aria-label="Wissel van pagina">
-      <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" target="_blank" rel="noopener">Hackathon</a>
+      <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon</a>
       <a href="#overzicht" aria-current="page">Research</a>
     </div>
   </div>
@@ -337,7 +446,7 @@ footer .logo { font-size: 18px; color: var(--esp); }
       Studio Bakkie
     </a>
     <span class="mono">Research findings, aangevuld door de dag heen</span>
-    <a class="foot-link" href="https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27" target="_blank" rel="noopener">Styleguide &nearr;</a>
+    <a class="foot-link" href="https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27" data-local="../styleguide/" target="_blank" rel="noopener">Styleguide &nearr;</a>
   </div>
 </footer>
 
@@ -365,7 +474,10 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
   function route() {
     if (!data) return;
     if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
+    document.documentElement.classList.remove('deck-mode');
     const h = decodeURIComponent(location.hash.slice(1));
+    const deck = h.startsWith('slides-') && (data.decks || []).find(d => d.slug === h.slice(7));
+    if (deck) return renderDeck(deck);
     const post = data.posts.find(p => p.slug === h);
     if (post) return renderArticle(post);
     const thema = h.startsWith('thema-') ? h.slice(6) : null;
@@ -423,7 +535,8 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
           </div>` : ''}
         ${feat ? featureHtml(feat) : ''}
         ${rest.length ? `<div class="grid">${rest.map(cardHtml).join('')}</div>` : ''}
-      </section>`;
+      </section>
+      ${decksHtml(active)}`;
 
     if (pendingScroll) { pendingScroll = false; document.getElementById('lijst').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else window.scrollTo({ top: 0, behavior: 'instant' });
@@ -451,6 +564,27 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       </div>
     </a>`;
 
+  const decksHtml = active => {
+    const all = data.decks || [];
+    const decks = active ? all.filter(d => d.themas.includes(active)) : all;
+    if (!decks.length) return '';
+    return `<section class="wrap decks-sec" id="slides" aria-labelledby="deck-h">
+      <div class="sec-head"><h2 id="deck-h"><span class="sec-n" aria-hidden="true">03</span>Kennis in slides</h2><p>De kern van een onderzoek als één lange pagina om samen doorheen te scrollen.</p></div>
+      <div class="deck-grid">${decks.map(deckCardHtml).join('')}</div>
+    </section>`;
+  };
+
+  const deckCardHtml = d => `
+    <a class="deck-card" href="#slides-${esc(d.slug)}">
+      <span class="deck-stack" aria-hidden="true"><i></i><i></i><i><b>${String(d.slides).padStart(2, '0')}</b><span>slides</span></i></span>
+      <span class="deck-txt">
+        <span class="meta mono"><span class="date">${fmt(d.bijgewerkt)}</span><span>${d.slides} slides</span></span>
+        <h3>${esc(d.titel)}</h3>
+        <p>${esc(d.samenvatting)}</p>
+        <span class="read">Bekijk de slides <span class="arrow" aria-hidden="true">&rarr;</span></span>
+      </span>
+    </a>`;
+
   const cardHtml = p => `
     <a class="card" href="#${esc(p.slug)}">
       <span class="card-top">${icon(p.themas[0])}<span class="go" aria-hidden="true">&rarr;</span></span>
@@ -475,7 +609,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       <article>
         <header class="art-hero">
           <div class="wrap art-head">
-            <a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>
+            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a href="#slides-${esc(d.slug)}" class="btn btn-foam">Bekijk als slides <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
             <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
             <h1>${esc(p.titel)}</h1>
             <p class="lead">${esc(p.samenvatting)}</p>
@@ -534,6 +668,94 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     onScroll();
   }
 
+  const deckCache = {};
+  async function loadDeck(slug) {
+    if (deckCache[slug]) return deckCache[slug];
+    const res = await fetch(`slides/${encodeURIComponent(slug)}.md`);
+    if (!res.ok) throw new Error(res.status);
+    const body = (await res.text()).replace(/^---\n[\s\S]*?\n---\n/, '');
+    return (deckCache[slug] = body.split(/^---\s*$/m).map(x => x.trim()).filter(Boolean));
+  }
+
+  async function renderDeck(d) {
+    const art = d.artikel && data.posts.find(p => p.slug === d.artikel);
+    app.innerHTML = `
+      <div class="read-progress" aria-hidden="true"><i></i></div>
+      <div class="deck-bar"><div class="wrap">
+        <a href="#overzicht" class="btn btn-sm"><span class="arrow l" aria-hidden="true">&larr;</span> Overzicht</a>
+        <span class="mono deck-title">${esc(d.titel)}</span>
+        <span class="mono deck-count" aria-live="polite"><b>01</b> / ${String(d.slides).padStart(2, '0')}</span>
+      </div></div>
+      <div class="deck"><p class="wrap loading">Slides laden...</p></div>
+      <nav class="deck-dots" aria-label="Naar slide"></nav>`;
+    const setTop = () => {
+      const nh = document.querySelector('.nav')?.offsetHeight || 0;
+      const bar = app.querySelector('.deck-bar');
+      if (!bar) return;
+      bar.style.top = nh + 'px';
+      document.documentElement.style.setProperty('--deck-top', (nh + bar.offsetHeight) + 'px');
+    };
+    setTop();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    let slides;
+    try { slides = await loadDeck(d.slug); }
+    catch { app.querySelector('.deck').innerHTML = `<div class="wrap" style="padding-block:96px"><div class="empty-state"><strong>Slides konden niet laden</strong><p>Het bestand slides/${esc(d.slug)}.md ontbreekt of is niet bereikbaar.</p></div></div>`; return; }
+    if (location.hash.slice(1) !== `slides-${d.slug}`) return;
+    const total = slides.length;
+    const pad = n => String(n).padStart(2, '0');
+    app.querySelector('.deck-count').innerHTML = `<b>01</b> / ${pad(total)}`;
+    app.querySelector('.deck').innerHTML = slides.map((md, i) => {
+      const st = (md.match(/<!--\s*stijl:\s*([\w-]+)\s*-->/) || [])[1] || (i === 0 ? 'titel' : 'licht');
+      const html = DOMPurify.sanitize(marked.parse(md.replace(/<!--[\s\S]*?-->/g, ''), { gfm: true }));
+      return `<section class="slide s-${esc(st)}" id="slide-${i + 1}" aria-label="Slide ${i + 1} van ${total}">
+        <div class="wrap slide-in">
+          <span class="slide-n mono">${pad(i + 1)} / ${pad(total)}</span>
+          <div class="slide-body">${html}</div>
+          ${i === total - 1 ? `<div class="slide-end">${art ? `<a class="btn btn-foam" href="#${esc(art.slug)}">Lees het volledige artikel <span class="arrow" aria-hidden="true">&rarr;</span></a>` : ''}<a class="btn btn-ghost" href="#overzicht">Terug naar het overzicht</a></div>` : ''}
+        </div>
+        ${i < total - 1 ? `<button class="slide-next" type="button" data-go="${i + 2}" aria-label="Naar slide ${i + 2}"><span aria-hidden="true">&darr;</span></button>` : ''}
+      </section>`;
+    }).join('');
+    const deckEl = app.querySelector('.deck');
+    deckEl.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    deckEl.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
+    deckEl.querySelectorAll('input[type=checkbox]').forEach(c => c.setAttribute('aria-label', c.checked ? 'Beantwoord' : 'Open'));
+    deckEl.querySelectorAll('.slide-body > ul').forEach(ul => { if (ul.children.length >= 3 && !ul.querySelector('input')) ul.classList.add('cards'); });
+
+    const dots = app.querySelector('.deck-dots');
+    dots.innerHTML = slides.map((_, i) => `<button type="button" data-go="${i + 1}" aria-label="Slide ${i + 1}"><span>${pad(i + 1)}</span></button>`).join('');
+    const secs = [...deckEl.querySelectorAll('.slide')];
+    const go = n => { const el = secs[Math.max(0, Math.min(total - 1, n - 1))]; if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); };
+    const onClick = e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); };
+    app.addEventListener('click', onClick);
+    let cur = 1;
+    const onScroll = () => {
+      const mid = innerHeight * .45;
+      let i = 0;
+      secs.forEach((s2, j) => { if (s2.getBoundingClientRect().top < mid) i = j; });
+      cur = i + 1;
+      app.querySelector('.deck-count b').textContent = pad(cur);
+      dots.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+      dots.classList.toggle('on-dark', /s-(titel|donker|oranje)/.test(secs[i].className));
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const bar = app.querySelector('.read-progress i');
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 1})`;
+    };
+    const onKey = e => {
+      if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (['ArrowDown', 'PageDown', 'j'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+      else if (['ArrowUp', 'PageUp', 'k'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); go(1); }
+      else if (e.key === 'End') { e.preventDefault(); go(total); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', setTop);
+    document.documentElement.classList.add('deck-mode');
+    tocObserver = { disconnect: () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('keydown', onKey); window.removeEventListener('resize', setTop); app.removeEventListener('click', onClick); } };
+    onScroll();
+  }
+
   function relatedHtml(p) {
     const rel = data.posts.filter(q => q.slug !== p.slug && q.themas.some(t => p.themas.includes(t))).slice(0, 3);
     if (!rel.length) return '';
@@ -556,6 +778,10 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     .then(j => { data = j; route(); })
     .catch(() => { app.innerHTML = '<div class="wrap" style="padding-block:96px"><div class="empty-state"><strong>Findings konden niet laden</strong><p>posts.json is niet bereikbaar. Open de pagina via een webserver, niet als los bestand.</p></div></div>'; });
 }
+</script>
+<script>
+// Op GitHub Pages en lokaal blijven de links tussen de pagina's binnen de site.
+if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
 </script>
 </body>
 </html>

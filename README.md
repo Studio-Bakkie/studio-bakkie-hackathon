@@ -5,8 +5,8 @@ Statische pagina's voor de tweedaagse hackathon van Studio Bakkie. Geen build-st
 | Map | Pagina | Artifact |
 | --- | --- | --- |
 | `/` | Hackathon: doel, thema's, dag 1, dag 2, vooraf | https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX |
-| `research/` | Research findings per thema | https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha |
-| `styleguide/` | Kleuren, typografie en componenten | https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27 |
+| `research/` | Research findings per thema, plus kennis in slides | https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha |
+| `styleguide/` | Kleuren, typografie, componenten, iconen en patronen | https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27 |
 
 Overige mappen:
 
@@ -29,8 +29,20 @@ Zie `research/CLAUDE.md`. Kort: zet een markdown-bestand in `research/posts/` en
 cd research && python3 build.py
 ```
 
-Dat schrijft `posts.json` en werkt de artikelen in de thema-modals van de hackathon-pagina bij.
+Dat schrijft `posts.json` en werkt de artikelen in de thema-modals van de hackathon-pagina bij. Slide-decks staan in `research/slides/`, zie ook `research/CLAUDE.md`.
+
+## Styleguide bijwerken
+
+Na een nieuw of gewijzigd icoon op een van de pagina's:
+
+```bash
+python3 styleguide/build.py
+```
+
+Dat haalt alle iconen uit `index.html` en `research/index.html` en zet ze in de styleguide.
 
 ## Publiceren
 
-De pagina's staan als artifacts op claude.ai. Na een wijziging publiceert Claude ze opnieuw vanuit deze map.
+De site staat op GitHub Pages en wordt bij elke push naar `main` opnieuw gepubliceerd. Daar linken de pagina's naar elkaar binnen de site.
+
+Daarnaast staan de pagina's als artifacts op claude.ai. Na een wijziging publiceert Claude ze opnieuw vanuit deze map.
