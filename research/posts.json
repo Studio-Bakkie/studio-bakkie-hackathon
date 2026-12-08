@@ -141,6 +141,28 @@
   ],
   "posts": [
     {
+      "slug": "astro-stacki-migration",
+      "titel": "Stacki & Astro: van bestaande website naar visueel bewerkbare code",
+      "datum": "2026-12-08",
+      "tijd": "23:48",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "agentic-tools",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Wat Astro-code is, hoe Stacki deze visueel toegankelijk maakt en hoe we met Claude Code een bestaande website gecontroleerd migreren naar Astro.",
+      "bron": "https://docs.astro.build/en/basics/astro-components/",
+      "status": "lopend",
+      "leestijd": 5,
+      "tools": [
+        "stacki-astro",
+        "github",
+        "claude"
+      ]
+    },
+    {
       "slug": "multi-mind-architecture-v1",
       "titel": "Multi-Mind Architecture V1",
       "datum": "2026-12-08",
@@ -272,28 +294,6 @@
         "supabase",
         "claude",
         "copilot"
-      ]
-    },
-    {
-      "slug": "astro-stacki-migration",
-      "titel": "Stacki & Astro: van bestaande website naar visueel bewerkbare code",
-      "datum": "2026-12-08",
-      "tijd": "",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "agentic-tools",
-        "kwaliteit-oplevering"
-      ],
-      "samenvatting": "Wat Astro-code is, hoe Stacki deze visueel toegankelijk maakt en hoe we met Claude Code een bestaande website gecontroleerd migreren naar Astro.",
-      "bron": "https://docs.astro.build/en/basics/astro-components/",
-      "status": "lopend",
-      "leestijd": 5,
-      "tools": [
-        "stacki-astro",
-        "github",
-        "claude"
       ]
     },
     {
