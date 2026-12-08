@@ -474,8 +474,8 @@
         "git-github",
         "samenwerken"
       ],
-      "samenvatting": "Haal een repository van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.",
-      "artikel": "shared-organisational-memory",
+      "samenvatting": "Haal multi-mind en je projectrepositories van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.",
+      "artikel": "multi-mind-architecture-v1",
       "duur": "10 min",
       "nodig": [
         "Eigen GitHub-account",
@@ -483,7 +483,7 @@
         "Terminal of VS Code",
         "git en GitHub CLI"
       ],
-      "stappen": 5,
+      "stappen": 6,
       "tools": [
         "vscode",
         "github",
