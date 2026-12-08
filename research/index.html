@@ -261,7 +261,7 @@ footer .logo:active { transform: scale(.97); }
 .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 40; pointer-events: none; }
 .read-progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .15s linear; }
 .art-hero { position: relative; overflow: hidden; background: var(--esp); color: var(--cream); }
-.art-hero::before { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 999px; background: var(--accent); opacity: .16; }
+.art-hero::before { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 999px; background: var(--foam); opacity: .12; }
 .art-hero::after { content: ""; position: absolute; left: -80px; bottom: -200px; width: 360px; height: 360px; border-radius: 999px; background: var(--foam); opacity: .06; }
 .art-hero .art-head { position: relative; z-index: 1; border-bottom: 0; padding-block: clamp(40px, 6vw, 72px) clamp(40px, 5vw, 64px); }
 .art-hero .btn { border-color: rgba(244,237,226,.3); color: var(--cream); }
@@ -323,7 +323,7 @@ footer .logo:active { transform: scale(.97); }
 .sec-n { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: 0; transform: rotate(-4deg); }
 
 .feature { position: relative; overflow: hidden; }
-.feature::before { content: ""; position: absolute; right: -90px; bottom: -150px; width: 340px; height: 340px; border-radius: 999px; background: var(--accent); opacity: .14; pointer-events: none; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.feature::before { content: ""; position: absolute; right: -90px; bottom: -150px; width: 340px; height: 340px; border-radius: 999px; background: var(--foam); opacity: .12; pointer-events: none; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
 .feature:hover::before { transform: scale(1.12); }
 .feature > div { position: relative; z-index: 1; }
 .feat-pill { margin-bottom: 18px; }
@@ -461,7 +461,7 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .s-foam { background: var(--foam); }
 .s-foam ul.cards li { background: var(--paper); border-color: transparent; }
 .s-titel, .s-donker { background: var(--esp); color: var(--cream); border-bottom-color: var(--esp-card); }
-.s-titel::before, .s-donker::before { content: ""; position: absolute; right: -140px; top: -180px; width: 560px; height: 560px; border-radius: 999px; background: var(--accent); opacity: .16; }
+.s-titel::before, .s-donker::before { content: ""; position: absolute; right: -140px; top: -180px; width: 560px; height: 560px; border-radius: 999px; background: var(--foam); opacity: .12; }
 .s-titel::after { content: ""; position: absolute; left: -100px; bottom: -220px; width: 420px; height: 420px; border-radius: 999px; background: var(--foam); opacity: .06; }
 .s-titel .slide-body p, .s-donker .slide-body p { color: rgba(244,237,226,.75); }
 .s-donker ul.cards li { background: rgba(244,237,226,.05); border-color: rgba(244,237,226,.14); }
@@ -731,6 +731,8 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 {
   const app = document.getElementById('app');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const DAGEN = { '2026-12-08': 'Dag 1', '2026-12-09': 'Dag 2' };
+  const when = (iso, tijd) => DAGEN[iso] ? (tijd ? `${DAGEN[iso]} · ${esc(tijd)}` : DAGEN[iso]) : (iso < Object.keys(DAGEN)[0] ? 'Vooraf' : fmt(iso));
   const fmt = iso => { const [y, m, d] = String(iso).split('-').map(Number); if (!y) return esc(iso); return new Date(y, m - 1, d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); };
   const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M6 7v10\"/><path d=\"M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3\"/>", "agentic-tools": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 10 3 2-3 2\"/><path d=\"M13 14h4\"/>", "context-engineering": "<path d=\"M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/>", "mcp-skills-hooks": "<path d=\"M9 3v5M15 3v5\"/><path d=\"M6 8h12v3a6 6 0 0 1-12 0V8Z\"/><path d=\"M12 17v4\"/>", "design-naar-code": "<path d=\"m8 8-4 4 4 4\"/><path d=\"m16 8 4 4-4 4\"/><path d=\"m13.5 5-3 14\"/>", "stackkeuze": "<path d=\"m12 3 9 4.5-9 4.5-9-4.5L12 3Z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/>", "kwaliteit-oplevering": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.5 2.5L16 9.5\"/>", "samenwerken": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M15 14.5a5 5 0 0 1 6 5.5\"/>"};
@@ -767,7 +769,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     searchHl = null;
     const posts = active ? data.posts.filter(p => p.themas.includes(active)) : data.posts;
     const covered = data.themas.filter(t => countFor(t.slug) > 0).length;
-    const last = data.posts[0]?.bijgewerkt;
+    const last = data.posts[0];
     const maxN = Math.max(3, ...data.themas.map(t => countFor(t.slug)));
     const [feat, ...rest] = active ? [null, ...posts] : posts;
 
@@ -788,7 +790,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
         <div class="stats">
           <div class="stat"><b>${data.posts.length}</b><span>${data.posts.length === 1 ? 'artikel' : 'artikelen'}</span></div>
           <div class="stat"><b>${covered}/${data.themas.length}</b><span>thema's gedekt</span></div>
-          <div class="stat"><b class="date small">${last ? fmt(last) : 'Nog niets'}</b><span>laatst bijgewerkt</span></div>
+          <div class="stat"><b class="date small">${last ? when(last.datum, last.tijd) : 'Nog niets'}</b><span>laatst toegevoegd</span></div>
         </div>
       </section>
       </header>
@@ -849,7 +851,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     <a class="feature on-dark" href="#${esc(p.slug)}">
       <div>
         <span class="mono pill pill-accent feat-pill">Uitgelicht</span>
-        <span class="kicker mono"><span>Laatst bijgewerkt</span><span class="date">${fmt(p.bijgewerkt)}</span><span>${esc(p.leestijd)} min lezen</span></span>
+        <span class="kicker mono"><span>Toegevoegd</span><span class="date">${when(p.datum, p.tijd)}</span><span>${esc(p.leestijd)} min lezen</span></span>
         <h3>${esc(p.titel)}</h3>
         <p>${esc(p.samenvatting)}</p>
       </div>
@@ -874,7 +876,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     <a class="deck-card" href="#slides-${esc(d.slug)}">
       <span class="deck-stack" aria-hidden="true"><i></i><i></i><i><b>${String(d.slides).padStart(2, '0')}</b><span>slides</span></i></span>
       <span class="deck-txt">
-        <span class="meta mono"><span class="date">${fmt(d.bijgewerkt)}</span><span>${d.slides} slides</span></span>
+        <span class="meta mono"><span class="date">${when(d.datum, d.tijd)}</span><span>${d.slides} slides</span></span>
         <h3>${esc(d.titel)}</h3>
         <p>${esc(d.samenvatting)}</p>
         <span class="read">Bekijk de slides <span class="arrow" aria-hidden="true">&rarr;</span></span>
@@ -884,7 +886,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
   const cardHtml = p => `
     <a class="card" href="#${esc(p.slug)}">
       <span class="card-top">${icon(p.themas[0])}<span class="go" aria-hidden="true">&rarr;</span></span>
-      <span class="meta mono"><span class="date">${fmt(p.bijgewerkt)}</span><span>${esc(p.leestijd)} min</span></span>
+      <span class="meta mono"><span class="date">${when(p.datum, p.tijd)}</span><span>${esc(p.leestijd)} min</span></span>
       <h3>${esc(p.titel)}</h3>
       <p>${esc(p.samenvatting)}</p>
       <div class="chips">${p.themas.map(s => tagHtml(s, false)).join('')}</div>
@@ -912,7 +914,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
             <p class="lead">${esc(p.samenvatting)}</p>
             <dl class="art-stats">
               ${p.status ? `<div><dt>Status</dt><dd><span class="status ${esc(p.status)}">${esc(p.status)}</span></dd></div>` : ''}
-              <div><dt>Gestart</dt><dd class="date">${fmt(p.datum)}</dd></div>
+              <div><dt>Toegevoegd</dt><dd class="date">${when(p.datum, p.tijd)}</dd></div>
               <div><dt>Bijgewerkt</dt><dd class="date">${fmt(p.bijgewerkt)}</dd></div>
               <div><dt>Leestijd</dt><dd>${esc(p.leestijd)} min</dd></div>
               ${src ? `<div><dt>Bron</dt><dd><a class="src-link" href="${esc(src)}" target="_blank" rel="noopener">Origineel <span aria-hidden="true">&nearr;</span></a></dd></div>` : ''}

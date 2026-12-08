@@ -9,6 +9,7 @@ Werkt daarna de artikelenlijst in de thema-modals van de hackathon-pagina
 """
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -20,6 +21,21 @@ POSTS = ROOT / "posts"
 SLIDES = ROOT / "slides"
 STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer", "hoofdstuk", "overzicht", "bord"}
 REQUIRED = ["titel", "datum", "themas", "samenvatting"]
+DAGEN = {"2026-12-08": "Dag 1", "2026-12-09": "Dag 2"}
+
+
+def toegevoegd(path: Path, meta: dict) -> str:
+    """Tijd van toevoegen (HH:MM): uit de frontmatter (tijd:), anders de eerste commit van het bestand."""
+    if meta.get("tijd"):
+        return meta["tijd"]
+    try:
+        out = subprocess.run(["git", "log", "--diff-filter=A", "--follow", "--format=%ad",
+                              "--date=format:%Y-%m-%d %H:%M", "--", path.name],
+                             cwd=path.parent, capture_output=True, text=True).stdout.split("\n")
+        dag, _, tijd = [l for l in out if l.strip()][-1].partition(" ")
+        return tijd if dag == meta["datum"] else ""
+    except (IndexError, OSError):
+        return ""
 
 
 def parse(path: Path) -> dict:
@@ -41,6 +57,7 @@ def parse(path: Path) -> dict:
         "slug": path.stem,
         "titel": meta["titel"],
         "datum": meta["datum"],
+        "tijd": toegevoegd(path, meta),
         "bijgewerkt": meta.get("bijgewerkt", meta["datum"]),
         "themas": [t.strip() for t in meta["themas"].split(",") if t.strip()],
         "samenvatting": meta["samenvatting"],
@@ -91,6 +108,7 @@ def parse_deck(path: Path, post_slugs: set) -> dict:
         "slug": path.stem,
         "titel": meta["titel"],
         "datum": meta["datum"],
+        "tijd": toegevoegd(path, meta),
         "bijgewerkt": meta.get("bijgewerkt", meta["datum"]),
         "themas": [t.strip() for t in meta["themas"].split(",") if t.strip()],
         "samenvatting": meta["samenvatting"],
@@ -144,6 +162,15 @@ def nl_datum(iso: str) -> str:
     return f"{d} {MAANDEN[m - 1]} {j}"
 
 
+def wanneer(iso: str, tijd: str) -> str:
+    """Dag 1 of Dag 2 met tijd, Vooraf voor alles daarvoor, anders de datum."""
+    if iso in DAGEN:
+        return f"{DAGEN[iso]} · {tijd}" if tijd else DAGEN[iso]
+    if iso < min(DAGEN):
+        return "Vooraf"
+    return nl_datum(iso)
+
+
 def write_hackathon(posts: list) -> None:
     """Zet de artikelen in de thema-modals van de hackathon-pagina."""
     if not HACKATHON.exists():
@@ -151,7 +178,7 @@ def write_hackathon(posts: list) -> None:
         return
     items = [{
         "titel": p["titel"],
-        "datum": nl_datum(p["bijgewerkt"]),
+        "datum": wanneer(p["datum"], p["tijd"]),
         "leestijd": p["leestijd"],
         "status": p["status"],
         "samenvatting": p["samenvatting"],
@@ -176,7 +203,7 @@ def main():
         unknown = [t for t in p["themas"] if t not in known]
         if unknown:
             sys.exit(f"{p['slug']}: onbekend thema {unknown}. Voeg het toe aan themas.json.")
-    posts.sort(key=lambda p: (p["bijgewerkt"], p["datum"]), reverse=True)
+    posts.sort(key=lambda p: (p["datum"], p["tijd"]), reverse=True)
     slugs = {p["slug"] for p in posts}
     decks = [parse_deck(d, slugs) for d in sorted(SLIDES.glob("*.md"))] if SLIDES.exists() else []
     for d in decks:
@@ -185,7 +212,7 @@ def main():
             sys.exit(f"slides/{d['slug']}: onbekend thema {unknown}. Voeg het toe aan themas.json.")
         if d["slug"] in slugs:
             sys.exit(f"slides/{d['slug']}: zelfde slug als een artikel, kies een andere naam")
-    decks.sort(key=lambda d: (d["bijgewerkt"], d["datum"]), reverse=True)
+    decks.sort(key=lambda d: (d["datum"], d["tijd"]), reverse=True)
     out = {"themas": themas, "posts": posts, "decks": decks}
     (ROOT / "posts.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"posts.json geschreven: {len(posts)} artikel(en), {len(decks)} slide-deck(s)")

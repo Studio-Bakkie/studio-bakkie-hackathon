@@ -19,9 +19,10 @@ status: lopend | afgerond
 ---
 ```
 
-3. Gebruik voor `themas` alleen slugs uit `themas.json`. Een nieuw thema voeg je eerst daar toe.
-4. Schrijf de inhoud in gewone markdown: `##` voor secties, lijsten, tabellen, `- [ ]` voor open vragen. Geen `#` (de titel komt uit de frontmatter).
-5. Draai `python3 build.py`. Dat controleert de velden, schrijft `posts.json` en werkt de artikelenlijst in de thema-modals van de hackathon-pagina (`../index.html`) bij. Pas die lijst nooit met de hand aan.
+3. De kaarten tonen niet de datum maar de dag en de tijd van toevoegen, zoals `Dag 1 · 12:19` (alles van voor de hackathon heet `Vooraf`). `build.py` haalt die tijd uit de eerste commit van het bestand. Wil je een andere tijd, zet dan `tijd: HH:MM` in de frontmatter.
+4. Gebruik voor `themas` alleen slugs uit `themas.json`. Een nieuw thema voeg je eerst daar toe.
+5. Schrijf de inhoud in gewone markdown: `##` voor secties, lijsten, tabellen, `- [ ]` voor open vragen. Geen `#` (de titel komt uit de frontmatter).
+6. Draai `python3 build.py`. Dat controleert de velden, schrijft `posts.json` en werkt de artikelenlijst in de thema-modals van de hackathon-pagina (`../index.html`) bij. Pas die lijst nooit met de hand aan.
 
 ## Een bestaand artikel aanvullen
 

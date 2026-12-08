@@ -35,24 +35,10 @@
   ],
   "posts": [
     {
-      "slug": "beslisgids-productlevering",
-      "titel": "Beslisgids: van idee naar live product",
-      "datum": "2026-12-08",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "kwaliteit-oplevering"
-      ],
-      "samenvatting": "Mike bracht onze workflow terug tot vier routes, van een eenvoudige website tot een complexe app. Twee vragen bepalen de route, en elke route loopt via begrijpen, bouwen en testen naar live.",
-      "bron": "https://www.figma.com/board/h1etuURnko1bT7nWLbhqcB/December-2026-Hackathon?node-id=3-65",
-      "status": "lopend",
-      "leestijd": 6
-    },
-    {
       "slug": "contextprompt",
       "titel": "Contextprompt: waar we vandaag mee bezig zijn",
       "datum": "2026-12-08",
+      "tijd": "14:35",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "context-engineering",
@@ -68,6 +54,7 @@
       "slug": "shared-organisational-memory",
       "titel": "Shared organisational memory",
       "datum": "2026-12-08",
+      "tijd": "12:36",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "context-engineering",
@@ -83,6 +70,7 @@
       "slug": "vercel-supabase",
       "titel": "Vercel en Supabase: waar draait de app, waar leeft de data",
       "datum": "2026-12-08",
+      "tijd": "12:36",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "stackkeuze",
@@ -95,9 +83,26 @@
       "leestijd": 3
     },
     {
+      "slug": "beslisgids-productlevering",
+      "titel": "Beslisgids: van idee naar live product",
+      "datum": "2026-12-08",
+      "tijd": "12:19",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Mike bracht onze workflow terug tot vier routes, van een eenvoudige website tot een complexe app. Twee vragen bepalen de route, en elke route loopt via begrijpen, bouwen en testen naar live.",
+      "bron": "https://www.figma.com/board/h1etuURnko1bT7nWLbhqcB/December-2026-Hackathon?node-id=3-65",
+      "status": "lopend",
+      "leestijd": 6
+    },
+    {
       "slug": "stacki-astro-claude",
       "titel": "Onderzoek: Stacki, Astro en Claude",
       "datum": "2026-12-07",
+      "tijd": "22:46",
       "bijgewerkt": "2026-12-07",
       "themas": [
         "stackkeuze",
@@ -113,9 +118,71 @@
   ],
   "decks": [
     {
+      "slug": "shared-memory-in-slides",
+      "titel": "Shared organisational memory in slides",
+      "datum": "2026-12-08",
+      "tijd": "12:36",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "context-engineering",
+        "samenwerken",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Waarom we een gedeeld geheugen willen, wat het is, hoe we het gebruiken en waarvoor. Concreet voor Studio Bakkie, met een eerste stap voor deze week.",
+      "artikel": "shared-organisational-memory",
+      "slides": 12
+    },
+    {
+      "slug": "vercel-supabase-in-slides",
+      "titel": "Vercel en Supabase in slides",
+      "datum": "2026-12-08",
+      "tijd": "12:36",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "git-github",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Twee lagen van één stack: Vercel host de app, Supabase bewaart de data. Met de keten van lokaal naar productie en wanneer we wat nodig hebben.",
+      "artikel": "vercel-supabase",
+      "slides": 8
+    },
+    {
+      "slug": "beslisgids-in-slides",
+      "titel": "Beslisgids productlevering in slides",
+      "datum": "2026-12-08",
+      "tijd": "12:19",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Van idee naar live product in vier routes. Twee vragen kiezen de route, drie fasen brengen hem live. De uitkomst van Mike uit ronde 1.",
+      "artikel": "beslisgids-productlevering",
+      "slides": 9
+    },
+    {
+      "slug": "uitkomsten",
+      "titel": "Uitkomsten van de hackathon",
+      "datum": "2026-12-08",
+      "tijd": "10:59",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "samenwerken",
+        "design-naar-code",
+        "stackkeuze",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.",
+      "artikel": "",
+      "slides": 5
+    },
+    {
       "slug": "ai-exploration",
       "titel": "AI Exploration: praatplaten voor de hackathon",
       "datum": "2026-12-08",
+      "tijd": "09:48",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "agentic-tools",
@@ -130,37 +197,10 @@
       "slides": 60
     },
     {
-      "slug": "beslisgids-in-slides",
-      "titel": "Beslisgids productlevering in slides",
-      "datum": "2026-12-08",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "kwaliteit-oplevering"
-      ],
-      "samenvatting": "Van idee naar live product in vier routes. Twee vragen kiezen de route, drie fasen brengen hem live. De uitkomst van Mike uit ronde 1.",
-      "artikel": "beslisgids-productlevering",
-      "slides": 9
-    },
-    {
-      "slug": "shared-memory-in-slides",
-      "titel": "Shared organisational memory in slides",
-      "datum": "2026-12-08",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "context-engineering",
-        "samenwerken",
-        "mcp-skills-hooks"
-      ],
-      "samenvatting": "Waarom we een gedeeld geheugen willen, wat het is, hoe we het gebruiken en waarvoor. Concreet voor Studio Bakkie, met een eerste stap voor deze week.",
-      "artikel": "shared-organisational-memory",
-      "slides": 12
-    },
-    {
       "slug": "stacki-in-slides",
       "titel": "Stacki, Astro en Claude in slides",
       "datum": "2026-12-08",
+      "tijd": "09:29",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "stackkeuze",
@@ -170,35 +210,6 @@
       "samenvatting": "De kern van het Stacki-onderzoek om samen doorheen te scrollen: wat het is, hoe het werkt met Claude en waar het tegenover Webflow staat.",
       "artikel": "stacki-astro-claude",
       "slides": 9
-    },
-    {
-      "slug": "uitkomsten",
-      "titel": "Uitkomsten van de hackathon",
-      "datum": "2026-12-08",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "samenwerken",
-        "design-naar-code",
-        "stackkeuze",
-        "mcp-skills-hooks"
-      ],
-      "samenvatting": "Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.",
-      "artikel": "",
-      "slides": 5
-    },
-    {
-      "slug": "vercel-supabase-in-slides",
-      "titel": "Vercel en Supabase in slides",
-      "datum": "2026-12-08",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "stackkeuze",
-        "git-github",
-        "kwaliteit-oplevering"
-      ],
-      "samenvatting": "Twee lagen van één stack: Vercel host de app, Supabase bewaart de data. Met de keten van lokaal naar productie en wanneer we wat nodig hebben.",
-      "artikel": "vercel-supabase",
-      "slides": 8
     }
   ]
 }
