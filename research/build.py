@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bouwt posts.json uit de markdown-bestanden in posts/.
+"""Bouwt posts.json uit de markdown-bestanden in posts/, slides/ en instructies/.
 
 Gebruik: python3 build.py
 Leest de frontmatter van elk posts/*.md bestand, controleert de thema's
@@ -19,6 +19,8 @@ MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
            "augustus", "september", "oktober", "november", "december"]
 POSTS = ROOT / "posts"
 SLIDES = ROOT / "slides"
+INSTRUCTIES = ROOT / "instructies"
+AFSLUITERS = {"klaar als"}
 STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer", "hoofdstuk", "overzicht", "bord"}
 REQUIRED = ["titel", "datum", "themas", "samenvatting"]
 DAGEN = {"2026-12-08": "Dag 1", "2026-12-09": "Dag 2"}
@@ -117,6 +119,42 @@ def parse_deck(path: Path, post_slugs: set) -> dict:
     }
 
 
+def parse_instructie(path: Path, post_slugs: set) -> dict:
+    """Een instructie: frontmatter plus stappen. Elke ##-kop is een stap, behalve ## Klaar als."""
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        sys.exit(f"instructies/{path.name}: geen frontmatter gevonden")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            key, val = line.split(":", 1)
+            meta[key.strip()] = val.strip()
+    for key in ["titel", "datum", "themas", "samenvatting"]:
+        if not meta.get(key):
+            sys.exit(f"instructies/{path.name}: veld '{key}' ontbreekt")
+    koppen = re.findall(r"^## (.+)$", m.group(2), re.M)
+    stappen = [k for k in koppen if k.strip().lower() not in AFSLUITERS]
+    if not stappen:
+        sys.exit(f"instructies/{path.name}: geen stappen gevonden (elke stap is een ##-kop)")
+    artikel = meta.get("artikel", "")
+    if artikel and artikel not in post_slugs:
+        sys.exit(f"instructies/{path.name}: artikel '{artikel}' bestaat niet in posts/")
+    return {
+        "slug": path.stem,
+        "titel": meta["titel"],
+        "datum": meta["datum"],
+        "tijd": toegevoegd(path, meta),
+        "bijgewerkt": meta.get("bijgewerkt", meta["datum"]),
+        "themas": [t.strip() for t in meta["themas"].split(",") if t.strip()],
+        "samenvatting": meta["samenvatting"],
+        "artikel": artikel,
+        "duur": meta.get("duur", ""),
+        "nodig": [n.strip() for n in meta.get("nodig", "").split(",") if n.strip()],
+        "stappen": len(stappen),
+    }
+
+
 def slugify(text: str) -> str:
     """Zelfde regel als slugify() in index.html."""
     import unicodedata
@@ -125,21 +163,31 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
-def check_refs(posts: list, decks: list) -> int:
+def check_refs(posts: list, decks: list, instructies: list) -> int:
     """Meldt interne links naar artikelen, secties of slides die niet bestaan."""
     sections = {}
     for p in posts:
         body = (POSTS / f"{p['slug']}.md").read_text(encoding="utf-8")
         sections[p["slug"]] = {slugify(h) for h in re.findall(r"^## (.+)$", body, re.M)}
     counts = {d["slug"]: d["slides"] for d in decks}
-    files = list(POSTS.glob("*.md")) + (list(SLIDES.glob("*.md")) if SLIDES.exists() else [])
+    stappen = {i["slug"]: i["stappen"] for i in instructies}
+    files = list(POSTS.glob("*.md"))
+    for folder in (SLIDES, INSTRUCTIES):
+        if folder.exists():
+            files += list(folder.glob("*.md"))
     bad = 0
     for f in files:
         for ref in re.findall(r"\]\(#([^)\s]+)\)", f.read_text(encoding="utf-8")):
             if ref in ("overzicht",) or ref.startswith("thema-") or ref.startswith("ga-"):
                 continue
             fout = None
-            if ref.startswith("slides-"):
+            if ref.startswith("instructie-"):
+                ins, _, nr = ref[11:].partition("/")
+                if ins not in stappen:
+                    fout = "instructie bestaat niet"
+                elif nr and not (nr.isdigit() and 1 <= int(nr) <= stappen[ins]):
+                    fout = f"instructie heeft {stappen[ins]} stappen"
+            elif ref.startswith("slides-"):
                 deck, _, nr = ref[7:].partition("/")
                 if deck not in counts:
                     fout = "deck bestaat niet"
@@ -213,10 +261,19 @@ def main():
         if d["slug"] in slugs:
             sys.exit(f"slides/{d['slug']}: zelfde slug als een artikel, kies een andere naam")
     decks.sort(key=lambda d: (d["datum"], d["tijd"]), reverse=True)
-    out = {"themas": themas, "posts": posts, "decks": decks}
+    deck_slugs = {d["slug"] for d in decks}
+    instructies = [parse_instructie(i, slugs) for i in sorted(INSTRUCTIES.glob("*.md"))] if INSTRUCTIES.exists() else []
+    for i in instructies:
+        unknown = [t for t in i["themas"] if t not in known]
+        if unknown:
+            sys.exit(f"instructies/{i['slug']}: onbekend thema {unknown}. Voeg het toe aan themas.json.")
+        if i["slug"] in slugs or i["slug"] in deck_slugs:
+            sys.exit(f"instructies/{i['slug']}: zelfde slug als een artikel of deck, kies een andere naam")
+    instructies.sort(key=lambda i: (i["datum"], i["tijd"]), reverse=True)
+    out = {"themas": themas, "posts": posts, "decks": decks, "instructies": instructies}
     (ROOT / "posts.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"posts.json geschreven: {len(posts)} artikel(en), {len(decks)} slide-deck(s)")
-    bad = check_refs(posts, decks)
+    print(f"posts.json geschreven: {len(posts)} artikel(en), {len(decks)} slide-deck(s), {len(instructies)} instructie(s)")
+    bad = check_refs(posts, decks, instructies)
     print(f"Verwijzingen gecontroleerd: {'alles klopt' if not bad else f'{bad} kapot'}")
     write_hackathon(posts)
 

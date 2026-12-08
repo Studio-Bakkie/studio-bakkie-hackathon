@@ -5,7 +5,7 @@ Statische pagina's voor de tweedaagse hackathon van Studio Bakkie. Geen build-st
 | Map | Pagina | Artifact |
 | --- | --- | --- |
 | `/` | Hackathon: doel, thema's, dag 1, dag 2, vooraf | https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX |
-| `research/` | Research findings per thema, plus kennis in slides | https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha |
+| `research/` | Research findings per thema, kennis in slides en instructies | https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha |
 | `styleguide/` | Kleuren, typografie, componenten, iconen en patronen | https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27 |
 | `skills/` | Alle Claude-skills voor de Multi-Mind per categorie, met installatieprompt | (alleen op GitHub Pages) |
 
@@ -32,7 +32,7 @@ Zie `research/CLAUDE.md`. Kort: zet een markdown-bestand in `research/posts/` en
 cd research && python3 build.py
 ```
 
-Dat schrijft `posts.json` en werkt de artikelen in de thema-modals van de hackathon-pagina bij. Slide-decks staan in `research/slides/`, zie ook `research/CLAUDE.md`.
+Dat schrijft `posts.json` en werkt de artikelen in de thema-modals van de hackathon-pagina bij. Slide-decks staan in `research/slides/`, instructies (alleen de acties uit een artikel, om af te vinken) in `research/instructies/`. Zie `research/CLAUDE.md`.
 
 ## Styleguide bijwerken
 

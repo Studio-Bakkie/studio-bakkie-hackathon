@@ -716,6 +716,109 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 @media (max-width: 440px) { .switch a { padding: 0 11px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
 .sw-long { white-space: pre; }
 @media (max-width: 560px) { .sw-long { display: none; } }
+
+/* ---------- Instructies: een artikel teruggebracht tot acties ---------- */
+.instr-sec { padding-block: 8px 112px; }
+.instr-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.instr-card { display: grid; gap: 14px; align-content: start; padding: 28px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.instr-card:hover { border-color: var(--esp); transform: translateY(-3px); }
+.instr-card:active { transform: scale(.99); }
+.instr-card .meta { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); }
+.instr-card h3 { font-family: var(--f-head); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -.015em; }
+.instr-card p { color: var(--muted); font-size: 16px; }
+.instr-meter { display: flex; gap: 4px; }
+.instr-meter i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.instr-meter i.on { background: var(--accent); }
+.instr-card .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.instr-card .read { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.instr-card .read .arrow { transition: transform .2s var(--ease); }
+.instr-card:hover .read .arrow { transform: translateX(5px); }
+.instr-card .prog { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+.need { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
+.need .mono { color: rgba(244,237,226,.55); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+.need span:not(.mono) { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(249,217,168,.14); color: var(--foam); font-size: 14px; }
+.need span:not(.mono)::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+
+.instr-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 48px 96px; }
+.rail { position: sticky; top: 96px; align-self: start; display: grid; gap: 4px; }
+.rail > .mono { color: var(--muted); margin-bottom: 10px; }
+.rail button { display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px 12px; margin-left: -12px; border-radius: 8px; font-size: 15px; color: var(--muted); transition: background-color .2s var(--ease), color .2s; }
+.rail button:hover { background: var(--paper); color: var(--esp); }
+.rail .dot { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid var(--line); font-family: var(--f-mono); font-size: 10px; color: var(--muted); }
+.rail button.done .dot { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.rail button.now { color: var(--esp); font-weight: 500; }
+.rail button.now .dot { border-color: var(--esp); background: var(--esp); color: var(--foam); }
+.rail button.done span:last-child { text-decoration: line-through; text-decoration-color: var(--line); }
+.rail .reset { margin-top: 14px; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.rail .reset:hover { background: none; color: var(--accent-dark); }
+
+.steps { display: grid; gap: 16px; max-width: 760px; }
+.steps > p.intro { font-size: 18px; color: var(--muted); }
+.step { scroll-margin-top: 110px; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.step.now { border-color: var(--esp); }
+.step-head { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 16px; align-items: center; padding: 22px 24px; }
+.step-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 14px; font-weight: 500; transform: rotate(-4deg); transition: background-color .2s var(--ease), transform .3s cubic-bezier(.34,1.56,.64,1); }
+.step-title { text-align: left; display: grid; gap: 4px; }
+.step-title h2 { font-family: var(--f-head); font-weight: 700; font-size: 24px; line-height: 1.15; letter-spacing: -.015em; }
+.step-title .now-pill { justify-self: start; }
+.step-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1.5px solid var(--esp); font-size: 15px; font-weight: 500; transition: background-color .2s var(--ease), color .2s, border-color .2s, transform .15s var(--ease); }
+.step-check:hover { background: var(--esp); color: var(--cream); }
+.step-check:active { transform: scale(.95); }
+.step-check svg { width: 20px; height: 20px; }
+.step-check .box { fill: none; }
+.step-check .tick { opacity: 0; }
+.step-check[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.step-check[aria-pressed="true"] .tick { opacity: 1; }
+.step-body { padding: 0 24px 26px 84px; display: grid; gap: 14px; max-width: none; }
+.step-body > * { margin: 0 !important; }
+.step-body p, .step-body li { font-size: 17px; }
+.step-body .snippet { margin: 4px 0 !important; }
+.step-body pre:has(> code.language-prompt), .step-body code.language-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.step-body blockquote { display: flex; gap: 12px; padding: 14px 18px; border-radius: 14px; background: color-mix(in srgb, var(--foam) 45%, var(--paper)); border: 0; color: var(--esp); }
+.step-body blockquote::before { content: "!"; position: static; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--accent); color: var(--paper); font-family: var(--f-mono); font-size: 13px; font-weight: 500; line-height: 1; }
+.step-body blockquote p { font-size: 16px; }
+.step-alt { border-radius: 14px; border: 1px dashed var(--line); background: var(--cream); }
+.step-alt summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; cursor: pointer; font-weight: 500; font-size: 15px; }
+.step-alt summary::-webkit-details-marker { display: none; }
+.step-alt summary i { font-style: normal; font-family: var(--f-mono); color: var(--accent); transition: transform .2s var(--ease); }
+.step-alt[open] summary i { transform: rotate(45deg); }
+.step-alt > div { display: grid; gap: 12px; padding: 0 16px 16px; }
+.step-alt > div > * { margin: 0 !important; }
+.step.done { background: var(--cream); }
+.step.done .step-n { background: var(--accent); transform: rotate(0); }
+.step.done .step-title h2 { color: var(--muted); }
+.step.done:not(.open) .step-body { display: none; }
+.step.done .step-title { cursor: pointer; }
+.step.done .step-title::after { content: "Klik om de stap weer te tonen"; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+.step.done.open .step-title::after { content: "Klik om in te klappen"; }
+
+.finish { margin-top: 16px; border-radius: 20px; padding: 26px 28px; background: var(--esp); color: var(--cream); display: grid; gap: 16px; }
+.finish h2 { font-family: var(--f-head); font-weight: 700; font-size: 26px; letter-spacing: -.015em; }
+.finish ul { list-style: none; display: grid; gap: 10px; }
+.finish li { position: relative; padding-left: 32px; color: rgba(244,237,226,.85); }
+.finish li::before { content: ""; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--foam); }
+.finish.all li::before { background: var(--accent); border-color: var(--accent); }
+.finish code { font-family: var(--f-mono); font-size: .88em; background: rgba(249,217,168,.14); border-radius: 6px; padding: 1px 6px; color: var(--foam); }
+.finish .state { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--foam); }
+.finish.all .state { color: var(--accent); }
+.finish .btn { justify-self: start; border-color: rgba(244,237,226,.3); color: var(--cream); }
+.finish .btn:hover { background: var(--cream); color: var(--esp); }
+
+@media (max-width: 1000px) {
+  .instr-grid { grid-template-columns: 1fr; }
+  .instr-body { grid-template-columns: 1fr; gap: 24px; }
+  .rail { display: none; }
+}
+@media (max-width: 600px) {
+  .instr-card { padding: 22px; }
+  .step-head { grid-template-columns: 36px minmax(0,1fr); gap: 12px; padding: 18px 18px 14px; }
+  .step-n { width: 36px; height: 36px; font-size: 12px; }
+  .step-title h2 { font-size: 20px; }
+  .step-check { grid-column: 1 / -1; justify-self: start; }
+  .step-body { padding: 0 18px 20px; }
+  .finish { padding: 22px 20px; }
+}
 </style>
 </head>
 <body>
@@ -730,6 +833,7 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
         <li><a href="#overzicht" data-goto="themadekking">Thema's</a></li>
         <li><a href="#overzicht" data-goto="lijst">Findings</a></li>
         <li><a href="#overzicht" data-goto="slides">Slides</a></li>
+        <li><a href="#overzicht" data-goto="instructies">Instructies</a></li>
       </ul>
       <div class="switch" data-active="research" role="navigation" aria-label="Wissel van pagina">
         <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon<span class="sw-long"> overzicht</span></a>
@@ -786,6 +890,9 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     const [dslug, dat] = h.startsWith('slides-') ? h.slice(7).split('/') : [];
     const deck = dslug && (data.decks || []).find(d => d.slug === dslug);
     if (deck) return renderDeck(deck, +dat || 0);
+    const [islug, ist] = h.startsWith('instructie-') ? h.slice(11).split('/') : [];
+    const ins = islug && (data.instructies || []).find(x => x.slug === islug);
+    if (ins) return renderInstr(ins, +ist || 0);
     const [pslug, psec] = h.split('/');
     const post = data.posts.find(p => p.slug === pslug);
     if (post) return renderArticle(post, psec);
@@ -856,6 +963,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
         ${rest.length ? `<div class="grid">${rest.map(cardHtml).join('')}</div>` : ''}
       </section>
       ${decksHtml(active)}
+      ${instrSecHtml(active)}
       </div>`;
 
     const input = app.querySelector('#zoek');
@@ -912,6 +1020,34 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       </span>
     </a>`;
 
+  // ---------- Instructies: voortgang per bezoeker in de browser ----------
+  const doneKey = slug => `sb-instructie-${slug}`;
+  const getDone = slug => { try { const v = JSON.parse(localStorage.getItem(doneKey(slug)) || '[]'); return Array.isArray(v) ? v.filter(n => Number.isInteger(n)) : []; } catch { return []; } };
+  const setDone = (slug, arr) => { try { localStorage.setItem(doneKey(slug), JSON.stringify(arr)); } catch {} };
+  const instrSecHtml = active => {
+    const all = data.instructies || [];
+    const list = active ? all.filter(i => i.themas.includes(active)) : all;
+    if (!list.length) return '';
+    return `<section class="wrap instr-sec" id="instructies" aria-labelledby="instr-h">
+      <div class="sec-head"><h2 id="instr-h"><span class="sec-n" aria-hidden="true">04</span>Instructies</h2><p>Een artikel teruggebracht tot de acties: stap voor stap, om af te vinken.</p></div>
+      <div class="instr-grid">${list.map(instrCardHtml).join('')}</div>
+    </section>`;
+  };
+  const instrCardHtml = i => {
+    const done = getDone(i.slug).filter(n => n >= 1 && n <= i.stappen).length;
+    return `
+    <a class="instr-card" href="#instructie-${esc(i.slug)}">
+      <span class="meta mono"><span class="date">${when(i.datum, i.tijd)}</span><span>${i.stappen} stappen</span>${i.duur ? `<span>${esc(i.duur)}</span>` : ''}</span>
+      <h3>${esc(i.titel)}</h3>
+      <p>${esc(i.samenvatting)}</p>
+      <span class="instr-meter" aria-hidden="true">${Array.from({ length: i.stappen }, (_, n) => `<i class="${n < done ? 'on' : ''}"></i>`).join('')}</span>
+      <span class="foot">
+        <span class="read">${done === i.stappen ? 'Bekijk opnieuw' : done ? 'Ga verder' : 'Start de instructie'} <span class="arrow" aria-hidden="true">&rarr;</span></span>
+        <span class="prog">${done ? `${done} van ${i.stappen} gedaan` : 'Nog niet begonnen'}</span>
+      </span>
+    </a>`;
+  };
+
   const cardHtml = p => `
     <a class="card" href="#${esc(p.slug)}">
       <span class="card-top">${icon(p.themas[0])}<span class="go" aria-hidden="true">&rarr;</span></span>
@@ -937,7 +1073,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       <article>
         <header class="art-hero">
           <div class="wrap art-head">
-            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${viewToggleHtml('on-hero')}${(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a href="#slides-${esc(d.slug)}" class="btn btn-foam">Bekijk als slides <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
+            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${viewToggleHtml('on-hero')}${(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a href="#slides-${esc(d.slug)}" class="btn btn-foam">Bekijk als slides <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}${(data.instructies || []).filter(i => i.artikel === p.slug).map(i => `<a href="#instructie-${esc(i.slug)}" class="btn">${esc(i.titel)}: stap voor stap <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
             <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
             <h1>${esc(p.titel)}</h1>
             <p class="lead">${esc(p.samenvatting)}</p>
@@ -1045,6 +1181,11 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       const deck = (data.decks || []).find(x => x.slug === d);
       return deck ? { type: 'deck', deck, nr: +n || 0, href } : null;
     }
+    if (h.startsWith('instructie-')) {
+      const [d, n] = h.slice(11).split('/');
+      const ins = (data.instructies || []).find(x => x.slug === d);
+      return ins ? { type: 'instr', ins, nr: +n || 0, href } : null;
+    }
     const [slug, sec] = h.split('/');
     const post = data.posts.find(x => x.slug === slug);
     return post ? { type: 'post', post, sec, href } : null;
@@ -1085,17 +1226,30 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     }
     const q = c => dlg.querySelector(c);
     const body = q('.peek-body');
-    const isDeck = ref.type === 'deck';
-    q('.peek-kind').textContent = isDeck ? (ref.nr ? `Slide ${String(ref.nr).padStart(2, '0')}` : 'Slides') : (ref.sec ? 'Uit het artikel' : 'Artikel');
-    q('.peek-src').textContent = isDeck ? (ref.nr ? ref.deck.titel : `${ref.deck.slides} slides`) : ref.post.titel;
+    const isDeck = ref.type === 'deck', isInstr = ref.type === 'instr';
+    q('.peek-kind').textContent = isInstr ? (ref.nr ? `Stap ${String(ref.nr).padStart(2, '0')}` : 'Instructie') : isDeck ? (ref.nr ? `Slide ${String(ref.nr).padStart(2, '0')}` : 'Slides') : (ref.sec ? 'Uit het artikel' : 'Artikel');
+    q('.peek-src').textContent = isInstr ? (ref.nr ? ref.ins.titel : `${ref.ins.stappen} stappen${ref.ins.duur ? ` · ${ref.ins.duur}` : ''}`) : isDeck ? (ref.nr ? ref.deck.titel : `${ref.deck.slides} slides`) : ref.post.titel;
     q('.peek-title').textContent = '';
     q('.peek-open').href = ref.href;
-    q('.peek-open').innerHTML = `${isDeck ? (ref.nr ? 'Naar de slide' : 'Bekijk de slides') : (ref.sec ? 'Lees verder in het artikel' : 'Open het artikel')} <span class="arrow" aria-hidden="true">&rarr;</span>`;
+    q('.peek-open').innerHTML = `${isInstr ? (ref.nr ? 'Naar deze stap' : 'Open de instructie') : isDeck ? (ref.nr ? 'Naar de slide' : 'Bekijk de slides') : (ref.sec ? 'Lees verder in het artikel' : 'Open het artikel')} <span class="arrow" aria-hidden="true">&rarr;</span>`;
     body.innerHTML = '<p class="loading" style="padding:0">Laden...</p>';
     if (!dlg.open) dlg.showModal();
     body.scrollTop = 0; q('.peek-in').scrollTop = 0;
     try {
-      if (isDeck && !ref.nr) {
+      if (isInstr) {
+        const { steps } = stepsOf(await loadInstr(ref.ins.slug));
+        if (ref.nr && steps[ref.nr - 1]) {
+          const st = steps[ref.nr - 1];
+          q('.peek-title').textContent = st.titel;
+          body.replaceChildren(...st.els.map(el => el.cloneNode(true)));
+        } else {
+          q('.peek-title').textContent = ref.ins.titel;
+          const lead = document.createElement('p'); lead.textContent = ref.ins.samenvatting;
+          const ol = document.createElement('ol');
+          steps.forEach(st => { const li = document.createElement('li'); li.textContent = st.titel; ol.appendChild(li); });
+          body.replaceChildren(lead, ol);
+        }
+      } else if (isDeck && !ref.nr) {
         q('.peek-title').textContent = ref.deck.titel;
         const lead = document.createElement('p'); lead.textContent = ref.deck.samenvatting;
         body.replaceChildren(lead);
@@ -1437,6 +1591,175 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     onScroll();
   }
 
+  // ---------- Instructiepagina: elke ##-kop is een stap om af te vinken ----------
+  const AFSLUITERS = new Set(['klaar als']);
+  const instrCache = {};
+  async function loadInstr(slug) {
+    if (instrCache[slug]) return instrCache[slug];
+    const res = await fetch(`instructies/${encodeURIComponent(slug)}.md`);
+    if (!res.ok) throw new Error(res.status);
+    return (instrCache[slug] = (await res.text()).replace(/^---\n[\s\S]*?\n---\n/, ''));
+  }
+  function stepsOf(md) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = DOMPurify.sanitize(marked.parse(md, { gfm: true }));
+    const intro = [], steps = [];
+    let cur = null, klaar = null;
+    [...tmp.children].forEach(el => {
+      if (el.tagName === 'H2') {
+        const titel = el.textContent.trim();
+        cur = { titel, els: [] };
+        if (AFSLUITERS.has(titel.toLowerCase())) klaar = cur; else steps.push(cur);
+        return;
+      }
+      (cur ? cur.els : intro).push(el);
+    });
+    return { intro, steps, klaar };
+  }
+  // Een ###-kop binnen een stap wordt een inklapbaar alternatief, zoals "Of in Terminal".
+  function altify(body) {
+    let box = null;
+    [...body.children].forEach(el => {
+      if (el.tagName === 'H3') {
+        box = document.createElement('details'); box.className = 'step-alt';
+        box.innerHTML = `<summary><span>${esc(el.textContent)}</span><i aria-hidden="true">+</i></summary><div></div>`;
+        el.replaceWith(box);
+      } else if (box) box.lastElementChild.appendChild(el);
+    });
+  }
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="box" x="3" y="3" width="18" height="18" rx="5"/><path class="tick" fill="none" d="m8 12.5 2.5 2.5L16 9.5"/></svg>';
+
+  async function renderInstr(ins, startAt) {
+    const hlTerms = searchHl; searchHl = null;
+    const art = ins.artikel && data.posts.find(p => p.slug === ins.artikel);
+    app.innerHTML = `
+      <div class="read-progress" aria-hidden="true"><i></i></div>
+      <article>
+        <header class="art-hero">
+          <div class="wrap art-head">
+            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Overzicht</a>${art ? `<a href="#${esc(art.slug)}" class="btn btn-foam">Waarom? Lees het artikel <span class="arrow" aria-hidden="true">&rarr;</span></a>` : ''}</div>
+            <div class="chips"><span class="mono pill pill-accent">Instructie</span>${ins.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
+            <h1>${esc(ins.titel)}</h1>
+            <p class="lead">${esc(ins.samenvatting)}</p>
+            <dl class="art-stats">
+              <div><dt>Stappen</dt><dd>${ins.stappen}</dd></div>
+              ${ins.duur ? `<div><dt>Duur</dt><dd>${esc(ins.duur)}</dd></div>` : ''}
+              <div><dt>Gedaan</dt><dd class="done-count" aria-live="polite">0 / ${ins.stappen}</dd></div>
+              <div><dt>Bijgewerkt</dt><dd class="date">${fmt(ins.bijgewerkt)}</dd></div>
+            </dl>
+            ${ins.nodig?.length ? `<div class="need"><span class="mono">Nodig</span>${ins.nodig.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : ''}
+          </div>
+        </header>
+        <div class="wrap instr-body">
+          <nav class="rail" aria-label="Stappen"><span class="mono pill">Stappen</span></nav>
+          <div class="steps"><p class="loading" style="padding:0">Instructie laden...</p></div>
+        </div>
+      </article>`;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    const wrap = app.querySelector('.steps');
+    let parsed;
+    try { parsed = stepsOf(await loadInstr(ins.slug)); }
+    catch { wrap.innerHTML = `<div class="empty-state"><strong>Instructie kon niet laden</strong><p>Het bestand instructies/${esc(ins.slug)}.md ontbreekt of is niet bereikbaar.</p></div>`; return; }
+    if (!decodeURIComponent(location.hash.slice(1)).startsWith(`instructie-${ins.slug}`)) return;
+    const { intro, steps, klaar } = parsed;
+    const total = steps.length;
+    const pad = n => String(n).padStart(2, '0');
+    wrap.innerHTML = '';
+    if (intro.length) intro.forEach(el => { if (el.tagName === 'P') el.classList.add('intro'); wrap.appendChild(el); });
+    steps.forEach((st, i) => {
+      const n = i + 1;
+      const sec = document.createElement('section');
+      sec.className = 'step'; sec.id = `stap-${n}`;
+      sec.setAttribute('aria-labelledby', `stap-${n}-h`);
+      sec.innerHTML = `<div class="step-head">
+          <span class="step-n" aria-hidden="true">${pad(n)}</span>
+          <div class="step-title"><h2 id="stap-${n}-h">${esc(st.titel)}</h2></div>
+          <button type="button" class="step-check" aria-pressed="false" data-step="${n}" aria-label="Stap ${n} gedaan">${CHECK_SVG}<span>Gedaan</span></button>
+        </div>
+        <div class="step-body prose"></div>`;
+      const body = sec.querySelector('.step-body');
+      st.els.forEach(el => body.appendChild(el));
+      altify(body);
+      wrap.appendChild(sec);
+    });
+    if (klaar) {
+      const fin = document.createElement('section');
+      fin.className = 'finish'; fin.id = 'klaar';
+      fin.innerHTML = `<span class="state" aria-live="polite"></span><h2>${esc(klaar.titel)}</h2><div></div>`;
+      klaar.els.forEach(el => fin.lastElementChild.appendChild(el));
+      wrap.appendChild(fin);
+    }
+    wrap.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    snippetize(wrap);
+    markRefs(wrap);
+    if (hlTerms?.length) markIn(wrap, hlTerms);
+
+    const rail = app.querySelector('.rail');
+    rail.insertAdjacentHTML('beforeend', steps.map((st, i) => `<button type="button" data-jump="${i + 1}"><span class="dot">${pad(i + 1)}</span><span>${esc(st.titel)}</span></button>`).join('') +
+      '<button type="button" class="reset">Begin opnieuw</button>');
+    const secs = [...wrap.querySelectorAll('.step')];
+    const railBtns = [...rail.querySelectorAll('[data-jump]')];
+    let done = new Set(getDone(ins.slug).filter(n => n >= 1 && n <= total));
+
+    const paint = () => {
+      const next = secs.findIndex((_, i) => !done.has(i + 1));
+      secs.forEach((s, i) => {
+        const d = done.has(i + 1);
+        s.classList.toggle('done', d);
+        s.classList.toggle('now', i === next);
+        if (!d) s.classList.remove('open');
+        const b = s.querySelector('.step-check');
+        b.setAttribute('aria-pressed', String(d));
+        b.querySelector('span').textContent = d ? 'Gedaan' : 'Markeer als gedaan';
+        const t = s.querySelector('.step-title');
+        let pill = t.querySelector('.now-pill');
+        if (i === next && !pill) t.insertAdjacentHTML('afterbegin', '<span class="mono pill pill-esp now-pill">Nu</span>');
+        if (i !== next && pill) pill.remove();
+        t.setAttribute('role', d ? 'button' : ''); t.tabIndex = d ? 0 : -1;
+        if (!d) t.removeAttribute('role');
+        if (d) t.setAttribute('aria-expanded', String(s.classList.contains('open'))); else t.removeAttribute('aria-expanded');
+      });
+      railBtns.forEach((b, i) => { b.classList.toggle('done', done.has(i + 1)); b.classList.toggle('now', i === next); });
+      app.querySelector('.done-count').textContent = `${done.size} / ${total}`;
+      const bar = app.querySelector('.read-progress i');
+      if (bar) bar.style.transform = `scaleX(${total ? done.size / total : 0})`;
+      const fin = wrap.querySelector('.finish');
+      if (fin) {
+        fin.classList.toggle('all', done.size === total);
+        fin.querySelector('.state').textContent = done.size === total ? 'Alle stappen gedaan. Controleer:' : `Nog ${total - done.size} ${total - done.size === 1 ? 'stap' : 'stappen'} te gaan`;
+      }
+      setDone(ins.slug, [...done].sort((a, b) => a - b));
+    };
+    const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    const toggleOpen = s => { s.classList.toggle('open'); paint(); };
+    const onClick = e => {
+      const c = e.target.closest('.step-check');
+      if (c) {
+        const n = +c.dataset.step;
+        if (done.has(n)) done.delete(n); else done.add(n);
+        paint();
+        if (done.has(n)) {
+          const nextEl = secs.find((_, i) => !done.has(i + 1)) || wrap.querySelector('.finish');
+          if (nextEl && nextEl.getBoundingClientRect().top > innerHeight * .7) nextEl.scrollIntoView({ behavior: smooth(), block: 'start' });
+        }
+        return;
+      }
+      const t = e.target.closest('.step.done .step-title');
+      if (t) { toggleOpen(t.closest('.step')); return; }
+      const j = e.target.closest('[data-jump]');
+      if (j) { const s = secs[+j.dataset.jump - 1]; if (s.classList.contains('done') && !s.classList.contains('open')) toggleOpen(s); s.scrollIntoView({ behavior: smooth(), block: 'start' }); return; }
+      if (e.target.closest('.rail .reset')) { done = new Set(); paint(); window.scrollTo({ top: 0, behavior: smooth() }); }
+    };
+    const onKey = e => { const t = e.target.closest?.('.step.done .step-title'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleOpen(t.closest('.step')); } };
+    app.addEventListener('click', onClick);
+    app.addEventListener('keydown', onKey);
+    tocObserver = { disconnect: () => { app.removeEventListener('click', onClick); app.removeEventListener('keydown', onKey); } };
+    paint();
+    const target = startAt && secs[startAt - 1];
+    if (target) { if (target.classList.contains('done')) target.classList.add('open'); paint(); requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' })); }
+  }
+
   // ---------- Zoeken: alle artikelen en slides, per sectie of slide ----------
   // Hoofdletters en accenten tellen niet mee. Elk woord in de zoekopdracht moet ergens in het stuk voorkomen.
   const norm = s => {
@@ -1510,7 +1833,22 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       });
       return { kind: 'Slides', doc: d, href: `#slides-${d.slug}`, units };
     });
-    searchIdx = Promise.allSettled([...posts, ...decks]).then(rs => rs.filter(r => r.status === 'fulfilled').map(r => {
+    const instrs = (data.instructies || []).map(async ins => {
+      const md = await loadInstr(ins.slug);
+      const parts = md.split(/^## /m);
+      parts.shift();
+      let nr = 0;
+      const units = parts.map(part => {
+        const nl = part.indexOf('\n');
+        const kop = (nl < 0 ? part : part.slice(0, nl)).trim();
+        const isEnd = AFSLUITERS.has(kop.toLowerCase());
+        if (!isEnd) nr++;
+        const label = isEnd ? kop : `Stap ${String(nr).padStart(2, '0')} · ${kop}`;
+        return unit(kop, isEnd ? `#instructie-${ins.slug}` : `#instructie-${ins.slug}/${nr}`, label, mdText(nl < 0 ? '' : part.slice(nl + 1)));
+      });
+      return { kind: 'Instructie', doc: ins, href: `#instructie-${ins.slug}`, units };
+    });
+    searchIdx = Promise.allSettled([...posts, ...decks, ...instrs]).then(rs => rs.filter(r => r.status === 'fulfilled').map(r => {
       const e = r.value;
       e.meta = norm(`${e.doc.titel} ${e.doc.samenvatting} ${e.doc.themas.map(themaNaam).join(' ')}`).out;
       e.nTitel = norm(e.doc.titel).out;
@@ -1557,7 +1895,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       <p class="sr-sum">${docs ? `${docs} ${docs === 1 ? 'stuk' : 'stukken'} met &ldquo;${esc(query)}&rdquo;` : ''}</p></div>`;
     if (!docs) {
       res.innerHTML = `${head}<div class="empty-state"><strong>Niets gevonden voor &ldquo;${esc(query)}&rdquo;</strong>
-        <p>Probeer een ander of korter trefwoord. Alle woorden moeten in hetzelfde artikel of deck voorkomen.</p>
+        <p>Probeer een ander of korter trefwoord. Alle woorden moeten in hetzelfde artikel, deck of dezelfde instructie voorkomen.</p>
         <button class="btn" type="button" data-clear>Wis zoekopdracht</button></div>`;
       return;
     }
@@ -1575,7 +1913,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
             <span class="sr-snip">${snippet(u.text || u.kop, terms)}</span>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a></li>`).join('')}</ul>` : ''}
-        ${hits.length > MAX ? `<p class="sr-more mono">+ ${hits.length - MAX} ${e.kind === 'Slides' ? 'slides' : 'secties'} meer</p>` : ''}
+        ${hits.length > MAX ? `<p class="sr-more mono">+ ${hits.length - MAX} ${e.kind === 'Slides' ? 'slides' : e.kind === 'Instructie' ? 'stappen' : 'secties'} meer</p>` : ''}
       </article>`).join('')}</div>`;
   }
   // Na een klik op een resultaat worden de zoekwoorden in het artikel of deck gemarkeerd.

@@ -52,13 +52,45 @@ Een deck is de kern van een onderzoek als één lange pagina met slides, om same
 6. Houd een slide kort: een kop en maximaal vier tot zes punten.
 7. Draai `python3 build.py`. Het controleert de stijlen en het artikel, en zet het deck in `posts.json`.
 
+## Instructies
+
+Een instructie brengt een artikel terug tot alleen de acties die iemand moet uitvoeren, om stap voor stap af te vinken. Elke instructie is een markdown-bestand in `instructies/`.
+
+1. Maak `instructies/<slug>.md`. De slug mag niet gelijk zijn aan die van een artikel of deck.
+2. Frontmatter:
+
+```
+---
+titel: Een GitHub-repository clonen
+datum: 2026-12-08
+themas: git-github, samenwerken
+samenvatting: Wat je na afloop hebt, in één zin.
+artikel: slug-van-het-artikel (optioneel, geeft een knop heen en terug)
+duur: 10 min (optioneel)
+nodig: Eigen GitHub-account, GitHub Desktop (optioneel, komma-gescheiden)
+---
+```
+
+3. Elke `##`-kop is één stap. Schrijf de kop als opdracht: `## Clone de repository`, niet `## Clonen`.
+4. Onder een stap alleen acties: korte bullets of een genummerde lijst, in de gebiedende wijs. Geen uitleg over het waarom; daarvoor linkt de pagina naar het artikel.
+5. Bouwstenen binnen een stap:
+   - Codeblok: krijgt een kopieerknop. Gebruik ` ```bash ` voor commando's en ` ```prompt ` voor een prompt om te plakken (die loopt door over meerdere regels).
+   - `> **Let op:** ...`: een waarschuwing.
+   - `### Of in Terminal`: een inklapbaar alternatief voor dezelfde stap.
+6. Sluit af met `## Klaar als`: een lijst controles waaraan je ziet dat het gelukt is. Dit is geen stap.
+7. Houd een stap klein: hooguit vijf acties. Meer? Splits de stap.
+8. Draai `python3 build.py`. Het controleert de velden, het artikel en het aantal stappen, en zet de instructie in `posts.json`.
+
+Bezoekers vinken stappen af; die voortgang blijft alleen in hun eigen browser.
+
 ## Verwijzen naar andere bestanden
 
-Een interne link in een slide of artikel opent een modal met het stuk waar hij naar wijst, met een knop om verder te lezen. Drie vormen:
+Een interne link in een slide of artikel opent een modal met het stuk waar hij naar wijst, met een knop om verder te lezen. Vier vormen:
 
 - `[tekst](#artikel-slug)`: de samenvatting van het artikel.
 - `[tekst](#artikel-slug/sectie-slug)`: één `##`-sectie uit het artikel. De sectie-slug is de kop in kleine letters, accenten weg, alles behalve letters en cijfers wordt een koppelteken. `## Route B · Website met CMS` wordt `route-b-website-met-cms`.
 - `[tekst](#slides-deck-slug)` of `[tekst](#slides-deck-slug/4)`: de samenvatting van het deck, of slide 4 (zonder toelichting en afbeeldingen).
+- `[tekst](#instructie-slug)` of `[tekst](#instructie-slug/3)`: de stappen van een instructie, of alleen stap 3.
 
 Zo gebruik je het:
 
@@ -74,6 +106,6 @@ Zo gebruik je het:
 
 ## Publiceren
 
-De pagina staat als artifact op claude.ai. Na een wijziging publiceer je opnieuw: `index.html`, `posts.json`, `themas.json` en alle bestanden in `posts/` en `slides/`, onder hetzelfde pad.
+De pagina staat als artifact op claude.ai. Na een wijziging publiceer je opnieuw: `index.html`, `posts.json`, `themas.json` en alle bestanden in `posts/`, `slides/` en `instructies/`, onder hetzelfde pad.
 
 Publiceer daarna ook de hackathon-pagina opnieuw (`../index.html`, artifact `e0cd3fec-72e5-4245-9b9f-90b9416ed3f0`, staat publiek), zodat de modals de nieuwe artikelen tonen.
