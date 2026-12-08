@@ -196,18 +196,13 @@
         "samenwerken",
         "mcp-skills-hooks"
       ],
-      "samenvatting": "Eén plek waar de kennis van Studio Bakkie staat, zodat Lars, Mike en elke AI ermee verder kunnen. Waarom we het willen, wat het is, hoe we het gebruiken en waarvoor, met een eerste stap voor deze week.",
+      "samenvatting": "Hoe we bij Studio Bakkie individueel met AI werken, gezamenlijk kennis ontwikkelen en gevalideerde inzichten hergebruiken.",
       "bron": "",
       "status": "lopend",
-      "leestijd": 15,
+      "leestijd": 3,
       "tools": [
-        "obsidian",
-        "vercel",
-        "vscode",
         "github",
-        "supabase",
-        "claude",
-        "chatgpt"
+        "claude"
       ]
     },
     {
@@ -254,6 +249,29 @@
         "supabase",
         "claude",
         "copilot"
+      ]
+    },
+    {
+      "slug": "multi-mind-architecture-v1",
+      "titel": "Multi-Mind Architecture V1",
+      "datum": "2026-12-08",
+      "tijd": "",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "context-engineering",
+        "samenwerken",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Onze gecureerde kennisarchitectuur voor Studio Bakkie. Drie afzonderlijke Minds, een minimale mappenstructuur en één gedeeld protocol om kennis met AI te ontwikkelen en te hergebruiken.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 8,
+      "tools": [
+        "stacki-astro",
+        "obsidian",
+        "vscode",
+        "github",
+        "claude"
       ]
     },
     {

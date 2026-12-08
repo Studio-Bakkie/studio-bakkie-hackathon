@@ -202,22 +202,22 @@ Van losse AI-gesprekken naar kennis voor de hele organisatie. Verzamelen, valide
 
 #### Vier stappen
 
-- [Verzamelen wat belangrijk is](#shared-organisational-memory/zo-werkt-het-vier-stappen)
-- [Samen valideren](#shared-organisational-memory/zo-werkt-het-vier-stappen)
-- [Bewaren in gedeelde bestanden](#shared-organisational-memory/zo-werkt-het-vier-stappen)
-- [Ophalen in volgende AI-sessies](#shared-organisational-memory/zo-werkt-het-vier-stappen)
+- [Verzamelen wat belangrijk is](#shared-organisational-memory/hoe-ontwikkelen-we-gezamenlijk-kennis)
+- [Samen valideren](#shared-organisational-memory/hoe-ontwikkelen-we-gezamenlijk-kennis)
+- [Bewaren in gedeelde bestanden](#shared-organisational-memory/hoe-ontwikkelen-we-gezamenlijk-kennis)
+- [Ophalen in volgende AI-sessies](#shared-organisational-memory/hoe-ontwikkelen-we-gezamenlijk-kennis)
 
 #### Eén laag, meerdere modellen
 
-- [ChatGPT, Claude, Gemini, lokaal](#shared-organisational-memory/een-werkplek-meerdere-modellen)
-- [Markdown, GitHub, Dropbox, skills](#shared-organisational-memory/een-werkplek-meerdere-modellen)
-- [Concept: Claude vragen vanuit ChatGPT](#shared-organisational-memory/claude-vragen-vanuit-chatgpt)
+- [ChatGPT, Claude, Gemini, lokaal](#multi-mind-architecture-v1/onze-toolinfrastructuur)
+- [Markdown, GitHub, Dropbox, skills](#multi-mind-architecture-v1/onze-toolinfrastructuur)
+- [Concept: Claude vragen vanuit ChatGPT](#multi-mind-architecture-v1/hoe-groeit-de-architectuur-met-ons-mee)
 
 #### Waar het draait
 
 - [Vercel host de app](#vercel-supabase/vercel-waar-de-app-draait)
 - [Supabase bewaart de data](#vercel-supabase/supabase-waar-de-data-leeft)
-- [Eerste versie: GitHub, Markdown en Obsidian](#shared-organisational-memory/eerste-versie-voor-studio-bakkie)
+- [Eerste versie: GitHub, Markdown en Obsidian](#shared-organisational-memory/van-concept-naar-implementatie)
 
 ### Toelichting
 

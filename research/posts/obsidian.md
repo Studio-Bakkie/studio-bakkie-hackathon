@@ -83,7 +83,7 @@ We openen elke Mind als aparte vault. Zo blijven persoonlijke, organisatie- en k
 4. **Beoordelen** van de nieuwe voorstellen in `inbox/`, in Obsidian.
 5. **Delen:** Claude Code commit en pusht de taakbranch en opent een pull request; de ander reviewt.
 
-GitHub synchroniseert niet vanzelf: elke wijziging gaat via een branch en een review. Zie ook [samenwerken via branches en pull requests](#shared-organisational-memory/samenwerken-via-branches-en-pull-requests).
+GitHub synchroniseert niet vanzelf: elke wijziging gaat via een branch en een review. Zie ook [samenwerken via branches en pull requests](#instructie-multi-mind-inrichten/9).
 
 ## Open vragen
 
