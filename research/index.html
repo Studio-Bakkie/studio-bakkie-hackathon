@@ -379,6 +379,20 @@ a.ref:hover::after { transform: rotate(90deg) scale(1.15); }
 .card .meta > span, .deck-txt .meta > span { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
 .card .meta > span + span, .deck-txt .meta > span + span { background: var(--cream); border: 1px solid var(--line); padding: 4px 10px; }
 
+/* ---------- Weergave als bullets ---------- */
+html:not(.bullets) body .as-bullets.as-bullets, html.bullets body .as-text.as-text { display: none !important; }
+.view-toggle { gap: 8px; }
+.view-toggle[aria-pressed="true"] { background: var(--esp); border-color: var(--esp); color: var(--foam); }
+.view-toggle.on-hero { border-color: rgba(244,237,226,.3); color: var(--cream); min-height: 48px; padding: 0 20px; font-size: 16px; }
+.view-toggle.on-hero:hover { background: var(--cream); color: var(--esp); }
+.view-toggle.on-hero[aria-pressed="true"] { background: var(--foam); border-color: var(--foam); color: var(--esp); }
+.slide-body ul.as-bullets { list-style: none; padding: 0; display: grid !important; gap: 6px !important; grid-template-columns: 1fr !important; }
+.slide-body ul.as-bullets > li { display: block !important; position: relative; padding: 2px 0 2px 24px !important; border: 0 !important; background: none !important; font-size: clamp(17px, 1.5vw, 20px) !important; line-height: 1.45; transform: none !important; }
+.slide-body ul.as-bullets > li::before { content: "" !important; position: absolute; left: 4px; top: .62em; width: 8px !important; height: 8px !important; border-radius: 999px !important; background: var(--accent) !important; transform: none !important; }
+.pp-deep ul.as-bullets > li { font-size: 15px !important; color: var(--muted); }
+.pp-toggles .pp-deep ul.as-bullets > li { font-size: 15px !important; }
+.peek-body ul.as-bullets { margin-top: 0; }
+
 /* ---------- Kennis in slides ---------- */
 .decks-sec { padding-block: 8px 112px; }
 .deck-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
@@ -807,7 +821,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       <article>
         <header class="art-hero">
           <div class="wrap art-head">
-            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a href="#slides-${esc(d.slug)}" class="btn btn-foam">Bekijk als slides <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
+            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${viewToggleHtml('on-hero')}${(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a href="#slides-${esc(d.slug)}" class="btn btn-foam">Bekijk als slides <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
             <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
             <h1>${esc(p.titel)}</h1>
             <p class="lead">${esc(p.samenvatting)}</p>
@@ -839,6 +853,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     }
     prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
     markRefs(prose);
+    bulletize(prose);
     prose.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
     prose.querySelectorAll('input[type=checkbox]').forEach(c => c.setAttribute('aria-label', c.checked ? 'Beantwoord' : 'Open'));
 
@@ -867,6 +882,34 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     onScroll();
     const target = sec && hs.find(h => h.id === sec);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }));
+  }
+
+  // ---------- Weergave als bullets: alinea's met meerdere zinnen krijgen een bulletversie ----------
+  const VIEW_KEY = 'sb-weergave';
+  const setView = v => { document.documentElement.classList.toggle('bullets', v === 'bullets'); document.querySelectorAll('.view-toggle').forEach(b => b.setAttribute('aria-pressed', v === 'bullets')); try { localStorage.setItem(VIEW_KEY, v); } catch {} };
+  const getView = () => { try { return localStorage.getItem(VIEW_KEY) || 'tekst'; } catch { return 'tekst'; } };
+  const viewToggleHtml = cls => `<button type="button" class="btn btn-sm view-toggle ${cls || ''}" aria-pressed="${getView() === 'bullets'}" title="Lange alinea's tonen als korte bullets"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>Bullets</span></button>`;
+  document.addEventListener('click', e => { if (e.target.closest('.view-toggle')) setView(getView() === 'bullets' ? 'tekst' : 'bullets'); });
+  setView(getView());
+  const SENT = /(?<=[.!?])\s+(?=[A-Z0-9À-Ý"“(])/;
+  function sentencesOf(p) {
+    const out = [[]];
+    [...p.childNodes].forEach(n => {
+      if (n.nodeType !== 3) { out[out.length - 1].push(n.cloneNode(true)); return; }
+      n.textContent.split(SENT).forEach((t, i) => { if (i) out.push([]); if (t) out[out.length - 1].push(document.createTextNode(t)); });
+    });
+    return out.filter(a => a.some(x => x.textContent.trim()));
+  }
+  function bulletize(root) {
+    root.querySelectorAll('p').forEach(p => {
+      if (p.closest('.s-titel, .s-oranje, .s-cijfer, .s-hoofdstuk, .pp-discussie, .pp-praatplaat, .pp-src, .empty-state, .as-bullets, li, blockquote, td')) return;
+      if (p.querySelector('img, .zoom') || p.classList.contains('as-text')) return;
+      const parts = sentencesOf(p);
+      if (parts.length < 2) return;
+      const ul = document.createElement('ul'); ul.className = 'as-bullets';
+      parts.forEach(nodes => { const li = document.createElement('li'); nodes.forEach(n => li.appendChild(n)); ul.appendChild(li); });
+      p.classList.add('as-text'); p.after(ul);
+    });
   }
 
   // ---------- Verwijzingen: een interne link opent een modal met het stuk waar hij naar wijst ----------
@@ -961,6 +1004,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       body.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
       body.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
       markRefs(body);
+      bulletize(body);
     } catch {
       body.innerHTML = '<p>Kon dit bestand niet laden.</p>';
     }
@@ -1085,7 +1129,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       <div class="deck-bar"><div class="wrap">
         <a href="#overzicht" class="btn btn-sm"><span class="arrow l" aria-hidden="true">&larr;</span> Overzicht</a>
         <span class="mono deck-title">${esc(d.titel)}</span>
-        <details class="deck-menu" hidden><summary class="btn btn-sm">Hoofdstukken</summary><div class="deck-menu-list"></div></details>
+        ${viewToggleHtml()}<details class="deck-menu" hidden><summary class="btn btn-sm">Hoofdstukken</summary><div class="deck-menu-list"></div></details>
         <span class="mono deck-count" aria-live="polite"><b>01</b> / ${String(d.slides).padStart(2, '0')}</span>
       </div></div>
       <div class="deck"><p class="wrap loading">Slides laden...</p></div>
@@ -1134,6 +1178,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     deckEl.querySelectorAll('.slide-body').forEach(structure);
     markRefs(deckEl);
     deckEl.querySelectorAll('.slide:not(.s-overzicht):not(.s-hoofdstuk):not(.s-bord) .slide-body > ul, .slide:not(.s-bord) .pp-main > ul').forEach(ul => { if (ul.children.length >= 3 && !ul.querySelector('input')) ul.classList.add('cards'); });
+    bulletize(deckEl);
     // Antwoordopties (een sublijst met Ja: / Nee:) worden twee aparte vakken met een eigen label.
     deckEl.querySelectorAll('.slide-body li > ul').forEach(sub => {
       const items = [...sub.children];
