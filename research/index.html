@@ -57,6 +57,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-head); font-weight: 700; font-size: 22px; letter-spacing: -.01em; text-decoration: none; }
 .logo svg { transition: transform .3s var(--ease); }
 .logo:hover svg { transform: rotate(-10deg); }
+.nav .logo svg { box-sizing: content-box; padding: 6px; border-radius: 12px; background: var(--foam); color: var(--esp); transition: background-color .2s var(--ease), color .2s, transform .2s var(--ease); }
+.nav .logo svg path { stroke: currentColor; }
+.nav .logo:hover svg { background: var(--accent); color: var(--paper); transform: rotate(-6deg); }
 .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; transition: background-color .2s var(--ease); }
 .nav-links a:hover { background: var(--paper); }
