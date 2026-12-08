@@ -18,7 +18,7 @@ MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
            "augustus", "september", "oktober", "november", "december"]
 POSTS = ROOT / "posts"
 SLIDES = ROOT / "slides"
-STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer", "hoofdstuk", "overzicht"}
+STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer", "hoofdstuk", "overzicht", "bord"}
 REQUIRED = ["titel", "datum", "themas", "samenvatting"]
 
 

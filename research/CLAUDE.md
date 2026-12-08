@@ -45,6 +45,8 @@ Een deck is de kern van een onderzoek als één lange pagina met slides, om same
    - `foam`: lichtgeel.
    - `oranje`: een stelling of conclusie in grote letters.
    - `cijfer`: één groot getal; zet het als `**40%**` op de eerste regel.
+   - `bord`: uitkomsten als post-its. Groepeer met `####`-koppen en lijsten; zet verdieping onder `### Toelichting`, met per onderwerp een `####`-kop. Die worden toggles in de zijbalk.
+   - Afbeeldingen (`![alt](slides/img/naam.jpg)`) staan klein in de slide en openen groot bij een klik. Comprimeer ze eerst (max. 1600 px, zonder metadata).
 5. Lijsten met drie of meer punten worden genummerde kaarten. Tabellen en `- [ ]`-vragen werken ook.
 6. Houd een slide kort: een kop en maximaal vier tot zes punten.
 7. Draai `python3 build.py`. Het controleert de stijlen en het artikel, en zet het deck in `posts.json`.
