@@ -579,6 +579,62 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 @media (max-width: 440px) { .nav .logo { padding: 9px 12px; } }
 
 @media (max-width: 440px) { .switch a { padding: 0 7px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
+
+/* ---------- Verslag dag 1 ---------- */
+.verslag { display: grid; grid-template-columns: 360px 1fr; gap: 80px; align-items: start; }
+.verslag-side { position: sticky; top: 120px; display: grid; gap: 20px; }
+.verslag-side .head { margin-bottom: 12px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat-tile { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: grid; gap: 2px; }
+.stat-tile b { font-family: var(--f-head); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.stat-tile span { font-size: 14px; color: var(--muted); }
+.log { list-style: none; border-top: 1px solid var(--line); }
+.log-item { display: grid; grid-template-columns: 110px 1fr; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.log-item time { font-family: var(--f-mono); font-weight: 500; font-size: 15px; color: var(--accent); padding-top: 4px; }
+.log-item h3 { font-family: var(--f-head); font-weight: 600; font-size: 24px; letter-spacing: -.01em; line-height: 1.15; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.log-item p { color: var(--muted); }
+.log-item ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 16px; display: grid; gap: 4px; }
+.who { font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--foam); color: var(--esp); }
+.who.esp { background: var(--esp); color: var(--foam); }
+.lg-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.lg-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); transition: border-color .2s, color .2s, background-color .2s; }
+.lg-link:hover { border-color: var(--accent); color: var(--accent-dark); }
+.log-note { margin-top: 24px; font-size: 15px; color: var(--muted); }
+
+/* ---------- Focus ---------- */
+.focus { display: grid; grid-template-columns: 1fr 420px; gap: 56px; align-items: start; }
+.notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.note { position: relative; background: #F9E27D; border-radius: 4px 4px 18px 4px; padding: 26px 26px 22px; display: grid; gap: 12px; align-content: start; transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+.note:nth-child(3n+1) { --r: -1deg; } .note:nth-child(3n+2) { --r: .8deg; } .note:nth-child(3n) { --r: -.4deg; }
+.note:hover { transform: rotate(0) translateY(-3px); }
+.note.blue { background: #8FD3EE; } .note.pink { background: #F27BB5; }
+.note h3 { font-family: var(--f-head); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -.01em; }
+.note p { font-size: 15.5px; color: rgba(42,29,23,.82); }
+.note .lg-link { justify-self: start; background: rgba(251,248,243,.65); border-color: transparent; }
+.note .lg-link:hover { background: var(--paper); }
+.st { justify-self: start; display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+.st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.st.ok { background: var(--esp); color: #9BE3A8; }
+.st.half { background: var(--esp); color: var(--foam); }
+.st.open { background: var(--esp); color: #FF9C7A; }
+.focus-photo { position: sticky; top: 120px; display: grid; gap: 12px; }
+.focus-photo img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+.focus-photo figcaption { font-size: 14px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Doel: stand van zaken */
+.goal-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.goal-status .st { flex: none; }
+
+@media (max-width: 1100px) {
+  .verslag, .focus { grid-template-columns: 1fr; gap: 40px; }
+  .verslag-side, .focus-photo { position: static; }
+  .focus-photo { max-width: 560px; }
+}
+@media (max-width: 600px) {
+  .notes { grid-template-columns: 1fr; }
+  .log-item { grid-template-columns: 1fr; gap: 6px; }
+}
 </style>
 </head>
 <body>
@@ -591,11 +647,11 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     </a>
     <div class="nav-right">
       <ul class="nav-links" id="nav-links">
+        <li><a href="#verslag">Verslag</a></li>
+        <li><a href="#focus">Focus</a></li>
         <li><a href="#doel">Doel</a></li>
         <li><a href="#themas">Thema's</a></li>
-        <li><a href="#dag-1">Dag 1</a></li>
         <li><a href="#dag-2">Dag 2</a></li>
-        <li><a href="#vooraf">Vooraf</a></li>
       </ul>
       <div class="switch" data-active="hackathon" role="navigation" aria-label="Wissel van pagina">
         <a href="#top" aria-current="page">Hackathon</a>
@@ -613,18 +669,18 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
       <div>
         <span class="eyebrow mono pill">AI hackathon &nbsp;/&nbsp; Studio Bakkie</span>
         <h1>Van vibecoden<br>naar een<br>AI-gedreven studio.</h1>
-        <p class="hero-intro">Twee dagen om uit te zoeken hoe we met Claude, ChatGPT en slimme workflows websites en platformen bouwen. Dag 1 ori&euml;nteren, dag 2 testen door naast elkaar te bouwen.</p>
+        <p class="hero-intro">Twee dagen om uit te zoeken hoe we met Claude, ChatGPT en slimme workflows websites en platformen bouwen. Dag 1 zit erop: we lieten het programma los en doken in onze eigen vragen. Hieronder staat wat dat opleverde.</p>
         <div class="ctas">
-          <a href="#dag-1" class="btn btn-primary">Bekijk het programma <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a href="#vooraf" class="btn btn-secondary">Wat regelen we vooraf</a>
+          <a href="#verslag" class="btn btn-primary">Wat we gedaan hebben <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="#focus" class="btn btn-secondary">Focus voor nu</a>
         </div>
       </div>
       <aside class="ticket" aria-label="Programma in het kort">
         <span class="mono pill pill-dark">Programma</span>
-        <a href="#dag-1" class="day">
-          <span class="mono">Dag 1</span>
+        <a href="#verslag" class="day">
+          <span class="mono">Dag 1 &middot; Bijna klaar</span>
           <h3>Ori&euml;nteren <span class="arrow" aria-hidden="true">&rarr;</span></h3>
-          <p>AI-landschap, Skills, design en development.</p>
+          <p>Beslisgids, Multi-Mind, contextprompt en skills.</p>
         </a>
         <div class="divider"></div>
         <a href="#dag-2" class="day">
@@ -638,12 +694,139 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     </div>
   </header>
 
+  <section id="verslag" class="bordered">
+    <div class="wrap verslag">
+      <div class="verslag-side">
+        <div class="head">
+          <span class="mono pill">01 / Verslag dag 1</span>
+          <h2>Wat we echt gedaan hebben.</h2>
+          <p>Niet het programma, maar onze eigen vragen. Na de opening kozen we onderwerpen van de exploratiemap en werkten die uit tot artikelen, slides, repo's en een skills-pagina.</p>
+        </div>
+        <div class="stats" aria-label="Opbrengst in cijfers">
+          <div class="stat-tile"><b>5</b><span>artikelen</span></div>
+          <div class="stat-tile"><b>6</b><span>slide-decks</span></div>
+          <div class="stat-tile"><b>2</b><span>repo's opgezet</span></div>
+          <div class="stat-tile"><b>1</b><span>skills-pagina</span></div>
+        </div>
+        <div class="tip">
+          <span class="mono pill pill-esp">Tijden</span>
+          <p>De tijden zijn bij benadering, afgeleid van het moment waarop het werk op de site kwam.</p>
+        </div>
+      </div>
+      <div>
+        <ol class="log">
+          <li class="log-item"><time>ca. 09:00</time><div>
+            <h3>Opening met praatplaten</h3>
+            <p>48 praatplaten uit AI Exploration, van AI-landschap en skills tot gedeeld geheugen en een roadmap.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#slides-ai-exploration" data-local="research/#slides-ai-exploration" target="_blank" rel="noopener">Praatplaten <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+          <li class="log-item"><time>ca. 10:30</time><div>
+            <h3>Exploratiemap</h3>
+            <p>Wat levert dit ons als ontwerpers op in ons huidige werk? Post-its in vier groepen: workflow en tools, van design naar live, stack en techniek, en organisatie. Het tastbare doel: een landingspagina voor Studio Bakkie, inclusief het brein.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#slides-uitkomsten/2" data-local="research/#slides-uitkomsten/2" target="_blank" rel="noopener">Uitkomsten exploratiemap <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+          <li class="log-item"><time>ca. 11:00</time><div>
+            <h3>Ronde 1: 30 minuten deepdive</h3>
+            <p>Ieder een onderdeel, eerst algemeen en daarna toegepast op de website van Studio Bakkie, afgesloten met een visualisatie.</p>
+            <ul><li>Lars: shared organisational memory</li><li>Mike: Figma en Claude voor design, GitHub en Copilot naar live, Stacki (Astro) als basis</li></ul>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#slides-uitkomsten/3" data-local="research/#slides-uitkomsten/3" target="_blank" rel="noopener">Ronde 1 <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+          <li class="log-item"><time>ca. 12:00</time><div>
+            <h3>Beslisgids productlevering <span class="who">Mike</span></h3>
+            <p>Kies de kleinste route die het doel haalt. Twee vragen kiezen een van vier routes: eenvoudige website, website met CMS, kleine MVP of complexe app. Elke route loopt via begrijpen, bouwen en testen naar live.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#beslisgids-productlevering" data-local="research/#beslisgids-productlevering" target="_blank" rel="noopener">Artikel <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#slides-beslisgids-in-slides" data-local="research/#slides-beslisgids-in-slides" target="_blank" rel="noopener">Slides <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+          <li class="log-item"><time>ca. 12:30</time><div>
+            <h3>Shared organisational memory <span class="who">Lars</span></h3>
+            <p>Van losse AI-gesprekken naar gedeelde kennis: verzamelen, valideren, bewaren en ophalen, in een laag die elk model kan gebruiken. Met daarbij Vercel en Supabase: waar draait de app, waar leeft de data.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#shared-organisational-memory" data-local="research/#shared-organisational-memory" target="_blank" rel="noopener">Artikel <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#slides-shared-memory-in-slides" data-local="research/#slides-shared-memory-in-slides" target="_blank" rel="noopener">Slides <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#vercel-supabase" data-local="research/#vercel-supabase" target="_blank" rel="noopener">Vercel en Supabase <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+          <li class="log-item"><time>ca. 13:30</time><div>
+            <h3>Multi-Mind Architecture <span class="who">Lars</span></h3>
+            <p>Het gedeelde geheugen uitgewerkt in drie lagen: Organizational, Project en Personal Mind, met een Context Router en de skills Knowledge Pull en Push. Samenwerken via een GitHub-organisatie, branches en pull requests.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#shared-organisational-memory/multi-mind-architecture" data-local="research/#shared-organisational-memory/multi-mind-architecture" target="_blank" rel="noopener">Multi-Mind Architecture <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+          <li class="log-item"><time>ca. 14:30</time><div>
+            <h3>Contextprompt</h3>
+            <p>Een korte prompt die elke AI in een keer bijpraat over de hackathon, de beslisgids en de Multi-Mind. Voor in de instructies van een ChatGPT- of Claude-project.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#contextprompt" data-local="research/#contextprompt" target="_blank" rel="noopener">Contextprompt <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+          <li class="log-item"><time>ca. 15:00</time><div>
+            <h3>Multi-Mind op GitHub</h3>
+            <p>Twee private repo's in de Studio-Bakkie-organisatie: <code>multi-mind</code> met de Organizational Mind, templates en een setup-gids, en <code>project-demo</code> als eerste Project Mind met een fictieve klant.</p>
+          </div></li>
+          <li class="log-item"><time>ca. 15:30</time><div>
+            <h3>Skills voor de Multi-Mind <span class="who esp">Nieuw</span></h3>
+            <p>Alle Claude-skills per categorie, met waarvoor en wanneer, een prompt die de gekozen skills installeert, en hoe skills werken in GitHub Copilot en ChatGPT.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills-pagina <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/#andere-tools" data-local="skills/#andere-tools" target="_blank" rel="noopener">Copilot en ChatGPT <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+        </ol>
+        <p class="log-note">Het oorspronkelijke programma staat verderop onder <a class="foot-link" href="#dag-1">Zoals gepland</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus" class="bg-paper">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono pill">02 / Focus</span>
+        <h2>De laatste focus van vandaag.</h2>
+        <p>De vragen die aan het eind van dag 1 op tafel liggen, met waar we staan. Een deel is al beantwoord, de rest nemen we mee naar dag 2.</p>
+        <div class="legend"><span class="st ok">Beantwoord</span><span class="st half">Deels</span><span class="st open">Open</span></div>
+      </div>
+      <div class="focus">
+        <div class="notes">
+          <article class="note">
+            <span class="st ok">Beantwoord</span>
+            <h3>WTF is Vercel?</h3>
+            <p>Vercel host de site of app en zet elke push naar GitHub online, met een eigen previewlink per wijziging. Supabase is de laag eronder voor data en inloggen.</p>
+            <a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#vercel-supabase/vercel-waar-de-app-draait" data-local="research/#vercel-supabase/vercel-waar-de-app-draait" target="_blank" rel="noopener">Vercel en Supabase <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="note blue">
+            <span class="st open">Open</span>
+            <h3>Hoe gebruiken we Vercel optimaal?</h3>
+            <p>Startpunt is de keten van lokaal naar productie. Nog uitzoeken: previews voor klanten, kosten per project en wanneer Supabase erbij komt.</p>
+            <a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#vercel-supabase" data-local="research/#vercel-supabase" target="_blank" rel="noopener">Begin hier <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="note pink">
+            <span class="st half">Deels</span>
+            <h3>Figma en website lopen uit elkaar</h3>
+            <p>Updates zijn niet consistent. Voorstel uit de beslisgids: GitHub is de bron voor code en tokens, en Figma komt alleen terug bij complexe apps. Nog niet getest.</p>
+            <a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#beslisgids-productlevering/wat-dit-betekent-voor-studio-bakkie" data-local="research/#beslisgids-productlevering/wat-dit-betekent-voor-studio-bakkie" target="_blank" rel="noopener">Beslisgids <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="note">
+            <span class="st half">Deels</span>
+            <h3>skills.md en instructions.md inzetten?</h3>
+            <p>De eerste eigen skills staan er: Knowledge Pull en Push. De skills-pagina laat zien wat we gebruiken en installeert het. Instructies per repo (AGENTS.md, CLAUDE.md) staan in de projecttemplate.</p>
+            <a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills-pagina <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="note">
+            <span class="st half">Deels</span>
+            <h3>Tokenoptimalisatie</h3>
+            <p>Laad per taak alleen wat relevant is: de Context Router en korte kennisbestanden. Nog niet gemeten wat het scheelt.</p>
+            <a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#shared-organisational-memory/context-engineering-en-tokenoptimalisatie" data-local="research/#shared-organisational-memory/context-engineering-en-tokenoptimalisatie" target="_blank" rel="noopener">Context en tokens <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="note blue">
+            <span class="st ok">Beantwoord</span>
+            <h3>Hoe werkt Copilot met skills?</h3>
+            <p>Copilot gebruikt hetzelfde SKILL.md-formaat, in <code>.github/skills/</code>. Een skill die we voor Claude schrijven werkt dus ook voor de backend in Copilot.</p>
+            <a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/#andere-tools" data-local="skills/#andere-tools" target="_blank" rel="noopener">Copilot en ChatGPT <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        </div>
+        <figure class="focus-photo">
+          <img src="research/slides/img/focus-dag-1.jpg" alt="Het bord aan het eind van dag 1: ronde 1, en de focuspunten Vercel, Figma en website, skills.md en instructions.md, tokenoptimalisatie en Copilot met skills" width="1600" height="1200" loading="lazy">
+          <figcaption>Het bord aan het eind van dag 1.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section id="doel" class="bordered">
     <div class="wrap doel">
       <div class="doel-intro">
-        <span class="mono pill">01 / Doel</span>
+        <span class="mono pill">03 / Doel</span>
         <h2>Waar we na dag 1 mee naar huis gaan.</h2>
-        <p>Geen losse inzichten, maar vier dingen die we de volgende ochtend direct gebruiken.</p>
+        <p>Geen losse inzichten, maar vier dingen die we de volgende ochtend direct gebruiken. Per doel staat erbij waar we aan het eind van dag 1 staan.</p>
         <div class="doel-track" aria-hidden="true">
           <span class="dt-day">Dag 1</span><span class="dt-line"><i></i><i></i><i></i><i></i></span><span class="dt-day dt-2">Dag 2</span>
         </div>
@@ -652,22 +835,22 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <ol class="goals">
           <li class="goal">
             <span class="goal-num" aria-hidden="true">01</span>
-            <div class="goal-txt"><h3>Een standaard-stack</h3><p>Per type klant een vaste keuze: Webflow voor brochure-sites, een code-stack voor platformen.</p></div>
+            <div class="goal-txt"><h3>Een standaard-stack</h3><p>Per type klant een vaste keuze: Webflow voor brochure-sites, een code-stack voor platformen.</p><span class="goal-status"><span class="st half">Deels</span>Vier routes per type product in de beslisgids. De stack per route is nog een voorstel.</span></div>
             <span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/></svg>Besluit</span>
           </li>
           <li class="goal">
             <span class="goal-num" aria-hidden="true">02</span>
-            <div class="goal-txt"><h3>Een starter-repo</h3><p>Met CLAUDE.md of AGENTS.md, een mappenstructuur en een werkende deploy-pipeline.</p></div>
+            <div class="goal-txt"><h3>Een starter-repo</h3><p>Met CLAUDE.md of AGENTS.md, een mappenstructuur en een werkende deploy-pipeline.</p><span class="goal-status"><span class="st half">Deels</span>De Multi-Mind-repo met projecttemplate staat. De deploy-pipeline nog niet.</span></div>
             <span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10"/><path d="M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3"/></svg>Repo</span>
           </li>
           <li class="goal">
             <span class="goal-num" aria-hidden="true">03</span>
-            <div class="goal-txt"><h3>Een workflow op papier</h3><p>Van klantvraag tot oplevering, met per stap welke AI-tool wat doet.</p></div>
+            <div class="goal-txt"><h3>Een workflow op papier</h3><p>Van klantvraag tot oplevering, met per stap welke AI-tool wat doet.</p><span class="goal-status"><span class="st ok">Gehaald</span>De beslisgids: begrijpen, bouwen, testen, live.</span></div>
             <span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg>Schema</span>
           </li>
           <li class="goal">
             <span class="goal-num" aria-hidden="true">04</span>
-            <div class="goal-txt"><h3>Een opdracht voor dag 2</h3><p>Concreet genoeg om de volgende ochtend meteen te kunnen bouwen.</p></div>
+            <div class="goal-txt"><h3>Een opdracht voor dag 2</h3><p>Concreet genoeg om de volgende ochtend meteen te kunnen bouwen.</p><span class="goal-status"><span class="st open">Open</span>Nog kiezen, met de focuspunten als input.</span></div>
             <span class="goal-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Brief</span>
           </li>
         </ol>
@@ -679,7 +862,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="themas" class="bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">02 / Thema's</span>
+        <span class="mono pill">04 / Thema's</span>
         <h2>Acht onderwerpen om in te duiken.</h2>
         <p>De grootste winst zit in de stap van AI als autocomplete naar AI als agent waaraan je taken delegeert.</p>
       </div>
@@ -700,9 +883,9 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     <div class="wrap day1">
       <div class="day1-side">
         <div class="head">
-          <span class="mono pill">03 / Dag 1 &middot; Ori&euml;nteren</span>
-          <h2>Het programma van morgen.</h2>
-          <p>Van 09:00 tot 17:00, met de AI Exploration-slides als praatplaten. Elk blok eindigt met iets dat je kunt laten zien.</p>
+          <span class="mono pill">05 / Dag 1 &middot; Zoals gepland</span>
+          <h2>Het programma zoals we het gepland hadden.</h2>
+          <p>Van 09:00 tot 17:00, met de AI Exploration-slides als praatplaten. We zijn ervan afgeweken: wat we echt deden staat bij <a class="foot-link" href="#verslag">Verslag</a>.</p>
         </div>
         <div class="live" id="live">
           <div class="live-top">
@@ -734,7 +917,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="dag-2" class="bg-esp">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill pill-dark">04 / Dag 2 &middot; Bouwen</span>
+        <span class="mono pill pill-dark">06 / Dag 2 &middot; Bouwen</span>
         <h2>Bouw de website van Studio Bakkie zelf.</h2>
         <p>Echt werk, meteen een portfoliostuk, en een test van de hele workflow van brief tot live.</p>
       </div>
@@ -757,7 +940,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   <section id="vooraf">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill">05 / Vooraf</span>
+        <span class="mono pill">07 / Vooraf</span>
         <h2>Klaar voor de start.</h2>
         <p>Zo zijn we de ochtend niet kwijt aan installeren.</p>
       </div>
@@ -795,7 +978,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" stroke="#2A1D17" stroke-width="2" stroke-linejoin="round"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke="#2A1D17" stroke-width="2"/><path d="M8 2.5c0 1 1 1.5 1 2.5M12 2.5c0 1 1 1.5 1 2.5" stroke="#2A1D17" stroke-width="2" stroke-linecap="round"/></svg>
       Studio Bakkie
     </a>
-    <span class="mono">Hackathon / Dag 1 ori&euml;nteren + dag 2 bouwen</span>
+    <span class="mono">Hackathon / Dag 1 gedaan, dag 2 bouwen</span>
     <span class="foot-links" style="display:flex;gap:24px"><a class="foot-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills &nearr;</a>
     <a class="foot-link" href="https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27" data-local="styleguide/" target="_blank" rel="noopener">Styleguide &nearr;</a></span>
     <a href="#top" class="btn btn-secondary to-top" aria-label="Terug naar boven" style="padding:0;justify-content:center">&uarr;</a>
