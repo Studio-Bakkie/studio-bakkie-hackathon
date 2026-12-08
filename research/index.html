@@ -600,6 +600,12 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .zoom:hover img { transform: scale(1.04); }
 .zoom-hint { position: absolute; right: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: var(--esp); color: var(--cream); font-size: 11px; letter-spacing: .06em; }
 .zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.prose p.figure { margin: 28px 0; }
+.zoom.zoom-wide { width: 100%; border-radius: 18px; }
+.zoom.zoom-wide:hover img { transform: scale(1.015); }
+.zoom.zoom-wide .zoom-hint { opacity: 0; transition: opacity .2s ease; }
+.zoom.zoom-wide:hover .zoom-hint, .zoom.zoom-wide:focus-visible .zoom-hint { opacity: 1; }
+@media (hover: none) { .zoom.zoom-wide .zoom-hint { opacity: 1; padding: 4px 8px; font-size: 10px; right: 8px; bottom: 8px; } }
 .lightbox { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 90vh; overflow: visible; }
 .lightbox::backdrop { background: rgba(42,29,23,.88); }
 .lightbox img { display: block; max-width: 94vw; max-height: 90vh; width: auto; height: auto; border-radius: 12px; }
@@ -915,6 +921,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       return;
     }
     prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    zoomify(prose.querySelectorAll('img'), true);
     markRefs(prose);
     bulletize(prose);
     prose.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
@@ -1067,6 +1074,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       }
       body.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
       body.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      zoomify(body.querySelectorAll('img'), true);
       markRefs(body);
       bulletize(body);
     } catch {
@@ -1174,6 +1182,19 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     body.replaceChildren(main, side);
   }
 
+  // Afbeeldingen worden een knop die de lightbox opent. In een artikel krijgen ze de volle kolombreedte.
+  function zoomify(imgs, wide) {
+    imgs.forEach(img => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = wide ? 'zoom zoom-wide' : 'zoom';
+      btn.setAttribute('aria-label', `Vergroot: ${img.alt}`);
+      img.loading = 'lazy'; img.decoding = 'async'; img.replaceWith(btn); btn.appendChild(img);
+      btn.insertAdjacentHTML('beforeend', '<span class="zoom-hint mono" aria-hidden="true">Vergroot +</span>');
+      btn.addEventListener('click', () => openLightbox(img.src, img.alt));
+      const p = btn.parentElement;
+      if (wide && p?.tagName === 'P' && p.childNodes.length === 1) p.classList.add('figure');
+    });
+  }
+
   function openLightbox(src, alt) {
     let lb = document.getElementById('lightbox');
     if (!lb) {
@@ -1269,13 +1290,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       li.classList.add('has-label');
     });
 
-    deckEl.querySelectorAll('.slide-body img').forEach(img => {
-      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'zoom';
-      btn.setAttribute('aria-label', `Vergroot: ${img.alt}`);
-      img.loading = 'lazy'; img.replaceWith(btn); btn.appendChild(img);
-      btn.insertAdjacentHTML('beforeend', '<span class="zoom-hint mono" aria-hidden="true">Vergroot +</span>');
-      btn.addEventListener('click', () => openLightbox(img.src, img.alt));
-    });
+    zoomify(deckEl.querySelectorAll('.slide-body img'));
 
     if (hlTerms?.length) markIn(deckEl, hlTerms);
     const secs = [...deckEl.querySelectorAll('.slide')];
