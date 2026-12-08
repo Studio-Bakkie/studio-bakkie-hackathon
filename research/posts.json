@@ -564,6 +564,34 @@
         "github",
         "claude"
       ]
+    },
+    {
+      "slug": "website-naar-astro-met-claude",
+      "titel": "Een bestaande website naar Astro omzetten met Claude Code en Stacki",
+      "datum": "2026-12-08",
+      "tijd": "",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "agentic-tools",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Laat Claude Code een bestaande website pagina voor pagina naar Astro omzetten, op een eigen branch, en verfijn het resultaat visueel in Stacki.",
+      "artikel": "astro-stacki-migration",
+      "duur": "Een dagdeel voor de pilot",
+      "nodig": [
+        "Projectrepository van de website",
+        "Claude Code",
+        "Node.js 22 of hoger",
+        "Stacki",
+        "GitHub CLI"
+      ],
+      "stappen": 11,
+      "tools": [
+        "stacki-astro",
+        "claude"
+      ]
     }
   ]
 }
