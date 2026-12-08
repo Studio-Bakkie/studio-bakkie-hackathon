@@ -155,6 +155,30 @@ def parse_instructie(path: Path, post_slugs: set) -> dict:
     }
 
 
+def koppel_tools(items: list, folder: Path, tools: list, prefix: str = "") -> None:
+    """Zet per item de tools die erin voorkomen: in titel of samenvatting, of minstens twee keer in de tekst.
+    Een veld tools: in de frontmatter (komma-gescheiden slugs) gaat voor."""
+    known = {t["slug"] for t in tools}
+    for it in items:
+        text = (folder / f"{it['slug']}.md").read_text(encoding="utf-8")
+        m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+        handmatig = re.search(r"^tools:\s*(.+)$", m.group(1), re.M) if m else None
+        if handmatig:
+            gekozen = [t.strip() for t in handmatig.group(1).split(",") if t.strip()]
+            onbekend = [t for t in gekozen if t not in known]
+            if onbekend:
+                sys.exit(f"{prefix}{it['slug']}: onbekende tool {onbekend}. Kies uit {sorted(known)}")
+            it["tools"] = gekozen
+            continue
+        kop = f"{it['titel']} {it['samenvatting']}"
+        body = m.group(2) if m else text
+        it["tools"] = []
+        for t in tools:
+            pat = re.compile(r"(?<![\w-])(" + "|".join(re.escape(w) for w in t["termen"]) + r")(?![\w-])", re.I)
+            if pat.search(kop) or len(pat.findall(body)) >= 2:
+                it["tools"].append(t["slug"])
+
+
 def slugify(text: str) -> str:
     """Zelfde regel als slugify() in index.html."""
     import unicodedata
@@ -270,7 +294,11 @@ def main():
         if i["slug"] in slugs or i["slug"] in deck_slugs:
             sys.exit(f"instructies/{i['slug']}: zelfde slug als een artikel of deck, kies een andere naam")
     instructies.sort(key=lambda i: (i["datum"], i["tijd"]), reverse=True)
-    out = {"themas": themas, "posts": posts, "decks": decks, "instructies": instructies}
+    tools = json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))
+    koppel_tools(posts, POSTS, tools)
+    koppel_tools(decks, SLIDES, tools, "slides/")
+    koppel_tools(instructies, INSTRUCTIES, tools, "instructies/")
+    out = {"themas": themas, "tools": tools, "posts": posts, "decks": decks, "instructies": instructies}
     (ROOT / "posts.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"posts.json geschreven: {len(posts)} artikel(en), {len(decks)} slide-deck(s), {len(instructies)} instructie(s)")
     bad = check_refs(posts, decks, instructies)

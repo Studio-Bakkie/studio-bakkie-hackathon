@@ -230,6 +230,7 @@ footer .logo:active { transform: scale(.97); }
 @media (max-width: 1000px) {
   .intro { grid-template-columns: 1fr; gap: 32px; }
   .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tiles.tools-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .feature { grid-template-columns: 1fr; gap: 24px; }
   .feature .side { border-left: 0; padding-left: 0; border-top: 1px solid rgba(244,237,226,.15); padding-top: 24px; }
@@ -249,6 +250,8 @@ footer .logo:active { transform: scale(.97); }
   .grid { grid-template-columns: 1fr; }
   .tile { min-height: 112px; padding: 14px; }
   .tile .tn { font-size: 16px; }
+  .tiles.tools-grid { grid-template-columns: 1fr; }
+  .tile.tool-tile { min-height: 0; }
   .prose h2 { font-size: 26px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-right: calc(-1 * var(--pad-x)); padding-right: var(--pad-x); }
   .chip { flex: none; }
@@ -275,6 +278,15 @@ footer .logo:active { transform: scale(.97); }
 .tile-top { display: grid; gap: 12px; justify-items: start; }
 .tile.none .ico { background: var(--line); color: var(--muted); }
 .tile[aria-pressed="true"] .ico { background: var(--accent); color: var(--paper); }
+
+/* Tools: zelfde tegels als de thema's, met logo */
+.tools-sec { padding-block: 8px 56px; }
+.tools-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.tool-tile { min-height: 0; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 14px; }
+.tool-tile .ico { width: 48px; height: 48px; border-radius: 14px; }
+.tool-tile .tool-txt { display: grid; gap: 3px; min-width: 0; }
+.tool-tile .tool-rol { font-size: 14px; color: var(--muted); }
+.tool-tile[aria-pressed="true"] .tool-rol { color: rgba(244,237,226,.75); }
 
 /* ---------- Artikelpagina met meer karakter ---------- */
 .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 40; pointer-events: none; }
@@ -831,6 +843,7 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
     <div class="nav-right">
       <ul class="nav-links" id="nav-links">
         <li><a href="#overzicht" data-goto="themadekking">Thema's</a></li>
+        <li><a href="#overzicht" data-goto="tools">Tools</a></li>
         <li><a href="#overzicht" data-goto="lijst">Findings</a></li>
         <li><a href="#overzicht" data-goto="slides">Slides</a></li>
         <li><a href="#overzicht" data-goto="instructies">Instructies</a></li>
@@ -878,6 +891,17 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
   const themaNaam = s => data.themas.find(t => t.slug === s)?.naam || s;
   const countFor = s => data.posts.filter(p => p.themas.includes(s)).length;
+  const toolNaam = s => (data.tools || []).find(t => t.slug === s)?.naam || s;
+  const allItems = () => [...data.posts, ...(data.decks || []), ...(data.instructies || [])];
+  const toolCount = s => allItems().filter(x => (x.tools || []).includes(s)).length;
+  const toolLogo = t => {
+    const l = t.logo || {};
+    const inner = l.fill ? `<path d="${esc(l.fill)}" fill="currentColor"/>`
+      : (l.stroke || '').split('|').map(d => `<path d="${esc(d)}"/>`).join('');
+    return `<span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${l.fill ? 'none' : 'currentColor'}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${inner}</svg></span>`;
+  };
+  // Filter: thema of tool, of niets
+  const matcher = (active, tool) => active ? x => x.themas.includes(active) : tool ? x => (x.tools || []).includes(tool) : null;
   const tagHtml = (s, btn) => btn
     ? `<button class="tag" data-thema="${esc(s)}">${esc(themaNaam(s))}</button>`
     : `<span class="tag">${esc(themaNaam(s))}</span>`;
@@ -897,17 +921,21 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     const post = data.posts.find(p => p.slug === pslug);
     if (post) return renderArticle(post, psec);
     if (h.startsWith('zoek=')) return renderOverview(null, h.slice(5));
+    const tool = h.startsWith('tool-') ? h.slice(5) : null;
+    if (tool && (data.tools || []).some(t => t.slug === tool)) return renderOverview(null, '', tool);
     const thema = h.startsWith('thema-') ? h.slice(6) : null;
     renderOverview(data.themas.some(t => t.slug === thema) ? thema : null);
   }
 
-  function renderOverview(active, query = '') {
+  function renderOverview(active, query = '', tool = null) {
     searchHl = null;
-    const posts = active ? data.posts.filter(p => p.themas.includes(active)) : data.posts;
+    const match = matcher(active, tool);
+    const posts = match ? data.posts.filter(match) : data.posts;
+    const filterNaam = active ? themaNaam(active) : tool ? toolNaam(tool) : '';
     const covered = data.themas.filter(t => countFor(t.slug) > 0).length;
     const last = data.posts[0];
     const maxN = Math.max(3, ...data.themas.map(t => countFor(t.slug)));
-    const [feat, ...rest] = active ? [null, ...posts] : posts;
+    const [feat, ...rest] = match ? [null, ...posts] : posts;
 
     app.innerHTML = `
       <header class="art-hero ov-hero">
@@ -945,25 +973,37 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
         </div>
       </section>
 
+      ${(data.tools || []).length ? `<section class="wrap coverage tools-sec" id="tools" aria-labelledby="tools-h">
+        <div class="sec-head"><h2 id="tools-h"><span class="sec-n" aria-hidden="true">02</span>Tools</h2><p>Klik een tool om alles te zien waarin hij een rol speelt.</p></div>
+        <div class="tiles tools-grid">
+          ${data.tools.map(t => { const n = toolCount(t.slug); return `
+            <button class="tile tool-tile ${n ? 'has' : 'none'}" data-tool="${esc(t.slug)}" aria-pressed="${tool === t.slug}">
+              ${toolLogo(t)}
+              <span class="tool-txt"><span class="tn">${esc(t.naam)}</span><span class="tool-rol">${esc(t.rol || '')}</span>
+              <span class="count">${n ? `${n} ${n === 1 ? 'item' : 'items'}` : 'Nog niets'}</span></span>
+            </button>`; }).join('')}
+        </div>
+      </section>` : ''}
+
       <section class="wrap posts-sec" id="lijst" aria-labelledby="list-h">
         <div class="filterbar">
-          <div class="sec-head" style="margin:0"><h2 id="list-h"><span class="sec-n" aria-hidden="true">02</span>${active ? esc(themaNaam(active)) : 'Alle findings'}</h2></div>
+          <div class="sec-head" style="margin:0"><h2 id="list-h"><span class="sec-n" aria-hidden="true">03</span>${filterNaam ? esc(filterNaam) : 'Alle findings'}</h2></div>
           <div class="chips" role="group" aria-label="Filter op thema">
-            <button class="chip" data-thema="" aria-pressed="${!active}">Alles <span class="n">${data.posts.length}</span></button>
+            <button class="chip" data-thema="" aria-pressed="${!match}">Alles <span class="n">${data.posts.length}</span></button>
             ${data.themas.map(t => { const n = countFor(t.slug); return `<button class="chip ${n ? '' : 'empty'}" data-thema="${esc(t.slug)}" aria-pressed="${active === t.slug}">${esc(t.naam)} <span class="n">${n}</span></button>`; }).join('')}
           </div>
         </div>
         ${posts.length === 0 ? `
           <div class="empty-state">
-            <strong>Nog geen findings over ${esc(themaNaam(active))}</strong>
-            <p>Voeg een markdown-bestand toe in posts/ met dit thema, of vraag Claude om het uit te zoeken.</p>
+            <strong>Nog geen artikelen over ${esc(filterNaam)}</strong>
+            <p>${tool ? 'Kijk hieronder bij de slides en instructies, of voeg een artikel toe in posts/ dat deze tool behandelt.' : 'Voeg een markdown-bestand toe in posts/ met dit thema, of vraag Claude om het uit te zoeken.'}</p>
             <button class="btn" data-thema="">Toon alle findings</button>
           </div>` : ''}
         ${feat ? featureHtml(feat) : ''}
         ${rest.length ? `<div class="grid">${rest.map(cardHtml).join('')}</div>` : ''}
       </section>
-      ${decksHtml(active)}
-      ${instrSecHtml(active)}
+      ${decksHtml(match)}
+      ${instrSecHtml(match)}
       </div>`;
 
     const input = app.querySelector('#zoek');
@@ -999,12 +1039,12 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       </div>
     </a>`;
 
-  const decksHtml = active => {
+  const decksHtml = match => {
     const all = data.decks || [];
-    const decks = active ? all.filter(d => d.themas.includes(active)) : all;
+    const decks = match ? all.filter(match) : all;
     if (!decks.length) return '';
     return `<section class="wrap decks-sec" id="slides" aria-labelledby="deck-h">
-      <div class="sec-head"><h2 id="deck-h"><span class="sec-n" aria-hidden="true">03</span>Kennis in slides</h2><p>De kern van een onderzoek als één lange pagina om samen doorheen te scrollen.</p></div>
+      <div class="sec-head"><h2 id="deck-h"><span class="sec-n" aria-hidden="true">04</span>Kennis in slides</h2><p>De kern van een onderzoek als één lange pagina om samen doorheen te scrollen.</p></div>
       <div class="deck-grid">${decks.map(deckCardHtml).join('')}</div>
     </section>`;
   };
@@ -1024,12 +1064,12 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
   const doneKey = slug => `sb-instructie-${slug}`;
   const getDone = slug => { try { const v = JSON.parse(localStorage.getItem(doneKey(slug)) || '[]'); return Array.isArray(v) ? v.filter(n => Number.isInteger(n)) : []; } catch { return []; } };
   const setDone = (slug, arr) => { try { localStorage.setItem(doneKey(slug), JSON.stringify(arr)); } catch {} };
-  const instrSecHtml = active => {
+  const instrSecHtml = match => {
     const all = data.instructies || [];
-    const list = active ? all.filter(i => i.themas.includes(active)) : all;
+    const list = match ? all.filter(match) : all;
     if (!list.length) return '';
     return `<section class="wrap instr-sec" id="instructies" aria-labelledby="instr-h">
-      <div class="sec-head"><h2 id="instr-h"><span class="sec-n" aria-hidden="true">04</span>Instructies</h2><p>Een artikel teruggebracht tot de acties: stap voor stap, om af te vinken.</p></div>
+      <div class="sec-head"><h2 id="instr-h"><span class="sec-n" aria-hidden="true">05</span>Instructies</h2><p>Een artikel teruggebracht tot de acties: stap voor stap, om af te vinken.</p></div>
       <div class="instr-grid">${list.map(instrCardHtml).join('')}</div>
     </section>`;
   };
@@ -1950,6 +1990,14 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
   }
 
   app.addEventListener('click', e => {
+    const tb = e.target.closest('[data-tool]');
+    if (tb) {
+      e.preventDefault();
+      const next = tb.getAttribute('aria-pressed') === 'true' ? 'overzicht' : `tool-${tb.dataset.tool}`;
+      pendingScroll = true;
+      if (location.hash.slice(1) === next) route(); else location.hash = next;
+      return;
+    }
     const t = e.target.closest('[data-thema]');
     if (!t) return;
     e.preventDefault();

@@ -83,6 +83,15 @@ nodig: Eigen GitHub-account, Claude Code (optioneel, komma-gescheiden)
 
 Bezoekers vinken stappen af; die voortgang blijft alleen in hun eigen browser.
 
+## Tools
+
+Het overzicht heeft naast de thema's een Tools-grid. Klik een tool en je ziet alle artikelen, decks en instructies waarin hij een rol speelt.
+
+- De tools staan in `tools.json`: `slug`, `naam`, `rol` (één regel onder de naam), `termen` (woorden waarop gezocht wordt) en `logo`.
+- Logo: `{"fill": "<pad>"}` voor een merklogo uit [Simple Icons](https://simpleicons.org/) (CC0, viewBox 24), of `{"stroke": "<pad>|<pad>"}` voor een eigen lijnicoon. VS Code en ChatGPT staan niet in Simple Icons en hebben een eigen icoon.
+- `build.py` koppelt een tool aan een item als een van de termen in de titel of samenvatting staat, of minstens twee keer in de tekst.
+- Klopt de automatische koppeling niet? Zet `tools: claude, github` in de frontmatter. Dat gaat voor.
+
 ## Verwijzen naar andere bestanden
 
 Een interne link in een slide of artikel opent een modal met het stuk waar hij naar wijst, met een knop om verder te lezen. Vier vormen:
@@ -106,6 +115,6 @@ Zo gebruik je het:
 
 ## Publiceren
 
-De pagina staat als artifact op claude.ai. Na een wijziging publiceer je opnieuw: `index.html`, `posts.json`, `themas.json` en alle bestanden in `posts/`, `slides/` en `instructies/`, onder hetzelfde pad.
+De pagina staat als artifact op claude.ai. Na een wijziging publiceer je opnieuw: `index.html`, `posts.json`, `themas.json`, `tools.json` en alle bestanden in `posts/`, `slides/` en `instructies/`, onder hetzelfde pad.
 
 Publiceer daarna ook de hackathon-pagina opnieuw (`../index.html`, artifact `e0cd3fec-72e5-4245-9b9f-90b9416ed3f0`, staat publiek), zodat de modals de nieuwe artikelen tonen.
