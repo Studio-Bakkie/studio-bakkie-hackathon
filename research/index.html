@@ -360,6 +360,13 @@ a.ref:hover::after { transform: rotate(90deg) scale(1.15); }
 .peek-foot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; padding: 16px 0 24px; background: linear-gradient(transparent, var(--cream) 30%); }
 @media (max-width: 600px) { .peek-in { padding: 22px 20px 0; } }
 
+/* Meta-regels op kaarten als labels */
+.feature .kicker { gap: 6px; }
+.feature .kicker > span { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: rgba(249,217,168,.14); color: var(--foam); font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.card .meta, .deck-txt .meta { gap: 6px; }
+.card .meta > span, .deck-txt .meta > span { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.card .meta > span + span, .deck-txt .meta > span + span { background: var(--cream); border: 1px solid var(--line); padding: 4px 10px; }
+
 /* ---------- Kennis in slides ---------- */
 .decks-sec { padding-block: 8px 112px; }
 .deck-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
