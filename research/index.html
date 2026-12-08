@@ -616,6 +616,19 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .pp-src .mono { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .pp-src p { font-size: 14px !important; }
 .slide-body pre { overflow-x: auto; padding: 18px 20px; border-radius: 14px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+.snippet { margin: 24px 0; border-radius: 16px; background: var(--esp); color: var(--cream); overflow: hidden; }
+.snippet-bar { display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 16px; border-bottom: 1px solid rgba(249,217,168,.14); }
+.snippet-dots { display: inline-flex; gap: 6px; }
+.snippet-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(249,217,168,.22); }
+.snippet-dots i:first-child { background: var(--accent); }
+.snippet-lang { flex: 1; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--foam); opacity: .8; }
+.snippet-copy { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 0; border-radius: 999px; background: rgba(249,217,168,.12); color: var(--foam); font: 500 12px/1.2 var(--f-mono); letter-spacing: .04em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.snippet-copy:hover { background: var(--foam); color: var(--esp); }
+.snippet-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.snippet-copy.done { background: var(--foam); color: var(--esp); }
+.snippet-copy svg { width: 14px; height: 14px; }
+.snippet pre, .slide-body .snippet pre { margin: 0; padding: 18px 20px; overflow-x: auto; background: transparent; border-radius: 0; color: var(--cream); font-family: var(--f-mono); font-size: 13.5px; line-height: 1.7; }
+.snippet pre code, .prose .snippet pre code { display: block; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; white-space: pre; }
 .slide-body :not(pre) > code { font-family: var(--f-mono); font-size: .85em; padding: 1px 6px; border-radius: 6px; background: var(--foam); color: var(--esp); }
 .slide-body table code { background: var(--cream); }
 
@@ -922,6 +935,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     }
     prose.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
     zoomify(prose.querySelectorAll('img'), true);
+    snippetize(prose);
     markRefs(prose);
     bulletize(prose);
     prose.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
@@ -1075,6 +1089,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       body.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.before(w); w.appendChild(t); });
       body.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
       zoomify(body.querySelectorAll('img'), true);
+      snippetize(body);
       markRefs(body);
       bulletize(body);
     } catch {
@@ -1180,6 +1195,36 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       side.appendChild(c);
     });
     body.replaceChildren(main, side);
+  }
+
+  // Codeblokken worden een snippet met een balk: soort code links, kopieerknop rechts.
+  const COPY_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  function snippetLang(code) {
+    const m = (code.className.match(/language-(\w+)/) || [])[1];
+    const t = code.textContent;
+    if (/^---\n/.test(t)) return 'Frontmatter';
+    if (m === 'yaml' || m === 'yml') return 'YAML';
+    if (m === 'markdown' || m === 'md') return 'Markdown';
+    const lines = t.trim().split('\n');
+    if (lines.filter(l => /\/\s*$/.test(l.trim())).length >= 3) return 'Mappenstructuur';
+    return m && m !== 'text' ? m : 'Code';
+  }
+  function snippetize(root) {
+    root.querySelectorAll('pre').forEach(pre => {
+      if (pre.parentElement.classList.contains('snippet')) return;
+      const code = pre.querySelector('code') || pre;
+      const box = document.createElement('div'); box.className = 'snippet';
+      box.innerHTML = `<div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">${esc(snippetLang(code))}</span><button type="button" class="snippet-copy">${COPY_ICO}<span>Kopieer</span></button></div>`;
+      pre.before(box); box.appendChild(pre);
+      const btn = box.querySelector('.snippet-copy'), label = btn.querySelector('span');
+      btn.addEventListener('click', async () => {
+        const text = code.textContent.replace(/\n$/, '');
+        try { await navigator.clipboard.writeText(text); }
+        catch { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges(); }
+        btn.classList.add('done'); label.textContent = 'Gekopieerd';
+        clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove('done'); label.textContent = 'Kopieer'; }, 1800);
+      });
+    });
   }
 
   // Afbeeldingen worden een knop die de lightbox opent. In een artikel krijgen ze de volle kolombreedte.
@@ -1291,6 +1336,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     });
 
     zoomify(deckEl.querySelectorAll('.slide-body img'));
+    snippetize(deckEl);
 
     if (hlTerms?.length) markIn(deckEl, hlTerms);
     const secs = [...deckEl.querySelectorAll('.slide')];
