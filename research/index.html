@@ -509,6 +509,9 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .s-foam .slide-n .cnt, .s-cijfer .slide-n .cnt, .s-overzicht .slide-n .cnt, .s-bord .slide-n .cnt { background: var(--esp); color: var(--foam); }
 .s-titel .slide-n .cnt, .s-donker .slide-n .cnt, .s-hoofdstuk .slide-n .cnt { background: rgba(249,217,168,.14); color: var(--foam); }
 .s-oranje .slide-n .cnt { background: var(--esp); color: var(--foam); }
+.slide-n .cnt, .slide-n .ch { padding: 9px 18px; font-size: 15px; letter-spacing: .06em; }
+.slide-back { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 600px) { .slide-n .cnt, .slide-n .ch { padding: 7px 14px; font-size: 13px; } }
 
 .s-hoofdstuk { background: var(--esp); color: var(--cream); border-bottom-color: var(--esp-card); }
 .s-hoofdstuk:nth-of-type(4n+1) { background: var(--accent); border-bottom-color: var(--accent-dark); }
