@@ -128,6 +128,7 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 5
 
 /* Toolbar */
 .toolbar { position: sticky; top: 88px; z-index: 10; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 20px; padding: 14px; display: grid; gap: 12px; margin-bottom: 48px; }
+.toolbar .result:empty { display: none; }
 .tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .search { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; padding: 0 16px; min-height: 46px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--cream); transition: border-color .2s; }
 .search:focus-within { border-color: var(--accent); }
@@ -139,8 +140,6 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 5
 .chip[aria-pressed="true"] .dot.optioneel { border-color: var(--cream); }
 .chip[aria-pressed="true"] .dot.handig { background: var(--cream); }
 .tb-label { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
-.cat-link { font-size: 14px; padding: 6px 12px; border-radius: 999px; color: var(--muted); transition: background-color .2s, color .2s; }
-.cat-link:hover { background: var(--cream); color: var(--esp); }
 .result { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-left: auto; white-space: nowrap; }
 
 /* Categories and plugins */
@@ -149,7 +148,8 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 5
 .cat-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
 .cat-head h3 { font-family: var(--f-head); font-weight: 700; font-size: 36px; letter-spacing: -.02em; line-height: 1.05; }
 .cat-head p { color: var(--muted); font-size: 17px; flex: 1 1 300px; }
-.cat-head .count { font-family: var(--f-mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; }
+.cat-head { align-items: center; }
+.cat-head .count:empty { display: none; }
 .plugins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
 .plugin { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .2s var(--ease); }
 .plugin:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
@@ -209,6 +209,38 @@ td:first-child { font-weight: 500; white-space: nowrap; }
 .snippet-copy:hover { background: var(--foam); color: var(--esp); }
 .snippet-copy.done { background: var(--foam); color: var(--esp); }
 .snippet-copy svg { width: 14px; height: 14px; }
+/* Kiezen */
+.pick { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px 0 8px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--cream); font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
+.pick:hover { border-color: var(--esp); color: var(--esp); }
+.pick:has(input:checked) { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+.pick:has(input:focus-visible), .pk-item:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick input, .pk-item input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.tick { width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid currentColor; display: grid; place-items: center; flex: none; }
+.tick svg { opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s var(--ease); }
+input:checked + .tick { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+input:checked + .tick svg { opacity: 1; transform: none; }
+.pick-none { margin-left: auto; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.plugin.picked { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.picker { background: var(--esp-card); border-radius: 20px; padding: 28px; display: grid; gap: 22px; margin-bottom: 24px; }
+.pk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pk-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.pk-preset { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(249,217,168,.25); color: var(--foam); font-size: 14px; font-weight: 500; transition: background-color .2s, color .2s, border-color .2s; }
+.pk-preset:hover { background: var(--foam); color: var(--esp); border-color: var(--foam); }
+.pk-count { margin-left: auto; font-family: var(--f-mono); font-size: 12px; color: var(--foam); letter-spacing: .04em; }
+.pk-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 28px; }
+.pk-group { display: grid; gap: 10px; align-content: start; }
+.pk-group h4 { font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.55); }
+.pk-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pk-item { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 9px; border-radius: 999px; border: 1.5px solid rgba(249,217,168,.2); color: rgba(244,237,226,.8); font-size: 14px; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
+.pk-item:hover { border-color: var(--foam); color: var(--cream); }
+.pk-item:has(input:checked) { background: rgba(249,217,168,.12); border-color: var(--foam); color: var(--cream); }
+.pk-item .dot { width: 8px; height: 8px; }
+.pk-item .dot.handig { background: var(--foam); }
+.pk-item .dot.optioneel { border-color: rgba(244,237,226,.6); }
+.pk-note { font-size: 14px; color: rgba(244,237,226,.55); }
+.snippet-copy:disabled { opacity: .4; cursor: not-allowed; }
+@media (max-width: 1100px) { .pk-groups { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .pk-groups { grid-template-columns: 1fr; } .picker { padding: 20px; } .pk-count { margin-left: 0; width: 100%; } }
 .snippet pre { margin: 0; padding: 20px 22px; font-family: var(--f-mono); font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--cream); }
 
 /* Footer */
@@ -321,10 +353,10 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <p>Claude kiest een skill meestal zelf op basis van je vraag. Je kunt er ook een afdwingen met <code>/naam</code>, bijvoorbeeld <code>/design:design-critique</code>.</p>
       </div>
       <div class="grid-4">
-        <div class="card"><span class="num">Skill</span><h3>Een vaste werkwijze</h3><p>Instructies die Claude laadt zodra je vraag erbij past. Bijvoorbeeld hoe je een design reviewt of een SEO-audit doet.</p></div>
-        <div class="card"><span class="num">Plugin</span><h3>Een pakket skills</h3><p>Een bundel van skills, commando's en soms een koppeling. Je installeert een plugin, niet een losse skill.</p></div>
-        <div class="card"><span class="num">Commando</span><h3>Een skill op knopdruk</h3><p>Een skill die je zelf start met <code>/</code>, zoals <code>/seo-check</code> of <code>/perf-audit</code>.</p></div>
-        <div class="card"><span class="num">Connector</span><h3>Toegang tot een dienst</h3><p>De koppeling met Figma, Webflow of Gmail. Zet je aan in claude.ai en daarna log je in bij de dienst zelf.</p></div>
+        <div class="card"><span class="mono pill">Skill</span><h3>Een vaste werkwijze</h3><p>Instructies die Claude laadt zodra je vraag erbij past. Bijvoorbeeld hoe je een design reviewt of een SEO-audit doet.</p></div>
+        <div class="card"><span class="mono pill">Plugin</span><h3>Een pakket skills</h3><p>Een bundel van skills, commando's en soms een koppeling. Je installeert een plugin, niet een losse skill.</p></div>
+        <div class="card"><span class="mono pill">Commando</span><h3>Een skill op knopdruk</h3><p>Een skill die je zelf start met <code>/</code>, zoals <code>/seo-check</code> of <code>/perf-audit</code>.</p></div>
+        <div class="card"><span class="mono pill">Connector</span><h3>Toegang tot een dienst</h3><p>De koppeling met Figma, Webflow of Gmail. Zet je aan in claude.ai en daarna log je in bij de dienst zelf.</p></div>
       </div>
       <div class="levels" aria-label="Labels voor de Multi-Mind">
         <div class="level"><h3><span class="dot kern"></span>Kern</h3><p>Hoort bij elke Multi-Mind-installatie. Hier draait ons dagelijkse werk op.</p></div>
@@ -353,8 +385,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
           <button class="chip" type="button" data-lvl="kern" aria-pressed="false"><span class="dot kern"></span>Kern</button>
           <button class="chip" type="button" data-lvl="handig" aria-pressed="false"><span class="dot handig"></span>Handig</button>
           <button class="chip" type="button" data-lvl="optioneel" aria-pressed="false"><span class="dot optioneel"></span>Optioneel</button>
+          <span class="result" id="result" aria-live="polite"></span>
         </div>
-        <div class="tb-row" id="cat-links"><span class="tb-label">Ga naar</span></div>
       </div>
 
       <div id="cats"></div>
@@ -393,42 +425,26 @@ footer .mono { font-size: 12px; color: var(--muted); }
       <div class="head">
         <span class="mono pill pill-dark">04 / Installeren</span>
         <h2>E&eacute;n prompt, alle skills.</h2>
-        <p>Kopieer de prompt en plak hem in de Code-tab van de Claude desktop-app. Claude voegt de bronnen toe, installeert de plugins, zet de Multi-Mind-skills klaar en vertelt wat je zelf nog moet doen.</p>
+        <p>Kies wat je wilt installeren, hier of met de vinkjes in het overzicht. De prompt past zich direct aan. Kopieer hem en plak hem in de Code-tab van de Claude desktop-app.</p>
+      </div>
+      <div class="picker" aria-label="Kies wat je installeert">
+        <div class="pk-head">
+          <span class="mono pill pill-dark">Kies wat je installeert</span>
+          <div class="pk-presets">
+            <button type="button" class="pk-preset" data-preset="kern">Alleen kern</button>
+            <button type="button" class="pk-preset" data-preset="handig">Kern en handig</button>
+            <button type="button" class="pk-preset" data-preset="alles">Alles</button>
+            <button type="button" class="pk-preset" data-preset="niets">Niets</button>
+          </div>
+          <span class="pk-count" id="pk-count" aria-live="polite"></span>
+        </div>
+        <div class="pk-groups" id="pk-groups"></div>
+        <p class="pk-note">De Anthropic-skills en de ingebouwde skills van Claude Code zitten er al in. Die hoef je niet te kiezen.</p>
       </div>
       <div class="install">
         <div class="snippet">
-          <div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code id="prompt">Installeer de skills voor de Studio Bakkie Multi-Mind in deze Claude Code-omgeving. Werk de stappen in volgorde af. Gaat een stap mis, ga dan door en meld het aan het eind.
-
-1. Voeg deze plugin-marketplaces toe. Sla over wat er al staat.
-claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin marketplace add webflow/webflow-skills
-claude plugin marketplace add uxkin/agent
-claude plugin marketplace add senlindesign/claude2figma
-claude plugin marketplace add mohitkale/wordpress-devkit
-claude plugin marketplace add searchfit/searchfit-seo
-claude plugin marketplace add petrovicistefan/claude-code-plugins
-
-2. Installeer deze plugins. Sla over wat al geinstalleerd is.
-claude plugin install figma@claude-plugins-official
-claude plugin install frontend-design@claude-plugins-official
-claude plugin install superdesign@claude-plugins-official
-claude plugin install github@claude-plugins-official
-claude plugin install design@knowledge-work-plugins
-claude plugin install webflow-skills@webflow-skills
-claude plugin install uxkin@uxkin
-claude plugin install claude2figma@claude2figma
-claude plugin install wordpress-devkit@wordpress-devkit-marketplace
-claude plugin install searchfit-seo@searchfit-seo
-claude plugin install perf-profiler@petrovici-plugins
-
-3. Deze plugins staan alleen in de Anthropic Directory van claude.ai: AI Ready Design System, Ultrapowers Dev, WordPress MCP Adapter, Meshy en YouTube Transcriber. Zoek ze op in de plugincatalogus en laat me ze aanzetten. Lukt dat niet, zeg dan dat ik ze aanzet via claude.ai, Instellingen, Plugins.
-
-4. Multi-Mind-skills. Zoek de lokale clone van github.com/Studio-Bakkie/multi-mind (meestal ~/StudioBakkie/multi-mind). Maak voor knowledge-pull en knowledge-push elk een kleine skill in ~/.claude/skills/&lt;naam&gt;/SKILL.md, met dezelfde name en description als het origineel. De inhoud zegt alleen: lees en volg multi-mind/organization-mind/skills/&lt;naam&gt;/SKILL.md (met het volledige pad). Kopieer de inhoud van het origineel niet, zodat het centraal bijgewerkt blijft. Vind je de clone niet, vraag dan waar die staat.
-
-5. Rond af met claude plugin list en een tabel met per plugin: naam, status en wat ik nog zelf moet doen. Zet daaronder welke connectors ik moet aanzetten en waar ik moet inloggen: Figma, Webflow, Claude Docs, Gmail en Jotform via claude.ai, Instellingen, Connectors, en koppelingen binnen plugins via /mcp. Zeg dat ik daarna een nieuwe sessie start.
-
-Wijzig verder niets aan mijn instellingen en installeer niets dat hier niet staat.</code></pre>
+          <div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono" id="prompt-label">Prompt voor Claude Code</span><button type="button" class="snippet-copy" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code id="prompt"></code></pre>
         </div>
         <aside class="side-card">
           <span class="mono pill pill-dark">Wat je zelf doet</span>
@@ -648,22 +664,51 @@ Wijzig verder niets aan mijn instellingen en installeer niets dat hier niet staa
       skills: [['meshy-3d-generation, meshy-3d-printing, meshy-openclaw', '3D-modellen maken, riggen en printklaar maken', 'Als je 3D-werk hebt']] },
   ];
 
+  // Hoe elke plugin geinstalleerd wordt. cli: via de marketplace (mk) en plugin-id. dir: alleen in de Anthropic Directory.
+  // mm: Multi-Mind-wrapper. none: zit er al in. con: connectors die nodig zijn.
+  const INST = {
+    'Knowledge Pull en Push': { t: 'mm' },
+    'Figma': { t: 'cli', id: 'figma@claude-plugins-official', con: ['Figma'] },
+    'Claude2Figma': { t: 'cli', mk: 'senlindesign/claude2figma', id: 'claude2figma@claude2figma', con: ['Figma'] },
+    'Design': { t: 'cli', mk: 'anthropics/knowledge-work-plugins', id: 'design@knowledge-work-plugins' },
+    'UI Design Review': { t: 'cli', mk: 'uxkin/agent', id: 'uxkin@uxkin' },
+    'Frontend Design': { t: 'cli', id: 'frontend-design@claude-plugins-official' },
+    'AI Ready Design System': { t: 'dir', con: ['Figma'] },
+    'Superdesign': { t: 'cli', id: 'superdesign@claude-plugins-official' },
+    'Webflow': { t: 'cli', mk: 'webflow/webflow-skills', id: 'webflow-skills@webflow-skills', con: ['Webflow'] },
+    'WordPress Devkit': { t: 'cli', mk: 'mohitkale/wordpress-devkit', id: 'wordpress-devkit@wordpress-devkit-marketplace' },
+    'WordPress MCP Adapter': { t: 'dir' },
+    'SearchFit SEO': { t: 'cli', mk: 'searchfit/searchfit-seo', id: 'searchfit-seo@searchfit-seo' },
+    'Perf Profiler': { t: 'cli', mk: 'petrovicistefan/claude-code-plugins', id: 'perf-profiler@petrovici-plugins' },
+    'Ultrapowers Dev': { t: 'dir' },
+    'GitHub': { t: 'cli', id: 'github@claude-plugins-official' },
+    'Ingebouwd in Claude Code': { t: 'none' },
+    'Anthropic-skills': { t: 'none' },
+    'YouTube Transcriber': { t: 'dir' },
+    'Meshy': { t: 'dir' },
+  };
+  const pickable = p => INST[p.naam] && INST[p.naam].t !== 'none';
+  const TICK = '<span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>';
+  function pickHtml(p) {
+    if (!pickable(p)) return '<span class="pick-none">Zit er al in</span>';
+    return `<label class="pick"><input type="checkbox" data-pick="${esc(p.naam)}" aria-label="${esc(p.naam)} installeren">${TICK}<span>Installeren</span></label>`;
+  }
+
   const LVL = { kern: 'Kern', handig: 'Handig', optioneel: 'Optioneel' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
   const root = document.getElementById('cats');
-  const links = document.getElementById('cat-links');
   root.innerHTML = CATS.map(c => {
     const ps = PLUGINS.filter(p => p.cat === c.id);
     return `<div class="cat" id="cat-${c.id}" data-cat="${c.id}">
-      <div class="cat-head"><h3>${esc(c.naam)}</h3><p>${esc(c.lead)}</p><span class="count"></span></div>
+      <div class="cat-head"><h3>${esc(c.naam)}</h3><p>${esc(c.lead)}</p><span class="count mono pill"></span></div>
       <div class="plugins">${ps.map((p, i) => {
         const id = `p-${c.id}-${i}`;
         const label = p.n ? `${p.n} ${p.n === 1 ? 'skill' : 'skills'}` : 'Alleen koppeling';
-        return `<article class="plugin${p.wide ? ' wide' : ''}" data-lvl="${p.lvl}">
+        return `<article class="plugin${p.wide ? ' wide' : ''}" data-lvl="${p.lvl}" data-key="${esc(p.naam)}">
           <div class="p-top">
-            <div class="p-meta"><span class="lvl ${p.lvl}"><span class="dot ${p.lvl}" style="${p.lvl === 'kern' ? 'background:var(--paper)' : p.lvl === 'handig' ? 'background:var(--foam)' : ''}"></span>${LVL[p.lvl]}</span><span class="src">${esc(p.bron)}</span></div>
+            <div class="p-meta"><span class="lvl ${p.lvl}"><span class="dot ${p.lvl}" style="${p.lvl === 'kern' ? 'background:var(--paper)' : p.lvl === 'handig' ? 'background:var(--foam)' : ''}"></span>${LVL[p.lvl]}</span><span class="src">${esc(p.bron)}</span>${pickHtml(p)}</div>
             <h4>${esc(p.naam)} <small>${esc(p.maker)} &middot; ${label}</small></h4>
             <p class="p-wat">${esc(p.wat)}</p>
             <div class="p-install">${esc(p.install)}</div>
@@ -677,7 +722,6 @@ Wijzig verder niets aan mijn instellingen en installeer niets dat hier niet staa
       }).join('')}</div>
     </div>`;
   }).join('');
-  links.insertAdjacentHTML('beforeend', CATS.map(c => `<a class="cat-link" href="#cat-${c.id}">${esc(c.naam)}</a>`).join('') + '<span class="result" id="result"></span>');
 
   root.addEventListener('click', e => {
     const b = e.target.closest('.p-toggle'); if (!b) return;
@@ -727,8 +771,76 @@ Wijzig verder niets aan mijn instellingen en installeer niets dat hier niet staa
   }
   apply();
 
+  // Picker in het installatieblok
+  document.getElementById('pk-groups').innerHTML = CATS.map(c => {
+    const ps = PLUGINS.filter(p => p.cat === c.id && pickable(p));
+    if (!ps.length) return '';
+    return `<div class="pk-group"><h4>${esc(c.naam)}</h4><div class="pk-list">${ps.map(p =>
+      `<label class="pk-item"><input type="checkbox" data-pick="${esc(p.naam)}">${TICK}<span class="dot ${p.lvl}" aria-hidden="true"></span>${esc(p.naam)}</label>`).join('')}</div></div>`;
+  }).join('');
+
+  // Selectie
+  const KEY = 'bakkie-skills-keuze';
+  const PRESET = {
+    kern: p => p.lvl === 'kern',
+    handig: p => p.lvl !== 'optioneel',
+    alles: () => true,
+    niets: () => false,
+  };
+  let picked;
+  try { const saved = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(saved)) picked = new Set(saved.filter(n => PLUGINS.some(p => p.naam === n && pickable(p)))); } catch {}
+  if (!picked) picked = new Set(PLUGINS.filter(p => pickable(p) && PRESET.handig(p)).map(p => p.naam));
+
+  function syncPicks() {
+    document.querySelectorAll('input[data-pick]').forEach(i => { i.checked = picked.has(i.dataset.pick); });
+    document.querySelectorAll('.plugin[data-key]').forEach(c => c.classList.toggle('picked', picked.has(c.dataset.key)));
+    try { localStorage.setItem(KEY, JSON.stringify([...picked])); } catch {}
+    renderPrompt();
+  }
+  document.addEventListener('change', e => {
+    const i = e.target.closest('input[data-pick]'); if (!i) return;
+    i.checked ? picked.add(i.dataset.pick) : picked.delete(i.dataset.pick);
+    syncPicks();
+  });
+  document.querySelectorAll('.pk-preset').forEach(b => b.addEventListener('click', () => {
+    picked = new Set(PLUGINS.filter(p => pickable(p) && PRESET[b.dataset.preset](p)).map(p => p.naam));
+    syncPicks();
+  }));
+
+  // Prompt opbouwen uit de selectie
+  function buildPrompt(sel) {
+    const by = t => sel.filter(p => INST[p.naam].t === t);
+    const cli = by('cli'), dir = by('dir'), mm = by('mm');
+    const mks = [...new Set(cli.map(p => INST[p.naam].mk).filter(Boolean))];
+    const con = [...new Set(sel.flatMap(p => INST[p.naam].con || []))].concat('Claude Docs');
+    const out = [`Installeer de volgende skills voor de Studio Bakkie Multi-Mind in deze Claude Code-omgeving: ${sel.map(p => p.naam).join(', ')}. Werk de stappen in volgorde af. Gaat een stap mis, ga dan door en meld het aan het eind.`];
+    let n = 0;
+    if (mks.length) out.push(`${++n}. Voeg deze plugin-marketplaces toe. Sla over wat er al staat.\n` + mks.map(m => `claude plugin marketplace add ${m}`).join('\n'));
+    if (cli.length) out.push(`${++n}. Installeer deze plugins. Sla over wat al geinstalleerd is.\n` + cli.map(p => `claude plugin install ${INST[p.naam].id}`).join('\n'));
+    if (dir.length) {
+      const names = dir.map(p => p.naam);
+      const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' en ' + names.at(-1) : names[0];
+      let t = `${++n}. ${names.length > 1 ? 'Deze plugins staan' : 'Deze plugin staat'} alleen in de Anthropic Directory van claude.ai: ${list}. Zoek ${names.length > 1 ? 'ze' : 'hem'} op in de plugincatalogus en laat me ${names.length > 1 ? 'ze' : 'hem'} aanzetten. Lukt dat niet, zeg dan dat ik ${names.length > 1 ? 'ze' : 'hem'} aanzet via claude.ai, Instellingen, Plugins.`;
+      if (names.includes('WordPress MCP Adapter')) t += ' De WordPress MCP Adapter heeft daarna het adres van de site nodig (WP_MCP_URL). Vraag me daarom.';
+      out.push(t);
+    }
+    if (mm.length) out.push(`${++n}. Multi-Mind-skills. Zoek de lokale clone van github.com/Studio-Bakkie/multi-mind (meestal ~/StudioBakkie/multi-mind). Maak voor knowledge-pull en knowledge-push elk een kleine skill in ~/.claude/skills/<naam>/SKILL.md, met dezelfde name en description als het origineel. De inhoud zegt alleen: lees en volg multi-mind/organization-mind/skills/<naam>/SKILL.md (met het volledige pad). Kopieer de inhoud van het origineel niet, zodat het centraal bijgewerkt blijft. Vind je de clone niet, vraag dan waar die staat.`);
+    out.push(`${++n}. Rond af met claude plugin list en een tabel met per onderdeel: naam, status en wat ik nog zelf moet doen. Zet daaronder welke connectors ik moet aanzetten via claude.ai, Instellingen, Connectors: ${con.join(', ')}. Koppelingen binnen plugins autoriseer ik via /mcp. Zeg dat ik daarna een nieuwe sessie start.`);
+    out.push('Wijzig verder niets aan mijn instellingen en installeer niets dat hier niet staat.');
+    return out.join('\n\n');
+  }
+  const code = document.getElementById('prompt'), btn = document.getElementById('copy'), label = btn.querySelector('span');
+  function renderPrompt() {
+    const sel = PLUGINS.filter(p => picked.has(p.naam));
+    const skills = sel.reduce((a, p) => a + p.n, 0);
+    document.getElementById('pk-count').textContent = `${sel.length} ${sel.length === 1 ? 'onderdeel' : 'onderdelen'}, ${skills} skills en commando's`;
+    document.getElementById('prompt-label').textContent = `Prompt voor Claude Code · ${sel.length} gekozen`;
+    code.textContent = sel.length ? buildPrompt(sel) : 'Kies hierboven minstens een onderdeel om een prompt te maken.';
+    btn.disabled = !sel.length;
+  }
+  syncPicks();
+
   // Kopieerknop
-  const btn = document.getElementById('copy'), label = btn.querySelector('span'), code = document.getElementById('prompt');
   btn.addEventListener('click', async () => {
     const text = code.textContent.replace(/\n$/, '');
     try { await navigator.clipboard.writeText(text); }
