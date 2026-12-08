@@ -23,12 +23,15 @@ Kies de kleinste route die het doel haalt.
 <!-- stijl: licht -->
 ## Twee vragen
 
-- **Vraag 1:** **Zijn inloggen of eigen app-processen nodig?**\
-  Nee: een website. Ja: een applicatie.
-- **Vraag 2, website:** **Past de klant zelf content aan?**\
-  Nee: route A. Ja: route B.
-- **Vraag 2, app:** **Maatwerk-flows of veel gebruikersrollen?**\
-  Nee: route C1. Ja: route C2.
+- **Vraag 1:** **Zijn inloggen of eigen app-processen nodig?**
+  - Nee: een website
+  - Ja: een applicatie
+- **Vraag 2, website:** **Past de klant zelf content aan?**
+  - Nee: route A
+  - Ja: route B
+- **Vraag 2, app:** **Maatwerk-flows of veel gebruikersrollen?**
+  - Nee: route C1
+  - Ja: route C2
 
 ---
 

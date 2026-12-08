@@ -445,6 +445,12 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .s-donker ul.cards li { background: rgba(244,237,226,.05); border-color: rgba(244,237,226,.14); }
 .s-donker ul.cards li::before { background: var(--accent); color: var(--paper); }
 .slide-body li.has-label { flex-direction: column; gap: 8px; }
+.slide-body ul.answers { list-style: none; display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; padding: 0; margin-top: 4px; }
+.slide-body ul.answers > li.ans { position: static; display: grid; gap: 6px; align-content: start; padding: 12px 14px !important; border-radius: 12px; border: 1px solid var(--line) !important; background: var(--cream); font-size: 16px !important; font-weight: 500; counter-increment: none; transform: none !important; }
+.slide-body ul.answers > li.ans::before { content: none !important; display: none !important; }
+.slide-body ul.answers > li.ans-ja { background: var(--esp); border-color: var(--esp) !important; color: var(--foam); }
+.slide-body .ans-key { display: inline-flex; width: fit-content; padding: 3px 10px; border-radius: 999px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
+.slide-body .ans-ja .ans-key { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .slide-body ul.cards li.has-label { display: grid; align-content: start; gap: 10px; }
 .slide-body .li-label { display: inline-flex; align-items: center; width: fit-content; padding: 5px 12px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 12px; font-weight: 500; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; }
 .s-foam .slide-body ul:not(.cards) .li-label { background: var(--esp); color: var(--foam); }
@@ -1117,6 +1123,21 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     deckEl.querySelectorAll('.slide-body').forEach(structure);
     markRefs(deckEl);
     deckEl.querySelectorAll('.slide:not(.s-overzicht):not(.s-hoofdstuk):not(.s-bord) .slide-body > ul, .slide:not(.s-bord) .pp-main > ul').forEach(ul => { if (ul.children.length >= 3 && !ul.querySelector('input')) ul.classList.add('cards'); });
+    // Antwoordopties (een sublijst met Ja: / Nee:) worden twee aparte vakken met een eigen label.
+    deckEl.querySelectorAll('.slide-body li > ul').forEach(sub => {
+      const items = [...sub.children];
+      if (!items.length || !items.every(li => /^\s*(ja|nee)\s*:/i.test(li.textContent))) return;
+      sub.classList.add('answers');
+      items.forEach(li => {
+        const t = li.firstChild;
+        if (t?.nodeType !== 3) return;
+        const m = t.textContent.match(/^\s*(ja|nee)\s*:\s*/i);
+        t.textContent = t.textContent.slice(m[0].length).replace(/^\p{Ll}/u, c => c.toUpperCase());
+        const k = m[1].toLowerCase();
+        li.classList.add('ans', `ans-${k}`);
+        li.insertAdjacentHTML('afterbegin', `<span class="ans-key mono">${k === 'ja' ? 'Ja' : 'Nee'}</span>`);
+      });
+    });
     // Een vetgedrukte opening van een lijstpunt (**Naam:** tekst) wordt een label boven de tekst.
     deckEl.querySelectorAll('.slide:not(.s-hoofdstuk):not(.s-bord) .slide-body li').forEach(li => {
       const f = li.firstChild;
