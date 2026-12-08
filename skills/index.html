@@ -364,6 +364,17 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .ex-tools dt { font-weight: 600; }
 .ex-tools dd { color: var(--muted); }
 .ex-src { font-size: 14px !important; color: var(--muted); }
+.ex-cases { display: grid; gap: 12px; }
+.ex-case { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; gap: 10px; background: var(--paper); }
+.ex-case-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ex-case-top b { font-family: var(--f-head); font-weight: 600; font-size: 18px; line-height: 1.2; }
+.ex-case p { color: var(--muted); font-size: 16px !important; }
+.ex-case .ex-code { font-size: 12.5px; padding: 12px 16px; border-radius: 12px; }
+.ex-st { display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--esp); white-space: nowrap; }
+.ex-st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ex-st.ok { color: #9BE3A8; } .ex-st.half { color: var(--foam); } .ex-st.open { color: #FF9C7A; }
+.ex-skill { justify-self: start; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--foam); color: var(--esp); }
+.ex-body h3 + .ex-cases { margin-top: -4px; }
 @media (max-width: 1000px) { .ex-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .ex-grid { grid-template-columns: 1fr; } .ex-body { padding: 28px 22px 32px; } .ex-tools > div { grid-template-columns: 1fr; gap: 4px; } }
 </style>
@@ -433,7 +444,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <button type="button" class="ex-card" data-ex="llm"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="ex-q mono">Per AI</span><h3>Eén standaard voor elke tool</h3><p>Claude, Copilot, Codex en ChatGPT lezen hetzelfde SKILL.md-formaat.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
         <button type="button" class="ex-card" data-ex="hoe"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5Z"/></svg></span><span class="ex-q mono">Hoe gebruik je ze?</span><h3>Installeren en gewoon vragen</h3><p>De AI kiest zelf de juiste skill. Je kunt er ook een starten met <code>/naam</code>.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
         <button type="button" class="ex-card" data-ex="effect"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span><span class="ex-q mono">Wat levert het op?</span><h3>Minder uitleg, vaste kwaliteit</h3><p>Alleen wat nodig is komt in de context. Dat scheelt tokens en geeft voorspelbaar werk.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
-        <button type="button" class="ex-card" data-ex="usecases"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="ex-q mono">Voorbeelden</span><h3>Zeven klussen voor een skill</h3><p>Van design review en Figma naar code tot deployen en kennis vastleggen.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+        <button type="button" class="ex-card" data-ex="usecases"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="ex-q mono">Voorbeelden</span><h3>Studio Bakkie in de praktijk</h3><p>Werken met de Multi-Mind, sneller in VS Code met Copilot en klantberichten vanuit onze eigen kennis.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
       </div>
     </div>
   </section>
@@ -531,19 +542,39 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
 
 <template id="ex-usecases">
   <span class="ex-q mono">Voorbeelden</span>
-  <h2>Zeven klussen voor een skill</h2>
-  <p class="ex-lead">Voorbeelden uit ons eigen werk, met de skill die het doet. Ze staan allemaal in het overzicht hieronder.</p>
-  <dl class="ex-tools">
-    <div><dt>Een scherm laten reviewen</dt><dd>UI Design Review of <code>/design:design-critique</code> geeft de verbeterpunten, de belangrijkste eerst.</dd></div>
-    <div><dt>Van Figma naar code</dt><dd>De Figma-skills lezen het ontwerp met tokens en componenten, en bouwen het na in onze code.</dd></div>
-    <div><dt>SEO voor de oplevering</dt><dd><code>/seo-check</code> loopt titel, meta, koppen, afbeeldingen en structured data langs.</dd></div>
-    <div><dt>Snelheid meten</dt><dd><code>/perf-audit</code> meet een pagina met Lighthouse en legt uit wat het betekent.</dd></div>
-    <div><dt>Live zetten</dt><dd>De Vercel-skills maken een preview of zetten de site in productie.</dd></div>
-    <div><dt>Kennis vastleggen</dt><dd>Knowledge Pull haalt kennis uit de Multi-Mind, Knowledge Push zet wat we leerden in de inbox.</dd></div>
-    <div><dt>Documenten maken</dt><dd>De Anthropic-skills maken een Word-bestand, pdf, spreadsheet of presentatie op een vaste manier.</dd></div>
-  </dl>
-  <h3>Een idee voor een eigen skill</h3>
-  <p>Een <b>oplevercheck van Studio Bakkie</b>: onze vaste lijst voor een site live gaat, met SEO, snelheid, toegankelijkheid en de overdracht aan de klant. Nog niet gemaakt.</p>
+  <h2>Zo werkt Studio Bakkie met skills</h2>
+  <p class="ex-lead">Klussen uit ons eigen werk, met de skill die het doet. Bij elk voorbeeld staat of het er al is of nog een idee is. De ideeën zijn kandidaten voor eigen skills in de Organizational Mind.</p>
+
+  <h3>Werken met de Multi-Mind</h3>
+  <div class="ex-cases">
+    <div class="ex-case"><div class="ex-case-top"><b>Een klus starten met de juiste context</b><span class="ex-st ok">Bestaat</span></div><p>Maak een taakbranch in het project en vraag om een contextbrief. Knowledge Pull leest alleen wat relevant is uit de organisatie-, project- en persoonlijke Mind, noemt de bronpaden en meldt wat ontbreekt of botst.</p><pre class="ex-code">Voer Knowledge Pull uit voor mijn taak: de homepage voor de nieuwe site. Geef eerst een contextbrief. Wijzig niets.</pre><span class="ex-skill mono">Knowledge Pull</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Vastleggen wat we leerden</b><span class="ex-st ok">Bestaat</span></div><p>Aan het eind van een sessie scheidt Knowledge Push bewijs, hypothese en besluit. Herbruikbare kennis gaat als voorstel naar de organisatie-inbox, klantkennis naar de project-inbox. De ander reviewt de pull request.</p><span class="ex-skill mono">Knowledge Push</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Een klantbesluit terugvinden</b><span class="ex-st ok">Bestaat</span></div><p>"Waarom kozen we route B voor deze klant?" Knowledge Pull zoekt het besluit in de project-Mind op, met de rationale en wie het nam, in plaats van dat je door oude chats zoekt.</p><span class="ex-skill mono">Knowledge Pull</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Hetzelfde brein in Claude en ChatGPT</b><span class="ex-st half">Pilot dag 2</span></div><p>Mike schrijft met Claude de requirements voor de Studio Bakkie-site, Lars maakt in ChatGPT of Codex een homepageconcept met dezelfde requirements en organisatiekennis. Zo testen we of de kennis in beide tools hetzelfde werkt.</p><span class="ex-skill mono">Knowledge Pull &middot; Knowledge Push</span></div>
+  </div>
+
+  <h3>Sneller in VS Code met Copilot</h3>
+  <div class="ex-cases">
+    <div class="ex-case"><div class="ex-case-top"><b>Onze code-afspraken in elke suggestie</b><span class="ex-st open">Idee</span></div><p>Zet onze development-standards als skill in <code>.github/skills</code> van een project. Copilot volgt dan onze keuzes voor de stack, mapindeling en naamgeving, zonder dat je ze in elke vraag herhaalt.</p><span class="ex-skill mono">Eigen skill: bakkie-code</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Eén skill voor Claude Code en Copilot</b><span class="ex-st open">Idee</span></div><p>Copilot leest ook <code>.claude/skills</code>. Een skill die we in de repo zetten, bijvoorbeeld hoe we een Astro-component opbouwen, werkt dan in Claude Code en in Copilot. Wie in welke tool werkt, maakt niet meer uit.</p><span class="ex-skill mono">Eigen skill: astro-component</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Een pull request klaarzetten</b><span class="ex-st open">Idee</span></div><p>Een skill die de diff leest, een beschrijving schrijft in ons vaste format (wat, waarom, hoe testen) en controleert dat er geen secrets of klantgegevens in staan. Daarna reviewt de ander.</p><span class="ex-skill mono">Eigen skill: pr-klaar</span></div>
+  </div>
+
+  <h3>Communiceren vanuit onze kennis</h3>
+  <div class="ex-cases">
+    <div class="ex-case"><div class="ex-case-top"><b>Een klantmail in onze toon</b><span class="ex-st open">Idee</span></div><p>Een skill die de organisatiecontext en het merk uit de Multi-Mind leest en een mail opstelt zoals wij schrijven. Met de Gmail-koppeling komt hij als concept klaar te staan. Versturen doe je zelf.</p><span class="ex-skill mono">Eigen skill: bakkie-toon &middot; Gmail</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Een voorstel of offerte</b><span class="ex-st open">Idee</span></div><p>Knowledge Pull haalt onze diensten, werkwijze en vergelijkbare projecten op. De Word-skill zet het voorstel in een vast format. Prijzen en afspraken controleer je zelf.</p><span class="ex-skill mono">Knowledge Pull &middot; docx</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Een wekelijkse update voor de klant</b><span class="ex-st open">Idee</span></div><p>Uit de besluiten en de inbox van het project van deze week maakt de AI een korte update: wat er af is, wat er besloten is en wat we van de klant nodig hebben.</p><span class="ex-skill mono">Knowledge Pull &middot; eigen skill: klant-update</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Een case of post over ons werk</b><span class="ex-st open">Idee</span></div><p>Van de research en besluiten in een afgerond project maakt ChatGPT een case voor de site of een LinkedIn-post in onze toon. Zonder klantinformatie die niet gedeeld mag worden.</p><span class="ex-skill mono">Eigen skill: bakkie-toon</span></div>
+  </div>
+  <p class="ex-src">Let op: <code>organization.md</code> in de Organizational Mind is nog een leeg template. Deze voorbeelden werken pas goed als missie, diensten en team daar staan.</p>
+
+  <h3>Ontwerp en oplevering</h3>
+  <div class="ex-cases">
+    <div class="ex-case"><div class="ex-case-top"><b>Een scherm laten reviewen</b><span class="ex-st ok">Bestaat</span></div><p>UI Design Review of <code>/design:design-critique</code> geeft de verbeterpunten, de belangrijkste eerst.</p><span class="ex-skill mono">ui-design-review &middot; design</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Van Figma naar code</b><span class="ex-st ok">Bestaat</span></div><p>De Figma-skills lezen het ontwerp met tokens en componenten, en bouwen het na in onze code.</p><span class="ex-skill mono">figma</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>De oplevercheck van Studio Bakkie</b><span class="ex-st open">Idee</span></div><p>Eén skill voor onze vaste lijst voor een site live gaat: <code>/seo-check</code>, <code>/perf-audit</code>, een toegankelijkheidscheck en de overdracht aan de klant. Daarna live via de Vercel-skills.</p><span class="ex-skill mono">Eigen skill: oplevercheck</span></div>
+  </div>
 </template>
 
 <dialog class="ex-modal" id="ex-modal" aria-labelledby="ex-title">
