@@ -59,10 +59,10 @@
         "samenwerken",
         "mcp-skills-hooks"
       ],
-      "samenvatting": "Van losse AI-gesprekken naar gedeelde kennis. Hoe maken we inzichten uit ChatGPT en Claude herbruikbaar voor ons allebei, en voor elk model dat we later gebruiken?",
+      "samenvatting": "Eén plek waar de kennis van Studio Bakkie staat, zodat Lars, Mike en elke AI ermee verder kunnen. Waarom we het willen, wat het is, hoe we het gebruiken en waarvoor, met een eerste stap voor deze week.",
       "bron": "",
       "status": "lopend",
-      "leestijd": 3
+      "leestijd": 6
     },
     {
       "slug": "vercel-supabase",
