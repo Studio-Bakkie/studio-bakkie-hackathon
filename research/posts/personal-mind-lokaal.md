@@ -1,3 +1,13 @@
+---
+titel: Je Personal Mind: wat blijft op je computer en wat ziet een chat?
+datum: 2026-12-09
+tijd: 22:40
+bijgewerkt: 2026-12-09
+themas: context-engineering, samenwerken
+samenvatting: Bewaar je eigen werkvoorkeuren lokaal. Bepaal per sessie wat Claude Code of Codex mag lezen en wat je eventueel meeneemt naar een chat op je telefoon.
+status: lopend
+---
+
 **Kan een gewone chat mijn Personal Mind lezen?** In jullie opzet blijft de ingevulde map op je eigen computer. Ook een ChatGPT- of Claude-chat op dezelfde Mac krijgt die bestanden pas te zien als je ze zelf deelt.
 
 ## Bewaar je voorkeur lokaal

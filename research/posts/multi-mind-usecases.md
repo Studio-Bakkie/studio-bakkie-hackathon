@@ -1,3 +1,13 @@
+---
+titel: Werken met de Multi-Mind, van code tot losse chat
+datum: 2026-12-09
+tijd: 22:00
+bijgewerkt: 2026-12-09
+themas: context-engineering, mcp-skills-hooks, samenwerken
+samenvatting: Gebruik k-pull, k-push en k-push-deep in Claude Code, Codex, projectchats en losse gesprekken. Met kopieerbare instructies en voorbeelden voor onderweg.
+status: lopend
+---
+
 Je bouwt een homepage in Claude Code en bespreekt hem later in ChatGPT op je telefoon. Beide kunnen dezelfde projectafspraken op GitHub raadplegen. Leg daarom het besluit, de reden en het project vast. Zo kan een collega het werk in Codex overnemen.
 
 ## Kies je opdracht

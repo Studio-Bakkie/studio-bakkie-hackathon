@@ -231,6 +231,24 @@
       ]
     },
     {
+      "slug": "persoonlijke-review",
+      "titel": "De persoonlijke review: zo blijft je Personal Mind één verhaal",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "context-engineering",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Persoonlijke inzichten belanden tijdens het werk in je inbox. Eén keer per week voeg je ze met /p-review samen in profile.md en preferences.md, zodat je Personal Mind een doorlopende, actuele tekst blijft.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 3,
+      "tools": [
+        "claude"
+      ]
+    },
+    {
       "slug": "astro-stacki-migration",
       "titel": "Stacki & Astro: van bestaande website naar visueel bewerkbare code",
       "datum": "2026-12-08",
@@ -634,6 +652,28 @@
         "claude",
         "chatgpt",
         "copilot"
+      ]
+    },
+    {
+      "slug": "persoonlijke-review-doen",
+      "titel": "Doe je wekelijkse persoonlijke review met /p-review",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "context-engineering",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Je inbox is leeg en wat erin stond, zit verwerkt in profile.md en preferences.md.",
+      "artikel": "persoonlijke-review",
+      "duur": "10 min",
+      "nodig": [
+        "Claude Code op je eigen computer",
+        "Een Personal Mind in ~/personal-mind met de skill personal-review"
+      ],
+      "stappen": 5,
+      "tools": [
+        "claude"
       ]
     },
     {
