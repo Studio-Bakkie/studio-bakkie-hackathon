@@ -20,31 +20,33 @@ Mike en ik doen samen freelance projecten en wilden twee dagen uitzoeken hoe AI 
 
 #### Dag 1: onderzoeken
 
-- 09:00 Praatplaten over AI
-- 10:30 Eigen vragen op post-its
-- 12:00 Gids van idee naar live product
-- 12:30 Kennis die niet verloren gaat
-- 13:30 Het idee van de Multi-Mind
-- 14:30 Contextprompt voor elke AI
-- 15:00 Multi-Mind op GitHub
-- 15:30 Skills voor AI
-- 22:30 Onderzoek naar stappenplannen
-- 23:20 Multi-Mind V1
-- 23:50 Stack voor ons eigen project
+- **Samen op gang komen** Praatplaten over AI, skills en kennis delen, zodat we vanuit hetzelfde beeld begonnen.
+- **Eigen vragen verzameld** Op post-its: wat levert AI ons als ontwerpers op in ons dagelijkse werk?
+- **Korte onderzoeksronde** Ieder een half uur op een eigen onderwerp: gedeeld geheugen en de weg van ontwerp naar live.
+- **Van idee naar live product** Een gids die per type opdracht de kleinste en snelste route laat zien.
+- **Kennis die niet verloren gaat** Kennis uit losse AI-gesprekken verzamelen, controleren en bewaren.
+- **Het idee van de Multi-Mind** Gedeeld geheugen in drie lagen: organisatie, project en persoonlijk.
+- **Elke AI in één keer bijpraten** Een korte contextprompt, zodat een AI meteen weet wie we zijn en hoe we werken.
+- **Multi-Mind op GitHub** Versies en reviews: zien wie wat voorstelt en samen beslissen wat blijft.
+- **Vaste werkwijzen voor AI** Skills als korte handleidingen die AI-tools volgen, zoals kennis ophalen en voorstellen.
+- **Van onderzoek naar stappenplan** Artikelen teruggebracht tot stappen om af te vinken voor dag 2.
+- **Kennis leesbaar maken** Obsidian onderzocht als prettige manier om de kennis te lezen.
+- **Een eerste versie** De Multi-Mind uitgewerkt tot een versie die we echt konden opzetten.
+- **Een stack kiezen** Uitgezocht hoe een bestaande site stap voor stap naar een nieuwe stack overgaat.
 
 #### Dag 2: uitvoeren
 
-- 10:25 Multi-Mind in gebruik
-- 11:00 Eerste kennis gedeeld
-- 11:05 Kennis leesbaar in Obsidian
-- 11:20 Kennisdeling gaat vanzelf
-- 12:10 Stack getest
-- 13:30 Gesprek over identiteit
-- 14:45 Merkconcept vastgelegd
-- 14:55 Kennis zonder wachten, code met review
-- 15:00 Eerste kennisreview samen
-- 15:30 Eerste beeldmerk
-- 16:10 Drie homepage-richtingen
+- **Multi-Mind in gebruik** Elke AI-sessie begint nu met dezelfde context.
+- **Eerste kennis gedeeld** Een verbetering via een pull request in de gedeelde kennis gezet.
+- **Leesbaar in Obsidian** Kennis voor AI is zo ook voor ons prettig te lezen en aan te vullen.
+- **Kennisdeling zonder extra moeite** Ophalen en voorstellen gaat grotendeels vanzelf, met een vast reviewmoment per week.
+- **De stack getest** Met een kleine testsite de hele keten doorlopen, van starter tot live.
+- **Gesprek over identiteit** Opgenomen en uitgeschreven, als bron voor de rest van het werk.
+- **Merkconcept vastgelegd** In de gedeelde kennis, zodat elke AI-tool vanuit hetzelfde verhaal werkt.
+- **Kennis zonder wachten, code met review** Kennis gaat direct de gedeelde bron in, code altijd langs een review.
+- **Eerste kennisreview samen** Voorstellen omgezet in vastgestelde kennis, van begin tot eind via GitHub.
+- **Eerste beeldmerk** Het concept naar beeld vertaald met ChatGPT en Codex.
+- **Drie homepage-richtingen** In Figma drie varianten om te kiezen hoe we ons presenteren.
 
 ---
 
