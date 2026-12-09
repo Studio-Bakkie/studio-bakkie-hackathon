@@ -11,6 +11,8 @@ Een deelbare versie van de research-pagina, voor mensen buiten het team. Zelfde 
 - Geen links naar de hackathon-, skills- of styleguide-pagina's.
 - `build.py` werkt de hackathon-pagina niet bij.
 - `### Uitgelicht` onder een slide met een link naar een heel artikel of een hele instructie toont een donkere kenniskaart met titel, samenvatting en leestijd of stappen.
+- `### Kaarten` onder een slide met een lijst links naar artikelen, instructies of decks toont die als klikbare kaarten, net als op de overzichtspagina. Gebruik dit op de themaslides van het hackathondeck.
+- Het hackathondeck volgt: intro (titel + tijdlijn), bord met alle thema's, en per thema een hoofdstukslide met kaarten gevolgd door een slide per artikel.
 - Het hackathon-deck gebruikt `#ga-N`-links naar slides; die controleert `build.py` niet. Tel opnieuw na het toevoegen of verwijderen van een slide.
 - Datums staan als datum op de kaarten, niet als "Dag 1".
 
