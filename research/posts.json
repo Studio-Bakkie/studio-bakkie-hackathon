@@ -141,11 +141,33 @@
   ],
   "posts": [
     {
+      "slug": "lumos-astro-stacki",
+      "titel": "Lumos & Stacki: van starter naar eigen merkidentiteit",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "agentic-tools",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Begin een Astro-website met Timothy Ricks' Lumos-starter, richt eerst het designsysteem in en ontwikkel vervolgens met Claude Code en Stacki.",
+      "bron": "https://lumosframework.com/",
+      "status": "lopend",
+      "leestijd": 5,
+      "tools": [
+        "stacki-astro",
+        "github",
+        "claude"
+      ]
+    },
+    {
       "slug": "astro-stacki-migration",
       "titel": "Stacki & Astro: van bestaande website naar visueel bewerkbare code",
       "datum": "2026-12-08",
       "tijd": "23:48",
-      "bijgewerkt": "2026-12-08",
+      "bijgewerkt": "2026-12-09",
       "themas": [
         "stackkeuze",
         "design-naar-code",
@@ -301,7 +323,7 @@
       "titel": "Onderzoek: Stacki, Astro en Claude",
       "datum": "2026-12-07",
       "tijd": "22:46",
-      "bijgewerkt": "2026-12-08",
+      "bijgewerkt": "2026-12-09",
       "themas": [
         "stackkeuze",
         "design-naar-code",

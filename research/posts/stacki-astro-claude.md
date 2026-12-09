@@ -1,7 +1,7 @@
 ---
 titel: Onderzoek: Stacki, Astro en Claude
 datum: 2026-12-07
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-09
 themas: stackkeuze, design-naar-code, mcp-skills-hooks, agentic-tools
 samenvatting: Stacki is een gratis visuele builder bovenop Astro-code. Hoe verhoudt die workflow zich tot Webflow, en hoe goed werkt Astro met Claude?
 bron: https://claude.ai/artifact/KDgp1qvsJ5AGMG8n4MfWy7
@@ -11,6 +11,8 @@ status: lopend
 Dit document verzamelt context over Stacki, Astro en AI-ontwikkeling met Claude, als basis voor de keuze of we Stacki voor websiteprojecten gaan proberen.
 
 Praktisch vervolg: [Stacki & Astro: van bestaande website naar visueel bewerkbare code](#astro-stacki-migration) legt uit wat Astro-code is en hoe we een bestaande website met Claude Code naar Astro omzetten.
+
+Nieuwe site vanaf nul: [Lumos & Stacki: van starter naar eigen merkidentiteit](#lumos-astro-stacki) begint bij de Lumos-starter van Timothy Ricks.
 
 ## Samenvatting
 
@@ -132,7 +134,7 @@ Prijzen kunnen veranderen, dus controleer de officiële pagina's. Webflow verand
 
 ## Open vragen
 
-- [ ] Is Timothy Ricks echt overgestapt naar Stacki? Controleer zijn YouTube-kanaal of social media.
+- [ ] Is Timothy Ricks echt overgestapt naar Stacki? Controleer zijn YouTube-kanaal of social media. Deels beantwoord: zijn [Lumos for Astro](https://github.com/lumosframework/lumos-for-astro) bevat een `.stacki/`-configuratie, zie [Lumos & Stacki](#lumos-astro-stacki). Of hij Webflow verlaat, is niet bevestigd.
 - [ ] Hoe stabiel is Stacki bij versie 1.0.12, en hoe groot is de community?
 - [ ] Wat kost de Studio-variant voor samenwerking? De prijs staat niet op de site.
 - [ ] Hoeveel terminalwerk komt er bij een eerste testproject kijken?
@@ -155,3 +157,4 @@ Geopend op 7 december 2026.
 
 - **2026-12-07:** artikel overgenomen uit het onderzoeksdocument.
 - **2026-12-08:** verwijzing toegevoegd naar het vervolgartikel over Astro-code en websiteconversie.
+- **2026-12-09:** verwijzing toegevoegd naar het artikel over Lumos en Stacki.
