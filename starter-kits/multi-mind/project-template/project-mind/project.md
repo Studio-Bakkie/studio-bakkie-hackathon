@@ -1,4 +1,4 @@
-# Projectbrief
+# Project
 
 Status: template
 
@@ -9,3 +9,9 @@ Status: template
 ## Scope
 
 ## Succescriteria
+
+## Huidige fase
+
+## Prioriteiten
+
+## Open vragen

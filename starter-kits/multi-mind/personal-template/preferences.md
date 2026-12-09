@@ -5,3 +5,7 @@
 ## Ontwerp en ontwikkeling
 
 ## Feedback
+
+## Gewenste AI-samenwerking
+
+## Persoonlijke methodieken

@@ -1,4 +1,4 @@
-# Organisatiecontext
+# Organisatie
 
 Status: template
 
@@ -6,6 +6,9 @@ Status: template
 Nog in te vullen.
 
 ## Diensten en doelgroepen
+Nog in te vullen.
+
+## Positionering en roadmap
 Nog in te vullen.
 
 ## Team en verantwoordelijkheden

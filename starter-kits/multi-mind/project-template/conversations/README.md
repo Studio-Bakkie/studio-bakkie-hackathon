@@ -1,3 +1,0 @@
-# conversations
-
-Geselecteerde, geschoonde sessiesamenvattingen.
