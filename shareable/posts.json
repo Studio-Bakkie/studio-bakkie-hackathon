@@ -196,6 +196,29 @@
         "chatgpt",
         "copilot"
       ]
+    },
+    {
+      "slug": "ai-hackathon-in-slides",
+      "titel": "AI-hackathon: samenwerken vanuit één bron van kennis",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "context-engineering",
+        "agentic-tools",
+        "mcp-skills-hooks",
+        "git-github",
+        "samenwerken"
+      ],
+      "samenvatting": "Wat Mike en ik in twee dagen AI-hackathon aanraakten: de tools, de acht thema's en het grootste inzicht, één gedeelde bron van kennis. Met per artikel en instructie een slide om snel naar door te klikken.",
+      "artikel": "",
+      "slides": 31,
+      "tools": [
+        "chatgpt",
+        "copilot",
+        "github",
+        "vscode"
+      ]
     }
   ],
   "instructies": [
