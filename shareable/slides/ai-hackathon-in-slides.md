@@ -26,7 +26,6 @@ Mike en ik doen samen freelance projecten en wilden twee dagen uitzoeken hoe AI 
 - **Van idee naar live product** Een gids die per type opdracht de kleinste en snelste route laat zien.
 - **Kennis die niet verloren gaat** Kennis uit losse AI-gesprekken verzamelen, controleren en bewaren.
 - **Het idee van de Multi-Mind** Gedeeld geheugen in drie lagen: organisatie, project en persoonlijk.
-- **Elke AI in één keer bijpraten** Een korte contextprompt, zodat een AI meteen weet wie we zijn en hoe we werken.
 - **Multi-Mind op GitHub** Versies en reviews: zien wie wat voorstelt en samen beslissen wat blijft.
 - **Vaste werkwijzen voor AI** Skills als korte handleidingen die AI-tools volgen, zoals kennis ophalen en voorstellen.
 - **Van onderzoek naar stappenplan** Artikelen teruggebracht tot stappen om af te vinken voor dag 2.
