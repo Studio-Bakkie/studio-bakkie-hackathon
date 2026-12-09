@@ -63,7 +63,7 @@ claude
 Maak branch setup/project-mind vanaf main.
 Kopieer project-mind/ uit ../multi-mind/project-template/ naar de root van dit project.
 Lumos heeft al een AGENTS.md: overschrijf die niet, maar voeg onderaan een sectie Studio Bakkie toe die verwijst naar project-mind/INDEX.md en ../multi-mind/organization-mind/INDEX.md.
-Maak een CLAUDE.md met alleen @AGENTS.md, en neem .claude/settings.json over uit de projecttemplate, zonder .claude/skills/ en .claude/launch.json van Lumos te wijzigen.
+Maak een CLAUDE.md met alleen @AGENTS.md. Neem .claude/settings.json en de wrappers knowledge-pull en knowledge-push in .claude/skills/ over uit de projecttemplate, naast de Lumos-Skills. Wijzig de Lumos-Skills en .claude/launch.json niet.
 Laat de diff zien, commit, push en open een pull request met gh pr create.
 ```
 
@@ -135,7 +135,7 @@ npm run preview
 ## Klaar als
 
 - `Studio-Bakkie/project-lumos-demo` bestaat als private repository op GitHub.
-- De repository heeft `project-mind/`, een `CLAUDE.md` met `@AGENTS.md`, en de Lumos-instructies en -Skills zijn onaangetast.
+- De repository heeft `project-mind/`, een `CLAUDE.md` met `@AGENTS.md` en de wrappers `/knowledge-pull` en `/knowledge-push`, en de Lumos-instructies en -Skills zijn onaangetast.
 - De kleuren, fonts en themes uit `brand.md` staan in de Lumos-tokens, en de styleguide-pagina is goedgekeurd in Stacki.
 - `npm run check` en `npm run build` geven geen fouten.
 - Elke wijziging liep via een branch en een pull request die een collega goedkeurde.

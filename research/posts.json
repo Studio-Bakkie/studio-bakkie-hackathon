@@ -225,7 +225,7 @@
       "samenvatting": "Onze gecureerde kennisarchitectuur voor Studio Bakkie. Drie afzonderlijke Minds, een minimale mappenstructuur en één gedeeld protocol om kennis met AI te ontwikkelen en te hergebruiken.",
       "bron": "",
       "status": "lopend",
-      "leestijd": 8,
+      "leestijd": 10,
       "tools": [
         "stacki-astro",
         "obsidian",
@@ -239,7 +239,7 @@
       "titel": "Obsidian: een interface voor lokale kennis",
       "datum": "2026-12-08",
       "tijd": "22:40",
-      "bijgewerkt": "2026-12-08",
+      "bijgewerkt": "2026-12-09",
       "themas": [
         "context-engineering",
         "samenwerken"
@@ -293,7 +293,7 @@
       "samenvatting": "Hoe we bij Studio Bakkie individueel met AI werken, gezamenlijk kennis ontwikkelen en gevalideerde inzichten hergebruiken.",
       "bron": "",
       "status": "lopend",
-      "leestijd": 3,
+      "leestijd": 4,
       "tools": [
         "github",
         "claude"
@@ -698,6 +698,7 @@
       ],
       "stappen": 9,
       "tools": [
+        "obsidian",
         "vscode",
         "github",
         "claude"

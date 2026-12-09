@@ -64,6 +64,7 @@ claude --add-dir ~/personal-mind
 ```
 
 - `.claude/settings.json` geeft Claude leestoegang tot `../multi-mind/organization-mind` en blokkeert bewerkingen daarin.
+- `.claude/skills/` bevat de wrappers `/knowledge-pull` en `/knowledge-push`. Ontbreken ze? Zie [Claude en andere AI-tools klaarzetten](#instructie-ai-tools-koppelen-aan-multi-mind/3).
 - In VS Code: open `project-demo` en start Claude Code in de geïntegreerde terminal of via de Claude Code-extensie.
 
 > **Let op:** de blokkade geldt voor de bestandstools van Claude, niet voor shell-commando's. De paden in `AGENTS.md` zijn verwijzingen, geen beveiliging.
@@ -81,7 +82,7 @@ Lees AGENTS.md, de INDEX.md van de Organizational Mind en de INDEX.md van de Pro
 ## Start met Knowledge Pull
 
 - Laat Claude een taakbranch maken: "Maak branch `lars/homepage` vanaf een bijgewerkte main."
-- Plak deze prompt en wacht op de contextbrief:
+- Typ `/knowledge-pull`, of plak deze prompt, en wacht op de contextbrief:
 
 ```prompt
 Voer de Knowledge Pull Skill uit voor mijn huidige taak. Lees alleen relevante en toegestane context uit de Organizational, Project en Personal Mind. Citeer bronpaden en versies, meld conflicten en ontbrekende informatie. Geef eerst een contextbrief. Wijzig niets.
@@ -91,7 +92,8 @@ Voer de Knowledge Pull Skill uit voor mijn huidige taak. Lees alleen relevante e
 
 ## Sluit af met Knowledge Push
 
-- Plak aan het eind van de sessie:
+- Leg tijdens de sessie elk afgerond inzicht vast als conceptrecord: een afgeronde taak, een besluit, een les of een herbruikbare aanpak. Niet per prompt.
+- Typ aan het eind van de dag `/knowledge-push`, of plak deze prompt. Alle concepten van die dag gaan in één pull request:
 
 ```prompt
 Voer de Knowledge Push Skill uit op deze sessie. Scheid bewijs, hypothese en besluit. Classificeer inzichten per Mind, vergelijk bestaande kennis, verwijder niet-toegestane informatie en stel updates voor met datum, auteur, bron, rationale en status proposed. Toon de diff; publiceer niets zonder toestemming.
@@ -108,6 +110,7 @@ Voer de Knowledge Push Skill uit op deze sessie. Scheid bewijs, hypothese en bes
 - Vraag daarna: "Open een pull request met `gh pr create` en zet Mike als reviewer." Doe dit per repository.
 - De ander reviewt op GitHub of laat Claude de PR samenvatten met `gh pr view`, en keurt goed.
 - Na de merge: `git switch main && git pull`, en begin de volgende taak weer met Knowledge Pull.
+- Voorstellen in `organization-mind/inbox/` zijn pas goedgekeurd na de wekelijkse Knowledge Review op vrijdag. Zie [Obsidian gebruiken met je Multi-Mind](#instructie-obsidian-met-multi-mind/9).
 
 ### Of in VS Code
 

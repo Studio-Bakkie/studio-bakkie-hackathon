@@ -66,7 +66,7 @@ Zo wordt een individueel experiment herbruikbare bedrijfskennis. Dit is een beoo
 - **Selectieve context:** laad alleen informatie die relevant en toegestaan is voor de taak.
 - **Validatie:** leg auteur, datum, bron en status vast. Markeer vervangen besluiten en verwijs naar hun opvolger.
 - **Privacy:** houd persoonlijke informatie, klantkennis en organisatiekennis gescheiden. Bewaar geen wachtwoorden of API-sleutels in het geheugen.
-- **Onderhoud:** beoordeel gedeelde inboxvoorstellen regelmatig en houd documenten kort en actueel.
+- **Onderhoud:** beoordeel gedeelde inboxvoorstellen wekelijks, op vrijdag in 30 minuten, en houd documenten kort en actueel. Zie [Kennisritme en wekelijkse review](#multi-mind-architecture-v1/knowledge-pull-knowledge-push).
 
 GitHub ondersteunt versiebeheer en review. Obsidian kan dienen als menselijke kennisinterface; VS Code en lokale AI-agents werken met dezelfde bestanden wanneer zij daarvoor toegang hebben. Geen van deze tools synchroniseert automatisch alle persoonlijke AI-gesprekken.
 
@@ -87,3 +87,4 @@ Lees verder:
 - **2026-12-08:** eerste onderzoeksversie en verdere verdieping tijdens de hackathon.
 - **2026-12-08:** gecureerd tot conceptartikel; de definitieve architectuur is ondergebracht in Multi-Mind Architecture V1. De implementatie moet nog worden gevalideerd.
 - **2026-12-09:** verwijzing naar Connected Workflows toegevoegd.
+- **2026-12-09:** de V1-structuur is doorgevoerd in de `multi-mind`-repository; onderhoud volgt nu de wekelijkse Knowledge Review.

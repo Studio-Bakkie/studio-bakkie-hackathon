@@ -1,7 +1,7 @@
 ---
 titel: Obsidian: een interface voor lokale kennis
 datum: 2026-12-08
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-09
 themas: context-engineering, samenwerken
 samenvatting: Obsidian wordt onze leesbare laag boven de Multi-Mind: dezelfde lokale Markdown-bestanden als GitHub, VS Code en Claude Code, maar prettig om in te lezen, te linken en te ordenen. Wat het is, wat het kan, wanneer niet, en hoe we het inrichten.
 bron: https://obsidian.md/
@@ -62,16 +62,16 @@ Obsidian vervangt Finder, VS Code, Claude Code, GitHub, Figma of een database ni
 
 We openen elke Mind als aparte vault. Zo blijven persoonlijke, organisatie- en klantdocumenten gescheiden. Een vault is geen beveiligingsgrens; toegang regelen we in GitHub.
 
-![De drie Minds als aparte Obsidian-vaults: Organizational Mind in multi-mind/organization-mind/, Project Mind in project-demo/ en Personal Mind in PersonalMind/](slides/img/obsidian-multi-mind-vaults.webp)
+![De drie Minds als aparte Obsidian-vaults: Organizational Mind in multi-mind/organization-mind/, Project Mind in project-demo/project-mind/ en Personal Mind in ~/personal-mind/](slides/img/obsidian-multi-mind-vaults.webp)
 
 1. **Installeer** [Obsidian](https://obsidian.md/download).
 2. **Clone** `multi-mind` met Git, niet als uitgepakte ZIP. Zie [Een GitHub-repository clonen](#instructie-github-repository-clonen).
 3. **Open als vault:** kies in Obsidian **Open folder as vault** en selecteer `~/StudioBakkie/multi-mind/organization-mind/`.
 4. **Instellingen:** relatieve Markdown-links, links automatisch bijwerken, en `inbox/` als standaardmap voor nieuwe notities.
-5. **Buiten Git:** zet `.obsidian/` in `.gitignore`. Gebruik geen tweede synchronisatiedienst, zoals Obsidian Sync of Dropbox, op dezelfde map.
+5. **Buiten Git:** `.obsidian/` staat al in de `.gitignore` van `organization-mind/` en van de projecttemplate. Controleer dat in oudere projectrepositories. Gebruik geen tweede synchronisatiedienst, zoals Obsidian Sync of Dropbox, op dezelfde map.
 6. **Begin klein:** open `INDEX.md` als startpunt. Gebruik eerst zoeken, backlinks, templates en de editor; Bases en Canvas pas als het nodig is.
 7. **Test de keten:** maak een testnotitie, en vraag Claude Code in die repo om de diff te tonen, een branch te maken, te committen en een pull request te openen. Je collega haalt de wijziging op na de merge.
-8. **Herhaal** voor `project-demo/` en eventueel je lokale `~/PersonalMind/`, buiten de bedrijfsrepositories.
+8. **Herhaal** voor `project-demo/project-mind/` en eventueel je lokale `~/personal-mind/`, buiten de bedrijfsrepositories. Open bij een project alleen `project-mind/`, niet de hele repository met code.
 
 ## Dagelijkse workflow
 
@@ -80,7 +80,7 @@ We openen elke Mind als aparte vault. Zo blijven persoonlijke, organisatie- en k
 1. **Ophalen:** `git switch main && git pull`, of vraag Claude Code "werk main bij".
 2. **Lezen en bewerken** in Obsidian.
 3. **AI-sessie** in Claude Code: Knowledge Pull, de opdracht, Knowledge Push.
-4. **Beoordelen** van de nieuwe voorstellen in `inbox/`, in Obsidian.
+4. **Beoordelen** van de nieuwe voorstellen in `inbox/`, in Obsidian, als voorbereiding op de wekelijkse Knowledge Review. Zie [Kennisritme en wekelijkse review](#multi-mind-architecture-v1/knowledge-pull-knowledge-push).
 5. **Delen:** Claude Code commit en pusht de taakbranch en opent een pull request; de ander reviewt.
 
 GitHub synchroniseert niet vanzelf: elke wijziging gaat via een branch en een review. Zie ook [samenwerken via branches en pull requests](#instructie-multi-mind-inrichten/9).
@@ -94,3 +94,4 @@ GitHub synchroniseert niet vanzelf: elke wijziging gaat via een branch en een re
 ## Logboek
 
 - **2026-12-08:** eerste versie, overgenomen uit het Obsidian-webartikel en aangepast aan onze werkwijze met Claude Code en VS Code in plaats van GitHub Desktop.
+- **2026-12-09:** paden in lijn met V1 (`project-mind/`, `~/personal-mind/`), `.gitignore` en de wekelijkse review.

@@ -45,18 +45,21 @@ claude --add-dir ~/personal-mind
 
 ## Maak Knowledge Pull en Push aanroepbaar
 
-- Claude Code laadt skills alleen uit `.claude/skills/`. Kopieer de twee skills uit de Organizational Mind naar je persoonlijke skills:
+- De projecttemplate levert twee wrappers mee in `.claude/skills/`. Ze lezen de centrale Skills in `../multi-mind/organization-mind/skills/`. Controleer dat ze in je project staan:
 
 ```bash
-mkdir -p ~/.claude/skills
-cp -R ~/StudioBakkie/multi-mind/organization-mind/skills/knowledge-pull ~/.claude/skills/
-cp -R ~/StudioBakkie/multi-mind/organization-mind/skills/knowledge-push ~/.claude/skills/
+ls .claude/skills
+```
+
+- Zie je geen `knowledge-pull` en `knowledge-push`? Kopieer ze uit de template:
+
+```bash
+cp -R ~/StudioBakkie/multi-mind/project-template/.claude/skills .claude/
 ```
 
 - Start Claude opnieuw en typ `/knowledge-pull` om te testen.
-- Is een skill in `multi-mind` aangepast? Haal de laatste main op en kopieer opnieuw.
 
-> **Let op:** `organization-mind/skills/` blijft de bron. Pas een skill daar aan, via een pull request, nooit in `~/.claude/skills/`.
+> **Let op:** pas een Skill aan in `organization-mind/skills/`, via een pull request, nooit in de wrapper. Na `git pull` in `multi-mind` gebruikt de wrapper meteen de nieuwe versie.
 
 ## Koppel Claude op claude.ai
 
@@ -82,7 +85,7 @@ Je werkt voor Studio Bakkie met de Multi-Mind. Begin bij INDEX.md. Gebruik allee
 
 ## Zet Codex of Copilot klaar
 
-- **Codex:** start Codex in de projectrepository. Het leest `AGENTS.md` uit de root voordat het begint.
+- **Codex:** start Codex in de projectrepository met `codex --add-dir ../multi-mind/organization-mind`. Het leest `AGENTS.md` uit de root voordat het begint. Controleer de optie met `codex --help`.
 - **Copilot in VS Code:** open de projectrepository. Copilot Chat leest `AGENTS.md`.
 - **Copilot op GitHub:** de cloud agent en code review lezen ook `AGENTS.md`, maar zien alleen die ene repository, dus niet de Organizational Mind.
 - Gebruik je Knowledge Pull of Push in Copilot? Zie [Skills in Copilot en ChatGPT](https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/#andere-tools).

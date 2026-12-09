@@ -31,7 +31,7 @@ claude
 Maak branch chore/gitignore-obsidian vanaf een bijgewerkte main. Voeg een .gitignore toe met .obsidian/ en .DS_Store, of vul de bestaande aan. Commit, push en open een pull request met gh pr create.
 ```
 
-- Doe hetzelfde in je projectrepository. Staat `.obsidian/` daar al in `.gitignore`? Dan kun je deze stap overslaan.
+- `organization-mind/` en de projecttemplate hebben `.obsidian/` al in hun `.gitignore`. Controleer het in de root van `multi-mind` en in oudere projectrepositories; staat het er al, sla deze stap dan over.
 
 ## Open de Organizational Mind als vault
 
@@ -53,7 +53,7 @@ Maak branch chore/gitignore-obsidian vanaf een bijgewerkte main. Voeg een .gitig
 ## Koppel het notitiesjabloon
 
 1. Zet **Settings > Core plugins > Templates** aan.
-2. Kies bij **Settings > Templates > Template folder location** de map met het notitiesjabloon `knowledge-record.md`. In de huidige `multi-mind`-repository is dat `templates/`; het V1-artikel legt die plek nog niet vast.
+2. Kies bij **Settings > Templates > Template folder location** de map `skills/knowledge-push/templates`. Daar staat `knowledge-record.md`, hetzelfde sjabloon dat Knowledge Push gebruikt.
 3. Maak een nieuwe notitie en kies **Templates: Insert template** in het Command Palette (**Cmd+P**).
 4. Vul de properties bovenaan: `title`, `scope`, `type`, `author`, `date`, `source`. Laat `status` op `proposed`.
 
@@ -77,32 +77,39 @@ git switch main && git pull
 claude
 ```
 
-- Plak de Knowledge Pull-prompt uit [Je Multi-Mind inrichten](#instructie-multi-mind-inrichten/7) en werk aan je taak.
-- Sluit af met Knowledge Push. De voorstellen verschijnen direct in `inbox/` in Obsidian; je hoeft niets te verversen.
+- Typ `/knowledge-pull` en werk aan je taak. Zie ook [Je Multi-Mind inrichten](#instructie-multi-mind-inrichten/7).
+- Sluit af met `/knowledge-push`. De voorstellen verschijnen direct in `inbox/` in Obsidian; je hoeft niets te verversen.
 
 ## Beoordeel voorstellen in Obsidian
 
-1. Open `inbox/` in de bestandsverkenner.
+1. Haal main op in `multi-mind` en open `inbox/` in de vault van de Organizational Mind. Sla `inbox/archive/` over: daar staan afgehandelde voorstellen.
 2. Lees elk voorstel en controleer bron en datum in de properties.
-3. Pas aan wat niet klopt. Gooi weg wat niet bewaard hoeft te worden.
-4. Voorstel van je collega dat klopt? Zet `status` op `approved`.
-5. Je eigen voorstellen laat je op `proposed`. Die beoordeelt de ander.
+3. Noteer per voorstel je oordeel: accepteren, aanpassen of afwijzen.
+4. Verander `status` niet zelf. Dat gebeurt in de wekelijkse review.
 
-> **Let op:** gedeelde kennis keurt altijd de ander goed. Persoonlijke voorstellen in `~/personal-mind/` beoordeel je zelf.
+> **Let op:** gedeelde kennis is pas goedgekeurd na een gemergde review-PR. Persoonlijke voorstellen in `~/personal-mind/inbox/` beoordeel je zelf.
 
-## Deel via een pull request
+## Verwerk ze in de wekelijkse review
 
-- Ga terug naar Claude en plak:
+- Start op vrijdag samen met je collega Claude in `multi-mind`:
 
-```prompt
-Verplaats de notities in inbox/ met status approved naar de juiste map volgens INDEX.md en werk INDEX.md bij. Laat notities met status proposed in inbox/ staan. Laat de diff zien, commit en push de taakbranch, en open een pull request met gh pr create. Zet mijn collega als reviewer.
+```bash
+cd ~/StudioBakkie/multi-mind
+git switch main && git pull
+claude
 ```
 
-- Je collega beoordeelt je voorstellen in de pull request, of in Obsidian na het ophalen van je branch, en merget. Haal daarna `main` op; Obsidian toont de nieuwe stand meteen.
+- Plak:
+
+```prompt
+Voer de Knowledge Review Skill uit: organization-mind/skills/knowledge-review/SKILL.md. Loop de voorstellen in organization-mind/inbox/ met ons door en vraag per voorstel: accepteren, aanpassen of afwijzen. Beslis niet zelf. Verwerk de geaccepteerde voorstellen, archiveer de behandelde in inbox/archive/ en open één pull request.
+```
+
+- De ander keurt de pull request goed en merget. Haal daarna `main` op; Obsidian toont de nieuwe stand meteen.
 
 ## Klaar als
 
 - Elke Mind staat als aparte vault in Obsidian.
 - `.obsidian/` staat in `.gitignore` van `multi-mind` en je projectrepository.
 - Een nieuwe notitie in Obsidian komt in `inbox/`, met het sjabloon en `status: proposed`.
-- Een voorstel van Claude is in Obsidian beoordeeld en via een pull request gedeeld.
+- Een voorstel van Claude is in Obsidian beoordeeld en in de wekelijkse review verwerkt of gearchiveerd.

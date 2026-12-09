@@ -10,6 +10,8 @@ nodig: Schrijfrechten op Studio-Bakkie/multi-mind, Claude Code, GitHub CLI, Een 
 
 ## Start Claude Code in de multi-mind-repository
 
+> **Let op:** voor Studio Bakkie is dit al gedaan. De `multi-mind`-repository staat sinds 9 december op V1. Stap 1 tot en met 5 zijn alleen nodig voor een nieuwe organisatie; begin anders bij [Zet een projectrepository op](#instructie-multi-mind-v1-opzetten/6).
+
 - Zorg dat `multi-mind` gecloned is in `~/StudioBakkie/`. Zo niet: volg [Een GitHub-repository clonen](#instructie-github-repository-clonen).
 - Start Claude vanuit de repository:
 
@@ -79,7 +81,7 @@ claude
 - Plak:
 
 ```prompt
-Kopieer de inhoud van ../multi-mind/project-template/ naar deze repository, inclusief .claude/settings.json. Vul in project-mind/project.md alleen de projectnaam in. Commit als eerste commit en push naar main.
+Kopieer de inhoud van ../multi-mind/project-template/ naar deze repository, inclusief .claude/settings.json, .claude/skills/ en .gitignore. Vul in project-mind/project.md alleen de projectnaam in. Commit als eerste commit en push naar main.
 ```
 
 > **Let op:** echte klantgegevens horen alleen in deze private projectrepository, nooit in `multi-mind`.
@@ -119,6 +121,6 @@ Voer de Knowledge Pull Skill uit voor deze taak: een eerste sitestructuur voor d
 
 - `multi-mind/organization-mind/` heeft alleen `INDEX.md`, `organization.md`, `standards/`, `workflows/`, `skills/`, `knowledge/` en `inbox/`.
 - De herstructurering is via een pull request goedgekeurd en gemerged.
-- Een nieuwe projectrepository heeft `project-mind/`, `AGENTS.md`, `CLAUDE.md` en `.claude/settings.json`.
+- Een nieuwe projectrepository heeft `project-mind/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` en `.claude/skills/`.
 - `~/personal-mind/` staat lokaal en buiten Git.
 - De contextbrief noemt bronnen uit alle drie de Minds, zonder klant- of privégegevens te mengen.
