@@ -1,7 +1,7 @@
 ---
 titel: Beslisgids productlevering in slides
 datum: 2026-12-08
-themas: stackkeuze, design-naar-code, kwaliteit-oplevering
+themas: idee-naar-live
 samenvatting: Van idee naar live product in vier routes. Twee vragen kiezen de route, drie fasen brengen hem live. De uitkomst van Mike uit ronde 1.
 artikel: beslisgids-productlevering
 ---

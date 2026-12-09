@@ -1,7 +1,7 @@
 ---
 titel: Een bestaande website naar Astro omzetten met Claude Code en Stacki
 datum: 2026-12-08
-themas: stackkeuze, design-naar-code, agentic-tools, kwaliteit-oplevering
+themas: idee-naar-live
 samenvatting: Laat Claude Code een bestaande website pagina voor pagina naar Astro omzetten, op een eigen branch, en verfijn het resultaat visueel in Stacki.
 artikel: astro-stacki-migration
 duur: Een dagdeel voor de pilot

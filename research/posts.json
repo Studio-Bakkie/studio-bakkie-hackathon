@@ -1,36 +1,36 @@
 {
   "themas": [
     {
-      "slug": "git-github",
-      "naam": "Git en GitHub"
+      "slug": "gedeeld-geheugen",
+      "naam": "Eén gedeeld geheugen"
     },
     {
-      "slug": "agentic-tools",
-      "naam": "Agentic coding tools"
+      "slug": "drie-lagen",
+      "naam": "Drie lagen kennis"
     },
     {
-      "slug": "context-engineering",
-      "naam": "Context engineering"
+      "slug": "kennisflow",
+      "naam": "Kennis die vanzelf stroomt"
     },
     {
-      "slug": "mcp-skills-hooks",
-      "naam": "MCP, skills en hooks"
+      "slug": "reviewen-github",
+      "naam": "Samen reviewen via GitHub"
     },
     {
-      "slug": "design-naar-code",
-      "naam": "Design naar code"
+      "slug": "ai-zoals-wij",
+      "naam": "AI die werkt zoals wij"
     },
     {
-      "slug": "stackkeuze",
-      "naam": "Stackkeuze"
+      "slug": "idee-naar-live",
+      "naam": "Van idee naar live"
     },
     {
-      "slug": "kwaliteit-oplevering",
-      "naam": "Kwaliteit en oplevering"
+      "slug": "ontwerpen-met-ai",
+      "naam": "Ontwerpen met AI"
     },
     {
-      "slug": "samenwerken",
-      "naam": "Samenwerken als duo"
+      "slug": "kennis-delen",
+      "naam": "Kennis delen en leesbaar maken"
     }
   ],
   "tools": [
@@ -147,8 +147,7 @@
       "tijd": "22:40",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "context-engineering",
-        "samenwerken"
+        "drie-lagen"
       ],
       "samenvatting": "Bewaar je eigen werkvoorkeuren lokaal. Bepaal per sessie wat Claude Code of Codex mag lezen en wat je eventueel meeneemt naar een chat op je telefoon.",
       "bron": "",
@@ -167,14 +166,14 @@
       "tijd": "22:00",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "context-engineering",
-        "mcp-skills-hooks",
-        "samenwerken"
+        "kennisflow",
+        "gedeeld-geheugen",
+        "ai-zoals-wij"
       ],
       "samenvatting": "Gebruik k-pull, k-push en k-push-deep in Claude Code, Codex, projectchats en losse gesprekken. Met kopieerbare instructies en voorbeelden voor onderweg.",
       "bron": "",
       "status": "lopend",
-      "leestijd": 2,
+      "leestijd": 1,
       "tools": [
         "github",
         "claude",
@@ -188,11 +187,9 @@
       "tijd": "09:07",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "samenwerken",
-        "git-github",
-        "context-engineering",
-        "mcp-skills-hooks",
-        "kwaliteit-oplevering"
+        "reviewen-github",
+        "gedeeld-geheugen",
+        "ai-zoals-wij"
       ],
       "samenvatting": "Individueel werken met Claude, ChatGPT en Stacki, gezamenlijk kennis en code beheren via GitHub. Automatiseer synchronisatiesignalen, kwaliteitscontroles en previews, met menselijke review.",
       "bron": "",
@@ -215,10 +212,8 @@
       "tijd": "09:05",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "agentic-tools",
-        "mcp-skills-hooks"
+        "idee-naar-live",
+        "ontwerpen-met-ai"
       ],
       "samenvatting": "Begin een Astro-website met Timothy Ricks' Lumos-starter, richt eerst het designsysteem in en ontwikkel vervolgens met Claude Code en Stacki.",
       "bron": "https://lumosframework.com/",
@@ -237,10 +232,8 @@
       "tijd": "23:48",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "agentic-tools",
-        "kwaliteit-oplevering"
+        "idee-naar-live",
+        "ontwerpen-met-ai"
       ],
       "samenvatting": "Wat Astro-code is, hoe Stacki deze visueel toegankelijk maakt en hoe we met Claude Code een bestaande website gecontroleerd migreren naar Astro.",
       "bron": "https://docs.astro.build/en/basics/astro-components/",
@@ -259,9 +252,8 @@
       "tijd": "23:21",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "context-engineering",
-        "samenwerken",
-        "mcp-skills-hooks"
+        "gedeeld-geheugen",
+        "drie-lagen"
       ],
       "samenvatting": "Onze gecureerde kennisarchitectuur voor Studio Bakkie. Drie afzonderlijke Minds, een minimale mappenstructuur en één gedeeld protocol om kennis met AI te ontwikkelen en te hergebruiken.",
       "bron": "",
@@ -282,8 +274,8 @@
       "tijd": "22:40",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "context-engineering",
-        "samenwerken"
+        "kennis-delen",
+        "gedeeld-geheugen"
       ],
       "samenvatting": "Obsidian wordt onze leesbare laag boven de Multi-Mind: dezelfde lokale Markdown-bestanden als GitHub, VS Code en Claude Code, maar prettig om in te lezen, te linken en te ordenen. Wat het is, wat het kan, wanneer niet, en hoe we het inrichten.",
       "bron": "https://obsidian.md/",
@@ -303,9 +295,7 @@
       "tijd": "14:35",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "context-engineering",
-        "samenwerken",
-        "mcp-skills-hooks"
+        "ai-zoals-wij"
       ],
       "samenvatting": "Eén korte prompt die elke AI in één keer bijpraat over de hackathon van vandaag: het doel, de thema's, de beslisgids, de Multi-Mind-opzet met skills en wat nog voorstel is.",
       "bron": "",
@@ -327,9 +317,9 @@
       "tijd": "12:36",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "context-engineering",
-        "samenwerken",
-        "mcp-skills-hooks"
+        "gedeeld-geheugen",
+        "kennisflow",
+        "reviewen-github"
       ],
       "samenvatting": "Hoe we bij Studio Bakkie individueel met AI werken, gezamenlijk kennis ontwikkelen en gevalideerde inzichten hergebruiken.",
       "bron": "",
@@ -347,9 +337,7 @@
       "tijd": "12:36",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "stackkeuze",
-        "git-github",
-        "kwaliteit-oplevering"
+        "idee-naar-live"
       ],
       "samenvatting": "Vercel en Supabase zijn twee lagen van één stack. Vercel host de site of app, Supabase bewaart de data. Wanneer heb je welke nodig, en hoe loopt de keten van lokaal naar productie?",
       "bron": "",
@@ -369,9 +357,7 @@
       "tijd": "12:19",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "kwaliteit-oplevering"
+        "idee-naar-live"
       ],
       "samenvatting": "Mike bracht onze workflow terug tot vier routes, van een eenvoudige website tot een complexe app. Twee vragen bepalen de route, en elke route loopt via begrijpen, bouwen en testen naar live.",
       "bron": "https://www.figma.com/board/h1etuURnko1bT7nWLbhqcB/December-2026-Hackathon?node-id=3-65",
@@ -393,10 +379,8 @@
       "tijd": "22:46",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "mcp-skills-hooks",
-        "agentic-tools"
+        "idee-naar-live",
+        "ontwerpen-met-ai"
       ],
       "samenvatting": "Stacki is een gratis visuele builder bovenop Astro-code. Hoe verhoudt die workflow zich tot Webflow, en hoe goed werkt Astro met Claude?",
       "bron": "https://claude.ai/artifact/KDgp1qvsJ5AGMG8n4MfWy7",
@@ -418,9 +402,9 @@
       "tijd": "12:36",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "context-engineering",
-        "samenwerken",
-        "mcp-skills-hooks"
+        "gedeeld-geheugen",
+        "kennisflow",
+        "reviewen-github"
       ],
       "samenvatting": "Waarom we een gedeeld geheugen willen, wat het is, hoe we het gebruiken en waarvoor. Concreet voor Studio Bakkie, met een eerste stap voor deze week.",
       "artikel": "shared-organisational-memory",
@@ -440,9 +424,7 @@
       "tijd": "12:36",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "stackkeuze",
-        "git-github",
-        "kwaliteit-oplevering"
+        "idee-naar-live"
       ],
       "samenvatting": "Twee lagen van één stack: Vercel host de app, Supabase bewaart de data. Met de keten van lokaal naar productie en wanneer we wat nodig hebben.",
       "artikel": "vercel-supabase",
@@ -462,9 +444,7 @@
       "tijd": "12:19",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "kwaliteit-oplevering"
+        "idee-naar-live"
       ],
       "samenvatting": "Van idee naar live product in vier routes. Twee vragen kiezen de route, drie fasen brengen hem live. De uitkomst van Mike uit ronde 1.",
       "artikel": "beslisgids-productlevering",
@@ -483,10 +463,8 @@
       "tijd": "10:59",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "samenwerken",
-        "design-naar-code",
-        "stackkeuze",
-        "mcp-skills-hooks"
+        "gedeeld-geheugen",
+        "idee-naar-live"
       ],
       "samenvatting": "Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.",
       "artikel": "",
@@ -508,12 +486,8 @@
       "tijd": "09:48",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "agentic-tools",
-        "mcp-skills-hooks",
-        "design-naar-code",
-        "stackkeuze",
-        "context-engineering",
-        "samenwerken"
+        "ai-zoals-wij",
+        "gedeeld-geheugen"
       ],
       "samenvatting": "48 praatplaten om de hackathon mee te openen: van AI-landschap en Skills tot collectief geheugen, infrastructuur en een roadmap. Elke plaat heeft een visualisatie-idee, verdieping en een discussievraag.",
       "artikel": "",
@@ -536,9 +510,8 @@
       "tijd": "09:29",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "agentic-tools"
+        "idee-naar-live",
+        "ontwerpen-met-ai"
       ],
       "samenvatting": "De kern van het Stacki-onderzoek om samen doorheen te scrollen: wat het is, hoe het werkt met Claude en waar het tegenover Webflow staat.",
       "artikel": "stacki-astro-claude",
@@ -555,12 +528,11 @@
       "slug": "multi-mind-commando-instellen",
       "titel": "Stel k-pull, k-push en k-push-deep in en gebruik ze",
       "datum": "2026-12-09",
-      "tijd": "22:30",
+      "tijd": "22:28",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "context-engineering",
-        "mcp-skills-hooks",
-        "samenwerken"
+        "kennisflow",
+        "ai-zoals-wij"
       ],
       "samenvatting": "Koppel je bronnen, test de drie opdrachten en dien voorstellen in vanuit je project, losse chat of terminal.",
       "artikel": "multi-mind-usecases",
@@ -583,10 +555,8 @@
       "tijd": "11:55",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "git-github",
-        "agentic-tools"
+        "idee-naar-live",
+        "reviewen-github"
       ],
       "samenvatting": "Maak een nieuwe website met de Lumos-starter, zet hem als private repository op GitHub met een Project Mind, en bouw de merkidentiteit op met Claude Code en Stacki.",
       "artikel": "lumos-astro-stacki",
@@ -613,10 +583,8 @@
       "tijd": "09:32",
       "bijgewerkt": "2026-12-09",
       "themas": [
-        "context-engineering",
-        "agentic-tools",
-        "mcp-skills-hooks",
-        "samenwerken"
+        "ai-zoals-wij",
+        "gedeeld-geheugen"
       ],
       "samenvatting": "Zet Claude Code, Claude, ChatGPT, Codex en Copilot zo klaar dat ze dezelfde Multi-Mind-kennis gebruiken, met Knowledge Pull aan het begin en Knowledge Push aan het eind.",
       "artikel": "multi-mind-architecture-v1",
@@ -643,10 +611,7 @@
       "tijd": "23:59",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "stackkeuze",
-        "design-naar-code",
-        "agentic-tools",
-        "kwaliteit-oplevering"
+        "idee-naar-live"
       ],
       "samenvatting": "Laat Claude Code een bestaande website pagina voor pagina naar Astro omzetten, op een eigen branch, en verfijn het resultaat visueel in Stacki.",
       "artikel": "astro-stacki-migration",
@@ -671,9 +636,7 @@
       "tijd": "23:40",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "context-engineering",
-        "samenwerken",
-        "agentic-tools"
+        "kennis-delen"
       ],
       "samenvatting": "Open elke Mind als Obsidian-vault, houd Obsidian buiten Git, en werk zo dat je in Obsidian leest en beoordeelt terwijl Claude Code ophaalt, voorstelt en deelt.",
       "artikel": "obsidian",
@@ -697,9 +660,9 @@
       "tijd": "23:30",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "context-engineering",
-        "agentic-tools",
-        "git-github"
+        "gedeeld-geheugen",
+        "drie-lagen",
+        "reviewen-github"
       ],
       "samenvatting": "Laat Claude Code de V1-structuur bouwen: de Organizational Mind, een projectrepository met Project Mind en je lokale Personal Mind, via een branch en een review.",
       "artikel": "multi-mind-architecture-v1",
@@ -722,8 +685,7 @@
       "tijd": "22:27",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "git-github",
-        "samenwerken"
+        "reviewen-github"
       ],
       "samenvatting": "Haal de multi-mind-repository en je projectrepositories van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.",
       "artikel": "multi-mind-architecture-v1",
@@ -748,9 +710,8 @@
       "tijd": "22:27",
       "bijgewerkt": "2026-12-08",
       "themas": [
-        "context-engineering",
-        "samenwerken",
-        "git-github"
+        "gedeeld-geheugen",
+        "drie-lagen"
       ],
       "samenvatting": "Vul de Organizational, Project en Personal Mind en werk ermee in Claude Code, zodat elke sessie start met dezelfde gevalideerde kennis.",
       "artikel": "multi-mind-architecture-v1",

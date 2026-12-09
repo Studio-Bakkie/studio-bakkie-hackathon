@@ -2,7 +2,7 @@
 titel: Multi-Mind Architecture V1
 datum: 2026-12-08
 bijgewerkt: 2026-12-09
-themas: context-engineering, samenwerken, mcp-skills-hooks
+themas: gedeeld-geheugen, drie-lagen
 samenvatting: Onze gecureerde kennisarchitectuur voor Studio Bakkie. Drie afzonderlijke Minds, een minimale mappenstructuur en één gedeeld protocol om kennis met AI te ontwikkelen en te hergebruiken.
 status: lopend
 ---

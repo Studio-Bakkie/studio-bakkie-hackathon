@@ -2,7 +2,7 @@
 titel: Connected Workflows: samenwerken met AI, GitHub en de Multi-Mind
 datum: 2026-12-09
 bijgewerkt: 2026-12-09
-themas: samenwerken, git-github, context-engineering, mcp-skills-hooks, kwaliteit-oplevering
+themas: reviewen-github, gedeeld-geheugen, ai-zoals-wij
 samenvatting: Individueel werken met Claude, ChatGPT en Stacki, gezamenlijk kennis en code beheren via GitHub. Automatiseer synchronisatiesignalen, kwaliteitscontroles en previews, met menselijke review.
 status: lopend
 ---

@@ -2,7 +2,7 @@
 titel: Onderzoek: Stacki, Astro en Claude
 datum: 2026-12-07
 bijgewerkt: 2026-12-09
-themas: stackkeuze, design-naar-code, mcp-skills-hooks, agentic-tools
+themas: idee-naar-live, ontwerpen-met-ai
 samenvatting: Stacki is een gratis visuele builder bovenop Astro-code. Hoe verhoudt die workflow zich tot Webflow, en hoe goed werkt Astro met Claude?
 bron: https://claude.ai/artifact/KDgp1qvsJ5AGMG8n4MfWy7
 status: lopend

@@ -28,10 +28,14 @@ m = re.search(r"const BLOCK_ICON = \[(.*?)\];", HACK)
 blocks = re.findall(r"'([\w-]+)'", m.group(1)) if m else []
 
 THEME_NAMES = {
-    "git-github": "Git en GitHub", "agentic-tools": "Agentic coding tools",
-    "context-engineering": "Context engineering", "mcp-skills-hooks": "MCP, skills en hooks",
-    "design-naar-code": "Design naar code", "stackkeuze": "Stackkeuze",
-    "kwaliteit-oplevering": "Kwaliteit en oplevering", "samenwerken": "Samenwerken als duo",
+    "gedeeld-geheugen": "Eén gedeeld geheugen",
+    "drie-lagen": "Drie lagen kennis",
+    "kennisflow": "Kennis die vanzelf stroomt",
+    "reviewen-github": "Samen reviewen via GitHub",
+    "ai-zoals-wij": "AI die werkt zoals wij",
+    "idee-naar-live": "Van idee naar live",
+    "ontwerpen-met-ai": "Ontwerpen met AI",
+    "kennis-delen": "Kennis delen en leesbaar maken",
 }
 
 seen = set()
