@@ -532,6 +532,31 @@
   ],
   "instructies": [
     {
+      "slug": "multi-mind-commando-instellen",
+      "titel": "Stel k-pull, k-push en k-push-deep in en gebruik ze",
+      "datum": "2026-12-09",
+      "tijd": "22:30",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "context-engineering",
+        "mcp-skills-hooks",
+        "samenwerken"
+      ],
+      "samenvatting": "Koppel je bronnen, test de drie opdrachten en dien voorstellen in vanuit je project, losse chat of terminal.",
+      "artikel": "multi-mind-usecases",
+      "duur": "15 min voor de inrichting",
+      "nodig": [
+        "Toegang tot de Multi-Mind en het gekozen project",
+        "Een volledig transcript voor de diepe push"
+      ],
+      "stappen": 6,
+      "tools": [
+        "github",
+        "claude",
+        "chatgpt"
+      ]
+    },
+    {
       "slug": "lumos-astro-site-op-github",
       "titel": "Een nieuwe Astro-site met Lumos en Stacki op GitHub zetten",
       "datum": "2026-12-09",
