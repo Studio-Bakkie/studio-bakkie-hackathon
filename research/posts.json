@@ -153,7 +153,7 @@
       "samenvatting": "Bewaar je eigen werkvoorkeuren lokaal. Bepaal per sessie wat Claude Code of Codex mag lezen en wat je eventueel meeneemt naar een chat op je telefoon.",
       "bron": "",
       "status": "lopend",
-      "leestijd": 3,
+      "leestijd": 1,
       "tools": [
         "github",
         "claude",
@@ -174,7 +174,7 @@
       "samenvatting": "Gebruik k-pull, k-push en k-push-deep in Claude Code, Codex, projectchats en losse gesprekken. Met kopieerbare instructies en voorbeelden voor onderweg.",
       "bron": "",
       "status": "lopend",
-      "leestijd": 6,
+      "leestijd": 2,
       "tools": [
         "github",
         "claude",
