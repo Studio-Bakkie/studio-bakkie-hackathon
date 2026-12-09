@@ -511,6 +511,36 @@
   ],
   "instructies": [
     {
+      "slug": "ai-tools-koppelen-aan-multi-mind",
+      "titel": "Claude en andere AI-tools klaarzetten voor de Multi-Mind",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "context-engineering",
+        "agentic-tools",
+        "mcp-skills-hooks",
+        "samenwerken"
+      ],
+      "samenvatting": "Zet Claude Code, Claude, ChatGPT, Codex en Copilot zo klaar dat ze dezelfde Multi-Mind-kennis gebruiken, met Knowledge Pull aan het begin en Knowledge Push aan het eind.",
+      "artikel": "multi-mind-architecture-v1",
+      "duur": "45 min",
+      "nodig": [
+        "Multi-Mind V1 opgezet",
+        "Claude Code",
+        "Claude-account",
+        "ChatGPT-account (optioneel)",
+        "Codex of GitHub Copilot (optioneel)"
+      ],
+      "stappen": 7,
+      "tools": [
+        "github",
+        "claude",
+        "chatgpt",
+        "copilot"
+      ]
+    },
+    {
       "slug": "website-naar-astro-met-claude",
       "titel": "Een bestaande website naar Astro omzetten met Claude Code en Stacki",
       "datum": "2026-12-08",
