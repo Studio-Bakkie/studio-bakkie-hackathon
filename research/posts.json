@@ -141,6 +141,27 @@
   ],
   "posts": [
     {
+      "slug": "multi-mind-usecases",
+      "titel": "Werken met de Multi-Mind, van code tot losse chat",
+      "datum": "2026-12-09",
+      "tijd": "22:00",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "context-engineering",
+        "mcp-skills-hooks",
+        "samenwerken"
+      ],
+      "samenvatting": "Gebruik k-pull, k-push en k-push-deep in Claude Code, Codex, projectchats en losse gesprekken. Met kopieerbare instructies en voorbeelden voor onderweg.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 6,
+      "tools": [
+        "github",
+        "claude",
+        "chatgpt"
+      ]
+    },
+    {
       "slug": "connected-workflows",
       "titel": "Connected Workflows: samenwerken met AI, GitHub en de Multi-Mind",
       "datum": "2026-12-09",
