@@ -1,0 +1,84 @@
+---
+titel: Een GitHub-repository clonen
+datum: 2026-12-09
+themas: git-github, samenwerken
+samenvatting: Haal de kennisrepository en je projectrepositories naar je eigen computer, zodat je er lokaal en met Claude Code in kunt werken.
+artikel: github-als-verbindingslaag
+duur: 10 min
+nodig: Eigen GitHub-account, Toegang tot de GitHub-organisatie, Terminal of VS Code, git en GitHub CLI
+---
+
+## Log in bij GitHub
+
+- Heb je de GitHub CLI nog niet? Installeer hem, op een Mac met Homebrew:
+
+```bash
+brew install gh
+```
+
+- Log in met je eigen GitHub-account:
+
+```bash
+gh auth login
+```
+
+- Kies **GitHub.com** en **HTTPS**, zeg **Yes** op de vraag om Git met je GitHub-gegevens te koppelen, en log in via de browser.
+- Controleer met `gh auth status`.
+
+> **Let op:** gebruik je eigen account, nooit een gedeeld wachtwoord.
+
+## Maak de werkmap
+
+- Maak één map waarin alle repositories naast elkaar komen:
+
+```bash
+mkdir -p ~/kennis
+```
+
+## Bekijk waar je toegang toe hebt
+
+- Toon de repositories van je organisatie. Vervang `<organisatie>` door de naam op GitHub:
+
+```bash
+gh repo list <organisatie>
+```
+
+- Je hebt altijd `multi-mind` nodig, plus de projectrepository waar je aan werkt.
+- Mist er een? Vraag de beheerder om toegang. De repositories zijn privé.
+
+## Clone de repositories
+
+- Clone ze naast elkaar. Vervang `project-a` door jouw project:
+
+```bash
+cd ~/kennis
+gh repo clone <organisatie>/multi-mind
+gh repo clone <organisatie>/project-a
+```
+
+> **Let op:** clone een project altijd naast `multi-mind`, niet erin. De instructies in het project verwijzen naar `../multi-mind/organization-mind`.
+
+### Of in VS Code
+
+1. Open het Command Palette met **Cmd+Shift+P**.
+2. Kies **Git: Clone** en daarna **Clone from GitHub**.
+3. Log in met je eigen account als VS Code daarom vraagt.
+4. Kies de repository en als map `~/kennis`.
+5. Herhaal voor je projectrepository.
+
+## Haal de laatste versie op
+
+- Doe dit elke keer voor je begint, in `multi-mind` en in je project:
+
+```bash
+git switch main && git pull
+```
+
+- Of vraag Claude Code: "Haal de laatste versie van main op."
+- Ga je iets wijzigen? Maak per taak een eigen branch.
+
+## Klaar als
+
+- `~/kennis/` bevat `multi-mind/` en je projectrepository, naast elkaar.
+- `git pull` geeft geen foutmelding.
+- `gh auth status` toont je eigen account.
