@@ -85,7 +85,7 @@ Bezoekers vinken stappen af; die voortgang blijft alleen in hun eigen browser.
 
 ## Tools
 
-Het overzicht heeft naast de thema's een Tools-grid. Klik een tool en je ziet alle artikelen, decks en instructies waarin hij een rol speelt.
+Het overzicht filtert op thema, tool en soort (artikelen, slides, instructies). Thema en tool zijn te combineren. Onder de hero staat een balk die meescrolt, met tabs per soort, de actieve filters en een Filters-knop. Die knop opent een modal met alle thema's en tools als tegels. De hash houdt de keuze vast, bijvoorbeeld `#thema-stackkeuze+tool-vercel+soort-slides`.
 
 - De tools staan in `tools.json`: `slug`, `naam`, `rol` (één regel onder de naam), `termen` (woorden waarop gezocht wordt) en `logo`.
 - Logo: `{"fill": "<pad>"}` voor een merklogo uit [Simple Icons](https://simpleicons.org/) (CC0, viewBox 24), of `{"stroke": "<pad>|<pad>"}` voor een eigen lijnicoon. VS Code en ChatGPT staan niet in Simple Icons en hebben een eigen icoon.
