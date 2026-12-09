@@ -13,4 +13,4 @@ Een deelbare versie van de research-pagina, voor mensen buiten het team. Zelfde 
 
 ## Publiceren
 
-Gedeeld als claude.ai-artifact, zodat de link geen organisatienaam bevat. Publiceer `index.html`, `posts.json`, `themas.json`, `tools.json` en de bestanden in `posts/`, `slides/` (met `slides/img/`) en `instructies/`. Niet `CLAUDE.md` of `build.py`.
+Gedeeld als claude.ai-artifact (`97a6be72-3665-40ed-bf5c-4f4df4c8b4f3`), zodat de link geen organisatienaam bevat. Publiceer `index.html`, `posts.json`, `themas.json`, `tools.json` en de bestanden in `posts/`, `slides/` (met `slides/img/`) en `instructies/`. Niet `CLAUDE.md` of `build.py`.
