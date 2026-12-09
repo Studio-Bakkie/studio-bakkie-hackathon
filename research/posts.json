@@ -541,6 +541,36 @@
       ]
     },
     {
+      "slug": "lumos-astro-site-op-github",
+      "titel": "Een nieuwe Astro-site met Lumos en Stacki op GitHub zetten",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "stackkeuze",
+        "design-naar-code",
+        "git-github",
+        "agentic-tools"
+      ],
+      "samenvatting": "Maak een nieuwe website met de Lumos-starter, zet hem als private repository op GitHub met een Project Mind, en bouw de merkidentiteit op met Claude Code en Stacki.",
+      "artikel": "lumos-astro-stacki",
+      "duur": "Een dagdeel voor de basis",
+      "nodig": [
+        "Node.js 22.23.4 of hoger",
+        "Claude Code",
+        "Stacki",
+        "GitHub CLI",
+        "Schrijfrechten in de Studio-Bakkie-organisatie",
+        "De multi-mind-repository lokaal gecloned"
+      ],
+      "stappen": 9,
+      "tools": [
+        "stacki-astro",
+        "github",
+        "claude"
+      ]
+    },
+    {
       "slug": "website-naar-astro-met-claude",
       "titel": "Een bestaande website naar Astro omzetten met Claude Code en Stacki",
       "datum": "2026-12-08",
