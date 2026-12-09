@@ -1,7 +1,7 @@
 ---
 titel: Claude en andere AI-tools klaarzetten voor de Multi-Mind
 datum: 2026-12-09
-themas: context-engineering, agentic-tools, mcp-skills-hooks, samenwerken
+themas: ai-zoals-wij, gedeeld-geheugen
 samenvatting: Zet Claude Code, Claude, ChatGPT, Codex en Copilot zo klaar dat ze dezelfde Multi-Mind-kennis gebruiken, met Knowledge Pull aan het begin en Knowledge Push aan het eind.
 artikel: multi-mind-architecture-v1
 duur: 45 min

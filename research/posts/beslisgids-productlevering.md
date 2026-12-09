@@ -2,7 +2,7 @@
 titel: Beslisgids: van idee naar live product
 datum: 2026-12-08
 bijgewerkt: 2026-12-08
-themas: stackkeuze, design-naar-code, kwaliteit-oplevering
+themas: idee-naar-live
 samenvatting: Mike bracht onze workflow terug tot vier routes, van een eenvoudige website tot een complexe app. Twee vragen bepalen de route, en elke route loopt via begrijpen, bouwen en testen naar live.
 bron: https://www.figma.com/board/h1etuURnko1bT7nWLbhqcB/December-2026-Hackathon?node-id=3-65
 status: lopend

@@ -1,7 +1,7 @@
 ---
 titel: Multi-Mind V1 opzetten met Claude Code
 datum: 2026-12-08
-themas: context-engineering, agentic-tools, git-github
+themas: gedeeld-geheugen, drie-lagen, reviewen-github
 samenvatting: Laat Claude Code de V1-structuur bouwen: de Organizational Mind, een projectrepository met Project Mind en je lokale Personal Mind, via een branch en een review.
 artikel: multi-mind-architecture-v1
 duur: 60 min

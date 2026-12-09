@@ -2,7 +2,7 @@
 titel: Vercel en Supabase: waar draait de app, waar leeft de data
 datum: 2026-12-08
 bijgewerkt: 2026-12-08
-themas: stackkeuze, git-github, kwaliteit-oplevering
+themas: idee-naar-live
 samenvatting: Vercel en Supabase zijn twee lagen van één stack. Vercel host de site of app, Supabase bewaart de data. Wanneer heb je welke nodig, en hoe loopt de keten van lokaal naar productie?
 status: lopend
 ---

@@ -1,7 +1,7 @@
 ---
 titel: Vercel en Supabase in slides
 datum: 2026-12-08
-themas: stackkeuze, git-github, kwaliteit-oplevering
+themas: idee-naar-live
 samenvatting: Twee lagen van één stack: Vercel host de app, Supabase bewaart de data. Met de keten van lokaal naar productie en wanneer we wat nodig hebben.
 artikel: vercel-supabase
 ---
