@@ -583,7 +583,7 @@
       "artikel": "obsidian",
       "duur": "30 min",
       "nodig": [
-        "multi-mind en een projectrepository lokaal gecloned",
+        "De multi-mind-repository en een projectrepository lokaal gecloned",
         "Claude Code",
         "Obsidian"
       ],
@@ -629,7 +629,7 @@
         "git-github",
         "samenwerken"
       ],
-      "samenvatting": "Haal multi-mind en je projectrepositories van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.",
+      "samenvatting": "Haal de multi-mind-repository en je projectrepositories van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.",
       "artikel": "multi-mind-architecture-v1",
       "duur": "10 min",
       "nodig": [
@@ -656,10 +656,11 @@
         "samenwerken",
         "git-github"
       ],
-      "samenvatting": "Zet de Organizational, Project en Personal Mind op je eigen computer klaar en werk ermee in Claude Code, zodat elke sessie start met dezelfde gevalideerde kennis.",
-      "artikel": "shared-organisational-memory",
+      "samenvatting": "Vul de Organizational, Project en Personal Mind en werk ermee in Claude Code, zodat elke sessie start met dezelfde gevalideerde kennis.",
+      "artikel": "multi-mind-architecture-v1",
       "duur": "45 min",
       "nodig": [
+        "Multi-Mind V1 opgezet",
         "Toegang tot Studio-Bakkie/multi-mind en project-demo",
         "Claude Code",
         "VS Code (optioneel)",

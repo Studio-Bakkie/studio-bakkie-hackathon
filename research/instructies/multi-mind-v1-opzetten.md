@@ -8,7 +8,7 @@ duur: 60 min
 nodig: Schrijfrechten op Studio-Bakkie/multi-mind, Claude Code, GitHub CLI, Een collega voor de review
 ---
 
-## Start Claude Code in multi-mind
+## Start Claude Code in de multi-mind-repository
 
 - Zorg dat `multi-mind` gecloned is in `~/StudioBakkie/`. Zo niet: volg [Een GitHub-repository clonen](#instructie-github-repository-clonen).
 - Start Claude vanuit de repository:

@@ -2,7 +2,7 @@
 titel: Een GitHub-repository clonen
 datum: 2026-12-08
 themas: git-github, samenwerken
-samenvatting: Haal multi-mind en je projectrepositories van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.
+samenvatting: Haal de multi-mind-repository en je projectrepositories van Studio Bakkie naar je eigen computer met de terminal of VS Code, zodat je er lokaal en met Claude Code in kunt werken.
 artikel: multi-mind-architecture-v1
 duur: 10 min
 nodig: Eigen GitHub-account, Lid van de organisatie Studio-Bakkie, Terminal of VS Code, git en GitHub CLI

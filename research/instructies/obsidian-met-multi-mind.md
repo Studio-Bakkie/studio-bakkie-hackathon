@@ -5,7 +5,7 @@ themas: context-engineering, samenwerken, agentic-tools
 samenvatting: Open elke Mind als Obsidian-vault, houd Obsidian buiten Git, en werk zo dat je in Obsidian leest en beoordeelt terwijl Claude Code ophaalt, voorstelt en deelt.
 artikel: obsidian
 duur: 30 min
-nodig: multi-mind en een projectrepository lokaal gecloned, Claude Code, Obsidian
+nodig: De multi-mind-repository en een projectrepository lokaal gecloned, Claude Code, Obsidian
 ---
 
 ## Installeer Obsidian
@@ -53,14 +53,14 @@ Maak branch chore/gitignore-obsidian vanaf een bijgewerkte main. Voeg een .gitig
 ## Koppel het notitiesjabloon
 
 1. Zet **Settings > Core plugins > Templates** aan.
-2. Kies bij **Settings > Templates > Template folder location** de map met het notitiesjabloon (nu `templates/`).
+2. Kies bij **Settings > Templates > Template folder location** de map met het notitiesjabloon `knowledge-record.md`. In de huidige `multi-mind`-repository is dat `templates/`; het V1-artikel legt die plek nog niet vast.
 3. Maak een nieuwe notitie en kies **Templates: Insert template** in het Command Palette (**Cmd+P**).
 4. Vul de properties bovenaan: `title`, `scope`, `type`, `author`, `date`, `source`. Laat `status` op `proposed`.
 
 ## Open de andere Minds
 
 - Kies linksonder het vault-icoon > **Manage vaults** > **Open folder as vault**, en open:
-  - je projectrepository, bijvoorbeeld `~/StudioBakkie/project-demo/`;
+  - je Project Mind, bijvoorbeeld `~/StudioBakkie/project-demo/project-mind/`. Open niet de hele projectrepository, dan zie je ook code als kennis;
   - je Personal Mind, `~/personal-mind/`, als je die hebt.
 - Herhaal per vault de instellingen uit stap 4 en 5. Instellingen gelden per vault.
 
