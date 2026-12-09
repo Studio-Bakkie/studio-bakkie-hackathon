@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE   Werkdocument van een kleine studio: warm, rustig, feitelijk.
+VOICE   Werkdocument: warm, rustig, feitelijk.
 IDEA    Een notitieboek naast de koffie: overzicht als inhoudsopgave, artikel als uitgeschreven notitie.
 PICTURE Themadekking: acht tegels die laten zien waar al findings zijn en waar nog niet.
 COLOUR  Crème grond, espresso tekst en vlakken, oranje accent.
@@ -1018,8 +1018,8 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
         </div>
         <div class="stats">
           <div class="stat"><b>${data.posts.length}</b><span>${data.posts.length === 1 ? 'artikel' : 'artikelen'}</span></div>
-          <div class="stat"><b>${covered}/${data.themas.length}</b><span>thema's gedekt</span></div>
-          <div class="stat"><b class="date small">${last ? when(last.datum, last.tijd) : 'Nog niets'}</b><span>laatst toegevoegd</span></div>
+          <div class="stat"><b>${(data.instructies || []).length}</b><span>${(data.instructies || []).length === 1 ? 'instructie' : 'instructies'}</span></div>
+          <div class="stat"><b class="date small">${last ? when(last.datum, last.tijd) : 'Nog niets'}</b><span>bijgewerkt</span></div>
         </div>
       </section>
       </header>
@@ -1116,7 +1116,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     return `<div class="peek-in fdlg-in">
       <div class="peek-head"><span class="mono pill">Filters</span><button type="button" class="peek-close" aria-label="Sluiten">&times;</button></div>
       <section aria-labelledby="fd-th">
-        <div class="sec-head"><h2 id="fd-th">Thema's</h2><p>Lege thema's zijn nog te onderzoeken.</p></div>
+        <div class="sec-head"><h2 id="fd-th">Thema's</h2><p>Kies een thema om te filteren.</p></div>
         <div class="tiles">${data.themas.map((t, i) => { const c = tn[i]; return `
           <button type="button" class="tile ${c ? 'has' : 'none'}" data-thema="${esc(t.slug)}" aria-pressed="${f.thema === t.slug}">
             <span class="tile-top">${icon(t.slug)}<span class="tn">${esc(t.naam)}</span></span>
@@ -2152,7 +2152,6 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 </script>
 <script>
 // Op GitHub Pages en lokaal blijven de links tussen de pagina's binnen de site.
-if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
 </script>
 </body>
 </html>
