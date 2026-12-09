@@ -20,7 +20,7 @@ Twee lagen van één stack. Waar draait onze app, en waar leeft onze data?
 - **Supabase, backend:** waar leeft onze data?
 - **Samen:** de app op Vercel leest en schrijft data in Supabase
 
-![Vercel en Supabase als twee lagen van één stack](slides/img/vercel-supabase.jpg)
+![Vercel en Supabase als twee lagen van één stack](img/vercel-supabase.jpg)
 
 ### Gerelateerd
 
@@ -60,7 +60,7 @@ Zoals de makers het zelf beschrijven: [vercel.com](https://vercel.com/docs) en [
 
 Elke stap heeft één taak. De code staat in GitHub, de data in Supabase.
 
-![Van lokaal naar productie: VS Code, GitHub, Vercel, live en Supabase](slides/img/lokaal-naar-productie.jpg)
+![Van lokaal naar productie: VS Code, GitHub, Vercel, live en Supabase](img/lokaal-naar-productie.jpg)
 
 ### Gerelateerd
 

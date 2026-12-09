@@ -23,13 +23,13 @@ Obsidian is een local-first desktopapplicatie voor het lezen, schrijven, structu
 
 Je opent een bestaande map als **vault**. Obsidian maakt die map toegankelijk als kennisomgeving, zonder de documenten te importeren of te dupliceren. [Bron: Obsidian-documentatie](https://help.obsidian.md/)
 
-![Obsidian: lokale mappen, Graph View en een databaseachtig overzicht met Bases](slides/img/obsidian-interface.webp)
+![Obsidian: lokale mappen, Graph View en een databaseachtig overzicht met Bases](../slides/img/obsidian-interface.webp)
 
 ## Waarom gebruiken we het?
 
 We bouwen aan een gedeeld organisatiegeheugen. GitHub verzorgt opslag en versiebeheer; Obsidian is de toegankelijke interface om er dagelijks mee te werken.
 
-![GitHub voor gedeelde opslag en versiebeheer, gesynchroniseerd naar een lokale mappenstructuur met Markdown-bestanden. Obsidian, VS Code en AI-agents werken met diezelfde bestanden. In de afbeelding staat GitHub Desktop als synchronisatie; wij gebruiken daarvoor Claude Code of VS Code.](slides/img/obsidian-lokale-kennisarchitectuur.webp)
+![GitHub voor gedeelde opslag en versiebeheer, gesynchroniseerd naar een lokale mappenstructuur met Markdown-bestanden. Obsidian, VS Code en AI-agents werken met diezelfde bestanden. In de afbeelding staat GitHub Desktop als synchronisatie; wij gebruiken daarvoor Claude Code of VS Code.](../slides/img/obsidian-lokale-kennisarchitectuur.webp)
 
 Obsidian, VS Code en Claude Code werken met dezelfde lokale bestanden. Een wijziging in Obsidian is daardoor meteen zichtbaar voor een Claude Code-sessie in die map. Obsidian zelf doet geen AI-integratie en geen Git-synchronisatie.
 
@@ -48,7 +48,7 @@ Voordelen: lokaal en offline, een open bestandsformaat, en dezelfde kennis voor 
 
 ## Van klein naar groot
 
-![Drie voorbeeldstructuren: Personal Knowledge, Project Knowledge en Organizational Knowledge](slides/img/obsidian-kennis-usecases.webp)
+![Drie voorbeeldstructuren: Personal Knowledge, Project Knowledge en Organizational Knowledge](../slides/img/obsidian-kennis-usecases.webp)
 
 - **Persoonlijke map:** de focus ligt op schrijven en zoeken.
 - **Klantproject:** links, templates en metadata worden belangrijker.
@@ -62,7 +62,7 @@ Obsidian vervangt Finder, VS Code, Claude Code, GitHub, Figma of een database ni
 
 We openen elke Mind als aparte vault. Zo blijven persoonlijke, organisatie- en klantdocumenten gescheiden. Een vault is geen beveiligingsgrens; toegang regelen we in GitHub.
 
-![De drie Minds als aparte Obsidian-vaults: Organizational Mind in multi-mind/organization-mind/, Project Mind in project-demo/project-mind/ en Personal Mind in ~/personal-mind/](slides/img/obsidian-multi-mind-vaults.webp)
+![De drie Minds als aparte Obsidian-vaults: Organizational Mind in multi-mind/organization-mind/, Project Mind in project-demo/project-mind/ en Personal Mind in ~/personal-mind/](../slides/img/obsidian-multi-mind-vaults.webp)
 
 1. **Installeer** [Obsidian](https://obsidian.md/download).
 2. **Clone** `multi-mind` met Git, niet als uitgepakte ZIP. Zie [Een GitHub-repository clonen](#instructie-github-repository-clonen).
@@ -75,7 +75,7 @@ We openen elke Mind als aparte vault. Zo blijven persoonlijke, organisatie- en k
 
 ## Dagelijkse workflow
 
-![Dagelijkse workflow: GitHub Pull (laatste kennis ophalen), Obsidian (raadplegen en bewerken), AI-sessie (Knowledge Pull, opdracht, Knowledge Push), Obsidian (nieuwe kennis beoordelen en ordenen), GitHub Push en Review (gecontroleerd delen)](slides/img/obsidian-dagelijkse-workflow.webp)
+![Dagelijkse workflow: GitHub Pull (laatste kennis ophalen), Obsidian (raadplegen en bewerken), AI-sessie (Knowledge Pull, opdracht, Knowledge Push), Obsidian (nieuwe kennis beoordelen en ordenen), GitHub Push en Review (gecontroleerd delen)](../slides/img/obsidian-dagelijkse-workflow.webp)
 
 1. **Ophalen:** `git switch main && git pull`, of vraag Claude Code "werk main bij".
 2. **Lezen en bewerken** in Obsidian.

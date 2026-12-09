@@ -14,7 +14,7 @@ Timothy Ricks is bekend geworden met zijn schaalbare Webflow-methodieken. Lumos 
 
 Dit artikel bouwt voort op [ons Stacki-onderzoek](#stacki-astro-claude) en [Stacki & Astro in de praktijk](#astro-stacki-migration). Waar dat artikel een bestaande website omzet, begint dit artikel bij een nieuwe site op de Lumos-starter. De projectkennis volgt [Multi-Mind Architecture V1](#multi-mind-architecture-v1).
 
-![Lumos als designsysteem, Astro als technische basis en Stacki en Claude als interfaces](slides/img/lumos-ecosystem.webp)
+![Lumos als designsysteem, Astro als technische basis en Stacki en Claude als interfaces](../slides/img/lumos-ecosystem.webp)
 
 ## Wat is Lumos?
 
@@ -22,7 +22,7 @@ Lumos for Astro is een open-source starterframework met herbruikbare componenten
 
 De [officiële starter](https://github.com/lumosframework/lumos-for-astro) bevat onder andere deze structuur (vereenvoudigd):
 
-![De belangrijkste onderdelen van de Lumos-starter](slides/img/lumos-starter-structure.webp)
+![De belangrijkste onderdelen van de Lumos-starter](../slides/img/lumos-starter-structure.webp)
 
 - `src/styles/base.css`: centrale stijltokens.
 - `src/styles/patterns.css`, `utilities.css`, `global.css`: patronen, utilities en globale styling.
@@ -51,7 +51,7 @@ Maak een eigen Git-repository en voeg de Project Mind toe volgens onze [Multi-Mi
 
 Begin niet direct met pagina's bouwen. Richt eerst de visuele fundering in.
 
-![Van merkidentiteit naar design tokens, themes, componenten en pagina's](slides/img/lumos-brand-workflow.webp)
+![Van merkidentiteit naar design tokens, themes, componenten en pagina's](../slides/img/lumos-brand-workflow.webp)
 
 | Stap | Waar beginnen? | Wat aanpassen? |
 | --- | --- | --- |
@@ -78,19 +78,19 @@ Centrale CSS-variabelen zorgen ervoor dat gekoppelde componenten dezelfde visuel
 }
 ```
 
-![Een technische componentstructuur met verschillende merkpaletten](slides/img/lumos-brand-tokens.webp)
+![Een technische componentstructuur met verschillende merkpaletten](../slides/img/lumos-brand-tokens.webp)
 
 ### Fluid typography en spacing
 
 Fluid tokens schalen geleidelijk mee met de viewport, bijvoorbeeld met CSS `clamp()`. In Lumos heeft elke kop een minimum en maximum, zoals `--h1-min` en `--h1-max`, tussen `--viewport-min` (320) en `--viewport-max` (1440). Stel die waarden in en controleer de resultaten op mobiel, tablet en desktop. Denk aan de fontfamilie, headings, bodytekst, spacingschaal en layoutbreedte.
 
-![Fluid typography schaalt tussen een minimum en maximum](slides/img/lumos-fluid-type.webp)
+![Fluid typography schaalt tussen een minimum en maximum](../slides/img/lumos-fluid-type.webp)
 
 ### Color themes
 
 Met themes kunnen componenten verschillende kleurcontexten erven zonder telkens nieuwe componenten te maken. Lumos heeft de classes `.theme-light`, `.theme-dark`, `.theme-brand` en `.theme-invert`. Configureer die volgens de Lumos-documentatie en controleer tekstcontrast, buttons en focusstates.
 
-![Voorbeeld van light, dark, brand en invert themes in Studio Bakkie-kleuren](slides/img/lumos-themes.webp)
+![Voorbeeld van light, dark, brand en invert themes in Studio Bakkie-kleuren](../slides/img/lumos-themes.webp)
 
 Maak vervolgens een styleguide-pagina met typografie, kleuren, buttons, cards en andere herbruikbare componenten. Beoordeel die eerst in Stacki voordat je de definitieve pagina's bouwt.
 
@@ -108,7 +108,7 @@ De officiële Lumos Styleguide biedt een vertrekpunt om ontwerpvariabelen en cod
 
 Controleer welke Skills aanwezig zijn in jouw versie. Configureer benodigde brontoegang afzonderlijk; een Skill geeft niet automatisch toegang tot Figma of Webflow.
 
-![Figma naar Lumos met Claude en visuele review in Stacki](slides/img/lumos-figma-workflow.webp)
+![Figma naar Lumos met Claude en visuele review in Stacki](../slides/img/lumos-figma-workflow.webp)
 
 ## Startprompt voor Claude
 

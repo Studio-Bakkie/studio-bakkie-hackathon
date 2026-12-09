@@ -21,7 +21,7 @@ Wat halen we uit deze hackathon dat ons als ontwerpers in onze huidige banen mee
 
 Post-its met een oranje rand en een + hebben al een antwoord in een van de bestanden. Klik erop om het te lezen.
 
-![De exploratiemap met post-its](slides/img/exploratiemap.jpg)
+![De exploratiemap met post-its](img/exploratiemap.jpg)
 
 #### Workflow en tools
 
@@ -92,7 +92,7 @@ Een gedeeld geheugen voorkomt dat kennis in losse chats verdwijnt. De structuur 
 
 Uit de exploratiemap kozen we twee onderdelen. Ieder onderzoekt er één en visualiseert het: eerst algemeen, daarna toegepast op de website van Studio Bakkie.
 
-![Ronde 1 op het bord: opdracht, tijd en de gekozen onderdelen](slides/img/ronde-1.jpg)
+![Ronde 1 op het bord: opdracht, tijd en de gekozen onderdelen](img/ronde-1.jpg)
 
 #### De opdracht
 
@@ -198,7 +198,7 @@ Het volledige [artikel](#beslisgids-productlevering) en de [slides](#slides-besl
 
 Van losse AI-gesprekken naar kennis voor de hele organisatie. Verzamelen, valideren, bewaren en ophalen, in één kennislaag die elk model kan gebruiken.
 
-![Shared organizational memory: bronnen, geheugen en de vier stappen](slides/img/shared-memory.jpg)
+![Shared organizational memory: bronnen, geheugen en de vier stappen](img/shared-memory.jpg)
 
 #### Vier stappen
 

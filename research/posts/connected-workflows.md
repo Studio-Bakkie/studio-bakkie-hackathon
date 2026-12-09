@@ -24,7 +24,7 @@ Lars en Mike gebruiken allebei Claude, ChatGPT en lokale developmenttools. Het d
 
 ## Onze gezamenlijke werkomgeving
 
-![Twee lokale werkomgevingen met gedeelde GitHub-repositories en afzonderlijke persoonlijke kennis](slides/img/connected-workspace.webp)
+![Twee lokale werkomgevingen met gedeelde GitHub-repositories en afzonderlijke persoonlijke kennis](../slides/img/connected-workspace.webp)
 
 GitHub vormt de verbindingslaag tussen onze lokale werkomgevingen. Obsidian, VS Code, Stacki en lokale AI-agents gebruiken dezelfde lokale bestanden. De Organizational Mind staat in `multi-mind/organization-mind/`; projectkennis staat in `project-mind/` binnen de betreffende projectrepository, naast de productcode. De Personal Mind blijft lokaal en privé. Zie [de drie Minds](#multi-mind-architecture-v1/the-three-minds) en, om de repositories lokaal te krijgen, [Een GitHub-repository clonen](#instructie-github-repository-clonen).
 
@@ -41,7 +41,7 @@ Reguliere AI-chats hebben niet automatisch toegang tot lokale bestanden. Daarvoo
 | Codex | Lokale of gekoppelde GitHub-repositories |
 | Obsidian | Dezelfde lokale Markdown-bestanden |
 
-![Knowledge Push en Pull verbinden individuele Claude- en ChatGPT-sessies via gereviewde kennis](slides/img/connected-knowledge-sync.webp)
+![Knowledge Push en Pull verbinden individuele Claude- en ChatGPT-sessies via gereviewde kennis](../slides/img/connected-knowledge-sync.webp)
 
 We synchroniseren niet alle gesprekken, maar de waardevolle uitkomsten. Dat scheelt ook tokens: een gerichte Knowledge Pull laadt alleen wat de taak nodig heeft, zie [Hoe komen de drie Minds samen?](#multi-mind-architecture-v1/hoe-komen-de-drie-minds-samen). Claude kan geselecteerde GitHub-bronnen aan een project koppelen en vernieuwen. De reguliere ChatGPT GitHub-connector is gericht op lezen en analyseren; schrijven vereist een daarvoor geschikte agent of integratie. Controleer per account de rechten, beschikbaarheid, branch en actualiteit van de bronnen. Een connector kan achterlopen op de nieuwste commit.
 
@@ -57,7 +57,7 @@ Persoonlijke voorstellen blijven in `~/personal-mind/inbox/` en gaan niet naar d
 
 ## Tegelijkertijd aan dezelfde website werken
 
-![Twee taakbranches worden afzonderlijk getest en gereviewd voordat ze samenkomen op main](slides/img/connected-parallel-development.webp)
+![Twee taakbranches worden afzonderlijk getest en gereviewd voordat ze samenkomen op main](../slides/img/connected-parallel-development.webp)
 
 Lars bouwt de homepage, Mike de navigatie. Beiden werken op een eigen taakbranch, vanuit een bijgewerkte `main`. Stem wijzigingen aan gedeelde componenten en globale CSS-tokens vooraf af.
 
@@ -82,7 +82,7 @@ Branches voorkomen niet alle conflicten. Bij overlappende wijzigingen blijft gez
 
 ## Welke synchronisatie kunnen we automatiseren?
 
-![Automatiseringspipeline met menselijke controle bij publicatie en review](slides/img/connected-automation-pipeline.webp)
+![Automatiseringspipeline met menselijke controle bij publicatie en review](../slides/img/connected-automation-pipeline.webp)
 
 ### VS Code Auto Fetch
 
@@ -110,25 +110,25 @@ Begin met een korte, read-only statuscheck van organisatie- en projectrepository
 
 ### GitHub Actions
 
-![Pull request activeert build, kwaliteitschecks en review](slides/img/connected-ci-review.webp)
+![Pull request activeert build, kwaliteitschecks en review](../slides/img/connected-ci-review.webp)
 
 Laat bij pull requests automatisch een Astro-productiebuild, codechecks en relevante tests uitvoeren. Voor de kennisrepository: Markdown-links, metadata en ongewenste gevoelige bestanden controleren. Zulke checks vereisen afzonderlijke configuratie en zijn geen garantie tegen datalekken. Stel waar het abonnement dit ondersteunt branch protection, verplichte checks en review in.
 
 ### Vercel Preview Deployments
 
-![Afzonderlijke branchpreviews en goedgekeurde productieversie](slides/img/connected-preview-deployments.webp)
+![Afzonderlijke branchpreviews en goedgekeurde productieversie](../slides/img/connected-preview-deployments.webp)
 
 Koppel de projectrepository aan Vercel. Gepushte taakbranches kunnen dan een eigen preview krijgen. Lars en Mike beoordelen elkaars werk in de browser, zonder lokaal te wisselen. Configureer main als productiebranch en beveilig vertrouwelijke previews. Automatische productiepublicatie volgt pas na de afgesproken merge en goedkeuring.
 
 ## Meerdere AI-agents op één computer
 
-![Afzonderlijke Git worktrees isoleren gelijktijdige AI-sessies](slides/img/connected-worktrees.webp)
+![Afzonderlijke Git worktrees isoleren gelijktijdige AI-sessies](../slides/img/connected-worktrees.webp)
 
 Git worktrees bieden afzonderlijke werkmappen voor verschillende branches van dezelfde repository. Zo kunnen Claude Code en Codex parallel werken zonder direct dezelfde lokale bestanden te veranderen. Open Stacki alleen in de werkmap van de branch die je wilt bewerken. Controleer ook de relatieve paden naar de Organizational Mind, dependencies, lokale configuratie en developmentserverpoorten. Worktrees voorkomen geen latere mergeconflicten.
 
 ## Verdere automatisering met MCP en n8n
 
-![Toekomstige gedeelde MCP-interface en gebeurtenisgestuurde n8n-workflows](slides/img/connected-mcp-n8n.webp)
+![Toekomstige gedeelde MCP-interface en gebeurtenisgestuurde n8n-workflows](../slides/img/connected-mcp-n8n.webp)
 
 Een gedeelde MCP-server kan later zoek- en voorsteloperaties aanbieden aan ondersteunde AI-omgevingen, bijvoorbeeld `search_knowledge`, `get_context` en `propose_update`. Dit zijn voorgestelde interfaces, geen bestaande implementatie. Toegang moet per gebruiker, project en operatie worden afgedwongen.
 
@@ -158,7 +158,7 @@ Gebruik webhooks of geplande controles, beperkte tokens en uitsluitend toegestan
 
 ## Implementatievoorstel voor Studio Bakkie
 
-![Drie fasen: connected foundation, automated development en connected intelligence](slides/img/connected-roadmap.webp)
+![Drie fasen: connected foundation, automated development en connected intelligence](../slides/img/connected-roadmap.webp)
 
 **Fase 1, Connected Foundation:** persoonlijke GitHub-accounts, juiste repositoryrechten, connectors waar beschikbaar, afzonderlijke branches, Auto Fetch, Knowledge Pull & Push.
 

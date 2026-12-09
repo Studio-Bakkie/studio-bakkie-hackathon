@@ -50,7 +50,7 @@ Een gedeelde map met korte Markdown-bestanden: de vastgelegde kennis van Studio 
 - **Geen nieuwe app:** gewone bestanden in GitHub, te lezen in Obsidian
 - **Geen tool-keuze:** ChatGPT, Claude of een ander model krijgt dezelfde bestanden
 
-![Shared organizational memory: bronnen, geheugen en de vier stappen](slides/img/shared-memory.jpg)
+![Shared organizational memory: bronnen, geheugen en de vier stappen](img/shared-memory.jpg)
 
 ---
 
@@ -157,7 +157,7 @@ Omdat het gewone bestanden zijn, werkt hetzelfde geheugen voor ChatGPT, Claude, 
 - **Samen:** Lars en Mike werken uit dezelfde bron, ook met andere tools
 - **Groeit mee:** later kunnen eigen apps of agents dezelfde bestanden lezen
 
-![One workspace, multiple models: een gedeelde laag onder vier modellen](slides/img/one-workspace-models.jpg)
+![One workspace, multiple models: een gedeelde laag onder vier modellen](img/one-workspace-models.jpg)
 
 ### Toelichting
 

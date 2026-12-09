@@ -19,7 +19,7 @@ We hebben bewust gekozen voor een minimale eerste versie, die we kunnen uitbreid
 
 ## The Three Minds
 
-![Drie Minds met afzonderlijk eigenaarschap komen via selectieve contextselectie samen in een actieve AI-sessie.](slides/img/multi-mind-v1-three-minds.png)
+![Drie Minds met afzonderlijk eigenaarschap komen via selectieve contextselectie samen in een actieve AI-sessie.](../slides/img/multi-mind-v1-three-minds.png)
 
 | Mind | Centrale vraag | Eigenaarschap |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ We hebben bewust gekozen voor een minimale eerste versie, die we kunnen uitbreid
 
 De Organizational Mind vormt ons gedeelde bedrijfsgeheugen. Hier bewaren we kennis die relevant is voor Studio Bakkie als organisatie en die we bij meerdere projecten kunnen toepassen.
 
-![De minimale Organizational Mind met INDEX.md, organization.md en vijf hoofdmappen, inclusief de verantwoordelijkheid per onderdeel.](slides/img/multi-mind-v1-organization.png)
+![De minimale Organizational Mind met INDEX.md, organization.md en vijf hoofdmappen, inclusief de verantwoordelijkheid per onderdeel.](../slides/img/multi-mind-v1-organization.png)
 
 | Onderdeel | Verantwoordelijkheid |
 | --- | --- |
@@ -75,7 +75,7 @@ Strategie blijft voorlopig onderdeel van `organization.md`. Besluiten en AI-expe
 
 De Project Mind bevat alle kennis die specifiek is voor een klant, product of project. We hebben ervoor gekozen deze kennis in dezelfde repository als het daadwerkelijke product onder te brengen, maar wel in een afzonderlijke `project-mind/` map.
 
-![Een private projectrepository met afzonderlijke Project Mind, productcode en AI-instructies in de root.](slides/img/multi-mind-v1-project.png)
+![Een private projectrepository met afzonderlijke Project Mind, productcode en AI-instructies in de root.](../slides/img/multi-mind-v1-project.png)
 
 | Onderdeel | Verantwoordelijkheid |
 | --- | --- |
@@ -107,7 +107,7 @@ Hierdoor kan een AI-agent bij het ontwikkelen van een website gericht de merkide
 
 De Personal Mind zorgt ervoor dat een AI-agent rekening kan houden met onze individuele expertise, voorkeuren en manier van werken.
 
-![De lokale, private Personal Mind met profile.md, preferences.md, skills en inbox.](slides/img/multi-mind-v1-personal.png)
+![De lokale, private Personal Mind met profile.md, preferences.md, skills en inbox.](../slides/img/multi-mind-v1-personal.png)
 
 | Onderdeel | Verantwoordelijkheid |
 | --- | --- |
@@ -128,7 +128,7 @@ Persoonlijke voorkeuren kunnen onze samenwerking met AI beïnvloeden, maar mogen
 
 We gebruiken één centrale bedrijfsrepository voor de Organizational Mind en afzonderlijke private repositories voor klantprojecten.
 
-![Studio Bakkie GitHub Organization met centrale multi-mind repository en afzonderlijke private klantrepositories. De Personal Minds blijven lokaal buiten de organisatie.](slides/img/multi-mind-v1-repositories.png)
+![Studio Bakkie GitHub Organization met centrale multi-mind repository en afzonderlijke private klantrepositories. De Personal Minds blijven lokaal buiten de organisatie.](../slides/img/multi-mind-v1-repositories.png)
 
 De centrale `multi-mind` repository bevat ook `project-template/`, `personal-template/` en `docs/`. Deze dienen voor het initialiseren van nieuwe Minds en voor handleidingen; het zijn geen aanvullende kennis-Minds.
 
@@ -168,7 +168,7 @@ In `CLAUDE.md` verwijzen we naar dezelfde instructies met `@AGENTS.md`. Daarnaas
 | `.claude/settings.json` | Geeft Claude Code leestoegang tot `../multi-mind/organization-mind` en blokkeert bewerken in `../multi-mind/`. |
 | `.claude/skills/` | Dunne wrappers `/knowledge-pull` en `/knowledge-push` die de centrale Skills uit de Organizational Mind lezen. |
 
-![Een homepage-opdracht voor een restaurantwebsite. De AI selecteert uitsluitend relevante standaarden, klantcontext en toegestane persoonlijke voorkeuren uit de drie Minds.](slides/img/multi-mind-v1-context.png)
+![Een homepage-opdracht voor een restaurantwebsite. De AI selecteert uitsluitend relevante standaarden, klantcontext en toegestane persoonlijke voorkeuren uit de drie Minds.](../slides/img/multi-mind-v1-context.png)
 
 De AI hoeft niet alle beschikbare kennis te laden. Dit maakt de context gerichter en kan onnodig tokengebruik verminderen. De bestandspaden zijn verwijzingen, geen toegangscontrole; toegang moet afzonderlijk worden ingesteld. Een reguliere webchat krijgt niet automatisch toegang tot lokale bestanden.
 
@@ -180,7 +180,7 @@ Alle drie de Minds functioneren volgens hetzelfde kennisprotocol.
 - **Knowledge Push:** nieuwe inzichten uit een AI-sessie selecteren, classificeren en voorstellen.
 - **Human Validation:** beoordelen of nieuwe informatie correct, relevant en geschikt is om te bewaren.
 
-![De kenniscyclus van Knowledge Pull naar AI Session, Knowledge Push, inbox en menselijke validatie, waarna goedgekeurde kennis weer beschikbaar wordt voor volgende sessies.](slides/img/multi-mind-v1-lifecycle.png)
+![De kenniscyclus van Knowledge Pull naar AI Session, Knowledge Push, inbox en menselijke validatie, waarna goedgekeurde kennis weer beschikbaar wordt voor volgende sessies.](../slides/img/multi-mind-v1-lifecycle.png)
 
 ### Waarom heeft iedere Mind een inbox?
 
@@ -225,7 +225,7 @@ We creëren geen afzonderlijke kennisdatabase voor iedere tool. Obsidian, VS Cod
 
 ## De volledige structuur
 
-![De volledige lokale V1-structuur: multi-mind, afzonderlijke projectrepositories en de lokale Personal Mind buiten de bedrijfsrepositories.](slides/img/multi-mind-v1-local-structure.png)
+![De volledige lokale V1-structuur: multi-mind, afzonderlijke projectrepositories en de lokale Personal Mind buiten de bedrijfsrepositories.](../slides/img/multi-mind-v1-local-structure.png)
 
 ```text
 ~/
@@ -286,7 +286,7 @@ De conventionele technische bestandsnamen `INDEX.md`, `AGENTS.md`, `CLAUDE.md`, 
 
 ## Hoe groeit de architectuur met ons mee?
 
-![Groeipad van Manual Multi-Mind naar Structured Multi-Mind, Connected Multi-Mind en een optioneel Studio Bakkie OS.](slides/img/multi-mind-v1-roadmap.png)
+![Groeipad van Manual Multi-Mind naar Structured Multi-Mind, Connected Multi-Mind en een optioneel Studio Bakkie OS.](../slides/img/multi-mind-v1-roadmap.png)
 
 | Versie | Richting | Uitbreidingen |
 | --- | --- | --- |
