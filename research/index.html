@@ -924,6 +924,11 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 <script>
 {
   const app = document.getElementById('app');
+  // Afbeeldingspaden in de markdown zijn relatief aan het bestand zelf (zodat ze ook op GitHub
+  // goed tonen): ../slides/img/ in posts/ en instructies/, img/ in slides/. Deze pagina staat in
+  // research/, dus die paden worden hier slides/img/.
+  const parseMd = marked.parse.bind(marked);
+  marked.parse = (md, opts) => parseMd(String(md).replace(/(!\[[^\]]*\]\()(?:\.\.\/slides\/img\/|img\/)/g, '$1slides/img/'), opts);
   // Hoogte van de navigatie, zodat de filterbalk eronder blijft plakken
   const navEl = document.querySelector('.nav');
   if (navEl) new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', `${navEl.offsetHeight}px`)).observe(navEl);

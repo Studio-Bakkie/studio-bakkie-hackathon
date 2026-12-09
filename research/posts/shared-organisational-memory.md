@@ -34,7 +34,7 @@ We onderscheiden drie kennisniveaus:
 | Project Mind | Wat bouwen we? | Briefing, merkidentiteit, requirements, design en projectkennis. |
 | Personal Mind | Hoe werk ik? | Professioneel profiel, voorkeuren en persoonlijke Skills. |
 
-![Drie afzonderlijke Minds leveren relevante context aan een AI-sessie.](slides/img/three-minds-architecture.png)
+![Drie afzonderlijke Minds leveren relevante context aan een AI-sessie.](../slides/img/three-minds-architecture.png)
 
 De Organizational Mind wordt gedeeld binnen Studio Bakkie. Projectkennis blijft binnen de betreffende private projectrepository. De Personal Mind blijft lokaal en wordt alleen met expliciete toestemming geraadpleegd.
 

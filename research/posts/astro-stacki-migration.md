@@ -16,7 +16,7 @@ Begin je een nieuwe site in plaats van een bestaande om te zetten? Zie [Lumos & 
 
 Astro is een open-source webframework voor componentgebaseerde websites. Stacki is een visuele editor boven op Astro-projecten. Claude Code kan de bronbestanden ontwikkelen en onderhouden. Dezelfde lokale codebase vormt de basis voor alle drie de tools; GitHub verzorgt versiebeheer en review.
 
-![Claude Code en Stacki werken met dezelfde lokale Astro-codebase, die via GitHub wordt beheerd.](slides/img/astro-stacki-codebase.webp)
+![Claude Code en Stacki werken met dezelfde lokale Astro-codebase, die via GitHub wordt beheerd.](../slides/img/astro-stacki-codebase.webp)
 
 ## Wat voor taal is Astro?
 
@@ -50,7 +50,7 @@ const subtitle = "Digital experiences";
 </style>
 ```
 
-![Een Astro-component bestaat uit frontmatter, HTML-template en CSS; het resultaat is een weergegeven hero.](slides/img/astro-component-anatomy.webp)
+![Een Astro-component bestaat uit frontmatter, HTML-template en CSS; het resultaat is een weergegeven hero.](../slides/img/astro-component-anatomy.webp)
 
 Astro voert de frontmatter uit tijdens de build of op de server, niet in de browser. Voor browserinteracties gebruiken we scripts of interactieve componenten, bijvoorbeeld met React, Vue of Svelte.
 
@@ -76,7 +76,7 @@ Niet iedere Astro-constructie is automatisch visueel bewerkbaar. Complexe onderd
 
 Het doel is behoud van het oorspronkelijke ontwerp, content, routes en functionaliteit, met een onderhoudbare Astro-structuur.
 
-![Migratie van bestaande website via Claude-audit, Astro-conversie, Stacki en kwaliteitscontrole.](slides/img/astro-migration-workflow.webp)
+![Migratie van bestaande website via Claude-audit, Astro-conversie, Stacki en kwaliteitscontrole.](../slides/img/astro-migration-workflow.webp)
 
 ### Stap 1. Analyseer en bescherm het origineel
 
@@ -86,7 +86,7 @@ Laat Claude Code eerst de bestaande repository analyseren: routes, componenten, 
 
 Maak in een afzonderlijke migratieomgeving een Astro-project met `npm create astro@latest`. Laat Claude de bestaande onderdelen mappen naar de nieuwe structuur.
 
-![Voorbeelden van component mapping: HTML naar Astro-pagina's, gedeelde headers naar componenten, templates naar layouts en CSS naar styles.](slides/img/astro-component-mapping.webp)
+![Voorbeelden van component mapping: HTML naar Astro-pagina's, gedeelde headers naar componenten, templates naar layouts en CSS naar styles.](../slides/img/astro-component-mapping.webp)
 
 ### Stap 3. Laat Claude de conversie uitvoeren
 
@@ -138,7 +138,7 @@ Een Webflow-export bevat niet noodzakelijk alle CMS- en platformfunctionaliteit.
 
 Na een geslaagde pilot leggen we de gevalideerde bevindingen en procedure vast in onze Organizational Mind. Nieuwe voorstellen gaan eerst naar `inbox/`.
 
-![Gevalideerde migratiekennis wordt verdeeld over standards, workflows, skills en knowledge binnen de Organizational Mind.](slides/img/astro-multi-mind.webp)
+![Gevalideerde migratiekennis wordt verdeeld over standards, workflows, skills en knowledge binnen de Organizational Mind.](../slides/img/astro-multi-mind.webp)
 
 Voorbeeldbestanden: `standards/astro-development.md`, `workflows/website-migration.md`, `skills/astro-migration/SKILL.md` en `knowledge/astro-stacki-findings.md`. Klantspecifieke kennis blijft in `project-mind/` binnen de betreffende projectrepository.
 
