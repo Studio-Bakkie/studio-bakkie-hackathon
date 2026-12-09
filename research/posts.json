@@ -141,6 +141,26 @@
   ],
   "posts": [
     {
+      "slug": "personal-mind-lokaal",
+      "titel": "Je Personal Mind: wat blijft op je computer en wat ziet een chat?",
+      "datum": "2026-12-09",
+      "tijd": "22:40",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "context-engineering",
+        "samenwerken"
+      ],
+      "samenvatting": "Bewaar je eigen werkvoorkeuren lokaal. Bepaal per sessie wat Claude Code of Codex mag lezen en wat je eventueel meeneemt naar een chat op je telefoon.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 3,
+      "tools": [
+        "github",
+        "claude",
+        "chatgpt"
+      ]
+    },
+    {
       "slug": "multi-mind-usecases",
       "titel": "Werken met de Multi-Mind, van code tot losse chat",
       "datum": "2026-12-09",
