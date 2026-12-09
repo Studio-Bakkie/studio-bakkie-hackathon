@@ -1,7 +1,7 @@
 ---
 titel: Shared organisational memory
 datum: 2026-12-08
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-09
 themas: context-engineering, samenwerken, mcp-skills-hooks
 samenvatting: Hoe we bij Studio Bakkie individueel met AI werken, gezamenlijk kennis ontwikkelen en gevalideerde inzichten hergebruiken.
 status: lopend
@@ -80,8 +80,10 @@ Lees verder:
 
 - [Multi-Mind Architecture V1](#multi-mind-architecture-v1): de gekozen mappenstructuur, verantwoordelijkheden en ontwerpkeuzes.
 - [Je Multi-Mind inrichten](#instructie-multi-mind-inrichten): praktische implementatie.
+- [Connected Workflows](#connected-workflows): hoe we kennis en code tussen twee werkplekken synchroon houden, en wat we daarvan kunnen automatiseren.
 
 ## Logboek
 
 - **2026-12-08:** eerste onderzoeksversie en verdere verdieping tijdens de hackathon.
 - **2026-12-08:** gecureerd tot conceptartikel; de definitieve architectuur is ondergebracht in Multi-Mind Architecture V1. De implementatie moet nog worden gevalideerd.
+- **2026-12-09:** verwijzing naar Connected Workflows toegevoegd.

@@ -141,6 +141,33 @@
   ],
   "posts": [
     {
+      "slug": "connected-workflows",
+      "titel": "Connected Workflows: samenwerken met AI, GitHub en de Multi-Mind",
+      "datum": "2026-12-09",
+      "tijd": "09:07",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "samenwerken",
+        "git-github",
+        "context-engineering",
+        "mcp-skills-hooks",
+        "kwaliteit-oplevering"
+      ],
+      "samenvatting": "Individueel werken met Claude, ChatGPT en Stacki, gezamenlijk kennis en code beheren via GitHub. Automatiseer synchronisatiesignalen, kwaliteitscontroles en previews, met menselijke review.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 7,
+      "tools": [
+        "stacki-astro",
+        "obsidian",
+        "vercel",
+        "vscode",
+        "github",
+        "claude",
+        "chatgpt"
+      ]
+    },
+    {
       "slug": "lumos-astro-stacki",
       "titel": "Lumos & Stacki: van starter naar eigen merkidentiteit",
       "datum": "2026-12-09",
@@ -189,7 +216,7 @@
       "titel": "Multi-Mind Architecture V1",
       "datum": "2026-12-08",
       "tijd": "23:21",
-      "bijgewerkt": "2026-12-08",
+      "bijgewerkt": "2026-12-09",
       "themas": [
         "context-engineering",
         "samenwerken",
@@ -257,7 +284,7 @@
       "titel": "Shared organisational memory",
       "datum": "2026-12-08",
       "tijd": "12:36",
-      "bijgewerkt": "2026-12-08",
+      "bijgewerkt": "2026-12-09",
       "themas": [
         "context-engineering",
         "samenwerken",

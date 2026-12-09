@@ -1,7 +1,7 @@
 ---
 titel: Multi-Mind Architecture V1
 datum: 2026-12-08
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-09
 themas: context-engineering, samenwerken, mcp-skills-hooks
 samenvatting: Onze gecureerde kennisarchitectuur voor Studio Bakkie. Drie afzonderlijke Minds, een minimale mappenstructuur en één gedeeld protocol om kennis met AI te ontwikkelen en te hergebruiken.
 status: lopend
@@ -203,7 +203,7 @@ De inbox is daarmee een tijdelijke tussenlaag tussen nieuwe inzichten en gevalid
 | VS Code | Technische werkomgeving. |
 | Claude Code / Codex | Context ophalen, kennis verwerken en werkzaamheden uitvoeren. |
 
-We creëren geen afzonderlijke kennisdatabase voor iedere tool. Obsidian, VS Code en onze lokale AI-agents werken met dezelfde onderliggende bestanden, waarvoor de juiste toegang moet worden ingesteld. Git zorgt voor synchronisatie en review van gedeelde kennis.
+We creëren geen afzonderlijke kennisdatabase voor iedere tool. Obsidian, VS Code en onze lokale AI-agents werken met dezelfde onderliggende bestanden, waarvoor de juiste toegang moet worden ingesteld. Git zorgt voor synchronisatie en review van gedeelde kennis. Hoe die synchronisatie tussen twee werkplekken verloopt, en wat we daarvan kunnen automatiseren, staat in [Connected Workflows](#connected-workflows).
 
 ## De volledige structuur
 
