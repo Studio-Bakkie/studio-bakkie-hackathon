@@ -1,7 +1,7 @@
 ---
 titel: Stacki & Astro: van bestaande website naar visueel bewerkbare code
 datum: 2026-12-08
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-09
 themas: stackkeuze, design-naar-code, agentic-tools, kwaliteit-oplevering
 samenvatting: Wat Astro-code is, hoe Stacki deze visueel toegankelijk maakt en hoe we met Claude Code een bestaande website gecontroleerd migreren naar Astro.
 bron: https://docs.astro.build/en/basics/astro-components/
@@ -9,6 +9,8 @@ status: lopend
 ---
 
 Astro, Stacki en Claude Code vormen samen een hybride developmentworkflow: AI ontwikkelt de technische basis, wij verfijnen het ontwerp visueel en de code blijft in onze eigen repository. Dit artikel vervolgt het [onderzoek naar Stacki, Astro en Claude](#stacki-astro-claude).
+
+Begin je een nieuwe site in plaats van een bestaande om te zetten? Zie [Lumos & Stacki: van starter naar eigen merkidentiteit](#lumos-astro-stacki).
 
 ## Wat zijn Astro en Stacki?
 
