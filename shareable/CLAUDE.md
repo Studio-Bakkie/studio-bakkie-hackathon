@@ -10,6 +10,7 @@ Een deelbare versie van de research-pagina, voor mensen buiten het team. Zelfde 
 - Afbeeldingen alleen uit `slides/img/` in deze map. De diagrammen zijn opnieuw gemaakt zonder namen of logo's; gebruik geen afbeeldingen uit `../research/slides/img/` zonder ze eerst te bekijken.
 - Geen links naar de hackathon-, skills- of styleguide-pagina's.
 - `build.py` werkt de hackathon-pagina niet bij.
+- `### Uitgelicht` onder een slide met een link naar een heel artikel of een hele instructie toont een donkere kenniskaart met titel, samenvatting en leestijd of stappen.
 - Het hackathon-deck gebruikt `#ga-N`-links naar slides; die controleert `build.py` niet. Tel opnieuw na het toevoegen of verwijderen van een slide.
 - Datums staan als datum op de kaarten, niet als "Dag 1".
 

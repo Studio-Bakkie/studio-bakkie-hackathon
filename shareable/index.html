@@ -414,6 +414,17 @@ a.ref:hover::after { transform: rotate(90deg) scale(1.15); }
 .s-bord .pp-main > ul li.has-ref { position: relative; box-shadow: inset 0 -3px 0 var(--accent); }
 .s-bord .pp-main > ul li.has-ref a.ref { text-decoration: none; color: inherit; }
 .s-bord .pp-main > ul li.has-ref a.ref::after { position: absolute; right: 8px; bottom: 9px; margin: 0; }
+.pp-feat { display: grid; gap: 12px; margin-top: 8px; }
+.feat-card { position: relative; display: grid; gap: 10px; padding: 26px 28px; border-radius: 22px; background: var(--esp); color: var(--cream); text-decoration: none; overflow: hidden; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.feat-card::before { content: ""; position: absolute; right: -70px; top: -90px; width: 220px; height: 220px; border-radius: 999px; background: var(--foam); opacity: .1; }
+.feat-card:hover { transform: rotate(-1deg); }
+.feat-card .fc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.feat-card .fc-type { padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--paper); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.feat-card .fc-meta { padding: 4px 10px; border-radius: 999px; background: rgba(249,217,168,.14); color: var(--foam); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.pp-feat .feat-card .fc-title { display: block !important; color: var(--cream) !important; font-weight: 700; font-family: var(--f-head); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -.01em; }
+.feat-card .fc-sum { color: rgba(244,237,226,.75); font-size: 16px; line-height: 1.5; max-width: 36em; }
+.pp-feat .feat-card .fc-cta { color: var(--foam) !important; font-weight: 600; }
+.pp-feat .feat-card, .pp-feat .feat-card:hover { color: var(--cream); text-decoration: none; }
 .pp-rel { display: grid; gap: 10px; }
 .pp-rel .pp-label { color: var(--accent); }
 .pp-rel ul { list-style: none; padding: 0; display: flex !important; flex-wrap: wrap; gap: 8px !important; }
@@ -1359,7 +1370,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
   }
   function markRefs(root) {
     root.querySelectorAll('a[href^="#"]').forEach(a => {
-      if (a.closest('.slide-end, .head-actions') || a.classList.contains('btn')) return;
+      if (a.closest('.slide-end, .head-actions') || a.classList.contains('btn') || a.classList.contains('feat-card')) return;
       const ref = parseRef(a.getAttribute('href'));
       if (!ref) return;
       a.classList.add('ref');
@@ -1494,6 +1505,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     bronnen: ['Bronnen', '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'],
     toelichting: ['Toelichting', '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>'],
     gerelateerd: ['Gerelateerd', '<path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="m9 15 6-6M11 9h4v4"/>'],
+    uitgelicht: ['Uitgelicht', '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h12"/>'],
     discussie: ['Discussie', '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>'],
   };
   const partIco = k => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PARTS[k][1]}</svg>`;
@@ -1516,6 +1528,20 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       d.innerHTML = `<summary>${partIco('verdieping')}<span>Verdieping</span><i aria-hidden="true">+</i></summary><div></div>`;
       groups.verdieping.forEach(el => d.lastElementChild.appendChild(el));
       main.appendChild(d);
+    }
+    if (groups.uitgelicht) {
+      const f = document.createElement('div'); f.className = 'pp-feat';
+      groups.uitgelicht.forEach(el => el.querySelectorAll('a[href^="#"]').forEach(a => {
+        const ref = parseRef(a.getAttribute('href'));
+        if (!ref || (ref.type !== 'post' && ref.type !== 'instr')) return;
+        const isPost = ref.type === 'post', it = isPost ? ref.post : ref.ins;
+        const meta = isPost ? `${it.leestijd} min lezen` : [`${it.stappen} stappen`, it.duur].filter(Boolean).join(' · ');
+        const card = document.createElement('a');
+        card.className = 'feat-card'; card.href = a.getAttribute('href');
+        card.innerHTML = `<span class="fc-top"><span class="fc-type mono">${isPost ? 'Artikel' : 'Instructie'}</span><span class="fc-meta mono">${esc(meta)}</span></span><strong class="fc-title">${esc(it.titel)}</strong><span class="fc-sum">${esc(it.samenvatting)}</span><span class="fc-cta">${isPost ? 'Lees het artikel' : 'Start de instructie'} <span aria-hidden="true">&rarr;</span></span>`;
+        f.appendChild(card);
+      }));
+      if (f.children.length) main.appendChild(f);
     }
     if (groups.gerelateerd) {
       const r = document.createElement('div'); r.className = 'pp-rel';

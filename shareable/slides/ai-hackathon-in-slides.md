@@ -319,11 +319,10 @@ Elk artikel en elke instructie in één slide: waar het over gaat en wanneer je 
 
 - **Waar het over gaat:** waarom een team met AI een gedeeld geheugen nodig heeft, en hoe je het samen opbouwt
 - **Gebruik het als:** je het idee aan iemand wilt uitleggen, of wilt beslissen of je ermee begint
-- **Leestijd:** 3 minuten
 
-### Gerelateerd
+### Uitgelicht
 
-- [Lees het artikel](#gedeeld-kennisgeheugen)
+- [open](#gedeeld-kennisgeheugen)
 
 ---
 
@@ -332,11 +331,12 @@ Elk artikel en elke instructie in één slide: waar het over gaat en wanneer je 
 
 - **Waar het over gaat:** de drie Minds, de mappenstructuur, de instructiebestanden en het groeipad
 - **Gebruik het als:** je de structuur wilt opzetten of wilt begrijpen waarom hij zo is
-- **Leestijd:** 5 minuten
+
+### Uitgelicht
+
+- [open](#multi-mind-architectuur)
 
 ### Gerelateerd
-
-- [Lees het artikel](#multi-mind-architectuur)
 - [De drie Minds](#multi-mind-architectuur/de-drie-minds)
 
 ---
@@ -346,11 +346,12 @@ Elk artikel en elke instructie in één slide: waar het over gaat en wanneer je 
 
 - **Waar het over gaat:** hoe Claude, ChatGPT, Codex en Copilot dezelfde bron lezen, en via die bron met elkaar communiceren
 - **Gebruik het als:** collega's verschillende AI-tools gebruiken en toch dezelfde kennis moeten delen
-- **Leestijd:** 4 minuten
+
+### Uitgelicht
+
+- [open](#een-waarheid-meerdere-ais)
 
 ### Gerelateerd
-
-- [Lees het artikel](#een-waarheid-meerdere-ais)
 - [Hoe elke tool de bron leest](#een-waarheid-meerdere-ais/hoe-elke-tool-de-bron-leest)
 
 ---
@@ -360,11 +361,12 @@ Elk artikel en elke instructie in één slide: waar het over gaat en wanneer je 
 
 - **Waar het over gaat:** het ritme waarmee kennis uit losse sessies in de gedeelde waarheid komt
 - **Gebruik het als:** je afspraken wilt maken over wanneer je kennis ophaalt, voorstelt en beoordeelt
-- **Leestijd:** 3 minuten
+
+### Uitgelicht
+
+- [open](#kennisflow-pull-push-review)
 
 ### Gerelateerd
-
-- [Lees het artikel](#kennisflow-pull-push-review)
 - [De wekelijkse review](#kennisflow-pull-push-review/de-wekelijkse-review)
 
 ---
@@ -374,11 +376,10 @@ Elk artikel en elke instructie in één slide: waar het over gaat en wanneer je 
 
 - **Waar het over gaat:** branches en pull requests, kennis die vanzelf merget en code die een mens beoordeelt
 - **Gebruik het als:** je wilt weten hoe wijzigingen veilig samenkomen, of wat je kunt automatiseren
-- **Leestijd:** 3 minuten
 
-### Gerelateerd
+### Uitgelicht
 
-- [Lees het artikel](#github-als-verbindingslaag)
+- [open](#github-als-verbindingslaag)
 
 ---
 
@@ -387,11 +388,10 @@ Elk artikel en elke instructie in één slide: waar het over gaat en wanneer je 
 
 - **Wat je daarna hebt:** een kennisrepository, een projectrepository en een eigen Personal Mind
 - **Gebruik het als:** je de pilot echt gaat starten
-- **Duur:** ongeveer 60 minuten, met een collega voor de review
 
-### Gerelateerd
+### Uitgelicht
 
-- [Start de instructie](#instructie-multi-mind-opzetten)
+- [open](#instructie-multi-mind-opzetten)
 
 ---
 
@@ -400,11 +400,10 @@ Elk artikel en elke instructie in één slide: waar het over gaat en wanneer je 
 
 - **Wat je daarna hebt:** Claude Code, Claude, ChatGPT, Codex en Copilot op dezelfde bron
 - **Gebruik het als:** de kennisrepository staat en je hem in je eigen tools wilt gebruiken
-- **Duur:** ongeveer 45 minuten
 
-### Gerelateerd
+### Uitgelicht
 
-- [Start de instructie](#instructie-ai-tools-koppelen)
+- [open](#instructie-ai-tools-koppelen)
 
 ---
 
@@ -413,11 +412,10 @@ Elk artikel en elke instructie in één slide: waar het over gaat en wanneer je 
 
 - **Wat je daarna hebt:** de kennis en je project lokaal, klaar om met Claude Code in te werken
 - **Gebruik het als:** je voor het eerst meedoet of op een nieuwe computer begint
-- **Duur:** ongeveer 10 minuten
 
-### Gerelateerd
+### Uitgelicht
 
-- [Start de instructie](#instructie-repository-clonen)
+- [open](#instructie-repository-clonen)
 
 ---
 
