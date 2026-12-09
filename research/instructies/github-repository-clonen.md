@@ -90,6 +90,7 @@ git switch main && git pull
 
 - In VS Code: kies `main` linksonder in de statusbalk en klik **Sync Changes** in het paneel Source Control.
 - Of vraag Claude Code: "Haal de laatste versie van main op."
+- Werk je samen aan dezelfde site? Maak per taak een eigen branch. Zie [Connected Workflows](#connected-workflows/tegelijkertijd-aan-dezelfde-website-werken).
 
 ## Klaar als
 
