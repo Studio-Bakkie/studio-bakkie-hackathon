@@ -5,7 +5,7 @@ bijgewerkt: 2026-12-09
 themas: git-github, samenwerken, mcp-skills-hooks
 samenvatting: Branches en pull requests als vaste route voor elke wijziging, kennis die automatisch merget en code die een mens bewust beoordeelt, en wat je verder kunt automatiseren.
 status: lopend
-tools: github, claude, vscode
+tools: github, vscode
 ---
 
 ## Waarom GitHub?

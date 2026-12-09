@@ -5,7 +5,7 @@ bijgewerkt: 2026-12-09
 themas: context-engineering, samenwerken, mcp-skills-hooks
 samenvatting: Drie afzonderlijke Minds, een minimale mappenstructuur en één gedeeld protocol, zodat iedereen individueel met AI werkt maar het team samen kennis opbouwt.
 status: lopend
-tools: github, claude, vscode
+tools: github, vscode
 ---
 
 ## Het idee

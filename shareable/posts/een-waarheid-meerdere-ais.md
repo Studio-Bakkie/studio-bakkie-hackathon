@@ -5,7 +5,7 @@ bijgewerkt: 2026-12-09
 themas: context-engineering, agentic-tools, samenwerken, mcp-skills-hooks
 samenvatting: Hoe Claude, ChatGPT, Codex en Copilot dezelfde gevalideerde kennis gebruiken, en hoe AI-sessies via één repository met elkaar communiceren in plaats van rechtstreeks.
 status: lopend
-tools: claude, chatgpt, copilot, github
+tools: chatgpt, copilot, github
 ---
 
 ## De vraag

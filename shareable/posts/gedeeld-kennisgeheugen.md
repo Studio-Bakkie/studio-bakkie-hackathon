@@ -5,7 +5,7 @@ bijgewerkt: 2026-12-09
 themas: context-engineering, samenwerken, mcp-skills-hooks
 samenvatting: Waarom een team met AI een gedeeld geheugen nodig heeft, wat erin staat en hoe je het samen opbouwt: ophalen, werken, voorstellen, valideren en hergebruiken.
 status: lopend
-tools: github, claude, chatgpt
+tools: github, chatgpt
 ---
 
 ## Wat is een gedeeld kennisgeheugen?

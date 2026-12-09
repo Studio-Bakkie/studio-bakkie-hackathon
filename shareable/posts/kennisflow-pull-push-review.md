@@ -5,7 +5,7 @@ bijgewerkt: 2026-12-09
 themas: context-engineering, mcp-skills-hooks, samenwerken, git-github
 samenvatting: Het ritme waarmee kennis uit losse AI-sessies in de gedeelde waarheid terechtkomt: ophalen bij de start, concepten tijdens het werk, één push per dag en een wekelijkse review van 30 minuten.
 status: lopend
-tools: claude, github
+tools: github
 ---
 
 ## Waarom een ritme?
