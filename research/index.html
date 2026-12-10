@@ -959,6 +959,35 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
   .finish { padding: 22px 20px; }
 }
 @media (max-width: 520px) { .switch a.sw-share { display: none; } }
+
+/* Paginanavigatie: de secties van deze pagina zitten achter één knop naast de paginawissel,
+   zodat lange lijsten de navigatie niet breken. Werkt op elke schermbreedte hetzelfde. */
+.nav .nav-right { gap: 12px; }
+.pnav { position: relative; flex: none; }
+.nav .menu-btn { display: inline-flex; align-items: center; gap: 9px; width: auto; height: 48px; padding: 0 16px 0 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--esp); font-family: var(--f-body); font-size: 15px; transition: background-color .2s, border-color .2s, color .2s; }
+.nav .menu-btn b { font-weight: 500; white-space: nowrap; }
+.nav .menu-btn:hover { background: var(--paper); border-color: var(--esp); color: var(--esp); }
+.nav .menu-btn[aria-expanded="true"] { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+.nav .menu-btn .chev { transition: transform .2s var(--ease); }
+.nav .menu-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.nav .nav-links { position: absolute; top: calc(100% + 12px); right: 0; left: auto; z-index: 30; display: none; flex-direction: column; align-items: stretch; gap: 2px; width: max-content; min-width: 260px; max-width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 130px); overflow-y: auto; padding: 10px; background: var(--paper); border: 1.5px solid var(--esp); border-radius: 18px; box-shadow: 6px 6px 0 var(--esp); list-style: none; counter-reset: pn; }
+.nav .nav-links.open { display: flex; }
+.nav .nav-links::before { content: "Op deze pagina"; padding: 6px 12px 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.nav .nav-links li { width: 100%; counter-increment: pn; }
+.nav .nav-links a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--esp); text-decoration: none; white-space: normal; }
+.nav .nav-links a::before { content: counter(pn, decimal-leading-zero); flex: none; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.nav .nav-links a::after { display: none; }
+.nav .nav-links a:hover, .nav .nav-links a:focus-visible { background: var(--cream); }
+.nav .nav-links a.active { background: var(--foam); color: var(--esp); }
+@media (max-width: 1000px) {
+  .nav .menu-btn { width: 48px; padding: 0; justify-content: center; }
+  .nav .menu-btn b, .nav .menu-btn .chev { display: none; }
+}
+@media (max-width: 600px) {
+  .pnav { position: static; }
+  .nav .nav-links { left: 16px; right: 16px; top: calc(100% + 8px); width: auto; max-width: none; min-width: 0; box-shadow: 4px 4px 0 var(--esp); }
+}
+@media (max-width: 440px) { .nav .menu-btn { width: 40px; height: 40px; } }
 </style>
 </head>
 <body>
@@ -969,19 +998,21 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
       <span class="logo-text">Studio Bakkie</span>
     </a>
     <div class="nav-right">
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#overzicht" data-goto="filters">Filters</a></li>
-        <li><a href="#overzicht" data-goto="lijst">Artikelen</a></li>
-        <li><a href="#overzicht" data-goto="slides">Slides</a></li>
-        <li><a href="#overzicht" data-goto="instructies">Instructies</a></li>
-      </ul>
       <div class="switch" data-active="research" role="navigation" aria-label="Wissel van pagina">
         <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon<span class="sw-long"> overzicht</span></a>
         <a href="#overzicht" aria-current="page">Research</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" class="sw-share" data-local="../shareable/" target="_blank" rel="noopener">Shareable</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen"><span></span></button>
+      <div class="pnav">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><b class="pnav-label">Op deze pagina</b><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#overzicht" data-goto="filters">Filters</a></li>
+          <li><a href="#overzicht" data-goto="lijst">Artikelen</a></li>
+          <li><a href="#overzicht" data-goto="slides">Slides</a></li>
+          <li><a href="#overzicht" data-goto="instructies">Instructies</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </nav>
@@ -2259,10 +2290,10 @@ const ICONS = {"gedeeld-geheugen": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"
 
   // Navigatie: ankerlinks naar het overzicht, ook vanuit een artikel of deck
   const menuBtn = document.querySelector('.menu-btn'), navLinks = document.getElementById('nav-links');
-  const closeMenu = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Menu openen'); navLinks.classList.remove('open'); };
+  const closeMenu = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Op deze pagina'); navLinks.classList.remove('open'); };
   menuBtn.addEventListener('click', () => {
     const open = menuBtn.getAttribute('aria-expanded') !== 'true';
-    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Paginanavigatie sluiten' : 'Op deze pagina');
     navLinks.classList.toggle('open', open);
   });
   navLinks.addEventListener('click', e => {
@@ -2282,6 +2313,16 @@ const ICONS = {"gedeeld-geheugen": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"
 <script>
 // Op GitHub Pages en lokaal blijven de links tussen de pagina's binnen de site.
 if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
+</script>
+<script>
+  // Paginanavigatie sluiten bij een klik ernaast of met Escape
+  (() => {
+    const btn = document.querySelector('.pnav .menu-btn'), list = document.getElementById('nav-links');
+    if (!btn || !list) return;
+    const close = () => { if (!list.classList.contains('open')) return; list.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Op deze pagina'); };
+    document.addEventListener('click', e => { if (!e.target.closest('.pnav')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && list.classList.contains('open')) { close(); btn.focus(); } });
+  })();
 </script>
 </body>
 </html>
