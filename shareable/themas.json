@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "git-github",
+    "naam": "Git en GitHub"
+  },
+  {
+    "slug": "agentic-tools",
+    "naam": "Agentic coding tools"
+  },
+  {
+    "slug": "context-engineering",
+    "naam": "Context engineering"
+  },
+  {
+    "slug": "mcp-skills-hooks",
+    "naam": "MCP, skills en hooks"
+  },
+  {
+    "slug": "samenwerken",
+    "naam": "Samenwerken in een team"
+  }
+]
