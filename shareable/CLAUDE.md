@@ -27,3 +27,10 @@ Gedeeld als claude.ai-artifact (`97a6be72-3665-40ed-bf5c-4f4df4c8b4f3`), zodat d
 - Deze map is de bron. ChatGPT en Claude werken allebei alleen in `shareable/`. De Claude-artifact is de kopie die met mensen buiten het team gedeeld wordt; neem nieuwe content daarnaar over op verzoek (publiceer alles behalve CLAUDE.md en build.py).
 - De GitHub Pages-versie is openbaar onder een URL met de teamnaam. Deel extern alleen de artifact.
 - Nieuwe artikelen zijn neutrale bewerkingen van stukken uit `../research/`. Kopieer niet letterlijk: haal namen, klanten, websitewerk en stackkeuzes eruit en gebruik voorbeelden over leertrajecten.
+
+## Pagina's
+
+- Drie tabs: `index.html` (Overzicht voor Learning Heroes: hackathon, acht thema's met modal, meerwaarde per thema, pilot), `research.html` (artikelen, slides, instructies; laadt `posts.json`) en `skills.html` (neutrale kopie van `../skills/index.html`).
+- Links tussen de pagina's zijn relatief (`research.html#slug`, `research.html#slides-deck/nr`), zodat ze ook in de artifact werken.
+- De naam Learning Heroes mag op deze pagina's staan, ook op de openbare site (Lars, 10 december 2026).
+- Werk de thema-modals in `index.html` bij als er een artikel of instructie bijkomt.
