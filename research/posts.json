@@ -162,6 +162,26 @@
       ]
     },
     {
+      "slug": "rollen-in-de-multi-mind",
+      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "reviewen-github",
+        "kennisflow",
+        "gedeeld-geheugen"
+      ],
+      "samenvatting": "De hele kennisflow van de hackathon in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 7,
+      "tools": [
+        "github",
+        "claude"
+      ]
+    },
+    {
       "slug": "personal-mind-lokaal",
       "titel": "Je Personal Mind: wat blijft op je computer en wat ziet een chat?",
       "datum": "2026-12-09",
@@ -313,7 +333,7 @@
       "slug": "contextprompt",
       "titel": "Contextprompt: waar we vandaag mee bezig zijn",
       "datum": "2026-12-08",
-      "tijd": "14:35",
+      "tijd": "16:50",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "ai-zoals-wij"
@@ -332,10 +352,32 @@
       ]
     },
     {
+      "slug": "beslisgids-productlevering",
+      "titel": "Beslisgids: van idee naar live product",
+      "datum": "2026-12-08",
+      "tijd": "14:13",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "idee-naar-live"
+      ],
+      "samenvatting": "Mike bracht onze workflow terug tot vier routes, van een eenvoudige website tot een complexe app. Twee vragen bepalen de route, en elke route loopt via begrijpen, bouwen en testen naar live.",
+      "bron": "https://www.figma.com/board/h1etuURnko1bT7nWLbhqcB/December-2026-Hackathon?node-id=3-65",
+      "status": "lopend",
+      "leestijd": 6,
+      "tools": [
+        "stacki-astro",
+        "vercel",
+        "github",
+        "supabase",
+        "claude",
+        "copilot"
+      ]
+    },
+    {
       "slug": "shared-organisational-memory",
       "titel": "Shared organisational memory",
       "datum": "2026-12-08",
-      "tijd": "12:36",
+      "tijd": "14:13",
       "bijgewerkt": "2026-12-09",
       "themas": [
         "gedeeld-geheugen",
@@ -355,7 +397,7 @@
       "slug": "vercel-supabase",
       "titel": "Vercel en Supabase: waar draait de app, waar leeft de data",
       "datum": "2026-12-08",
-      "tijd": "12:36",
+      "tijd": "14:13",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "idee-naar-live"
@@ -372,32 +414,10 @@
       ]
     },
     {
-      "slug": "beslisgids-productlevering",
-      "titel": "Beslisgids: van idee naar live product",
-      "datum": "2026-12-08",
-      "tijd": "12:19",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "idee-naar-live"
-      ],
-      "samenvatting": "Mike bracht onze workflow terug tot vier routes, van een eenvoudige website tot een complexe app. Twee vragen bepalen de route, en elke route loopt via begrijpen, bouwen en testen naar live.",
-      "bron": "https://www.figma.com/board/h1etuURnko1bT7nWLbhqcB/December-2026-Hackathon?node-id=3-65",
-      "status": "lopend",
-      "leestijd": 6,
-      "tools": [
-        "stacki-astro",
-        "vercel",
-        "github",
-        "supabase",
-        "claude",
-        "copilot"
-      ]
-    },
-    {
       "slug": "stacki-astro-claude",
       "titel": "Onderzoek: Stacki, Astro en Claude",
       "datum": "2026-12-07",
-      "tijd": "22:46",
+      "tijd": "",
       "bijgewerkt": "2026-12-09",
       "themas": [
         "idee-naar-live",
@@ -417,94 +437,10 @@
   ],
   "decks": [
     {
-      "slug": "shared-memory-in-slides",
-      "titel": "Shared organisational memory in slides",
-      "datum": "2026-12-08",
-      "tijd": "12:36",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "gedeeld-geheugen",
-        "kennisflow",
-        "reviewen-github"
-      ],
-      "samenvatting": "Waarom we een gedeeld geheugen willen, wat het is, hoe we het gebruiken en waarvoor. Concreet voor Studio Bakkie, met een eerste stap voor deze week.",
-      "artikel": "shared-organisational-memory",
-      "slides": 12,
-      "tools": [
-        "vercel",
-        "github",
-        "supabase",
-        "claude",
-        "chatgpt"
-      ]
-    },
-    {
-      "slug": "vercel-supabase-in-slides",
-      "titel": "Vercel en Supabase in slides",
-      "datum": "2026-12-08",
-      "tijd": "12:36",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "idee-naar-live"
-      ],
-      "samenvatting": "Twee lagen van één stack: Vercel host de app, Supabase bewaart de data. Met de keten van lokaal naar productie en wanneer we wat nodig hebben.",
-      "artikel": "vercel-supabase",
-      "slides": 8,
-      "tools": [
-        "stacki-astro",
-        "vercel",
-        "vscode",
-        "github",
-        "supabase"
-      ]
-    },
-    {
-      "slug": "beslisgids-in-slides",
-      "titel": "Beslisgids productlevering in slides",
-      "datum": "2026-12-08",
-      "tijd": "12:19",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "idee-naar-live"
-      ],
-      "samenvatting": "Van idee naar live product in vier routes. Twee vragen kiezen de route, drie fasen brengen hem live. De uitkomst van Mike uit ronde 1.",
-      "artikel": "beslisgids-productlevering",
-      "slides": 9,
-      "tools": [
-        "stacki-astro",
-        "vercel",
-        "github",
-        "supabase"
-      ]
-    },
-    {
-      "slug": "uitkomsten",
-      "titel": "Uitkomsten van de hackathon",
-      "datum": "2026-12-08",
-      "tijd": "10:59",
-      "bijgewerkt": "2026-12-08",
-      "themas": [
-        "gedeeld-geheugen",
-        "idee-naar-live"
-      ],
-      "samenvatting": "Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.",
-      "artikel": "",
-      "slides": 5,
-      "tools": [
-        "stacki-astro",
-        "vercel",
-        "github",
-        "supabase",
-        "claude",
-        "chatgpt",
-        "copilot"
-      ]
-    },
-    {
       "slug": "ai-exploration",
       "titel": "AI Exploration: praatplaten voor de hackathon",
       "datum": "2026-12-08",
-      "tijd": "09:48",
+      "tijd": "14:13",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "ai-zoals-wij",
@@ -525,10 +461,51 @@
       ]
     },
     {
+      "slug": "beslisgids-in-slides",
+      "titel": "Beslisgids productlevering in slides",
+      "datum": "2026-12-08",
+      "tijd": "14:13",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "idee-naar-live"
+      ],
+      "samenvatting": "Van idee naar live product in vier routes. Twee vragen kiezen de route, drie fasen brengen hem live. De uitkomst van Mike uit ronde 1.",
+      "artikel": "beslisgids-productlevering",
+      "slides": 9,
+      "tools": [
+        "stacki-astro",
+        "vercel",
+        "github",
+        "supabase"
+      ]
+    },
+    {
+      "slug": "shared-memory-in-slides",
+      "titel": "Shared organisational memory in slides",
+      "datum": "2026-12-08",
+      "tijd": "14:13",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "gedeeld-geheugen",
+        "kennisflow",
+        "reviewen-github"
+      ],
+      "samenvatting": "Waarom we een gedeeld geheugen willen, wat het is, hoe we het gebruiken en waarvoor. Concreet voor Studio Bakkie, met een eerste stap voor deze week.",
+      "artikel": "shared-organisational-memory",
+      "slides": 12,
+      "tools": [
+        "vercel",
+        "github",
+        "supabase",
+        "claude",
+        "chatgpt"
+      ]
+    },
+    {
       "slug": "stacki-in-slides",
       "titel": "Stacki, Astro en Claude in slides",
       "datum": "2026-12-08",
-      "tijd": "09:29",
+      "tijd": "14:13",
       "bijgewerkt": "2026-12-08",
       "themas": [
         "idee-naar-live",
@@ -542,9 +519,78 @@
         "vercel",
         "claude"
       ]
+    },
+    {
+      "slug": "uitkomsten",
+      "titel": "Uitkomsten van de hackathon",
+      "datum": "2026-12-08",
+      "tijd": "14:13",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "gedeeld-geheugen",
+        "idee-naar-live"
+      ],
+      "samenvatting": "Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.",
+      "artikel": "",
+      "slides": 5,
+      "tools": [
+        "stacki-astro",
+        "vercel",
+        "github",
+        "supabase",
+        "claude",
+        "chatgpt",
+        "copilot"
+      ]
+    },
+    {
+      "slug": "vercel-supabase-in-slides",
+      "titel": "Vercel en Supabase in slides",
+      "datum": "2026-12-08",
+      "tijd": "14:13",
+      "bijgewerkt": "2026-12-08",
+      "themas": [
+        "idee-naar-live"
+      ],
+      "samenvatting": "Twee lagen van één stack: Vercel host de app, Supabase bewaart de data. Met de keten van lokaal naar productie en wanneer we wat nodig hebben.",
+      "artikel": "vercel-supabase",
+      "slides": 8,
+      "tools": [
+        "stacki-astro",
+        "vercel",
+        "vscode",
+        "github",
+        "supabase"
+      ]
     }
   ],
   "instructies": [
+    {
+      "slug": "multi-mind-met-rollen-opzetten",
+      "titel": "Een Multi-Mind met rollen opzetten",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "reviewen-github",
+        "kennisflow",
+        "gedeeld-geheugen"
+      ],
+      "samenvatting": "Een kennisrepository voor een nieuwe organisatie, met eigenaren, domeinen en bijdragers, waarin kennis van eigenaren direct merget en voorstellen van bijdragers op een eigenaar wachten.",
+      "artikel": "rollen-in-de-multi-mind",
+      "duur": "60 min, plus een gesprek met de eigenaren",
+      "nodig": [
+        "Een GitHub-organisatie met beheerrechten",
+        "Toegang tot de Multi-Mind-template",
+        "Claude Code",
+        "GitHub CLI"
+      ],
+      "stappen": 7,
+      "tools": [
+        "github",
+        "claude"
+      ]
+    },
     {
       "slug": "multi-mind-commando-instellen",
       "titel": "Stel k-pull, k-push en k-push-deep in en gebruik ze",
