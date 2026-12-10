@@ -141,6 +141,27 @@
   ],
   "posts": [
     {
+      "slug": "multi-mind-meerdere-organisaties",
+      "titel": "Eén Personal Mind, meerdere organisaties",
+      "datum": "2026-12-10",
+      "tijd": "08:08",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "drie-lagen",
+        "gedeeld-geheugen",
+        "kennisflow"
+      ],
+      "samenvatting": "Werk voor twee of meer organisaties met één persoonlijke kennislaag en gescheiden Organizational en Project Minds. Zo richt je de context, toegang en kennisstromen in.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 3,
+      "tools": [
+        "github",
+        "claude",
+        "chatgpt"
+      ]
+    },
+    {
       "slug": "personal-mind-lokaal",
       "titel": "Je Personal Mind: wat blijft op je computer en wat ziet een chat?",
       "datum": "2026-12-09",
