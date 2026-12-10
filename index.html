@@ -653,8 +653,8 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 }
 .sw-long { white-space: pre; }
 @media (max-width: 560px) { .sw-long { display: none; } }
-/* Met vijf ankerlinks en de langere wissel past de nav vanaf 1280px; daaronder gaan de links in het menu */
-@media (max-width: 1280px) {
+/* Met zes ankerlinks en de langere wissel past de nav vanaf 1480px; daaronder gaan de links in het menu */
+@media (max-width: 1480px) {
   .menu-btn { display: inline-flex; flex: none; }
   .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px var(--pad-x) 20px; display: none; }
   .nav-links.open { display: flex; }
@@ -678,6 +678,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <li><a href="#verslag">Dag 1</a></li>
         <li><a href="#focus">Focus</a></li>
         <li><a href="#dag-2">Dag 2</a></li>
+        <li><a href="#na-de-hackathon">Na de hackathon</a></li>
         <li><a href="#themas">Thema's</a></li>
         <li><a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/samenvatting/" data-local="samenvatting/" target="_blank" rel="noopener">Samenvatting</a></li>
       </ul>
@@ -715,6 +716,12 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
           <span class="mono">Dag 2 &middot; Gedaan</span>
           <h3>Uitvoeren en ontwerpen <span class="arrow" aria-hidden="true">&rarr;</span></h3>
           <p>Multi-Mind en stack werkend, merkconcept en landingspagina in Figma, kennisflow afgerond.</p>
+        </a>
+        <div class="divider"></div>
+        <a href="#na-de-hackathon" class="day">
+          <span class="mono">Vanaf 10 december &middot; Lopend</span>
+          <h3>Na de hackathon <span class="arrow" aria-hidden="true">&rarr;</span></h3>
+          <p>Wat we daarna bouwen, uitzoeken en vastleggen.</p>
         </a>
         <div class="divider"></div>
         <span class="team">Team: twee makers, &eacute;&eacute;n studio</span>
@@ -992,10 +999,36 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     </div>
   </section>
 
+  <section id="na-de-hackathon" class="bordered">
+    <div class="wrap verslag">
+      <div class="verslag-side">
+        <div class="head">
+          <span class="mono pill"><span class="num">04</span>Na de hackathon</span>
+          <h2>Wat er daarna gebeurt.</h2>
+          <p>De hackathon is voorbij, het werk loopt door. Hier houden we bij wat we vanaf 10 december bouwen, uitzoeken en vastleggen, met de nieuwste stap onderaan.</p>
+          <a class="lg-link" style="justify-self:start" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/samenvatting/#verder" data-local="samenvatting/#verder" target="_blank" rel="noopener">Wat we meenemen <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="tip">
+          <span class="mono pill pill-esp">Nog te doen</span>
+          <p>De landingspagina bouwen, de eerste vrijdagreview en de Multi-Mind op een echt project.</p>
+        </div>
+      </div>
+      <div>
+        <ol class="log">
+          <li class="log-item"><time datetime="2026-12-10T08:08">10 dec</time><div>
+            <h3>E&eacute;n Personal Mind, meerdere organisaties</h3>
+            <p>Uitgeschreven hoe je voor twee of meer organisaties werkt met &eacute;&eacute;n persoonlijke kennislaag, terwijl de kennis van elke organisatie en elk project gescheiden blijft. Met hoe je context, toegang en kennisstromen per organisatie inricht.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/research/#multi-mind-meerdere-organisaties" data-local="research/#multi-mind-meerdere-organisaties" target="_blank" rel="noopener">Artikel <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="themas" class="bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill"><span class="num">04</span>Thema's</span>
+        <span class="mono pill"><span class="num">05</span>Thema's</span>
         <h2>Acht thema&rsquo;s uit twee dagen.</h2>
         <p>Wat we in twee dagen opbouwden, in acht thema&rsquo;s. Open een thema voor de onderdelen, wat nog openstaat en de artikelen erbij.</p>
       </div>
@@ -1103,7 +1136,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
     {
       "titel": "Eén Personal Mind, meerdere organisaties",
       "datum": "10 december 2026",
-      "leestijd": 3,
+      "leestijd": 2,
       "status": "lopend",
       "samenvatting": "Werk voor twee of meer organisaties met één persoonlijke kennislaag en gescheiden Organizational en Project Minds. Zo richt je de context, toegang en kennisstromen in.",
       "themas": [
