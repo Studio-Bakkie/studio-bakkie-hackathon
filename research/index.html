@@ -341,8 +341,7 @@ button.foot-link { padding: 0; }
 .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 40; pointer-events: none; }
 .read-progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .15s linear; }
 .art-hero { position: relative; overflow: hidden; background: var(--esp); color: var(--cream); }
-.art-hero::before { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 999px; background: var(--foam); opacity: .12; }
-.art-hero::after { content: ""; position: absolute; left: -80px; bottom: -200px; width: 360px; height: 360px; border-radius: 999px; background: var(--foam); opacity: .06; }
+.art-hero { background-image: radial-gradient(rgba(249,217,168,.13) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; }
 .art-hero .art-head { position: relative; z-index: 1; border-bottom: 0; padding-block: clamp(40px, 6vw, 72px) clamp(40px, 5vw, 64px); }
 .art-hero .btn { border-color: rgba(244,237,226,.3); color: var(--cream); }
 .art-hero .btn:hover { background: var(--cream); border-color: var(--cream); color: var(--esp); }
@@ -777,6 +776,46 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 @media (max-width: 440px) { .switch a { padding: 0 11px; font-size: 13px; min-height: 34px; } .nav-right { gap: 6px; } .menu-btn { flex: none; width: 40px; height: 40px; } .nav .logo { padding: 9px 10px; } }
 .sw-long { white-space: pre; }
 @media (max-width: 560px) { .sw-long { display: none; } }
+
+/* Header van een artikel: navigatie, inhoud en meta als aparte lagen; gerelateerde vormen als kaarten */
+.art-hero-v2 .art-head { padding-block: clamp(36px, 5vw, 64px) 0; }
+.art-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+.art-cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; align-items: start; margin-top: 36px; }
+.art-cols.solo { grid-template-columns: minmax(0, 1fr); }
+.art-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.art-kicker > .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.6); }
+.art-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 10px; background: var(--foam); color: var(--esp); font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
+.art-hero-v2 h1 { font-size: clamp(36px, 4.6vw, 60px); margin-top: 22px; max-width: 15em; }
+.art-hero-v2 .lead { margin-top: 18px; }
+.art-hero-v2 .chips { margin: 24px 0 0; flex-wrap: wrap; }
+.art-rel { display: grid; gap: 10px; }
+.art-rel > .mono { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.55); }
+.rel-card { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--esp-card); border: 1px solid rgba(244,237,226,.14); color: var(--cream); text-decoration: none; transition: background-color .2s var(--ease), border-color .2s, transform .2s var(--ease); }
+.rel-card:hover { background: var(--esp-hover); border-color: rgba(249,217,168,.4); transform: translateY(-2px); }
+.rel-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(249,217,168,.14); color: var(--foam); }
+.rel-instr { background: var(--foam); color: var(--esp); border-color: var(--foam); }
+.rel-instr:hover { background: #FBE3BD; border-color: var(--foam); }
+.rel-instr .rel-ico { background: var(--esp); color: var(--foam); }
+.rel-txt { display: grid; gap: 3px; min-width: 0; }
+.rel-txt .mono { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.rel-txt b { font-family: var(--f-head); font-weight: 600; font-size: 17px; line-height: 1.25; }
+.rel-card .arrow { transition: transform .2s var(--ease); }
+.rel-card:hover .arrow { transform: translateX(4px); }
+.art-meta-row { display: flex; flex-wrap: wrap; margin-top: 44px; border-top: 1px solid rgba(244,237,226,.16); }
+.art-meta-row div { display: grid; gap: 4px; padding: 18px 28px 22px; border-right: 1px solid rgba(244,237,226,.12); }
+.art-meta-row div:first-child { padding-left: 0; }
+.art-meta-row div:last-child { border-right: 0; }
+.art-meta-row dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.55); }
+.art-meta-row dd { font-family: var(--f-head); font-weight: 600; font-size: 17px; color: var(--cream); }
+@media (max-width: 1000px) {
+  .art-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .art-rel { max-width: 520px; }
+}
+@media (max-width: 600px) {
+  .art-meta-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .art-meta-row div { padding: 14px 0; border-right: 0; border-bottom: 1px solid rgba(244,237,226,.12); }
+  .art-meta-row dd { font-size: 15px; }
+}
 
 /* ---------- Instructies: een artikel teruggebracht tot acties ---------- */
 /* Header van een instructie: foam met een ruitjespatroon als werkblad, zodat hij niet op een artikel lijkt */
@@ -1294,23 +1333,38 @@ const ICONS = {"gedeeld-geheugen": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"
     return (mdCache[slug] = text.replace(/^---\n[\s\S]*?\n---\n/, ''));
   }
 
+  const DOC_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+  const SLIDES_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>';
+  const CLIP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>';
   async function renderArticle(p, sec) {
     const hlTerms = searchHl; searchHl = null;
     const src = safeUrl(p.bron);
+    const rel = [
+      ...(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a class="rel-card" href="#slides-${esc(d.slug)}"><span class="rel-ico" aria-hidden="true">${SLIDES_SVG}</span><span class="rel-txt"><span class="mono">Slides · ${d.slides} slides</span><b>Bekijk als slides</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
+      ...(data.instructies || []).filter(i => i.artikel === p.slug).map(i => `<a class="rel-card rel-instr" href="#instructie-${esc(i.slug)}"><span class="rel-ico" aria-hidden="true">${CLIP_SVG}</span><span class="rel-txt"><span class="mono">Instructie · ${i.stappen} stappen${i.duur ? ` · ${esc(i.duur)}` : ''}</span><b>${esc(i.titel)}</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
+    ];
     app.innerHTML = `
       <div class="read-progress" aria-hidden="true"><i></i></div>
       <article>
-        <header class="art-hero">
+        <header class="art-hero art-hero-v2">
           <div class="wrap art-head">
-            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${viewToggleHtml('on-hero')}${(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a href="#slides-${esc(d.slug)}" class="btn btn-foam">Bekijk als slides <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}${(data.instructies || []).filter(i => i.artikel === p.slug).map(i => `<a href="#instructie-${esc(i.slug)}" class="btn">${esc(i.titel)}: stap voor stap <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
-            <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
-            <h1>${esc(p.titel)}</h1>
-            <p class="lead">${esc(p.samenvatting)}</p>
-            <dl class="art-stats">
+            <div class="art-bar"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${viewToggleHtml('on-hero')}</div>
+            <div class="art-cols${rel.length ? '' : ' solo'}">
+              <div class="art-main">
+                <div class="art-kicker"><span class="art-badge">${DOC_SVG}Artikel</span><span class="mono">${esc(p.leestijd)} min lezen</span></div>
+                <h1>${esc(p.titel)}</h1>
+                <p class="lead">${esc(p.samenvatting)}</p>
+                <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
+              </div>
+              ${rel.length ? `<aside class="art-rel" aria-label="Ook als">
+                <span class="mono">Ook als</span>
+                ${rel.join('')}
+              </aside>` : ''}
+            </div>
+            <dl class="art-meta-row">
               ${p.status ? `<div><dt>Status</dt><dd><span class="status ${esc(p.status)}">${esc(p.status)}</span></dd></div>` : ''}
               <div><dt>Toegevoegd</dt><dd class="date">${when(p.datum, p.tijd)}</dd></div>
               <div><dt>Bijgewerkt</dt><dd class="date">${fmt(p.bijgewerkt)}</dd></div>
-              <div><dt>Leestijd</dt><dd>${esc(p.leestijd)} min</dd></div>
               ${src ? `<div><dt>Bron</dt><dd><a class="src-link" href="${esc(src)}" target="_blank" rel="noopener">Origineel <span aria-hidden="true">&nearr;</span></a></dd></div>` : ''}
             </dl>
           </div>
@@ -1860,7 +1914,6 @@ const ICONS = {"gedeeld-geheugen": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"
   }
   const CHECK_SVG = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="box" x="3" y="3" width="18" height="18" rx="5"/><path class="tick" fill="none" d="m8 12.5 2.5 2.5L16 9.5"/></svg>';
 
-  const CLIP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>';
   async function renderInstr(ins, startAt) {
     const hlTerms = searchHl; searchHl = null;
     const art = ins.artikel && data.posts.find(p => p.slug === ins.artikel);
