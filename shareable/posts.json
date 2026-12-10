@@ -73,10 +73,29 @@
   ],
   "posts": [
     {
+      "slug": "rollen-in-de-multi-mind",
+      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
+      "datum": "2026-12-10",
+      "tijd": "09:14",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "samenwerken",
+        "git-github",
+        "context-engineering"
+      ],
+      "samenvatting": "De hele kennisflow van een gedeeld AI-geheugen in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 7,
+      "tools": [
+        "github"
+      ]
+    },
+    {
       "slug": "kennis-vanuit-elke-ai-tool",
       "titel": "Kennis ophalen en voorstellen vanuit elke AI-tool",
       "datum": "2026-12-10",
-      "tijd": "",
+      "tijd": "08:53",
       "bijgewerkt": "2026-12-10",
       "themas": [
         "context-engineering",
@@ -96,7 +115,7 @@
       "slug": "kennisflow-automatiseren",
       "titel": "Kennis delen zonder extra moeite: de kennisflow automatiseren",
       "datum": "2026-12-10",
-      "tijd": "",
+      "tijd": "08:53",
       "bijgewerkt": "2026-12-10",
       "themas": [
         "mcp-skills-hooks",
@@ -115,7 +134,7 @@
       "slug": "personal-mind-prive-en-gedeeld",
       "titel": "Je Personal Mind: wat privé blijft en wat gedeeld wordt",
       "datum": "2026-12-10",
-      "tijd": "",
+      "tijd": "08:53",
       "bijgewerkt": "2026-12-10",
       "themas": [
         "context-engineering",
@@ -134,7 +153,7 @@
       "slug": "persoonlijke-laag-meerdere-organisaties",
       "titel": "Eén persoonlijke laag, meerdere organisaties",
       "datum": "2026-12-10",
-      "tijd": "",
+      "tijd": "08:53",
       "bijgewerkt": "2026-12-10",
       "themas": [
         "context-engineering",
@@ -300,10 +319,35 @@
   ],
   "instructies": [
     {
+      "slug": "multi-mind-met-rollen-opzetten",
+      "titel": "Een Multi-Mind met rollen opzetten",
+      "datum": "2026-12-10",
+      "tijd": "09:14",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "samenwerken",
+        "git-github",
+        "context-engineering"
+      ],
+      "samenvatting": "Een kennisrepository voor een nieuwe organisatie, met eigenaren, domeinen en bijdragers, waarin kennis van eigenaren direct merget en voorstellen van bijdragers op een eigenaar wachten.",
+      "artikel": "rollen-in-de-multi-mind",
+      "duur": "60 min, plus een gesprek met de eigenaren",
+      "nodig": [
+        "Een GitHub-organisatie met beheerrechten",
+        "Toegang tot de Multi-Mind-template",
+        "Claude Code",
+        "GitHub CLI"
+      ],
+      "stappen": 7,
+      "tools": [
+        "github"
+      ]
+    },
+    {
       "slug": "korte-opdrachten-instellen",
       "titel": "Stel k-pull, k-push en k-push-deep in",
       "datum": "2026-12-10",
-      "tijd": "",
+      "tijd": "08:53",
       "bijgewerkt": "2026-12-10",
       "themas": [
         "context-engineering",

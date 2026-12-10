@@ -141,6 +141,26 @@
   ],
   "posts": [
     {
+      "slug": "rollen-in-de-multi-mind",
+      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
+      "datum": "2026-12-10",
+      "tijd": "09:14",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "reviewen-github",
+        "kennisflow",
+        "gedeeld-geheugen"
+      ],
+      "samenvatting": "De hele kennisflow van de hackathon in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 7,
+      "tools": [
+        "github",
+        "claude"
+      ]
+    },
+    {
       "slug": "multi-mind-meerdere-organisaties",
       "titel": "Eén Personal Mind, meerdere organisaties",
       "datum": "2026-12-10",
@@ -545,6 +565,32 @@
     }
   ],
   "instructies": [
+    {
+      "slug": "multi-mind-met-rollen-opzetten",
+      "titel": "Een Multi-Mind met rollen opzetten",
+      "datum": "2026-12-10",
+      "tijd": "09:14",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "reviewen-github",
+        "kennisflow",
+        "gedeeld-geheugen"
+      ],
+      "samenvatting": "Een kennisrepository voor een nieuwe organisatie, met eigenaren, domeinen en bijdragers, waarin kennis van eigenaren direct merget en voorstellen van bijdragers op een eigenaar wachten.",
+      "artikel": "rollen-in-de-multi-mind",
+      "duur": "60 min, plus een gesprek met de eigenaren",
+      "nodig": [
+        "Een GitHub-organisatie met beheerrechten",
+        "Toegang tot de Multi-Mind-template",
+        "Claude Code",
+        "GitHub CLI"
+      ],
+      "stappen": 7,
+      "tools": [
+        "github",
+        "claude"
+      ]
+    },
     {
       "slug": "multi-mind-commando-instellen",
       "titel": "Stel k-pull, k-push en k-push-deep in en gebruik ze",
