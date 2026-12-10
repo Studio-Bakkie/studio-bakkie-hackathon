@@ -1372,7 +1372,7 @@ const ICONS = {"gedeeld-geheugen": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"
     const src = safeUrl(p.bron);
     const rel = [
       ...(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a class="rel-card" href="#slides-${esc(d.slug)}"><span class="rel-ico" aria-hidden="true">${SLIDES_SVG}</span><span class="rel-txt"><span class="mono">Slides · ${d.slides} slides</span><b>Bekijk als slides</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
-      ...(data.instructies || []).filter(i => i.artikel === p.slug).map(i => `<a class="rel-card rel-instr" href="#instructie-${esc(i.slug)}"><span class="rel-ico" aria-hidden="true">${CLIP_SVG}</span><span class="rel-txt"><span class="mono">Instructie · ${i.stappen} stappen${i.duur ? ` · ${esc(i.duur)}` : ''}</span><b>${esc(i.titel)}</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
+      ...(data.instructies || []).filter(i => i.artikel === p.slug).map(i => `<a class="rel-card rel-instr" href="#instructie-${esc(i.slug)}"><span class="rel-ico" aria-hidden="true">${CLIP_SVG}</span><span class="rel-txt"><span class="mono">Instructie · ${i.stappen} stappen</span><b>${esc(i.titel)}</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
     ];
     app.innerHTML = `
       <div class="read-progress" aria-hidden="true"><i></i></div>
