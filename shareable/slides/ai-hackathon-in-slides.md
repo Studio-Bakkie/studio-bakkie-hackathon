@@ -110,6 +110,8 @@ Kennis zat vast in losse AI-gesprekken: de een in ChatGPT, de ander in Claude. W
 - [Gedeeld kennisgeheugen](#gedeeld-kennisgeheugen)
 - [Multi-Mind-architectuur](#multi-mind-architectuur)
 - [Multi-Mind opzetten](#instructie-multi-mind-opzetten)
+- [Privé en gedeeld](#personal-mind-prive-en-gedeeld)
+- [Meerdere organisaties](#persoonlijke-laag-meerdere-organisaties)
 - [Deck](#slides-multi-mind-in-slides)
 
 ---
@@ -164,6 +166,8 @@ Een korte contextprompt praat elke AI in één keer bij. Instructiebestanden (`A
 
 - [Eén waarheid, meerdere AI's](#een-waarheid-meerdere-ais)
 - [AI-tools koppelen](#instructie-ai-tools-koppelen)
+- [Vanuit elke AI-tool](#kennis-vanuit-elke-ai-tool)
+- [Korte opdrachten instellen](#instructie-korte-opdrachten-instellen)
 
 ---
 
@@ -191,6 +195,7 @@ Elke wijziging gaat via een branch en een pull request. Op dag 2 deelden we de e
 
 - [De kennisflow](#kennisflow-pull-push-review)
 - [GitHub als verbindingslaag](#github-als-verbindingslaag)
+- [Kennisflow automatiseren](#kennisflow-automatiseren)
 - [Repository clonen](#instructie-repository-clonen)
 
 ---

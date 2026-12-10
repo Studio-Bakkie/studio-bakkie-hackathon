@@ -73,6 +73,83 @@
   ],
   "posts": [
     {
+      "slug": "kennis-vanuit-elke-ai-tool",
+      "titel": "Kennis ophalen en voorstellen vanuit elke AI-tool",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "context-engineering",
+        "agentic-tools",
+        "samenwerken"
+      ],
+      "samenvatting": "Drie korte opdrachten, k-pull, k-push en k-push-deep, werken in Claude Code, Codex, ChatGPT- en Claude-projecten en zelfs in een losse chat op je telefoon. Zo blijft de gedeelde kennis de bron, waar je ook werkt.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 2,
+      "tools": [
+        "github",
+        "chatgpt"
+      ]
+    },
+    {
+      "slug": "kennisflow-automatiseren",
+      "titel": "Kennis delen zonder extra moeite: de kennisflow automatiseren",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "mcp-skills-hooks",
+        "context-engineering",
+        "samenwerken"
+      ],
+      "samenvatting": "Hooks in Claude Code halen bij elke start de nieuwste gedeelde kennis op en laten de AI tijdens het werk conceptvoorstellen schrijven. Indienen en reviewen blijft een bewuste stap van het team.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 2,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "personal-mind-prive-en-gedeeld",
+      "titel": "Je Personal Mind: wat privé blijft en wat gedeeld wordt",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "context-engineering",
+        "mcp-skills-hooks"
+      ],
+      "samenvatting": "Je eigen werkvoorkeuren staan lokaal op je computer. Jij bepaalt per sessie wat een AI mag lezen, en één keer per week voeg je nieuwe persoonlijke inzichten samen tot één actueel verhaal.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 2,
+      "tools": [
+        "github",
+        "chatgpt"
+      ]
+    },
+    {
+      "slug": "persoonlijke-laag-meerdere-organisaties",
+      "titel": "Eén persoonlijke laag, meerdere organisaties",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "context-engineering",
+        "samenwerken"
+      ],
+      "samenvatting": "Werk je voor meer dan één organisatie, dan houd je één Personal Mind en geef je elke organisatie haar eigen Organizational en Project Minds. Context, eigenaarschap en toegang blijven zo per organisatie gescheiden.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 2,
+      "tools": [
+        "github",
+        "chatgpt"
+      ]
+    },
+    {
       "slug": "een-waarheid-meerdere-ais",
       "titel": "Eén waarheid, meerdere AI's",
       "datum": "2026-12-09",
@@ -222,6 +299,29 @@
     }
   ],
   "instructies": [
+    {
+      "slug": "korte-opdrachten-instellen",
+      "titel": "Stel k-pull, k-push en k-push-deep in",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "context-engineering",
+        "agentic-tools",
+        "samenwerken"
+      ],
+      "samenvatting": "Koppel je bronnen, stel de drie korte opdrachten in en dien kennisvoorstellen in vanuit je project, een losse chat of de terminal.",
+      "artikel": "kennis-vanuit-elke-ai-tool",
+      "duur": "15 min voor de inrichting",
+      "nodig": [
+        "Toegang tot de Multi-Mind en het gekozen project",
+        "Een volledig transcript voor de diepe push (optioneel)"
+      ],
+      "stappen": 6,
+      "tools": [
+        "chatgpt"
+      ]
+    },
     {
       "slug": "ai-tools-koppelen",
       "titel": "AI-tools koppelen aan dezelfde kennis",

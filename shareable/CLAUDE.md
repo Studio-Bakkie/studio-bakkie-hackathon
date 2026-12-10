@@ -19,3 +19,9 @@ Een deelbare versie van de research-pagina, voor mensen buiten het team. Zelfde 
 ## Publiceren
 
 Gedeeld als claude.ai-artifact (`97a6be72-3665-40ed-bf5c-4f4df4c8b4f3`), zodat de link geen organisatienaam bevat. Publiceer `index.html`, `posts.json`, `themas.json`, `tools.json` en de bestanden in `posts/`, `slides/` (met `slides/img/`) en `instructies/`. Niet `CLAUDE.md` of `build.py`.
+
+## Bron en artifact
+
+- Deze map is de bron. ChatGPT en Claude werken allebei alleen in `shareable/`. De Claude-artifact is de kopie die met mensen buiten het team gedeeld wordt; neem nieuwe content daarnaar over op verzoek (publiceer alles behalve CLAUDE.md en build.py).
+- De GitHub Pages-versie is openbaar onder een URL met de teamnaam. Deel extern alleen de artifact.
+- Nieuwe artikelen zijn neutrale bewerkingen van stukken uit `../research/`. Kopieer niet letterlijk: haal namen, klanten, websitewerk en stackkeuzes eruit en gebruik voorbeelden over leertrajecten.
