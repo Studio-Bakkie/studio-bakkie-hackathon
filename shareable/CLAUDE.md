@@ -12,7 +12,9 @@ Een deelbare versie van de research-pagina, voor mensen buiten het team. Zelfde 
 - `build.py` werkt de hackathon-pagina niet bij.
 - `### Uitgelicht` onder een slide met een link naar een heel artikel of een hele instructie toont een donkere kenniskaart met titel, samenvatting en leestijd of stappen.
 - `### Kaarten` onder een slide met een lijst links naar artikelen, instructies of decks toont die als klikbare kaarten, net als op de overzichtspagina. Gebruik dit op de themaslides van het hackathondeck.
-- Het hackathondeck volgt: intro (titel + tijdlijn), bord met alle thema's, en per thema een hoofdstukslide met kaarten gevolgd door een slide per artikel.
+- Het hackathondeck volgt (sinds 10 december, concept uit ChatGPT): titel, tijdlijn op post-its, een kanbanbord (`stijl: kanban`, `####` per kolom, links met **titel** en korte context) met de acht thema's, en daarna drie hoofdstukken: Architectuur, Workflows en Toepassing. Elke slide heeft één boodschap, een vetgedrukte kernzin, een grote visual uit `slides/img/mm-*.svg` en hoogstens drie punten. Artikelen en instructies staan eronder als `### Uitgelicht` (één) of `### Kaarten` (meer).
+- De Multi-Mind wordt op slide 7 tot en met 11 opgebouwd met `<p class="mm-steps">`: zet `class="on"` op de lagen die al zijn behandeld.
+- De `mm-*.svg`-visuals zijn bewerkbaar (ChatGPT-concept). Ze gebruiken DM Sans met een Arial-fallback. Controleer na een wijziging de labelbreedte.
 - Het hackathon-deck gebruikt `#ga-N`-links naar slides; die controleert `build.py` niet. Tel opnieuw na het toevoegen of verwijderen van een slide.
 - Datums staan als datum op de kaarten, niet als "Dag 1".
 

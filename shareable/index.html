@@ -643,6 +643,28 @@ html.deck-mode { scroll-snap-type: y proximity; scroll-padding-top: var(--deck-t
 .pp-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .pp-cards-grid .deck-card { grid-column: span 2; }
 @media (max-width: 700px) { .pp-cards-grid .deck-card { grid-column: auto; } }
+/* Kanbanbord: kolommen naast elkaar, kaarten eronder */
+.s-kanban { background: var(--paper); background-image: radial-gradient(rgba(128,107,89,.22) 1px, transparent 1px); background-size: 18px 18px; }
+.s-kanban .slide-body { display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 20px; max-width: none; overflow-x: auto; padding-bottom: 8px; }
+.s-kanban .slide-body > h2 { grid-column: 1 / -1; grid-row: 1; }
+.s-kanban .slide-body > h4 { grid-row: 2; width: auto; padding: 10px 14px; border-radius: 12px 12px 0 0; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.s-kanban .slide-body > ul { grid-row: 3; list-style: none; margin: 0; padding: 14px; display: grid; gap: 12px; align-content: start; background: rgba(244,237,226,.85); border: 2px solid var(--esp); border-top: 0; border-radius: 0 0 14px 14px; }
+.s-kanban .slide-body > ul li { display: block !important; padding: 0; margin: 0; background: none; border: 0; }
+.s-kanban .slide-body > ul li::before { display: none; }
+.s-kanban .slide-body > ul li a { display: block; padding: 16px 18px; background: var(--foam); border: 2px solid var(--esp); border-radius: 12px; box-shadow: 5px 5px 0 var(--esp); text-decoration: none; color: rgba(42,29,23,.78); font-size: 15px; line-height: 1.4; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.s-kanban .slide-body > ul li a::after { display: none !important; }
+.s-kanban .slide-body > ul li:nth-child(2n) a { background: var(--paper); }
+.s-kanban .slide-body > ul li a:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--esp); }
+.s-kanban .slide-body > ul li a strong { display: block; margin-bottom: 4px; font-family: var(--f-head); font-weight: 700; font-size: 19px; line-height: 1.15; color: var(--esp); }
+@media (max-width: 800px) { .s-kanban .slide-body { grid-template-columns: repeat(3, 78vw); scroll-snap-type: x mandatory; } .s-kanban .slide-body > h2 { position: sticky; left: 0; width: calc(100vw - 40px); font-size: 34px; } .s-kanban .slide-body > ul, .s-kanban .slide-body > h4 { scroll-snap-align: start; } }
+/* Multi-Mind wordt stap voor stap opgebouwd */
+.mm-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.mm-steps span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; border: 1.5px dashed var(--muted); color: var(--muted); }
+.mm-steps span.on { border: 1.5px solid var(--esp); background: var(--esp); color: var(--foam); }
+.zoom:has(img[src*="mm-"]) { width: 100%; max-width: 1040px; border: 2px solid var(--esp); border-radius: 16px; box-shadow: 6px 6px 0 var(--esp); }
+.slide-body:has(img[src*="mm-"]) { grid-template-columns: minmax(0, 1fr) !important; }
+.slide-body:has(img[src*="mm-"]) .pp-main, .slide-body:has(img[src*="mm-"]) > p { max-width: none; }
+.slide-body:has(img[src*="mm-"]) ul.cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .slide .pp-cards-grid > * { color: var(--esp); }
 .slide .pp-cards-grid :is(h2,h3,h4) { color: var(--esp) !important; }
 .slide .pp-cards-grid p { color: var(--muted) !important; font-family: var(--f-body, inherit); font-size: 16px; letter-spacing: 0; }
@@ -1865,7 +1887,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     deckEl.querySelectorAll('input[type=checkbox]').forEach(c => c.setAttribute('aria-label', c.checked ? 'Beantwoord' : 'Open'));
     deckEl.querySelectorAll('.slide-body').forEach(structure);
     markRefs(deckEl);
-    deckEl.querySelectorAll('.slide:not(.s-overzicht):not(.s-hoofdstuk):not(.s-bord) .slide-body > ul, .slide:not(.s-bord) .pp-main > ul').forEach(ul => { if (ul.children.length >= 3 && !ul.querySelector('input')) ul.classList.add('cards'); });
+    deckEl.querySelectorAll('.slide:not(.s-overzicht):not(.s-hoofdstuk):not(.s-bord):not(.s-kanban) .slide-body > ul, .slide:not(.s-bord) .pp-main > ul').forEach(ul => { if (ul.children.length >= 3 && !ul.querySelector('input')) ul.classList.add('cards'); });
     bulletize(deckEl);
     // Antwoordopties (een sublijst met Ja: / Nee:) worden twee aparte vakken met een eigen label.
     deckEl.querySelectorAll('.slide-body li > ul').forEach(sub => {
@@ -1883,7 +1905,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       });
     });
     // Een vetgedrukte opening van een lijstpunt (**Naam:** tekst) wordt een label boven de tekst.
-    deckEl.querySelectorAll('.slide:not(.s-hoofdstuk):not(.s-bord) .slide-body li').forEach(li => {
+    deckEl.querySelectorAll('.slide:not(.s-hoofdstuk):not(.s-bord):not(.s-kanban) .slide-body li').forEach(li => {
       const f = li.firstChild;
       if (!f || f.nodeName !== 'STRONG') return;
       f.textContent = f.textContent.replace(/:\s*$/, '');

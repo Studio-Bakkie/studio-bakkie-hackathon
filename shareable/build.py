@@ -20,7 +20,7 @@ POSTS = ROOT / "posts"
 SLIDES = ROOT / "slides"
 INSTRUCTIES = ROOT / "instructies"
 AFSLUITERS = {"klaar als"}
-STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer", "hoofdstuk", "overzicht", "bord"}
+STIJLEN = {"titel", "licht", "donker", "foam", "oranje", "cijfer", "hoofdstuk", "overzicht", "bord", "kanban"}
 REQUIRED = ["titel", "datum", "themas", "samenvatting"]
 DAGEN = {"2026-12-08": "Dag 1", "2026-12-09": "Dag 2"}
 
