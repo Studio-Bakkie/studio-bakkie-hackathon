@@ -2,7 +2,7 @@
 titel: AI-hackathon: samenwerken vanuit één bron van kennis
 datum: 2026-12-09
 themas: context-engineering, agentic-tools, mcp-skills-hooks, git-github, samenwerken
-samenvatting: Twee dagen AI-hackathon met Mike: wat we deden, ingedeeld in zeven thema's, met per thema het inzicht en de artikelen en instructies om het zelf te doen.
+samenvatting: Twee dagen AI-hackathon met Mike: van losse AI-gesprekken naar één gedeelde bron van kennis. De Multi-Mind stap voor stap opgebouwd, de kennisflow van pull tot review, en wat het kan betekenen voor een team.
 tools: chatgpt, copilot, github, vscode
 ---
 
@@ -49,79 +49,56 @@ Mike en ik doen samen freelance projecten en wilden twee dagen uitzoeken hoe AI 
 
 ---
 
-<!-- stijl: bord -->
-## Zeven thema's
+<!-- stijl: kanban -->
+## Acht thema's, drie sporen
 
-#### 1. Oriëntatie
+#### 01 Architectuur
 
-- [Praatplaten, eigen vragen en acht onderzoeksthema's](#ga-4)
+- [**Eén gedeeld geheugen** Kennis buiten de losse chat](#ga-5)
+- [**Drie lagen kennis** Organizational, Project en Personal Mind](#ga-7)
+- [**Kennis delen en leesbaar maken** Markdown voor mens en AI](#ga-16)
 
-#### 2. Eén gedeeld geheugen
+#### 02 Workflows
 
-- [Kennis die niet verloren gaat](#ga-5)
-- [Multi-Mind: drie lagen](#ga-7)
-- [In gebruik op dag 2](#ga-8)
+- [**AI die werkt zoals wij** Context, instructies en skills](#ga-17)
+- [**Kennis die vanzelf stroomt** Pull, push en automatisering](#ga-19)
+- [**Samen reviewen via GitHub** Versies en menselijke review](#ga-15)
 
-#### 3. AI laten werken zoals wij
+#### 03 Toepassing
 
-- [Contextprompt en instructiebestanden](#ga-9)
-- [Skills en hooks](#ga-9)
-- [Meerdere AI's, één bron](#ga-10)
-
-#### 4. Kennis delen via GitHub
-
-- [Kennisflow: Pull, Push, Review](#ga-12)
-- [Kennis vanzelf, code met review](#ga-13)
-- [Eerste kennisreview](#ga-11)
-
-#### 5. Van idee naar product
-
-- [Gids van idee naar live](#ga-14)
-- [Stack gekozen en getest](#ga-14)
-
-#### 6. Kennis leesbaar maken
-
-- [Obsidian als leeslaag](#ga-15)
-
-#### 7. Ontwerpen met AI
-
-- [Van gesprek tot homepage-richtingen](#ga-16)
+- [**Ontwerpen met AI** Van gesprek naar ontwerpconcept](#ga-24)
+- [**Van idee naar live** De kleinste route per opdracht](#ga-25)
 
 ---
 
 <!-- stijl: hoofdstuk; nr: 01 -->
-# Oriëntatie
+# Architectuur
 
-We begonnen met praatplaten over het AI-landschap, skills en kennis delen, zodat we allebei vanuit hetzelfde beeld vertrokken. Daarna zetten we onze eigen vragen op post-its.
-
-- **De vraag:** wat levert AI ons als ontwerpers op in ons dagelijkse werk?
-- **Acht onderzoeksthema's:** Git en GitHub, agentic tools, context engineering, MCP en skills, design naar code, stackkeuze, kwaliteit en samenwerken
-- **Grootste winst:** de stap van AI als autocomplete naar AI als agent waaraan je taken geeft
-
----
-
-<!-- stijl: hoofdstuk; nr: 02 -->
-# Eén gedeeld geheugen
-
-Kennis zat vast in losse AI-gesprekken: de een in ChatGPT, de ander in Claude. We werkten uit hoe je die kennis verzamelt, controleert en bewaart, zodat elke AI-tool en elke collega erop voortbouwt. Op dag 2 draaide het echt.
-
-### Kaarten
-
-- [Gedeeld kennisgeheugen](#gedeeld-kennisgeheugen)
-- [Multi-Mind-architectuur](#multi-mind-architectuur)
-- [Multi-Mind opzetten](#instructie-multi-mind-opzetten)
-- [Privé en gedeeld](#personal-mind-prive-en-gedeeld)
-- [Meerdere organisaties](#persoonlijke-laag-meerdere-organisaties)
-- [Deck](#slides-multi-mind-in-slides)
+Van losse gesprekken naar één gedeelde bron, en hoe die bron is opgebouwd uit drie lagen.
 
 ---
 
 <!-- stijl: licht -->
-## Kennis die niet verloren gaat
+## Kennis blijft achter in losse chats
 
-- **Het probleem:** elke chat begint bij nul, en wat de een leert ziet de ander niet
-- **Het idee:** een gedeelde map met korte Markdown-bestanden, leesbaar voor elke collega en elke AI
-- **De regel:** een AI-antwoord is geen besluit. Eerst voorstellen, dan samen valideren
+**De AI weet het. Maar weet je collega het ook?**
+
+![Drie chats, elk met eigen kennis, zonder verbinding](img/mm-isolated.svg)
+
+- Inzichten uit losse gesprekken zijn niet vanzelf beschikbaar voor het team.
+- Context moet vaak opnieuw worden uitgelegd.
+
+---
+
+<!-- stijl: foam -->
+## Eén gedeelde kennisbron
+
+**Maak kennis onafhankelijk van de AI-tool.**
+
+![Collega en AI-tools lezen uit één gedeelde kennisbron](img/mm-shared.svg)
+
+- Bewaar relevante inzichten buiten de chat.
+- Mensen en toegestane AI-tools raadplegen dezelfde bron.
 
 ### Uitgelicht
 
@@ -129,85 +106,199 @@ Kennis zat vast in losse AI-gesprekken: de een in ChatGPT, de ander in Claude. W
 
 ---
 
-<!-- stijl: foam -->
-## Multi-Mind: drie lagen
+<!-- stijl: licht -->
+## De Multi-Mind
 
-![Organizational, Project en Personal Mind komen samen in één AI-sessie](img/drie-minds.png)
+**Niet alle kennis hoort op dezelfde plek.**
 
-- **Organizational:** hoe werken wij? Gedeeld met het hele team
-- **Project:** waar werken we aan? Bij het project
-- **Personal:** hoe werk ik? Lokaal, alleen met toestemming
+<p class="mm-steps"><span class="">Organizational</span><span class="">Project</span><span class="">Personal</span><span class="">Sessie</span></p>
 
-### Uitgelicht
+![Drie gescheiden lagen: Organizational, Project en Personal Mind](img/mm-minds.svg)
 
-- [open](#multi-mind-architectuur)
+- **Organizational Mind:** hoe werken wij?
+- **Project Mind:** waar werken we aan?
+- **Personal Mind:** hoe werk ik?
+
+### Kaarten
+
+- [Multi-Mind-architectuur](#multi-mind-architectuur)
+- [Multi-Mind opzetten](#instructie-multi-mind-opzetten)
 
 ---
 
 <!-- stijl: licht -->
-## In gebruik op dag 2
+## Organizational Mind
 
-- **Kennis in Git:** organisatie- en projectkennis op GitHub, persoonlijke kennis lokaal
-- **Elke sessie dezelfde context:** geen uitleg meer aan het begin van een gesprek
-- **Opgezet met Claude Code:** via een branch en een review, in ongeveer een uur
+**Hoe werken wij als organisatie?**
 
-### Uitgelicht
+<p class="mm-steps"><span class="on">Organizational</span><span class="">Project</span><span class="">Personal</span><span class="">Sessie</span></p>
 
-- [open](#instructie-multi-mind-opzetten)
+![Organizational Mind met standaarden, workflows en besluiten](img/mm-org.svg)
+
+- Standaarden en werkprocessen.
+- Gedeelde inzichten en besluiten.
+- Organisatiecontext en design system.
 
 ---
 
-<!-- stijl: hoofdstuk; nr: 03 -->
-# AI laten werken zoals wij
+<!-- stijl: licht -->
+## Project Mind
 
-Een korte contextprompt praat elke AI in één keer bij. Instructiebestanden (`AGENTS.md`, `CLAUDE.md`) en skills leggen vast hoe wij werken, en hooks laten kennis bijna vanzelf stromen. Zo werken Claude, ChatGPT, Codex en Copilot vanuit dezelfde bron.
+**Wat moeten we weten over dit project?**
+
+<p class="mm-steps"><span class="on">Organizational</span><span class="on">Project</span><span class="">Personal</span><span class="">Sessie</span></p>
+
+![Project Mind met requirements, onderzoek en ontwerpbesluiten](img/mm-project.svg)
+
+- Requirements en doelgroepen.
+- Onderzoek en ontwerpbesluiten.
+- Technische randvoorwaarden.
+
+---
+
+<!-- stijl: licht -->
+## Personal Mind
+
+**Hoe werk ik als individu?**
+
+<p class="mm-steps"><span class="on">Organizational</span><span class="on">Project</span><span class="on">Personal</span><span class="">Sessie</span></p>
+
+![Personal Mind met voorkeuren, expertise en werkwijzen, binnen een privégrens](img/mm-personal.svg)
+
+- Persoonlijke voorkeuren en expertise.
+- Eigen werkwijzen.
+- Privé, alleen met toestemming te lezen.
+
+### Uitgelicht
+
+- [open](#personal-mind-prive-en-gedeeld)
+
+---
+
+<!-- stijl: foam -->
+## Drie Minds, één sessie
+
+**De juiste context voor de taak van vandaag.**
+
+<p class="mm-steps"><span class="on">Organizational</span><span class="on">Project</span><span class="on">Personal</span><span class="on">Sessie</span></p>
+
+![Organizational, Project en Personal vormen samen de context voor één taak](img/mm-session.svg)
+
+- Bijvoorbeeld: een ontwerper werkt aan een nieuw dashboard.
+- De AI raadpleegt alleen relevante, toegestane bronnen.
+
+---
+
+<!-- stijl: licht -->
+## Meerdere organisaties
+
+**Eén persoon, gescheiden kennisomgevingen.**
+
+![Organisatie A en B blijven gescheiden; alleen de Personal Mind wordt bij beide gebruikt](img/mm-multi.svg)
+
+- Elke organisatie houdt haar eigen kennis en toegangsgrenzen.
+- Er gaat geen kennis tussen organisaties. Je persoonlijke voorkeuren gebruik je bij allebei, waar dat mag.
+
+### Uitgelicht
+
+- [open](#persoonlijke-laag-meerdere-organisaties)
+
+---
+
+<!-- stijl: hoofdstuk; nr: 02 -->
+# Workflows
+
+Hoe de bron gevuld en gebruikt wordt: met elke AI-tool, via GitHub, en altijd met een menselijke review.
+
+---
+
+<!-- stijl: licht -->
+## Meerdere AI-tools, één bron
+
+**Kies de tool die past bij de taak.**
+
+![Vier AI-tools lezen uit één toegestane kennisbron](img/mm-tools.svg)
+
+- ChatGPT, Claude, Codex en Copilot kunnen dezelfde toegestane kennis raadplegen.
+- Hoeveel toegang een tool heeft, verschilt per omgeving.
 
 ### Kaarten
 
 - [Eén waarheid, meerdere AI's](#een-waarheid-meerdere-ais)
-- [AI-tools koppelen](#instructie-ai-tools-koppelen)
 - [Vanuit elke AI-tool](#kennis-vanuit-elke-ai-tool)
-- [Korte opdrachten instellen](#instructie-korte-opdrachten-instellen)
+- [AI-tools koppelen](#instructie-ai-tools-koppelen)
 
 ---
 
 <!-- stijl: licht -->
-## Meerdere AI's, één bron
+## GitHub als verbindingslaag
 
-![Claude Code, Codex, Copilot, Claude en ChatGPT lezen dezelfde kennisrepository](img/een-bron-alle-tools.png)
+**Kennis krijgt een geschiedenis.**
 
-- **Geen directe koppeling:** de tools praten via de repository met elkaar
-- **Eén instructie voor alle tools:** `AGENTS.md`, met `INDEX.md` als startpunt
-- **Test:** stel twee tools dezelfde vraag en vergelijk de bronnen die ze noemen
+![Repository, wijziging en review als drie stappen](img/mm-git.svg)
 
-### Uitgelicht
-
-- [open](#een-waarheid-meerdere-ais)
-
----
-
-<!-- stijl: hoofdstuk; nr: 04 -->
-# Kennis delen via GitHub
-
-Elke wijziging gaat via een branch en een pull request. Op dag 2 deelden we de eerste kennis, spraken we af dat kennis zonder wachten binnenkomt en code altijd een review krijgt, en deden we de eerste kennisreview samen.
+- Repositories houden bestanden en wijzigingen bij.
+- Toegangsrechten en review ondersteunen het samenwerken; de validatie doen mensen.
 
 ### Kaarten
 
-- [De kennisflow](#kennisflow-pull-push-review)
 - [GitHub als verbindingslaag](#github-als-verbindingslaag)
-- [Kennisflow automatiseren](#kennisflow-automatiseren)
 - [Repository clonen](#instructie-repository-clonen)
 
 ---
 
+<!-- stijl: foam -->
+## Leesbaar voor mens én AI
+
+**Dezelfde bestanden, twee manieren om ze te lezen.**
+
+![Eén set Markdown-bestanden, gelezen via Obsidian en via een AI-tool](img/mm-read.svg)
+
+- Markdown als kennisformaat.
+- Obsidian als lees- en bewerklaag.
+- Geen aparte kennisdatabase nodig.
+
+---
+
 <!-- stijl: licht -->
-## Kennisflow: Pull, Push, Review
+## Context engineering
 
-![Pull bij de start, concepten tijdens het werk, Push aan het eind van de dag en een wekelijkse review](img/kennisritme.png)
+**Niet alle kennis is nodig voor elke taak.**
 
-- **Start:** Knowledge Pull, een contextbrief
-- **Eind van de dag:** één Push met alle voorstellen
-- **Wekelijks, 30 minuten:** samen beslissen wat blijft
+![Van kennisbibliotheek via selectie naar een compacte contextbrief](img/mm-context.svg)
+
+- Selecteer relevante bronnen.
+- Respecteer toegang en actualiteit.
+- Geef de AI een compacte contextbrief.
+
+---
+
+<!-- stijl: licht -->
+## Skills en instructies
+
+**Leg een werkwijze één keer vast.**
+
+![AGENTS.md en een skill sturen samen een AI-taak](img/mm-skills.svg)
+
+- `AGENTS.md` beschrijft de gedeelde instructies.
+- Skills leggen herhaalbare taken vast.
+- Hoe ze worden uitgevoerd, verschilt per AI-omgeving.
+
+### Uitgelicht
+
+- [open](#instructie-korte-opdrachten-instellen)
+
+---
+
+<!-- stijl: licht -->
+## Knowledge Pull
+
+**Begin met wat we al weten.**
+
+![k-pull selecteert bronnen en levert een contextbrief](img/mm-pull.svg)
+
+- `k-pull` haalt relevante, toegestane context op.
+- De AI noemt de bronnen en wat er ontbreekt.
 
 ### Uitgelicht
 
@@ -216,62 +307,120 @@ Elke wijziging gaat via een branch en een pull request. Op dag 2 deelden we de e
 ---
 
 <!-- stijl: licht -->
-## Kennis vanzelf, code met review
+## Knowledge Push
 
-![Alleen kennis merget automatisch, al het andere wacht op een mens](img/kennis-en-code.png)
+**Laat waardevolle inzichten niet verloren gaan.**
 
-- **Waarom:** kennisvoorstellen die op review wachtten, hielden het delen op
-- **Kennis:** merget automatisch, het oordeel zit in de wekelijkse review
-- **Code en instellingen:** altijd een collega die meekijkt
+![Een AI-sessie levert een voorstel op dat in de inbox komt](img/mm-push.svg)
+
+- `k-push` stelt nieuwe kennis voor in een inbox.
+- `k-push-deep` loopt een heel gesprek na, waar die skill is ingericht.
+- Een voorstel is nog geen gevalideerde kennis.
 
 ### Uitgelicht
 
-- [open](#github-als-verbindingslaag)
-
----
-
-<!-- stijl: hoofdstuk; nr: 05 -->
-# Van idee naar product
-
-Mike maakte een gids die per type opdracht de kleinste, snelste route kiest: begrijpen, bouwen, testen, live. We zochten uit waar een site draait en waar data leeft, en testten een stack voor ons eigen project van starter tot live site.
-
-- **Twee vragen kiezen de route:** hoe complex is het, en wie past de inhoud aan?
-- **Eerst een preview, dan live:** nooit direct op productie testen
-- **Open:** ontwerp en product lopen uit elkaar. Spreek af wat de bron is
-
----
-
-<!-- stijl: hoofdstuk; nr: 06 -->
-# Kennis leesbaar maken
-
-Kennis die voor AI is geschreven, moet ook voor mensen prettig zijn. We openden de drie Minds in Obsidian: dezelfde Markdown-bestanden, maar om in te lezen, door te bladeren en aan te vullen. Geen aparte database, geen extra synchronisatie.
-
----
-
-<!-- stijl: hoofdstuk; nr: 07 -->
-# Ontwerpen met AI
-
-Als oefencasus pasten we alles toe op een eigen project: een opgenomen en uitgeschreven gesprek als bron, referenties, een merkconcept in de gedeelde kennis, een eerste beeldmerk met ChatGPT en Codex, en drie homepage-richtingen in Figma.
-
-- **Het gesprek als bron:** elke AI-tool vertrekt vanuit hetzelfde verhaal
-- **Snel iets om op te reageren:** geen eindontwerp, wel richting
+- [open](#kennisflow-pull-push-review)
 
 ---
 
 <!-- stijl: foam -->
-## Wat dit kan betekenen voor Learning Heroes
+## Knowledge Review
 
-- **Eén kennislaag:** Product Design, Product Management en Technology delen UX-inzichten, requirements, roadmap en technische besluiten
-- **Betere AI-output:** een featureconcept houdt rekening met technische beperkingen, productrequirements en het design system
-- **Elke tool, dezelfde waarheid:** wie welke AI-tool gebruikt maakt niet meer uit
-- **Voorwaarden:** toestemming, dataclassificatie, zakelijke AI-accounts en geen klantdata zonder grondslag
+**Niet ieder AI-inzicht is meteen waar.**
+
+![Van inbox via een menselijke review naar gevalideerde kennis](img/mm-review.svg)
+
+- Beoordeel voorstellen op juistheid, relevantie en scope.
+- Accepteer, wijzig of verwerp.
+- Houd besluiten traceerbaar.
+
+### Uitgelicht
+
+- [open](#kennisflow-pull-push-review)
 
 ---
 
 <!-- stijl: licht -->
-## Om samen te bespreken
+## De kenniscyclus
 
-- [ ] Welk team en welk onderwerp is een veilige eerste pilot?
-- [ ] Welke kennis zou als eerste in een gedeelde bron moeten?
-- [ ] Welke AI-tools gebruiken we nu naast elkaar?
-- [ ] Wie reviewt, en op welk vast moment?
+**Elke werksessie kan de volgende verbeteren.**
+
+![Cyclus van pull, werken, push en review rond de Multi-Mind](img/mm-cycle.svg)
+
+- Pull, werken, push, review.
+- Hooks automatiseren delen van de flow waar de tool dat ondersteunt; de review blijft mensenwerk.
+
+### Uitgelicht
+
+- [open](#kennisflow-automatiseren)
+
+---
+
+<!-- stijl: hoofdstuk; nr: 03 -->
+# Toepassing
+
+Wat we er tijdens de hackathon mee deden, wat het opleverde, en hoe een team kan beginnen.
+
+---
+
+<!-- stijl: licht -->
+## Ontwerpen met gedeelde context
+
+**Van gesprek naar ontwerpconcept.**
+
+![Van gesprek via merkconcept naar ontwerprichtingen](img/mm-design.svg)
+
+- Een gesprek en referenties als bron.
+- Het merkconcept vastgelegd in de gedeelde kennis.
+- Een eerste beeldmerk en drie richtingen voor een homepage.
+
+---
+
+<!-- stijl: licht -->
+## Van idee naar live
+
+**Kies de kleinste route die past bij de opdracht.**
+
+![Vier stappen: begrijpen, bouwen, testen en live](img/mm-delivery.svg)
+
+- Begrijpen, bouwen, testen, live.
+- Altijd een preview vóór productie.
+
+---
+
+<!-- stijl: foam -->
+## Wat we hebben gerealiseerd
+
+**Van theorie naar een eerste werkende opzet.**
+
+![Multi-Mind opgezet, kennisreview uitgevoerd, praktijkproef gedaan](img/mm-results.svg)
+
+- De Multi-Mind opgezet.
+- Eerste kennis gedeeld en samen gereviewd.
+- Een ontwerp- en ontwikkelworkflow uitgeprobeerd.
+
+---
+
+<!-- stijl: licht -->
+## Wat dit kan betekenen voor Learning Heroes
+
+**Een voorstel: gedeelde context voor Product, Design en Technology.**
+
+![Product, Design en Technology delen één context](img/mm-lh.svg)
+
+- Denk aan UX-inzichten, requirements, design system en technische besluiten.
+- Een AI kan die context gebruiken bij een featureconcept.
+- Dit is een idee om te bespreken, nog niet uitgevoerd.
+
+---
+
+<!-- stijl: oranje -->
+## Begin klein
+
+**Een pilot met één team en één onderwerp.**
+
+![Eén team, één onderwerp, één reviewritme](img/mm-pilot.svg)
+
+- Welke kennis is geschikt om te delen?
+- Welke tools en rechten zijn nodig?
+- Wie valideert de kennis, en wanneer?
