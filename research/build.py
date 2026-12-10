@@ -235,12 +235,13 @@ def nl_datum(iso: str) -> str:
 
 
 def wanneer(iso: str, tijd: str) -> str:
-    """Dag 1 of Dag 2 met tijd, Vooraf voor alles daarvoor, anders de datum."""
+    """Dag 1 of Dag 2 met tijd, Vooraf voor alles daarvoor, Na de hackathon met de datum voor alles daarna."""
     if iso in DAGEN:
         return f"{DAGEN[iso]} · {tijd}" if tijd else DAGEN[iso]
     if iso < min(DAGEN):
         return "Vooraf"
-    return nl_datum(iso)
+    j, m, d = (int(x) for x in iso.split("-"))
+    return f"Na de hackathon · {d} {MAANDEN[m - 1][:3]}"
 
 
 def write_hackathon(posts: list) -> None:
