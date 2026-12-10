@@ -448,6 +448,12 @@ footer .mono { font-size: 12px; color: var(--muted); }
   .nav .nav-links { left: 16px; right: 16px; top: calc(100% + 8px); width: auto; max-width: none; min-width: 0; box-shadow: 4px 4px 0 var(--esp); }
 }
 @media (max-width: 440px) { .nav .menu-btn { width: 40px; height: 40px; } }
+
+/* Header in dezelfde stijl als de instructiepagina's: foam met een stippenraster als werkblad */
+.hero, .intro-band { background-color: var(--foam); background-image: radial-gradient(rgba(42,29,23,.16) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; border-bottom: 1.5px solid var(--esp); }
+.hero .eyebrow, .intro-band .intro > .mono.pill { padding: 9px 16px 9px 14px; border-radius: 10px; background: var(--esp); color: var(--foam); font-size: 12.5px; transform: rotate(-1deg); transform-origin: left center; }
+.hero .hero-intro, .intro-band .lead { color: var(--esp); opacity: .8; }
+.hero .btn-secondary, .hero .ctas a:not(.btn-primary) { background: rgba(251,248,243,.55); }
 </style>
 </head>
 <body>
