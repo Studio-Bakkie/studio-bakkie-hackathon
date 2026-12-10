@@ -422,12 +422,12 @@ footer .mono { font-size: 12px; color: var(--muted); }
         </div>
       </div>
       <aside class="ticket" aria-label="In cijfers">
-        <span class="mono pill pill-dark">Stand 8 december 2026</span>
-        <div class="stat"><b>195</b><span>skills en commando's beschikbaar in een Code-sessie</span></div>
+        <span class="mono pill pill-dark">Stand 9 december 2026</span>
+        <div class="stat"><b>198</b><span>skills en commando's beschikbaar in een Code-sessie</span></div>
         <div class="divider"></div>
         <div class="stat"><b>16</b><span>plugins met skills, plus de GitHub-koppeling</span></div>
         <div class="divider"></div>
-        <div class="stat"><b>2</b><span>eigen Multi-Mind-skills: Knowledge Pull en Push</span></div>
+        <div class="stat"><b>3</b><span>eigen Multi-Mind-skills: Knowledge Pull, Push en Review, plus twee aliassen</span></div>
         <div class="divider"></div>
         <span class="note">Opgehaald uit het account van Studio Bakkie</span>
       </aside>
@@ -483,7 +483,7 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
   <ul>
     <li><b>Geen herhaling.</b> Hoe we een design reviewen of een site opleveren, schrijven we één keer op.</li>
     <li><b>Dezelfde kwaliteit bij Mike en Lars.</b> Wie de klus ook doet en in welke tool, de stappen zijn hetzelfde.</li>
-    <li><b>Kennis die blijft.</b> In de Multi-Mind zijn skills de laag met onze werkwijze. Knowledge Pull en Push zijn zelf ook skills.</li>
+    <li><b>Kennis die blijft.</b> In de Multi-Mind zijn skills de laag met onze werkwijze. Knowledge Pull, Push en Review zijn zelf ook skills.</li>
     <li><b>Zuinig met context.</b> De AI kent van elke skill alleen de naam en beschrijving, tot hij hem nodig heeft. Zo kun je veel skills hebben zonder dat elke vraag zwaarder wordt.</li>
     <li><b>Te delen als bestand.</b> Een skill is een map. Die zet je in git, review je in een pull request en deel je met het team.</li>
   </ul>
@@ -551,7 +551,8 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
   <h3>Werken met de Multi-Mind</h3>
   <div class="ex-cases">
     <div class="ex-case"><div class="ex-case-top"><b>Een klus starten met de juiste context</b><span class="ex-st ok">Bestaat</span></div><p>Maak een taakbranch in het project en vraag om een contextbrief. Knowledge Pull leest alleen wat relevant is uit de organisatie-, project- en persoonlijke Mind, noemt de bronpaden en meldt wat ontbreekt of botst.</p><pre class="ex-code">Voer Knowledge Pull uit voor mijn taak: de homepage voor de nieuwe site. Geef eerst een contextbrief. Wijzig niets.</pre><span class="ex-skill mono">Knowledge Pull</span></div>
-    <div class="ex-case"><div class="ex-case-top"><b>Vastleggen wat we leerden</b><span class="ex-st ok">Bestaat</span></div><p>Aan het eind van een sessie scheidt Knowledge Push bewijs, hypothese en besluit. Herbruikbare kennis gaat als voorstel naar de organisatie-inbox, klantkennis naar de project-inbox. De ander reviewt de pull request.</p><span class="ex-skill mono">Knowledge Push</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Vastleggen wat we leerden</b><span class="ex-st ok">Bestaat</span></div><p>Aan het eind van een sessie scheidt Knowledge Push bewijs, hypothese en besluit. Herbruikbare kennis gaat als voorstel naar de organisatie-inbox, klantkennis naar de project-inbox. Kennis komt er zonder wachten in; we nemen haar elke vrijdag samen door.</p><span class="ex-skill mono">Knowledge Push</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>De wekelijkse kennisreview</b><span class="ex-st ok">Bestaat</span></div><p>Op vrijdag lopen we samen de voorstellen van de week door. Knowledge Review voegt voorstellen over hetzelfde onderwerp samen tot één tekst, zet ze in de vastgestelde kennis en archiveert de voorstellen, in één pull request.</p><span class="ex-skill mono">Knowledge Review</span></div>
     <div class="ex-case"><div class="ex-case-top"><b>Een klantbesluit terugvinden</b><span class="ex-st ok">Bestaat</span></div><p>"Waarom kozen we route B voor deze klant?" Knowledge Pull zoekt het besluit in de project-Mind op, met de rationale en wie het nam, in plaats van dat je door oude chats zoekt.</p><span class="ex-skill mono">Knowledge Pull</span></div>
     <div class="ex-case"><div class="ex-case-top"><b>Hetzelfde brein in Claude en ChatGPT</b><span class="ex-st half">Pilot dag 2</span></div><p>Mike schrijft met Claude de requirements voor de Studio Bakkie-site, Lars maakt in ChatGPT of Codex een homepageconcept met dezelfde requirements en organisatiekennis. Zo testen we of de kennis in beide tools hetzelfde werkt.</p><span class="ex-skill mono">Knowledge Pull &middot; Knowledge Push</span></div>
   </div>
@@ -796,12 +797,15 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
 
   // [naam, waarvoor, wanneer]
   const PLUGINS = [
-    { cat: 'multimind', naam: 'Knowledge Pull en Push', maker: 'Studio Bakkie', lvl: 'kern', bron: 'Multi-Mind repo', n: 2, wide: true,
-      wat: 'Onze eigen skills. Ze staan centraal in organization-mind/skills en worden via een kleine wrapper in Claude geladen.',
-      install: 'Wrapper in ~/.claude/skills (stap 4 van de prompt)',
+    { cat: 'multimind', naam: 'Knowledge Pull, Push en Review', maker: 'Studio Bakkie', lvl: 'kern', bron: 'Multi-Mind repo', n: 5, wide: true,
+      wat: 'Onze eigen skills. Ze staan centraal in organization-mind/skills en worden via een kleine wrapper in Claude geladen. Het installatiescript in de multi-mind zet ook de aliassen /k-pull en /k-push neer, plus hooks die bij de start van een sessie de kennis bijwerken en tijdens het werk voorstellen noteren.',
+      install: 'install.sh uit organization-mind/tooling/claude-code (laatste stap van de prompt)',
       skills: [
         ['knowledge-pull', 'Haalt relevante, toegestane kennis op uit de organisatie-, project- en persoonlijke Mind en geeft een contextbrief met bronnen', 'Aan het begin van elke taak in een project, voordat je gaat ontwerpen of bouwen'],
         ['knowledge-push', 'Classificeert inzichten uit de sessie en stelt updates voor in de juiste inbox, met datum, bron en status', 'Aan het eind van een sessie, als er iets herbruikbaars is geleerd'],
+        ['knowledge-review', 'Verwerkt de voorstellen uit de inbox in de vastgestelde kennis, als één pull request. Voorstellen over hetzelfde onderwerp worden één samenhangende tekst', 'Bij de wekelijkse kennisreview op vrijdag'],
+        ['k-pull', 'Korte alias voor knowledge-pull', 'Typ /k-pull aan het begin van een taak'],
+        ['k-push', 'Korte alias voor knowledge-push', 'Typ /k-push als je iets wilt vastleggen'],
       ] },
 
     { cat: 'design', naam: 'Figma', maker: 'Figma', lvl: 'kern', bron: 'Plugin', n: 17,
@@ -973,7 +977,7 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
   // Hoe elke plugin geinstalleerd wordt. cli: via de marketplace (mk) en plugin-id. dir: alleen in de Anthropic Directory.
   // mm: Multi-Mind-wrapper. none: zit er al in. con: connectors die nodig zijn.
   const INST = {
-    'Knowledge Pull en Push': { t: 'mm' },
+    'Knowledge Pull, Push en Review': { t: 'mm' },
     'Figma': { t: 'cli', id: 'figma@claude-plugins-official', con: ['Figma'] },
     'Claude2Figma': { t: 'cli', mk: 'senlindesign/claude2figma', id: 'claude2figma@claude2figma', con: ['Figma'] },
     'Design': { t: 'cli', mk: 'anthropics/knowledge-work-plugins', id: 'design@knowledge-work-plugins' },
@@ -1130,7 +1134,7 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
       if (names.includes('WordPress MCP Adapter')) t += ' De WordPress MCP Adapter heeft daarna het adres van de site nodig (WP_MCP_URL). Vraag me daarom.';
       out.push(t);
     }
-    if (mm.length) out.push(`${++n}. Multi-Mind-skills. Zoek de lokale clone van github.com/Studio-Bakkie/multi-mind (meestal ~/StudioBakkie/multi-mind). Maak voor knowledge-pull en knowledge-push elk een kleine skill in ~/.claude/skills/<naam>/SKILL.md, met dezelfde name en description als het origineel. De inhoud zegt alleen: lees en volg multi-mind/organization-mind/skills/<naam>/SKILL.md (met het volledige pad). Kopieer de inhoud van het origineel niet, zodat het centraal bijgewerkt blijft. Vind je de clone niet, vraag dan waar die staat.`);
+    if (mm.length) out.push(`${++n}. Multi-Mind-skills. Zoek de lokale clone van github.com/Studio-Bakkie/multi-mind (standaard ~/Claude-projecten/studio-bakkie/multi-mind) en werk die bij met git switch main en git pull --ff-only. Vind je de clone niet, vraag dan waar die staat. Draai daarin bash organization-mind/tooling/claude-code/install.sh --claude-md --dry-run, laat me zien wat het zou doen en draai het na mijn akkoord zonder --dry-run. Dat zet knowledge-pull, knowledge-push, /k-pull, /k-push en de kennis-hooks neer. Maak daarna voor knowledge-review een kleine skill in ~/.claude/skills/knowledge-review/SKILL.md, met dezelfde name en description als het origineel. De inhoud zegt alleen: lees en volg multi-mind/organization-mind/skills/knowledge-review/SKILL.md (met het volledige pad). Kopieer de inhoud niet, zodat het centraal bijgewerkt blijft.`);
     out.push(`${++n}. Rond af met claude plugin list en een tabel met per onderdeel: naam, status en wat ik nog zelf moet doen. Zet daaronder welke connectors ik moet aanzetten via claude.ai, Instellingen, Connectors: ${con.join(', ')}. Koppelingen binnen plugins autoriseer ik via /mcp. Zeg dat ik daarna een nieuwe sessie start.`);
     out.push('Wijzig verder niets aan mijn instellingen en installeer niets dat hier niet staat.');
     return out.join('\n\n');

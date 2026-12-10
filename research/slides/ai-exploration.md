@@ -1,7 +1,7 @@
 ---
 titel: AI Exploration: praatplaten voor de hackathon
 datum: 2026-12-08
-themas: agentic-tools, mcp-skills-hooks, design-naar-code, stackkeuze, context-engineering, samenwerken
+themas: ai-zoals-wij, gedeeld-geheugen
 samenvatting: 48 praatplaten om de hackathon mee te openen: van AI-landschap en Skills tot collectief geheugen, infrastructuur en een roadmap. Elke plaat heeft een visualisatie-idee, verdieping en een discussievraag.
 ---
 

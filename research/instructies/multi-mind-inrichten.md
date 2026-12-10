@@ -1,7 +1,7 @@
 ---
 titel: Je Multi-Mind inrichten
 datum: 2026-12-08
-themas: context-engineering, samenwerken, git-github
+themas: gedeeld-geheugen, drie-lagen
 samenvatting: Vul de Organizational, Project en Personal Mind en werk ermee in Claude Code, zodat elke sessie start met dezelfde gevalideerde kennis.
 artikel: multi-mind-architecture-v1
 duur: 45 min

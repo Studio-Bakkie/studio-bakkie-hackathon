@@ -1,7 +1,7 @@
 ---
 titel: Shared organisational memory in slides
 datum: 2026-12-08
-themas: context-engineering, samenwerken, mcp-skills-hooks
+themas: gedeeld-geheugen, kennisflow, reviewen-github
 samenvatting: Waarom we een gedeeld geheugen willen, wat het is, hoe we het gebruiken en waarvoor. Concreet voor Studio Bakkie, met een eerste stap voor deze week.
 artikel: shared-organisational-memory
 ---
