@@ -1,7 +1,7 @@
 ---
 titel: Knowledge Pull en Push automatiseren met Claude Code-hooks
 datum: 2026-12-09
-bijgewerkt: 2026-12-09
+bijgewerkt: 2026-12-11
 themas: kennisflow, ai-zoals-wij
 samenvatting: Hooks op je eigen Mac halen bij elke sessiestart de nieuwste Multi-Mind op en laten Claude tijdens het werk conceptrecords schrijven. Committen, pushen en reviewen blijft een bewuste stap.
 status: lopend
@@ -84,8 +84,9 @@ Twee lessen uit het testen:
 - [ ] Werkt de installatie bij Mike zonder aanpassingen?
 - [ ] Is 40 minuten en 25 acties de goede drempel voor de Stop-check, of stoort hij te vaak of te weinig?
 - [ ] Kan hetzelfde ritme in Codex, dat geen vergelijkbare hooks heeft?
-- [ ] De instructie [Je Multi-Mind inrichten](#instructie-multi-mind-inrichten) gebruikt `~/StudioBakkie/`, het installatiescript standaard `~/Claude-projecten/studio-bakkie/`. Welke map wordt de standaard?
+- [x] De instructie [Je Multi-Mind inrichten](#instructie-multi-mind-inrichten) gebruikt `~/StudioBakkie/`, het installatiescript standaard `~/Claude-projecten/studio-bakkie/`. Welke map wordt de standaard? `~/StudioBakkie/`, besloten door Lars op 11 december 2026. Het installatiescript wordt daarop aangepast in [multi-mind PR 23](https://github.com/Studio-Bakkie/multi-mind/pull/23).
 
 ## Logboek
 
 - **2026-12-09:** Artikel geschreven na het inrichten op Lars' Mac en het vastleggen van de tooling in `multi-mind`.
+- **2026-12-11:** Open vraag over de standaardmap beantwoord: `~/StudioBakkie/`.
