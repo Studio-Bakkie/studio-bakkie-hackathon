@@ -141,26 +141,6 @@
   ],
   "posts": [
     {
-      "slug": "rollen-in-de-multi-mind",
-      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
-      "datum": "2026-12-10",
-      "tijd": "09:14",
-      "bijgewerkt": "2026-12-10",
-      "themas": [
-        "reviewen-github",
-        "kennisflow",
-        "gedeeld-geheugen"
-      ],
-      "samenvatting": "De hele kennisflow van de hackathon in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
-      "bron": "",
-      "status": "lopend",
-      "leestijd": 7,
-      "tools": [
-        "github",
-        "claude"
-      ]
-    },
-    {
       "slug": "multi-mind-meerdere-organisaties",
       "titel": "Eén Personal Mind, meerdere organisaties",
       "datum": "2026-12-10",
@@ -182,6 +162,26 @@
       ]
     },
     {
+      "slug": "rollen-in-de-multi-mind",
+      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "reviewen-github",
+        "kennisflow",
+        "gedeeld-geheugen"
+      ],
+      "samenvatting": "De hele kennisflow van de hackathon in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 7,
+      "tools": [
+        "github",
+        "claude"
+      ]
+    },
+    {
       "slug": "studio-bakkie-identiteit",
       "titel": "Studio Bakkie — Goede ideeën beginnen met een bakkie",
       "datum": "2026-12-10",
@@ -195,6 +195,24 @@
       "status": "lopend",
       "leestijd": 5,
       "tools": []
+    },
+    {
+      "slug": "persoonlijke-review",
+      "titel": "De persoonlijke review: zo blijft je Personal Mind één verhaal",
+      "datum": "2026-12-09",
+      "tijd": "22:52",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "drie-lagen",
+        "kennisflow"
+      ],
+      "samenvatting": "Persoonlijke inzichten belanden tijdens het werk in je inbox. Eén keer per week voeg je ze met /p-review samen in profile.md en preferences.md, zodat je Personal Mind een doorlopende, actuele tekst blijft.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 3,
+      "tools": [
+        "claude"
+      ]
     },
     {
       "slug": "personal-mind-lokaal",
@@ -234,25 +252,6 @@
         "github",
         "claude",
         "chatgpt"
-      ]
-    },
-    {
-      "slug": "kennisflow-automatiseren",
-      "titel": "Knowledge Pull en Push automatiseren met Claude Code-hooks",
-      "datum": "2026-12-09",
-      "tijd": "18:13",
-      "bijgewerkt": "2026-12-11",
-      "themas": [
-        "kennisflow",
-        "ai-zoals-wij"
-      ],
-      "samenvatting": "Hooks op je eigen Mac halen bij elke sessiestart de nieuwste Multi-Mind op en laten Claude tijdens het werk conceptrecords schrijven. Committen, pushen en reviewen blijft een bewuste stap.",
-      "bron": "",
-      "status": "lopend",
-      "leestijd": 6,
-      "tools": [
-        "claude",
-        "github"
       ]
     },
     {
@@ -298,6 +297,25 @@
         "stacki-astro",
         "github",
         "claude"
+      ]
+    },
+    {
+      "slug": "kennisflow-automatiseren",
+      "titel": "Knowledge Pull en Push automatiseren met Claude Code-hooks",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-11",
+      "themas": [
+        "kennisflow",
+        "ai-zoals-wij"
+      ],
+      "samenvatting": "Hooks op je eigen Mac halen bij elke sessiestart de nieuwste Multi-Mind op en laten Claude tijdens het werk conceptrecords schrijven. Committen, pushen en reviewen blijft een bewuste stap.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 6,
+      "tools": [
+        "claude",
+        "github"
       ]
     },
     {
@@ -603,7 +621,7 @@
       "slug": "multi-mind-met-rollen-opzetten",
       "titel": "Een Multi-Mind met rollen opzetten",
       "datum": "2026-12-10",
-      "tijd": "09:14",
+      "tijd": "",
       "bijgewerkt": "2026-12-10",
       "themas": [
         "reviewen-github",
@@ -622,6 +640,28 @@
       "stappen": 7,
       "tools": [
         "github",
+        "claude"
+      ]
+    },
+    {
+      "slug": "persoonlijke-review-doen",
+      "titel": "Doe je wekelijkse persoonlijke review met /p-review",
+      "datum": "2026-12-09",
+      "tijd": "22:52",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "drie-lagen",
+        "kennisflow"
+      ],
+      "samenvatting": "Je inbox is leeg en wat erin stond, zit verwerkt in profile.md en preferences.md.",
+      "artikel": "persoonlijke-review",
+      "duur": "10 min",
+      "nodig": [
+        "Claude Code op je eigen computer",
+        "Een Personal Mind in ~/personal-mind met de skill personal-review"
+      ],
+      "stappen": 5,
+      "tools": [
         "claude"
       ]
     },
@@ -647,31 +687,6 @@
         "github",
         "claude",
         "chatgpt"
-      ]
-    },
-    {
-      "slug": "kennisflow-automatiseren-instellen",
-      "titel": "Kennisflow automatiseren instellen",
-      "datum": "2026-12-09",
-      "tijd": "18:13",
-      "bijgewerkt": "2026-12-09",
-      "themas": [
-        "kennisflow",
-        "ai-zoals-wij"
-      ],
-      "samenvatting": "Claude Code haalt bij elke start de nieuwste Multi-Mind op en schrijft tijdens het werk zelf conceptrecords, zodat je alleen nog /k-push doet.",
-      "artikel": "kennisflow-automatiseren",
-      "duur": "15 min",
-      "nodig": [
-        "Je Multi-Mind ingericht",
-        "macOS",
-        "Claude Code",
-        "git",
-        "jq"
-      ],
-      "stappen": 8,
-      "tools": [
-        "claude"
       ]
     },
     {
@@ -728,6 +743,31 @@
         "claude",
         "chatgpt",
         "copilot"
+      ]
+    },
+    {
+      "slug": "kennisflow-automatiseren-instellen",
+      "titel": "Kennisflow automatiseren instellen",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "kennisflow",
+        "ai-zoals-wij"
+      ],
+      "samenvatting": "Claude Code haalt bij elke start de nieuwste Multi-Mind op en schrijft tijdens het werk zelf conceptrecords, zodat je alleen nog /k-push doet.",
+      "artikel": "kennisflow-automatiseren",
+      "duur": "15 min",
+      "nodig": [
+        "Je Multi-Mind ingericht",
+        "macOS",
+        "Claude Code",
+        "git",
+        "jq"
+      ],
+      "stappen": 8,
+      "tools": [
+        "claude"
       ]
     },
     {
