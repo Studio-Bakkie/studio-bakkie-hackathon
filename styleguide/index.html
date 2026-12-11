@@ -33,7 +33,7 @@ TYPE    Bricolage Grotesque, DM Sans, JetBrains Mono, getoond als proef.
 */
 :root {
   --cream: #F4EDE2; --paper: #FBF8F3; --esp: #2A1D17; --esp-card: #382921; --esp-hover: #4A372C;
-  --muted: #6B5A4E; --accent: #E4572E; --accent-dark: #C9441F; --line: #E2D7C7; --foam: #F9D9A8;
+  --muted: #6B5A4E; --accent: #E4572E; --accent-dark: #C9441F; --line: #E2D7C7; --foam: #F9D9A8; --esp-shadow: #8A7262;
   --f-head: "Bricolage Grotesque", system-ui, sans-serif;
   --f-body: "DM Sans", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -586,6 +586,106 @@ input:checked + .tick svg { opacity: 1; transform: none; }
 .hero .btn-secondary, .hero .ctas a:not(.btn-primary) { background: rgba(251,248,243,.55); }
 .intro-band .intro { padding-bottom: clamp(48px, 6vw, 72px); }
 .intro-band + #kleur { padding-top: 40px; }
+
+/* ---------- 09 Werkblad (reviewstijl, uit de vrijdagreview) ---------- */
+.rv-dots { background-color: var(--cream); background-image: radial-gradient(rgba(42,29,23,.16) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; }
+.rv-plainhero { background: var(--foam); border: 1.5px solid var(--esp); border-radius: 16px; padding: 28px; }
+.rv-demo { border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+.rv-pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; min-height: 36px; padding: 0 14px 0 5px; border-radius: 999px; background: var(--foam); color: var(--esp); border: 2px solid var(--esp); box-shadow: 3px 3px 0 var(--esp); font: 500 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.rv-pill .num { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 11px; letter-spacing: 0; }
+.rv-pill.by { background: var(--esp); color: var(--foam); box-shadow: 3px 3px 0 var(--esp-shadow); }
+.rv-pill.by .num { background: var(--foam); color: var(--esp); }
+.panel.dark .rv-pill:not(.by) { border-color: var(--foam); box-shadow: 3px 3px 0 rgba(249,217,168,.35); }
+.rv-lite { display: inline-flex; align-items: center; max-width: 100%; overflow-wrap: anywhere; padding: 5px 12px; border-radius: 999px; background: var(--cream); color: var(--muted); border: 1px solid var(--line); font: 500 12px/1.2 var(--f-mono); letter-spacing: .02em; }
+.rv-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.rv-row + .rv-row { margin-top: 12px; }
+.rv-nav a { transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.rv-nav a:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--esp); }
+.rv-nav a:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--esp); }
+.rv-eb { display: block; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.rv-term { font-family: var(--f-mono); font-size: .84em; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--esp); overflow-wrap: anywhere; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.rv-who { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: var(--esp); color: var(--foam); font: 500 .82em/1.5 var(--f-mono); white-space: nowrap; vertical-align: 1px; }
+.panel.dark .rv-term, .rv-adv .rv-term, .rv-tabpanel .rv-term { background: rgba(249,217,168,.14); border-color: rgba(249,217,168,.22); color: var(--foam); }
+.panel.dark .rv-who, .rv-adv .rv-who, .rv-tabpanel .rv-who { background: var(--foam); color: var(--esp); }
+.rv-block { background: var(--paper); border: 2px solid var(--esp); border-radius: 16px; box-shadow: 6px 6px 0 var(--esp); padding: 26px 28px; display: grid; gap: 18px; }
+.rv-block.dark { background: var(--esp); color: var(--cream); box-shadow: 6px 6px 0 var(--esp-shadow); }
+.rv-block h4 { font-family: var(--f-head); font-weight: 700; font-size: clamp(22px,2.4vw,28px); line-height: 1.1; letter-spacing: -.02em; }
+.rv-cols { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.rv-col { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; font-size: 15.5px; line-height: 1.5; }
+.rv-col p { margin: 0; }
+.rv-col .mono.pill { font-size: 11px; padding: 5px 11px; }
+.rv-col.rv-adv { background: var(--esp); color: var(--cream); border-color: var(--esp); }
+.rv-vote { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.rv-vote button { font-size: 16px; font-weight: 500; min-height: 54px; border-radius: 999px; border: 2px solid var(--esp); background: var(--paper); padding: 0 18px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 3px 3px 0 var(--esp); transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s, color .2s; }
+.rv-vote button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--esp); }
+.rv-vote button:active, .rv-vote button[aria-pressed="true"] { transform: translate(3px,3px); box-shadow: 0 0 0 var(--esp); }
+.rv-vote button[aria-pressed="true"].a { background: var(--esp); color: var(--cream); }
+.rv-vote button[aria-pressed="true"].j { background: var(--foam); }
+.rv-vote button[aria-pressed="true"].r { background: var(--accent); color: var(--paper); }
+.rv-vote button.pop { animation: rvpop .35s var(--ease); }
+@keyframes rvpop { 40% { transform: translate(3px,3px) scale(1.05); } }
+.rv-ic { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--esp); color: var(--foam); flex: none; transition: transform .25s var(--ease), background-color .2s; }
+.rv-ic svg { width: 16px; height: 16px; }
+.rv-vote button:hover .rv-ic { transform: scale(1.12) rotate(-8deg); }
+.rv-vote button[aria-pressed="true"].a .rv-ic { background: var(--foam); color: var(--esp); }
+.rv-vote button[aria-pressed="true"].r .rv-ic { background: var(--paper); color: var(--accent); }
+.rv-keuze { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--esp); box-shadow: 3px 3px 0 var(--esp); font-weight: 500; font-size: 15px; background: var(--paper); }
+.rv-keuze .rv-ic { width: 22px; height: 22px; margin-left: -10px; }
+.rv-keuze .rv-ic svg { width: 12px; height: 12px; }
+.rv-keuze.a { background: var(--esp); color: var(--cream); box-shadow: 3px 3px 0 var(--esp-shadow); }
+.rv-keuze.a .rv-ic { background: var(--foam); color: var(--esp); }
+.rv-keuze.j { background: var(--foam); }
+.rv-keuze.r { background: var(--accent); color: var(--paper); }
+.rv-keuze.r .rv-ic { background: var(--paper); color: var(--accent); }
+.rv-corner { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.rv-corner small { font-size: 13px; color: var(--muted); }
+.rv-tabs { display: grid; }
+.rv-tabbar { grid-row: 1; display: flex; gap: 6px; flex-wrap: wrap; }
+.rv-tabbar button { font: 500 13px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; min-height: 44px; padding: 0 18px; border: 2px solid var(--esp); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--paper); position: relative; top: 2px; display: inline-flex; align-items: center; gap: 8px; transition: background-color .2s, color .2s; }
+.rv-tabbar button:hover { background: var(--cream); }
+.rv-tabbar button[aria-selected="true"], .rv-tabbar button[aria-selected="true"]:hover { background: var(--esp); color: var(--foam); z-index: 1; }
+.rv-tabbar .cnt { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 11px; }
+.rv-tabbar button[aria-selected="true"] .cnt { background: var(--foam); color: var(--esp); }
+.rv-tabpanel { grid-row: 2; grid-column: 1; background: var(--esp); color: var(--cream); border: 2px solid var(--esp); border-radius: 0 16px 16px 16px; box-shadow: 6px 6px 0 var(--esp-shadow); padding: 22px 24px; font-size: 15.5px; line-height: 1.55; }
+.rv-tabpanel[hidden] { display: block; visibility: hidden; }
+.rv-tabpanel ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.rv-ticket { background: var(--esp); color: var(--cream); border: 2px solid var(--esp); border-radius: 24px; box-shadow: 6px 6px 0 var(--esp); overflow: hidden; }
+.rv-tk { padding: 22px 26px; border-bottom: 1px solid rgba(244,237,226,.14); }
+.rv-tk:last-child { border-bottom: 0; }
+.rv-tl { display: inline-flex; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px; background: var(--foam); color: var(--esp); font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.rv-tk-top { display: flex; align-items: center; gap: 22px; }
+.rv-big { font-family: var(--f-head); font-weight: 800; font-size: 80px; line-height: .85; letter-spacing: -.04em; }
+.rv-lbls { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.rv-dl { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: rgba(249,217,168,.14); border: 1px solid rgba(249,217,168,.25); color: var(--foam); font: 500 11.5px/1.3 var(--f-mono); letter-spacing: .04em; }
+.rv-tally { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.rv-tally span { display: grid; gap: 8px; align-content: start; background: var(--esp-card); border-radius: 10px; padding: 10px 12px; }
+.rv-tally b { font-family: var(--f-head); font-size: 30px; line-height: 1; color: var(--foam); }
+.rv-tally span:nth-child(3) b { color: var(--accent); }
+.rv-qs { list-style: none; display: grid; gap: 12px; }
+.rv-qs li { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 16px; align-items: start; background: var(--esp-card); border-radius: 12px; padding: 16px 18px; }
+.rv-for { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.rv-for small { font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--foam); opacity: .7; }
+.rv-for .rv-who { font-size: 13px; padding: 4px 12px; }
+.rv-how { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; counter-reset: h; }
+.rv-how li { counter-increment: h; background: var(--paper); border: 2px solid var(--esp); box-shadow: 4px 4px 0 var(--esp); border-radius: 12px; padding: 14px 16px; display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 12px; font-size: 15.5px; }
+.rv-how li::before { content: counter(h); width: 30px; height: 30px; border-radius: 50%; background: var(--esp); color: var(--foam); font: 500 13px/1 var(--f-mono); display: grid; place-items: center; }
+.rv-snip { background: var(--esp); border: 0; }
+.rv-snip .snippet-copy { min-height: 36px; background: rgba(249,217,168,.12); color: var(--foam); }
+.rv-snip .snippet-copy:hover, .rv-snip .snippet-copy.done { background: var(--foam); color: var(--esp); }
+.rv-hrow { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 20px 40px; align-items: end; }
+.rv-hrow b { font-family: var(--f-head); font-weight: 800; font-size: 40px; line-height: .95; letter-spacing: -.04em; }
+.rv-hrow p { color: var(--muted); font-size: 15px; }
+.rv-side { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; margin-top: 20px; }
+.rv-side i { display: block; border: 2px dashed var(--esp); border-radius: 12px; padding: 14px; font: 500 12px/1.3 var(--f-mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+.rv-side i:first-child { margin-top: 20px; }
+.rv-swatch-shadow { display: inline-flex; align-items: center; gap: 12px; }
+.bk-short { display: none; }
+@media (max-width: 1100px) { .toc-links a { padding: 0 7px !important; font-size: 13.5px !important; } }
+@media (max-width: 1480px) { .toc-links { gap: 0; } .toc-links a { padding: 0 9px; font-size: 14px; } .nav .logo-text { display: none; } .bk-long { display: none; } .bk-short { display: inline; } }
+@media (max-width: 1000px) { .rv-cols { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 860px) { .rv-how, .rv-hrow, .rv-side { grid-template-columns: minmax(0,1fr); } .rv-side i:first-child { margin-top: 0; } }
+@media (max-width: 600px) { .rv-cols, .rv-vote, .rv-qs li { grid-template-columns: minmax(0,1fr); } .rv-block { padding: 20px; } .rv-corner { margin-left: 0; } .rv-big { font-size: 64px; } }
+@media (prefers-reduced-motion: reduce) { .rv-vote button, .rv-nav a { animation: none !important; } .rv-vote button:hover, .rv-nav a:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -604,8 +704,9 @@ input:checked + .tick svg { opacity: 1; transform: none; }
       <a href="#componenten">Componenten</a>
       <a href="#iconen">Iconen</a>
       <a href="#patronen">Patronen</a>
+      <a href="#werkblad">Werkblad</a>
     </div>
-    <a class="btn btn-primary btn-back" href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&larr;</span> Terug naar overzicht</a>
+    <a class="btn btn-primary btn-back" href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&larr;</span> <span class="bk-long">Terug naar overzicht</span><span class="bk-short">Overzicht</span></a>
   </div>
 </nav>
 
@@ -626,7 +727,7 @@ input:checked + .tick svg { opacity: 1; transform: none; }
     <div class="wrap">
       <div class="sg-head">
         <span class="mono pill"><span class="num">01</span>Kleur</span>
-        <h2>Vijf hoofdkleuren, vijf hulpkleuren.</h2>
+        <h2>Vijf hoofdkleuren, zes hulpkleuren.</h2>
         <p>Crème is de grond, espresso de tekst en de donkere vlakken, oranje het enige accent. Foam gebruiken we voor labels en tips. Gebruik geen andere kleuren.</p>
       </div>
       <h3 class="sub">Hulpkleuren</h3>
@@ -1048,6 +1149,114 @@ input:checked + .tick svg { opacity: 1; transform: none; }
     </div>
   </section>
 
+  <section class="sg" id="werkblad">
+    <div class="wrap">
+      <div class="sg-head">
+        <span class="mono pill"><span class="num">09</span>Werkblad</span>
+        <h2>Stevige blokken om mee te werken.</h2>
+        <p>De stijl van de vrijdagreview: stippen op de achtergrond, blokken met een harde schaduw, labels met een rand en knoppen die je echt indrukt. Gebruik hem op pagina's waar je iets beslist, invult of naslaat. Alles hieronder is live.</p>
+      </div>
+
+      <h3 class="sub">Achtergrond en kop</h3>
+      <div class="rv-demo rv-dots">
+        <div class="rv-plainhero">
+          <div class="rv-hrow">
+            <div><span class="mono pill pill-esp">Eyebrow</span><br><br><b>Titel links.</b></div>
+            <p>Intro rechts, onderaan uitgelijnd met de titel.</p>
+          </div>
+          <div class="rv-side"><i>Blok 1 (44px lager)</i><i>Blok 2 met tabs</i></div>
+        </div>
+      </div>
+      <p class="spec">Het stippenraster staat op de <code>body</code>: espresso op 16%, <code>1px</code> stippen om de <code>22px</code>. De kop is een effen foam-vlak zonder stippen, met een espresso onderrand van <code>1.5px</code>. Kop in rijen: titel en intro naast elkaar (<code>1.1fr / 1fr</code>, onderkant gelijk), daaronder twee blokken naast elkaar. Het blok zonder tabs zakt <code>44px</code> zodat de bovenkanten gelijk lopen met het tabpaneel. Onder <code>900px</code> alles onder elkaar.</p>
+
+      <h3 class="sub">Contextlabels en navigatie</h3>
+      <div class="two">
+        <div class="panel">
+          <div class="rv-row"><span class="rv-pill"><span class="num">01</span>Tooling</span><span class="rv-pill">Voorstel</span></div>
+          <p class="spec">Voor sectie- en bloklabels. Foam met een espresso rand van <code>2px</code> en een schaduw van <code>3px 3px 0</code>. Het nummer in een espresso rondje van <code>24px</code>.</p>
+        </div>
+        <div class="panel">
+          <span class="rv-eb">Op deze pagina</span>
+          <nav class="rv-row rv-nav" aria-label="Voorbeeldnavigatie"><a class="rv-pill" href="#werkblad"><span class="num">1</span>Vragen</a><a class="rv-pill" href="#werkblad"><span class="num">2</span>Tooling</a><a class="rv-pill" href="#werkblad"><span class="num">3</span>Delen</a></nav>
+          <p class="spec">Navigatie op de pagina: oranje eyebrow erboven, dezelfde pill als link. Hover tilt <code>2px</code> op, klik drukt hem in.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Auteur, meta en namen</h3>
+      <div class="panel">
+        <div class="rv-row"><span class="rv-pill">Voorstel</span><span class="rv-pill by"><span class="num">L</span>Door Lars</span></div>
+        <div class="rv-row"><span class="rv-lite">via /k-push</span><span class="rv-lite">PR 24</span><span class="rv-lite">11 dec</span><span class="rv-lite">inbox/2026-12-11-besluit.md</span></div>
+        <p style="margin-top:18px">Vraag voor <span class="rv-who">Mike</span>: gebruik je <span class="rv-term">~/StudioBakkie</span> al, of nog <span class="rv-term">/k-pull</span> met de hand?</p>
+      </div>
+      <p class="spec">Auteurlabel: espresso met een foam-initiaal en een lichtbruine schaduw (<code>#8A7262</code>), even groot als het contextlabel. Meta komt op een tweede rij in lichte pills (crème, muted, <code>1px</code> lijn). Namen in de tekst zijn kleine espresso chips zonder icoon, voor iedereen dezelfde kleur; op donker worden ze foam. Paden, commando's en termen krijgen een mono-chip die mag afbreken.</p>
+
+      <h3 class="sub">Blok met vier kolommen</h3>
+      <article class="rv-block">
+        <div class="rv-row"><span class="rv-pill"><span class="num">3</span>Voorstel</span><span class="rv-pill by"><span class="num">M</span>Door Mike</span><span class="rv-corner"><small>Jouw keuze</small><span class="rv-keuze" id="rv-keuze">Nog niet gekozen</span></span></div>
+        <h4>Standaardmap voor alle repo's</h4>
+        <div class="rv-cols">
+          <div class="rv-col"><span class="mono pill">Inhoud</span><p>Alle repo's naast elkaar in <span class="rv-term">~/StudioBakkie</span>.</p></div>
+          <div class="rv-col"><span class="mono pill">Landt in</span><p><span class="rv-term">standards/ai-instructies.md</span></p></div>
+          <div class="rv-col"><span class="mono pill">Overlap</span><p>Raakt het installatiescript.</p></div>
+          <div class="rv-col rv-adv"><span class="mono pill">Advies</span><p>Aannemen, en <span class="rv-who">Lars</span> verhuist zijn eigen map later.</p></div>
+        </div>
+        <div class="rv-vote" id="rv-vote">
+          <button class="a" aria-pressed="false"><span class="rv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Aannemen</button>
+          <button class="j" aria-pressed="false"><span class="rv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></span>Aanpassen</button>
+          <button class="r" aria-pressed="false"><span class="rv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Afwijzen</button>
+        </div>
+      </article>
+      <p class="spec">Het werkblok: paper, rand <code>2px</code> espresso, radius <code>16px</code>, schaduw <code>6px 6px 0</code>. Vier kolommen in crème, de laatste (het advies) donker. Onder <code>1000px</code> twee kolommen, onder <code>600px</code> één. Stemknoppen: pill met icoon in een rondje van <code>30px</code>. Hover tilt op en kantelt het icoon, klikken drukt de knop in en laat hem kort ploppen. De keuze kleurt mee rechtsboven: espresso, foam of oranje. Klik maar.</p>
+
+      <h3 class="sub">Donkere knop en blok</h3>
+      <div class="panel demo">
+        <span class="rv-keuze a"><span class="rv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Aannemen</span>
+        <span class="rv-pill by"><span class="num">L</span>Door Lars</span>
+        <span class="rv-swatch-shadow"><span style="width:40px;height:40px;border-radius:10px;background:#8A7262;display:inline-block"></span><span class="spec" style="margin:0"><code>--esp-shadow</code> <code>#8A7262</code></span></span>
+      </div>
+      <p class="spec">Een espresso knop of blok op een lichte grond krijgt geen espresso schaduw (die valt weg), maar een lichtbruine: <code>3px 3px 0 #8A7262</code> voor knoppen, <code>6px 6px 0 #8A7262</code> voor blokken.</p>
+
+      <h3 class="sub">Overzichtskaart en mappentabs</h3>
+      <div class="two">
+        <div class="rv-ticket">
+          <div class="rv-tk"><span class="rv-tl">In de inbox</span><div class="rv-tk-top"><span class="rv-big">9</span><span class="rv-lbls"><span class="rv-dl">voorstellen</span><span class="rv-dl">4 onderwerpen</span></span></div></div>
+          <div class="rv-tk"><span class="rv-tl">Stand van je keuzes</span><div class="rv-tally"><span><b>4</b><i class="rv-dl">aannemen</i></span><span><b>2</b><i class="rv-dl">aanpassen</i></span><span><b>1</b><i class="rv-dl">afwijzen</i></span></div></div>
+        </div>
+        <div class="rv-tabs" id="rv-tabs">
+          <div class="rv-tabbar" role="tablist">
+            <button role="tab" aria-selected="true" aria-controls="rv-p1" id="rv-t1">Daarna <span class="cnt"></span></button>
+            <button role="tab" aria-selected="false" aria-controls="rv-p2" id="rv-t2" tabindex="-1">Verschillen <span class="cnt"></span></button>
+          </div>
+          <div class="rv-tabpanel" role="tabpanel" id="rv-p1" aria-labelledby="rv-t1"><ul><li>De kennis-PR merget vanzelf.</li><li><span class="rv-who">Mike</span> haalt de wijziging op met <span class="rv-term">/k-pull</span>.</li></ul></div>
+          <div class="rv-tabpanel" role="tabpanel" id="rv-p2" aria-labelledby="rv-t2" hidden><ul><li>Hooks alleen getest bij <span class="rv-who">Lars</span>.</li><li><span class="rv-term">/k-review</span> staat alleen lokaal.</li><li>Persoonlijk brein alleen op de Mac.</li></ul></div>
+        </div>
+      </div>
+      <p class="spec">De overzichtskaart is in segmenten verdeeld; elk segment opent met een foam-label, cijfers staan in Bricolage 800 met labels ernaast. Mappentabs: de tab hangt aan het paneel (geen onderrand, <code>top:2px</code>), de linkerbovenhoek van het paneel is recht. Elke tab telt zijn eigen items; een tab zonder items verdwijnt. De panelen liggen in dezelfde gridcel en wisselen met <code>visibility</code>, zodat de pagina niet verspringt. Pijltjestoetsen wisselen ook.</p>
+
+      <h3 class="sub">Vragenblok</h3>
+      <div class="panel dark">
+        <span class="rv-pill" style="margin-bottom:14px">Open vragen</span>
+        <ol class="rv-qs">
+          <li><span class="rv-for"><small>Vraag voor</small><span class="rv-who">Mike</span></span><div>Wil je de hooks ook, of blijf je met de hand ophalen?</div></li>
+          <li><span class="rv-for"><small>Vraag voor</small><span class="rv-who">Lars</span></span><div>Verhuis je je map naar <span class="rv-term">~/StudioBakkie</span>?</div></li>
+        </ol>
+      </div>
+      <p class="spec">Donker vlak, elke vraag in een espresso-kaart met links wie hem moet beantwoorden.</p>
+
+      <h3 class="sub">Stappen en kopieerblok</h3>
+      <ol class="rv-how">
+        <li><span>Kies per voorstel een knop.</span></li>
+        <li><span>Schrijf een notitie bij aanpassen.</span></li>
+        <li><span>Kopieer de prompt hieronder.</span></li>
+      </ol>
+      <div class="snippet rv-snip" style="margin-top:20px">
+        <div class="snippet-bar"><span class="snippet-dots"><i></i><i></i><i></i></span><span class="snippet-lang">Prompt</span><button class="snippet-copy" type="button" data-copy="rv-out">Kopieer</button></div>
+        <pre id="rv-out">Verwerk de review van 11 december: 4 aannemen, 2 aanpassen, 1 afwijzen.</pre>
+      </div>
+      <p class="spec">Stapkaarten met een rand van <code>2px</code> en een schaduw van <code>4px</code>. Het kopieerblok op een werkblad is espresso met een foam-knop (niet oranje), zodat het rustig blijft naast de stemknoppen.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -1083,6 +1292,7 @@ input:checked + .tick svg { opacity: 1; transform: none; }
     ['Espresso kaart', '--esp-card', '#382921', 'Kaarten op donker'],
     ['Espresso hover', '--esp-hover', '#4A372C', 'Hover op donker'],
     ['Oranje donker', '--accent-dark', '#C9441F', 'Ingedrukte knop, links'],
+    ['Schaduwbruin', '--esp-shadow', '#8A7262', 'Schaduw onder donkere knoppen en blokken'],
   ];
   const sw = ([n, v, h, u]) => `<button class="swatch" data-hex="${h}" aria-label="Kopieer ${n} ${h}"><span class="chipc" style="background:${h}"></span><span class="info"><span class="nm">${n}</span><span class="hx">${h}</span><span class="hx">var(${v})</span><span class="use">${u}</span></span></button>`;
   document.getElementById('swatches-main').innerHTML = main.map(sw).join('');
@@ -1186,6 +1396,38 @@ input:checked + .tick svg { opacity: 1; transform: none; }
 <script>
 // Op GitHub Pages en lokaal blijven de links tussen de pagina's binnen de site.
 if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
+</script>
+<script>
+{
+  const vote = document.getElementById('rv-vote'), kz = document.getElementById('rv-keuze');
+  const lbl = { a: 'Aannemen', j: 'Aanpassen', r: 'Afwijzen' };
+  vote.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    vote.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', String(on));
+    b.classList.remove('pop'); void b.offsetWidth; if (on) b.classList.add('pop');
+    const k = on ? b.className.replace(/\s*pop/, '').trim() : '';
+    kz.className = 'rv-keuze' + (k ? ' ' + k : '');
+    kz.innerHTML = k ? b.querySelector('.rv-ic').outerHTML + lbl[k] : 'Nog niet gekozen';
+  });
+  const tabs = [...document.querySelectorAll('#rv-tabs [role=tab]')];
+  tabs.forEach(t => {
+    const p = document.getElementById(t.getAttribute('aria-controls'));
+    const n = p.querySelectorAll('li').length;
+    t.querySelector('.cnt').textContent = n;
+    if (!n) { t.remove(); p.remove(); }
+  });
+  const live = () => [...document.querySelectorAll('#rv-tabs [role=tab]')];
+  const pick = t => live().forEach(x => { const s = x === t; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !s; });
+  document.getElementById('rv-tabs').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) pick(t); });
+  document.getElementById('rv-tabs').addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const l = live(), i = l.indexOf(document.activeElement); if (i < 0) return;
+    const t = l[(i + (e.key === 'ArrowRight' ? 1 : -1) + l.length) % l.length]; pick(t); t.focus();
+  });
+  document.querySelector('[data-copy=rv-out]').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(document.getElementById('rv-out').textContent); } catch (_) {} b.textContent = 'Gekopieerd'; b.classList.add('done'); setTimeout(() => { b.textContent = 'Kopieer'; b.classList.remove('done'); }, 1600); });
+}
 </script>
 </body>
 </html>
