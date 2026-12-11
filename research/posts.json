@@ -141,26 +141,6 @@
   ],
   "posts": [
     {
-      "slug": "rollen-in-de-multi-mind",
-      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
-      "datum": "2026-12-10",
-      "tijd": "09:14",
-      "bijgewerkt": "2026-12-10",
-      "themas": [
-        "reviewen-github",
-        "kennisflow",
-        "gedeeld-geheugen"
-      ],
-      "samenvatting": "De hele kennisflow van de hackathon in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
-      "bron": "",
-      "status": "lopend",
-      "leestijd": 7,
-      "tools": [
-        "github",
-        "claude"
-      ]
-    },
-    {
       "slug": "multi-mind-meerdere-organisaties",
       "titel": "Eén Personal Mind, meerdere organisaties",
       "datum": "2026-12-10",
@@ -179,6 +159,26 @@
         "github",
         "claude",
         "chatgpt"
+      ]
+    },
+    {
+      "slug": "rollen-in-de-multi-mind",
+      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
+      "datum": "2026-12-10",
+      "tijd": "",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "reviewen-github",
+        "kennisflow",
+        "gedeeld-geheugen"
+      ],
+      "samenvatting": "De hele kennisflow van de hackathon in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 7,
+      "tools": [
+        "github",
+        "claude"
       ]
     },
     {
@@ -219,6 +219,25 @@
         "github",
         "claude",
         "chatgpt"
+      ]
+    },
+    {
+      "slug": "kennisflow-automatiseren",
+      "titel": "Knowledge Pull en Push automatiseren met Claude Code-hooks",
+      "datum": "2026-12-09",
+      "tijd": "18:13",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "kennisflow",
+        "ai-zoals-wij"
+      ],
+      "samenvatting": "Hooks op je eigen Mac halen bij elke sessiestart de nieuwste Multi-Mind op en laten Claude tijdens het werk conceptrecords schrijven. Committen, pushen en reviewen blijft een bewuste stap.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 6,
+      "tools": [
+        "claude",
+        "github"
       ]
     },
     {
@@ -569,7 +588,7 @@
       "slug": "multi-mind-met-rollen-opzetten",
       "titel": "Een Multi-Mind met rollen opzetten",
       "datum": "2026-12-10",
-      "tijd": "09:14",
+      "tijd": "",
       "bijgewerkt": "2026-12-10",
       "themas": [
         "reviewen-github",
@@ -592,27 +611,28 @@
       ]
     },
     {
-      "slug": "multi-mind-commando-instellen",
-      "titel": "Stel k-pull, k-push en k-push-deep in en gebruik ze",
+      "slug": "kennisflow-automatiseren-instellen",
+      "titel": "Kennisflow automatiseren instellen",
       "datum": "2026-12-09",
-      "tijd": "22:28",
+      "tijd": "18:13",
       "bijgewerkt": "2026-12-09",
       "themas": [
         "kennisflow",
         "ai-zoals-wij"
       ],
-      "samenvatting": "Koppel je bronnen, test de drie opdrachten en dien voorstellen in vanuit je project, losse chat of terminal.",
-      "artikel": "multi-mind-usecases",
-      "duur": "15 min voor de inrichting",
+      "samenvatting": "Claude Code haalt bij elke start de nieuwste Multi-Mind op en schrijft tijdens het werk zelf conceptrecords, zodat je alleen nog /k-push doet.",
+      "artikel": "kennisflow-automatiseren",
+      "duur": "15 min",
       "nodig": [
-        "Toegang tot de Multi-Mind en het gekozen project",
-        "Een volledig transcript voor de diepe push"
+        "Je Multi-Mind ingericht",
+        "macOS",
+        "Claude Code",
+        "git",
+        "jq"
       ],
-      "stappen": 6,
+      "stappen": 8,
       "tools": [
-        "github",
-        "claude",
-        "chatgpt"
+        "claude"
       ]
     },
     {
@@ -669,6 +689,30 @@
         "claude",
         "chatgpt",
         "copilot"
+      ]
+    },
+    {
+      "slug": "multi-mind-commando-instellen",
+      "titel": "Stel k-pull, k-push en k-push-deep in en gebruik ze",
+      "datum": "2026-12-09",
+      "tijd": "",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "kennisflow",
+        "ai-zoals-wij"
+      ],
+      "samenvatting": "Koppel je bronnen, test de drie opdrachten en dien voorstellen in vanuit je project, losse chat of terminal.",
+      "artikel": "multi-mind-usecases",
+      "duur": "15 min voor de inrichting",
+      "nodig": [
+        "Toegang tot de Multi-Mind en het gekozen project",
+        "Een volledig transcript voor de diepe push"
+      ],
+      "stappen": 6,
+      "tools": [
+        "github",
+        "claude",
+        "chatgpt"
       ]
     },
     {
