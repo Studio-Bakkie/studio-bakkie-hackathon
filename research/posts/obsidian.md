@@ -2,7 +2,7 @@
 titel: Obsidian: een interface voor lokale kennis
 datum: 2026-12-08
 bijgewerkt: 2026-12-09
-themas: context-engineering, samenwerken
+themas: kennis-delen, gedeeld-geheugen
 samenvatting: Obsidian wordt onze leesbare laag boven de Multi-Mind: dezelfde lokale Markdown-bestanden als GitHub, VS Code en Claude Code, maar prettig om in te lezen, te linken en te ordenen. Wat het is, wat het kan, wanneer niet, en hoe we het inrichten.
 bron: https://obsidian.md/
 status: lopend

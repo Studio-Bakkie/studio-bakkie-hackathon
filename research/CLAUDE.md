@@ -12,14 +12,14 @@ Deze map is de bron van de research-pagina. Elk artikel is een markdown-bestand 
 titel: Korte, duidelijke titel
 datum: 2026-12-08
 bijgewerkt: 2026-12-08
-themas: stackkeuze, agentic-tools
+themas: idee-naar-live, ai-zoals-wij
 samenvatting: Eén of twee zinnen die op de overzichtspagina staan.
 bron: https://link-naar-origineel (optioneel)
 status: lopend | afgerond
 ---
 ```
 
-3. De kaarten tonen niet de datum maar de dag en de tijd van toevoegen, zoals `Dag 1 · 12:19` (alles van voor de hackathon heet `Vooraf`). `build.py` haalt die tijd uit de eerste commit van het bestand. Wil je een andere tijd, zet dan `tijd: HH:MM` in de frontmatter.
+3. De kaarten tonen niet de datum maar de dag en de tijd van toevoegen, zoals `Dag 1 · 12:19` (alles van voor de hackathon heet `Vooraf`, alles daarna `Na de hackathon` met de datum, zoals `Na de hackathon · 10 dec`). `build.py` haalt die tijd uit de eerste commit van het bestand. Wil je een andere tijd, zet dan `tijd: HH:MM` in de frontmatter.
 4. Gebruik voor `themas` alleen slugs uit `themas.json`. Een nieuw thema voeg je eerst daar toe.
 5. Schrijf de inhoud in gewone markdown: `##` voor secties, lijsten, tabellen, `- [ ]` voor open vragen. Geen `#` (de titel komt uit de frontmatter).
 6. Draai `python3 build.py`. Dat controleert de velden, schrijft `posts.json` en werkt de artikelenlijst in de thema-modals van de hackathon-pagina (`../index.html`) bij. Pas die lijst nooit met de hand aan.
@@ -63,7 +63,7 @@ Een instructie brengt een artikel terug tot alleen de acties die iemand moet uit
 ---
 titel: Een GitHub-repository clonen
 datum: 2026-12-08
-themas: git-github, samenwerken
+themas: reviewen-github
 samenvatting: Wat je na afloop hebt, in één zin.
 artikel: slug-van-het-artikel (optioneel, geeft een knop heen en terug)
 duur: 10 min (optioneel)
@@ -85,7 +85,7 @@ Bezoekers vinken stappen af; die voortgang blijft alleen in hun eigen browser.
 
 ## Tools
 
-Het overzicht filtert op thema, tool en soort (artikelen, slides, instructies). Thema en tool zijn te combineren. Onder de hero staat een balk die meescrolt, met tabs per soort, de actieve filters en een Filters-knop. Die knop opent een modal met alle thema's en tools als tegels. De hash houdt de keuze vast, bijvoorbeeld `#thema-stackkeuze+tool-vercel+soort-slides`.
+Het overzicht filtert op thema, tool en soort (artikelen, slides, instructies). Thema en tool zijn te combineren. Onder de hero staat een balk die meescrolt, met tabs per soort, de actieve filters en een Filters-knop. Die knop opent een modal met alle thema's en tools als tegels. De hash houdt de keuze vast, bijvoorbeeld `#thema-idee-naar-live+tool-vercel+soort-slides`.
 
 - De tools staan in `tools.json`: `slug`, `naam`, `rol` (één regel onder de naam), `termen` (woorden waarop gezocht wordt) en `logo`.
 - Logo: `{"fill": "<pad>"}` voor een merklogo uit [Simple Icons](https://simpleicons.org/) (CC0, viewBox 24), of `{"stroke": "<pad>|<pad>"}` voor een eigen lijnicoon. VS Code en ChatGPT staan niet in Simple Icons en hebben een eigen icoon.

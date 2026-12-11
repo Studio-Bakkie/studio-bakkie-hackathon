@@ -2,7 +2,7 @@
 titel: Knowledge Pull en Push automatiseren met Claude Code-hooks
 datum: 2026-12-09
 bijgewerkt: 2026-12-09
-themas: mcp-skills-hooks, context-engineering, samenwerken
+themas: kennisflow, ai-zoals-wij
 samenvatting: Hooks op je eigen Mac halen bij elke sessiestart de nieuwste Multi-Mind op en laten Claude tijdens het werk conceptrecords schrijven. Committen, pushen en reviewen blijft een bewuste stap.
 status: lopend
 tools: claude, github

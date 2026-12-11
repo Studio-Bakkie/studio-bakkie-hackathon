@@ -1,7 +1,7 @@
 ---
 titel: Een nieuwe Astro-site met Lumos en Stacki op GitHub zetten
 datum: 2026-12-09
-themas: stackkeuze, design-naar-code, git-github, agentic-tools
+themas: idee-naar-live, reviewen-github
 samenvatting: Maak een nieuwe website met de Lumos-starter, zet hem als private repository op GitHub met een Project Mind, en bouw de merkidentiteit op met Claude Code en Stacki.
 artikel: lumos-astro-stacki
 duur: Een dagdeel voor de basis

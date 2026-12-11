@@ -1,7 +1,7 @@
 ---
 titel: Kennisflow automatiseren instellen
 datum: 2026-12-09
-themas: mcp-skills-hooks, context-engineering, samenwerken
+themas: kennisflow, ai-zoals-wij
 samenvatting: Claude Code haalt bij elke start de nieuwste Multi-Mind op en schrijft tijdens het werk zelf conceptrecords, zodat je alleen nog /k-push doet.
 artikel: kennisflow-automatiseren
 duur: 15 min

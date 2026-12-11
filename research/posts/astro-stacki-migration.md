@@ -2,7 +2,7 @@
 titel: Stacki & Astro: van bestaande website naar visueel bewerkbare code
 datum: 2026-12-08
 bijgewerkt: 2026-12-09
-themas: stackkeuze, design-naar-code, agentic-tools, kwaliteit-oplevering
+themas: idee-naar-live, ontwerpen-met-ai
 samenvatting: Wat Astro-code is, hoe Stacki deze visueel toegankelijk maakt en hoe we met Claude Code een bestaande website gecontroleerd migreren naar Astro.
 bron: https://docs.astro.build/en/basics/astro-components/
 status: lopend

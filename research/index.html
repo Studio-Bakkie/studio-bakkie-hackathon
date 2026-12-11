@@ -341,8 +341,7 @@ button.foot-link { padding: 0; }
 .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 40; pointer-events: none; }
 .read-progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .15s linear; }
 .art-hero { position: relative; overflow: hidden; background: var(--esp); color: var(--cream); }
-.art-hero::before { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 999px; background: var(--foam); opacity: .12; }
-.art-hero::after { content: ""; position: absolute; left: -80px; bottom: -200px; width: 360px; height: 360px; border-radius: 999px; background: var(--foam); opacity: .06; }
+.art-hero { background-image: radial-gradient(rgba(249,217,168,.13) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; }
 .art-hero .art-head { position: relative; z-index: 1; border-bottom: 0; padding-block: clamp(40px, 6vw, 72px) clamp(40px, 5vw, 64px); }
 .art-hero .btn { border-color: rgba(244,237,226,.3); color: var(--cream); }
 .art-hero .btn:hover { background: var(--cream); border-color: var(--cream); color: var(--esp); }
@@ -778,7 +777,91 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 .sw-long { white-space: pre; }
 @media (max-width: 560px) { .sw-long { display: none; } }
 
+/* Header van een artikel: navigatie, inhoud en meta als aparte lagen; gerelateerde vormen als kaarten */
+.art-hero-v2 .art-head { padding-block: clamp(36px, 5vw, 64px) 0; }
+.art-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+.art-cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; align-items: start; margin-top: 36px; }
+.art-cols.solo { grid-template-columns: minmax(0, 1fr); }
+.art-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.art-kicker > .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.6); }
+.art-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 10px; background: var(--foam); color: var(--esp); font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
+.art-hero-v2 h1 { font-size: clamp(36px, 4.6vw, 60px); margin-top: 22px; max-width: 15em; }
+.art-hero-v2 .lead { margin-top: 18px; }
+.art-hero-v2 .chips { margin: 24px 0 0; flex-wrap: wrap; }
+.art-rel { display: grid; gap: 10px; }
+.art-rel > .mono { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.55); }
+.rel-card { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--esp-card); border: 1px solid rgba(244,237,226,.14); color: var(--cream); text-decoration: none; transition: background-color .2s var(--ease), border-color .2s, transform .2s var(--ease); }
+.rel-card:hover { background: var(--esp-hover); border-color: rgba(249,217,168,.4); transform: translateY(-2px); }
+.rel-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(249,217,168,.14); color: var(--foam); }
+.rel-instr { background: var(--foam); color: var(--esp); border-color: var(--foam); }
+.rel-instr:hover { background: #FBE3BD; border-color: var(--foam); }
+.rel-instr .rel-ico { background: var(--esp); color: var(--foam); }
+.rel-txt { display: grid; gap: 3px; min-width: 0; }
+.rel-txt .mono { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.rel-txt b { font-family: var(--f-head); font-weight: 600; font-size: 17px; line-height: 1.25; }
+.rel-card .arrow { transition: transform .2s var(--ease); }
+.rel-card:hover .arrow { transform: translateX(4px); }
+.art-meta-row { display: flex; flex-wrap: wrap; margin-top: 44px; border-top: 1px solid rgba(244,237,226,.16); }
+.art-meta-row div { display: grid; gap: 4px; padding: 18px 28px 22px; border-right: 1px solid rgba(244,237,226,.12); }
+.art-meta-row div:first-child { padding-left: 0; }
+.art-meta-row div:last-child { border-right: 0; }
+.art-meta-row dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,237,226,.55); }
+.art-meta-row dd { font-family: var(--f-head); font-weight: 600; font-size: 17px; color: var(--cream); }
+@media (max-width: 1000px) {
+  .art-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .art-rel { max-width: 520px; }
+}
+@media (max-width: 600px) {
+  .art-meta-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .art-meta-row div { padding: 14px 0; border-right: 0; border-bottom: 1px solid rgba(244,237,226,.12); }
+  .art-meta-row dd { font-size: 15px; }
+}
+
 /* ---------- Instructies: een artikel teruggebracht tot acties ---------- */
+/* Header van een instructie: foam met een ruitjespatroon als werkblad, zodat hij niet op een artikel lijkt */
+.instr-hero { position: relative; background-color: var(--foam); background-image: radial-gradient(rgba(42,29,23,.16) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; color: var(--esp); border-bottom: 1.5px solid var(--esp); }
+.instr-head { padding-block: clamp(36px, 5vw, 64px) 0; }
+.instr-cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; align-items: start; margin-top: 36px; }
+.instr-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.instr-kicker > .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--esp); opacity: .7; }
+.instr-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 10px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
+.instr-hero h1 { font-size: clamp(36px, 4.6vw, 60px); margin-top: 22px; max-width: 14em; text-wrap: balance; }
+.instr-hero .lead { color: var(--esp); opacity: .8; max-width: 34em; margin-top: 18px; }
+.instr-hero .chips { margin-top: 24px; flex-wrap: wrap; }
+.instr-hero .tag { gap: 7px; background: rgba(251,248,243,.7); color: var(--esp); border: 1px solid rgba(42,29,23,.14); transition: background-color .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+.instr-hero .tag:hover { background: var(--paper); transform: rotate(-3deg); }
+.instr-hero .btn-esp { background: var(--esp); color: var(--foam); }
+.instr-hero .btn-esp:hover { background: var(--esp-hover); border-color: var(--esp-hover); }
+.instr-prep { display: grid; gap: 14px; padding: 26px; border-radius: 20px; background: var(--paper); border: 1.5px solid var(--esp); box-shadow: 6px 6px 0 var(--esp); }
+.instr-prep > .mono, .instr-need > .mono, .instr-track > .mono { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.instr-facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; align-items: start; }
+.instr-facts .fact-note { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.instr-facts div { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--cream); }
+.instr-facts dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.instr-facts dd { font-family: var(--f-head); font-weight: 700; font-size: 26px; line-height: 1.1; }
+.instr-need { display: grid; gap: 8px; padding-top: 4px; }
+.instr-need ul { list-style: none; display: grid; gap: 8px; }
+.instr-need li { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 10px; align-items: start; font-size: 15px; line-height: 1.4; }
+.instr-need li::before { content: ""; width: 16px; height: 16px; margin-top: 2px; border-radius: 5px; border: 1.5px solid var(--esp); }
+.instr-upd { font-size: 12px; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+.instr-track { display: flex; align-items: center; gap: 16px; margin-top: 44px; padding: 18px 0 22px; border-top: 1.5px dashed rgba(42,29,23,.3); }
+.instr-track ol { list-style: none; display: flex; flex: 1; gap: 6px; min-width: 0; }
+.instr-track li { flex: 1; min-width: 0; }
+.instr-track li button { display: grid; place-items: center; width: 100%; height: 34px; border-radius: 8px; background: rgba(251,248,243,.65); border: 1.5px solid rgba(42,29,23,.2); font-family: var(--f-mono); font-size: 12px; color: var(--muted); transition: background-color .2s var(--ease), border-color .2s, color .2s; }
+.instr-track li button:hover { border-color: var(--esp); color: var(--esp); }
+.instr-track li.now button { border-color: var(--esp); background: var(--paper); color: var(--esp); }
+.instr-track li.on button { background: var(--esp); border-color: var(--esp); color: var(--foam); }
+.instr-track .done-count { white-space: nowrap; font-size: 13px; color: var(--esp); }
+@media (max-width: 1000px) {
+  .instr-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .instr-prep { max-width: 520px; }
+}
+@media (max-width: 600px) {
+  .instr-prep { box-shadow: 4px 4px 0 var(--esp); padding: 20px; }
+  .instr-track { flex-wrap: wrap; gap: 10px 16px; }
+  .instr-track ol { order: 3; flex-basis: 100%; }
+  .instr-track li button { height: 28px; font-size: 11px; }
+}
 .instr-sec { padding-block: 8px 112px; }
 .instr-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
 .instr-card { display: grid; gap: 14px; align-content: start; padding: 28px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
@@ -796,10 +879,6 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 .instr-card:hover .read .arrow { transform: translateX(5px); }
 .instr-card .prog { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
 
-.need { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
-.need .mono { color: rgba(244,237,226,.55); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
-.need span:not(.mono) { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(249,217,168,.14); color: var(--foam); font-size: 14px; }
-.need span:not(.mono)::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
 
 .instr-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 48px 96px; }
 .rail { position: sticky; top: 96px; align-self: start; display: grid; gap: 4px; }
@@ -880,6 +959,36 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
   .step-body { padding: 0 18px 20px; }
   .finish { padding: 22px 20px; }
 }
+@media (max-width: 520px) { .switch a.sw-share { display: none; } }
+
+/* Paginanavigatie: de secties van deze pagina zitten achter één knop naast de paginawissel,
+   zodat lange lijsten de navigatie niet breken. Werkt op elke schermbreedte hetzelfde. */
+.nav .nav-right { gap: 12px; }
+.pnav { position: relative; flex: none; }
+.nav .menu-btn { display: inline-flex; align-items: center; gap: 9px; width: auto; height: 48px; padding: 0 16px 0 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--esp); font-family: var(--f-body); font-size: 15px; transition: background-color .2s, border-color .2s, color .2s; }
+.nav .menu-btn b { font-weight: 500; white-space: nowrap; }
+.nav .menu-btn:hover { background: var(--paper); border-color: var(--esp); color: var(--esp); }
+.nav .menu-btn[aria-expanded="true"] { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+.nav .menu-btn .chev { transition: transform .2s var(--ease); }
+.nav .menu-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.nav .nav-links { position: absolute; top: calc(100% + 12px); right: 0; left: auto; z-index: 30; display: none; flex-direction: column; align-items: stretch; gap: 2px; width: max-content; min-width: 260px; max-width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 130px); overflow-y: auto; padding: 10px; background: var(--paper); border: 1.5px solid var(--esp); border-radius: 18px; box-shadow: 6px 6px 0 var(--esp); list-style: none; counter-reset: pn; }
+.nav .nav-links.open { display: flex; }
+.nav .nav-links::before { content: "Op deze pagina"; padding: 6px 12px 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.nav .nav-links li { width: 100%; counter-increment: pn; }
+.nav .nav-links a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--esp); text-decoration: none; white-space: normal; }
+.nav .nav-links a::before { content: counter(pn, decimal-leading-zero); flex: none; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.nav .nav-links a::after { display: none; }
+.nav .nav-links a:hover, .nav .nav-links a:focus-visible { background: var(--cream); }
+.nav .nav-links a.active { background: var(--foam); color: var(--esp); }
+@media (max-width: 1000px) {
+  .nav .menu-btn { width: 48px; padding: 0; justify-content: center; }
+  .nav .menu-btn b, .nav .menu-btn .chev { display: none; }
+}
+@media (max-width: 600px) {
+  .pnav { position: static; }
+  .nav .nav-links { left: 16px; right: 16px; top: calc(100% + 8px); width: auto; max-width: none; min-width: 0; box-shadow: 4px 4px 0 var(--esp); }
+}
+@media (max-width: 440px) { .nav .menu-btn { width: 40px; height: 40px; } }
 </style>
 </head>
 <body>
@@ -890,18 +999,21 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
       <span class="logo-text">Studio Bakkie</span>
     </a>
     <div class="nav-right">
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#overzicht" data-goto="filters">Filters</a></li>
-        <li><a href="#overzicht" data-goto="lijst">Artikelen</a></li>
-        <li><a href="#overzicht" data-goto="slides">Slides</a></li>
-        <li><a href="#overzicht" data-goto="instructies">Instructies</a></li>
-      </ul>
       <div class="switch" data-active="research" role="navigation" aria-label="Wissel van pagina">
         <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon<span class="sw-long"> overzicht</span></a>
         <a href="#overzicht" aria-current="page">Research</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
+        <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" class="sw-share" data-local="../shareable/" target="_blank" rel="noopener">Shareable</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen"><span></span></button>
+      <div class="pnav">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><b class="pnav-label">Op deze pagina</b><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#overzicht" data-goto="filters">Filters</a></li>
+          <li><a href="#overzicht" data-goto="lijst">Artikelen</a></li>
+          <li><a href="#overzicht" data-goto="slides">Slides</a></li>
+          <li><a href="#overzicht" data-goto="instructies">Instructies</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </nav>
@@ -934,10 +1046,11 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
   if (navEl) new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', `${navEl.offsetHeight}px`)).observe(navEl);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const DAGEN = { '2026-12-08': 'Dag 1', '2026-12-09': 'Dag 2' };
-  const when = (iso, tijd) => DAGEN[iso] ? (tijd ? `${DAGEN[iso]} · ${esc(tijd)}` : DAGEN[iso]) : (iso < Object.keys(DAGEN)[0] ? 'Vooraf' : fmt(iso));
+  const when = (iso, tijd) => DAGEN[iso] ? (tijd ? `${DAGEN[iso]} · ${esc(tijd)}` : DAGEN[iso]) : (iso < Object.keys(DAGEN)[0] ? 'Vooraf' : `Na de hackathon · ${kort(iso)}`);
+  const kort = iso => { const [y, m, d] = String(iso).split('-').map(Number); if (!y) return esc(iso); return `${d} ${new Date(y, m - 1, d).toLocaleDateString('nl-NL', { month: 'short' }).replace('.', '')}`; };
   const fmt = iso => { const [y, m, d] = String(iso).split('-').map(Number); if (!y) return esc(iso); return new Date(y, m - 1, d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); };
   const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
-const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M6 7v10\"/><path d=\"M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3\"/>", "agentic-tools": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 10 3 2-3 2\"/><path d=\"M13 14h4\"/>", "context-engineering": "<path d=\"M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/>", "mcp-skills-hooks": "<path d=\"M9 3v5M15 3v5\"/><path d=\"M6 8h12v3a6 6 0 0 1-12 0V8Z\"/><path d=\"M12 17v4\"/>", "design-naar-code": "<path d=\"m8 8-4 4 4 4\"/><path d=\"m16 8 4 4-4 4\"/><path d=\"m13.5 5-3 14\"/>", "stackkeuze": "<path d=\"m12 3 9 4.5-9 4.5-9-4.5L12 3Z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/>", "kwaliteit-oplevering": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.5 2.5L16 9.5\"/>", "samenwerken": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M15 14.5a5 5 0 0 1 6 5.5\"/>"};
+const ICONS = {"gedeeld-geheugen": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13\"/><path d=\"M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>", "drie-lagen": "<path d=\"m12 3 9 4.5-9 4.5-9-4.5L12 3Z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/>", "kennisflow": "<path d=\"M20 11a8 8 0 0 0-14.3-4.9L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14.3 4.9L20 16\"/><path d=\"M20 20v-4h-4\"/>", "reviewen-github": "<circle cx=\"6\" cy=\"6\" r=\"2\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"M6 8v8\"/><path d=\"M18 16V9a3 3 0 0 0-3-3h-4\"/><path d=\"m13 4-2 2 2 2\"/>", "ai-zoals-wij": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 10 3 2-3 2\"/><path d=\"M13 14h4\"/>", "idee-naar-live": "<path d=\"M12 15V3\"/><path d=\"m7 8 5-5 5 5\"/><path d=\"M5 21h14\"/>", "ontwerpen-met-ai": "<path d=\"m15 4 5 5L9 20H4v-5L15 4Z\"/><path d=\"m13 6 5 5\"/>", "kennis-delen": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11\"/>"};
   const icon = s => ICONS[s] ? `<span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[s]}</svg></span>` : '';
   let data = null;
   const mdCache = {};
@@ -1252,23 +1365,38 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
     return (mdCache[slug] = text.replace(/^---\n[\s\S]*?\n---\n/, ''));
   }
 
+  const DOC_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+  const SLIDES_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>';
+  const CLIP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>';
   async function renderArticle(p, sec) {
     const hlTerms = searchHl; searchHl = null;
     const src = safeUrl(p.bron);
+    const rel = [
+      ...(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a class="rel-card" href="#slides-${esc(d.slug)}"><span class="rel-ico" aria-hidden="true">${SLIDES_SVG}</span><span class="rel-txt"><span class="mono">Slides · ${d.slides} slides</span><b>Bekijk als slides</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
+      ...(data.instructies || []).filter(i => i.artikel === p.slug).map(i => `<a class="rel-card rel-instr" href="#instructie-${esc(i.slug)}"><span class="rel-ico" aria-hidden="true">${CLIP_SVG}</span><span class="rel-txt"><span class="mono">Instructie · ${i.stappen} stappen</span><b>${esc(i.titel)}</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
+    ];
     app.innerHTML = `
       <div class="read-progress" aria-hidden="true"><i></i></div>
       <article>
-        <header class="art-hero">
+        <header class="art-hero art-hero-v2">
           <div class="wrap art-head">
-            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${viewToggleHtml('on-hero')}${(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a href="#slides-${esc(d.slug)}" class="btn btn-foam">Bekijk als slides <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}${(data.instructies || []).filter(i => i.artikel === p.slug).map(i => `<a href="#instructie-${esc(i.slug)}" class="btn">${esc(i.titel)}: stap voor stap <span class="arrow" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
-            <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
-            <h1>${esc(p.titel)}</h1>
-            <p class="lead">${esc(p.samenvatting)}</p>
-            <dl class="art-stats">
+            <div class="art-bar"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${viewToggleHtml('on-hero')}</div>
+            <div class="art-cols${rel.length ? '' : ' solo'}">
+              <div class="art-main">
+                <div class="art-kicker"><span class="art-badge">${DOC_SVG}Artikel</span><span class="mono">${esc(p.leestijd)} min lezen</span></div>
+                <h1>${esc(p.titel)}</h1>
+                <p class="lead">${esc(p.samenvatting)}</p>
+                <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
+              </div>
+              ${rel.length ? `<aside class="art-rel" aria-label="Ook als">
+                <span class="mono">Ook als</span>
+                ${rel.join('')}
+              </aside>` : ''}
+            </div>
+            <dl class="art-meta-row">
               ${p.status ? `<div><dt>Status</dt><dd><span class="status ${esc(p.status)}">${esc(p.status)}</span></dd></div>` : ''}
               <div><dt>Toegevoegd</dt><dd class="date">${when(p.datum, p.tijd)}</dd></div>
               <div><dt>Bijgewerkt</dt><dd class="date">${fmt(p.bijgewerkt)}</dd></div>
-              <div><dt>Leestijd</dt><dd>${esc(p.leestijd)} min</dd></div>
               ${src ? `<div><dt>Bron</dt><dd><a class="src-link" href="${esc(src)}" target="_blank" rel="noopener">Origineel <span aria-hidden="true">&nearr;</span></a></dd></div>` : ''}
             </dl>
           </div>
@@ -1818,25 +1946,44 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
   }
   const CHECK_SVG = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="box" x="3" y="3" width="18" height="18" rx="5"/><path class="tick" fill="none" d="m8 12.5 2.5 2.5L16 9.5"/></svg>';
 
+  // Duur in de kaart: het korte deel groot ("60 min", "Een dagdeel"), de toelichting klein eronder
+  const splitDuur = d => {
+    const m = d.match(/^\s*(\d+(?:[-–]\d+)?\s*(?:min(?:uten)?|uur|u)\b|een\s+(?:dagdeel|middag|ochtend|dag|uur))\s*,?\s*(.*)$/i);
+    if (m) return [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1)];
+    const i = d.indexOf(',');
+    return i > 0 ? [d.slice(0, i).trim(), d.slice(i + 1).trim()] : [d, ''];
+  };
   async function renderInstr(ins, startAt) {
     const hlTerms = searchHl; searchHl = null;
     const art = ins.artikel && data.posts.find(p => p.slug === ins.artikel);
     app.innerHTML = `
       <div class="read-progress" aria-hidden="true"><i></i></div>
       <article>
-        <header class="art-hero">
-          <div class="wrap art-head">
-            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Overzicht</a>${art ? `<a href="#${esc(art.slug)}" class="btn btn-foam">Waarom? Lees het artikel <span class="arrow" aria-hidden="true">&rarr;</span></a>` : ''}</div>
-            <div class="chips"><span class="mono pill pill-accent">Instructie</span>${ins.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
-            <h1>${esc(ins.titel)}</h1>
-            <p class="lead">${esc(ins.samenvatting)}</p>
-            <dl class="art-stats">
-              <div><dt>Stappen</dt><dd>${ins.stappen}</dd></div>
-              ${ins.duur ? `<div><dt>Duur</dt><dd>${esc(ins.duur)}</dd></div>` : ''}
-              <div><dt>Gedaan</dt><dd class="done-count" aria-live="polite">0 / ${ins.stappen}</dd></div>
-              <div><dt>Bijgewerkt</dt><dd class="date">${fmt(ins.bijgewerkt)}</dd></div>
-            </dl>
-            ${ins.nodig?.length ? `<div class="need"><span class="mono">Nodig</span>${ins.nodig.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : ''}
+        <header class="instr-hero">
+          <div class="wrap instr-head">
+            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Overzicht</a>${art ? `<a href="#${esc(art.slug)}" class="btn btn-esp">Waarom? Lees het artikel <span class="arrow" aria-hidden="true">&rarr;</span></a>` : ''}</div>
+            <div class="instr-cols">
+              <div class="instr-main">
+                <div class="instr-kicker"><span class="instr-badge">${CLIP_SVG}Instructie</span><span class="mono">Handleiding · stap voor stap</span></div>
+                <h1>${esc(ins.titel)}</h1>
+                <p class="lead">${esc(ins.samenvatting)}</p>
+                <div class="chips">${ins.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
+              </div>
+              <aside class="instr-prep" aria-label="Voor je begint">
+                <span class="mono">Voor je begint</span>
+                <dl class="instr-facts">
+                  <div><dt>Stappen</dt><dd>${ins.stappen}</dd></div>
+                  ${ins.duur ? (([kern, rest]) => `<div><dt>Duur</dt><dd>${esc(kern)}</dd>${rest ? `<p class="fact-note">${esc(rest)}</p>` : ''}</div>`)(splitDuur(ins.duur)) : ''}
+                </dl>
+                ${ins.nodig?.length ? `<div class="instr-need"><span class="mono">Je hebt nodig</span><ul>${ins.nodig.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+                <p class="instr-upd mono">Bijgewerkt ${fmt(ins.bijgewerkt)}</p>
+              </aside>
+            </div>
+            <div class="instr-track">
+              <span class="mono">Voortgang</span>
+              <ol>${Array.from({ length: ins.stappen }, (_, n) => `<li><button type="button" data-jump="${n + 1}" aria-label="Naar stap ${n + 1}">${String(n + 1).padStart(2, '0')}</button></li>`).join('')}</ol>
+              <span class="done-count mono" aria-live="polite">0 / ${ins.stappen} gedaan</span>
+            </div>
           </div>
         </header>
         <div class="wrap instr-body">
@@ -1910,7 +2057,8 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
         if (d) t.setAttribute('aria-expanded', String(s.classList.contains('open'))); else t.removeAttribute('aria-expanded');
       });
       railBtns.forEach((b, i) => { b.classList.toggle('done', done.has(i + 1)); b.classList.toggle('now', i === next); });
-      app.querySelector('.done-count').textContent = `${done.size} / ${total}`;
+      app.querySelector('.done-count').textContent = `${done.size} / ${total} gedaan`;
+      app.querySelectorAll('.instr-track li').forEach((li, i) => { li.classList.toggle('on', done.has(i + 1)); li.classList.toggle('now', i === next); });
       const bar = app.querySelector('.read-progress i');
       if (bar) bar.style.transform = `scaleX(${total ? done.size / total : 0})`;
       const fin = wrap.querySelector('.finish');
@@ -1937,7 +2085,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       const t = e.target.closest('.step.done .step-title');
       if (t) { toggleOpen(t.closest('.step')); return; }
       const j = e.target.closest('[data-jump]');
-      if (j) { const s = secs[+j.dataset.jump - 1]; if (s.classList.contains('done') && !s.classList.contains('open')) toggleOpen(s); s.scrollIntoView({ behavior: smooth(), block: 'start' }); return; }
+      if (j) { const s = secs[+j.dataset.jump - 1]; if (!s) return; if (s.classList.contains('done') && !s.classList.contains('open')) toggleOpen(s); s.scrollIntoView({ behavior: smooth(), block: 'start' }); return; }
       if (e.target.closest('.rail .reset')) { done = new Set(); paint(); window.scrollTo({ top: 0, behavior: smooth() }); }
     };
     const onKey = e => { const t = e.target.closest?.('.step.done .step-title'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleOpen(t.closest('.step')); } };
@@ -2150,10 +2298,10 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
   // Navigatie: ankerlinks naar het overzicht, ook vanuit een artikel of deck
   const menuBtn = document.querySelector('.menu-btn'), navLinks = document.getElementById('nav-links');
-  const closeMenu = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Menu openen'); navLinks.classList.remove('open'); };
+  const closeMenu = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Op deze pagina'); navLinks.classList.remove('open'); };
   menuBtn.addEventListener('click', () => {
     const open = menuBtn.getAttribute('aria-expanded') !== 'true';
-    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Paginanavigatie sluiten' : 'Op deze pagina');
     navLinks.classList.toggle('open', open);
   });
   navLinks.addEventListener('click', e => {
@@ -2173,6 +2321,16 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 <script>
 // Op GitHub Pages en lokaal blijven de links tussen de pagina's binnen de site.
 if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
+</script>
+<script>
+  // Paginanavigatie sluiten bij een klik ernaast of met Escape
+  (() => {
+    const btn = document.querySelector('.pnav .menu-btn'), list = document.getElementById('nav-links');
+    if (!btn || !list) return;
+    const close = () => { if (!list.classList.contains('open')) return; list.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Op deze pagina'); };
+    document.addEventListener('click', e => { if (!e.target.closest('.pnav')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && list.classList.contains('open')) { close(); btn.focus(); } });
+  })();
 </script>
 </body>
 </html>

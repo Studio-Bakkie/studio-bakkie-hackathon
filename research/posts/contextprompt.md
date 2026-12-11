@@ -2,7 +2,7 @@
 titel: Contextprompt: waar we vandaag mee bezig zijn
 datum: 2026-12-08
 bijgewerkt: 2026-12-08
-themas: context-engineering, samenwerken, mcp-skills-hooks
+themas: ai-zoals-wij
 samenvatting: Eén korte prompt die elke AI in één keer bijpraat over de hackathon van vandaag: het doel, de thema's, de beslisgids, de Multi-Mind-opzet met skills en wat nog voorstel is.
 status: lopend
 ---
