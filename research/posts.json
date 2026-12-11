@@ -141,6 +141,41 @@
   ],
   "posts": [
     {
+      "slug": "studio-bakkie-identiteit",
+      "titel": "Studio Bakkie — Goede ideeën beginnen met een bakkie",
+      "datum": "2026-12-10",
+      "tijd": "09:56",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "ontwerpen-met-ai"
+      ],
+      "samenvatting": "Het bedrijfsconcept, de merkidentiteit en de creatieve ambitie van Studio Bakkie: digitaal werk met smaak, menselijke verbinding en een slimme werkwijze.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 5,
+      "tools": []
+    },
+    {
+      "slug": "rollen-in-de-multi-mind",
+      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
+      "datum": "2026-12-10",
+      "tijd": "09:14",
+      "bijgewerkt": "2026-12-10",
+      "themas": [
+        "reviewen-github",
+        "kennisflow",
+        "gedeeld-geheugen"
+      ],
+      "samenvatting": "De hele kennisflow van de hackathon in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 7,
+      "tools": [
+        "github",
+        "claude"
+      ]
+    },
+    {
       "slug": "multi-mind-meerdere-organisaties",
       "titel": "Eén Personal Mind, meerdere organisaties",
       "datum": "2026-12-10",
@@ -160,41 +195,6 @@
         "claude",
         "chatgpt"
       ]
-    },
-    {
-      "slug": "rollen-in-de-multi-mind",
-      "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
-      "datum": "2026-12-10",
-      "tijd": "",
-      "bijgewerkt": "2026-12-10",
-      "themas": [
-        "reviewen-github",
-        "kennisflow",
-        "gedeeld-geheugen"
-      ],
-      "samenvatting": "De hele kennisflow van de hackathon in zes stappen, plus wat je toevoegt als niet iedereen in een organisatie bepaalt wat waar is: eigenaren, domeinen en bijdragers.",
-      "bron": "",
-      "status": "lopend",
-      "leestijd": 7,
-      "tools": [
-        "github",
-        "claude"
-      ]
-    },
-    {
-      "slug": "studio-bakkie-identiteit",
-      "titel": "Studio Bakkie — Goede ideeën beginnen met een bakkie",
-      "datum": "2026-12-10",
-      "tijd": "",
-      "bijgewerkt": "2026-12-10",
-      "themas": [
-        "ontwerpen-met-ai"
-      ],
-      "samenvatting": "Het bedrijfsconcept, de merkidentiteit en de creatieve ambitie van Studio Bakkie: digitaal werk met smaak, menselijke verbinding en een slimme werkwijze.",
-      "bron": "",
-      "status": "lopend",
-      "leestijd": 5,
-      "tools": []
     },
     {
       "slug": "persoonlijke-review",
@@ -255,6 +255,25 @@
       ]
     },
     {
+      "slug": "kennisflow-automatiseren",
+      "titel": "Knowledge Pull en Push automatiseren met Claude Code-hooks",
+      "datum": "2026-12-09",
+      "tijd": "18:13",
+      "bijgewerkt": "2026-12-11",
+      "themas": [
+        "kennisflow",
+        "ai-zoals-wij"
+      ],
+      "samenvatting": "Hooks op je eigen Mac halen bij elke sessiestart de nieuwste Multi-Mind op en laten Claude tijdens het werk conceptrecords schrijven. Committen, pushen en reviewen blijft een bewuste stap.",
+      "bron": "",
+      "status": "lopend",
+      "leestijd": 6,
+      "tools": [
+        "claude",
+        "github"
+      ]
+    },
+    {
       "slug": "connected-workflows",
       "titel": "Connected Workflows: samenwerken met AI, GitHub en de Multi-Mind",
       "datum": "2026-12-09",
@@ -297,25 +316,6 @@
         "stacki-astro",
         "github",
         "claude"
-      ]
-    },
-    {
-      "slug": "kennisflow-automatiseren",
-      "titel": "Knowledge Pull en Push automatiseren met Claude Code-hooks",
-      "datum": "2026-12-09",
-      "tijd": "",
-      "bijgewerkt": "2026-12-11",
-      "themas": [
-        "kennisflow",
-        "ai-zoals-wij"
-      ],
-      "samenvatting": "Hooks op je eigen Mac halen bij elke sessiestart de nieuwste Multi-Mind op en laten Claude tijdens het werk conceptrecords schrijven. Committen, pushen en reviewen blijft een bewuste stap.",
-      "bron": "",
-      "status": "lopend",
-      "leestijd": 6,
-      "tools": [
-        "claude",
-        "github"
       ]
     },
     {
@@ -621,7 +621,7 @@
       "slug": "multi-mind-met-rollen-opzetten",
       "titel": "Een Multi-Mind met rollen opzetten",
       "datum": "2026-12-10",
-      "tijd": "",
+      "tijd": "09:14",
       "bijgewerkt": "2026-12-10",
       "themas": [
         "reviewen-github",
@@ -690,6 +690,31 @@
       ]
     },
     {
+      "slug": "kennisflow-automatiseren-instellen",
+      "titel": "Kennisflow automatiseren instellen",
+      "datum": "2026-12-09",
+      "tijd": "18:13",
+      "bijgewerkt": "2026-12-09",
+      "themas": [
+        "kennisflow",
+        "ai-zoals-wij"
+      ],
+      "samenvatting": "Claude Code haalt bij elke start de nieuwste Multi-Mind op en schrijft tijdens het werk zelf conceptrecords, zodat je alleen nog /k-push doet.",
+      "artikel": "kennisflow-automatiseren",
+      "duur": "15 min",
+      "nodig": [
+        "Je Multi-Mind ingericht",
+        "macOS",
+        "Claude Code",
+        "git",
+        "jq"
+      ],
+      "stappen": 8,
+      "tools": [
+        "claude"
+      ]
+    },
+    {
       "slug": "lumos-astro-site-op-github",
       "titel": "Een nieuwe Astro-site met Lumos en Stacki op GitHub zetten",
       "datum": "2026-12-09",
@@ -743,31 +768,6 @@
         "claude",
         "chatgpt",
         "copilot"
-      ]
-    },
-    {
-      "slug": "kennisflow-automatiseren-instellen",
-      "titel": "Kennisflow automatiseren instellen",
-      "datum": "2026-12-09",
-      "tijd": "",
-      "bijgewerkt": "2026-12-09",
-      "themas": [
-        "kennisflow",
-        "ai-zoals-wij"
-      ],
-      "samenvatting": "Claude Code haalt bij elke start de nieuwste Multi-Mind op en schrijft tijdens het werk zelf conceptrecords, zodat je alleen nog /k-push doet.",
-      "artikel": "kennisflow-automatiseren",
-      "duur": "15 min",
-      "nodig": [
-        "Je Multi-Mind ingericht",
-        "macOS",
-        "Claude Code",
-        "git",
-        "jq"
-      ],
-      "stappen": 8,
-      "tools": [
-        "claude"
       ]
     },
     {

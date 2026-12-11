@@ -33,7 +33,7 @@ git --version && jq --version
 - Ga naar je `multi-mind`-clone en haal de nieuwste `main` op. Staat je map ergens anders, pas het pad aan:
 
 ```bash
-cd ~/StudioBakkie/multi-mind && git switch main && git pull --ff-only
+cd ~/Claude-projecten/studio-bakkie/multi-mind && git switch main && git pull --ff-only
 ```
 
 - Controleer dat de map `organization-mind/tooling/claude-code/` bestaat.
@@ -43,10 +43,10 @@ cd ~/StudioBakkie/multi-mind && git switch main && git pull --ff-only
 - Bekijk wat het script zou doen. Er wordt niets gewijzigd:
 
 ```bash
-bash organization-mind/tooling/claude-code/install.sh --root ~/StudioBakkie --claude-md --dry-run
+bash organization-mind/tooling/claude-code/install.sh --claude-md --dry-run
 ```
 
-- Staan je repositories nog in een andere map, zoals `~/Claude-projecten/studio-bakkie/`? Vervang `~/StudioBakkie` dan door die map, ook bij de volgende stap.
+- Staan je repositories in een andere map, zoals `~/StudioBakkie/`? Voeg dan `--root ~/StudioBakkie` toe, ook bij de volgende stap.
 - Staat je Personal Mind niet in `~/personal-mind/`? Voeg `--personal ~/pad/naar/personal-mind` toe.
 - Lees de melding "multi-mind gevonden" en de lijst bestanden na.
 
@@ -55,7 +55,7 @@ bash organization-mind/tooling/claude-code/install.sh --root ~/StudioBakkie --cl
 - Draai hetzelfde commando zonder `--dry-run`:
 
 ```bash
-bash organization-mind/tooling/claude-code/install.sh --root ~/StudioBakkie --claude-md
+bash organization-mind/tooling/claude-code/install.sh --claude-md
 ```
 
 - Controleer dat het eindigt met "Klaar." en noteer de map met back-ups.
@@ -74,7 +74,7 @@ bash organization-mind/tooling/claude-code/install.sh --root ~/StudioBakkie --cl
 - Start Claude Code één keer zelf in elke projectrepo, bijvoorbeeld:
 
 ```bash
-cd ~/StudioBakkie/project-demo && claude
+cd ~/Claude-projecten/studio-bakkie/project-demo && claude
 ```
 
 - Kies bij de vraag of je de map vertrouwt voor "Yes" en typ `/exit`.
