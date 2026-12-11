@@ -2,7 +2,7 @@
 titel: De persoonlijke review: zo blijft je Personal Mind één verhaal
 datum: 2026-12-09
 bijgewerkt: 2026-12-09
-themas: context-engineering, mcp-skills-hooks
+themas: drie-lagen, kennisflow
 samenvatting: Persoonlijke inzichten belanden tijdens het werk in je inbox. Eén keer per week voeg je ze met /p-review samen in profile.md en preferences.md, zodat je Personal Mind een doorlopende, actuele tekst blijft.
 status: lopend
 ---

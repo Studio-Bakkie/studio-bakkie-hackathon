@@ -2,7 +2,7 @@
 titel: Shared organisational memory
 datum: 2026-12-08
 bijgewerkt: 2026-12-09
-themas: context-engineering, samenwerken, mcp-skills-hooks
+themas: gedeeld-geheugen, kennisflow, reviewen-github
 samenvatting: Hoe we bij Studio Bakkie individueel met AI werken, gezamenlijk kennis ontwikkelen en gevalideerde inzichten hergebruiken.
 status: lopend
 ---

@@ -1,10 +1,10 @@
 [
-  { "slug": "git-github", "naam": "Git en GitHub" },
-  { "slug": "agentic-tools", "naam": "Agentic coding tools" },
-  { "slug": "context-engineering", "naam": "Context engineering" },
-  { "slug": "mcp-skills-hooks", "naam": "MCP, skills en hooks" },
-  { "slug": "design-naar-code", "naam": "Design naar code" },
-  { "slug": "stackkeuze", "naam": "Stackkeuze" },
-  { "slug": "kwaliteit-oplevering", "naam": "Kwaliteit en oplevering" },
-  { "slug": "samenwerken", "naam": "Samenwerken als duo" }
+  { "slug": "gedeeld-geheugen", "naam": "Eén gedeeld geheugen" },
+  { "slug": "drie-lagen", "naam": "Drie lagen kennis" },
+  { "slug": "kennisflow", "naam": "Kennis die vanzelf stroomt" },
+  { "slug": "reviewen-github", "naam": "Samen reviewen via GitHub" },
+  { "slug": "ai-zoals-wij", "naam": "AI die werkt zoals wij" },
+  { "slug": "idee-naar-live", "naam": "Van idee naar live" },
+  { "slug": "ontwerpen-met-ai", "naam": "Ontwerpen met AI" },
+  { "slug": "kennis-delen", "naam": "Kennis delen en leesbaar maken" }
 ]

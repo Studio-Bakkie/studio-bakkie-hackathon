@@ -1,7 +1,7 @@
 ---
 titel: Obsidian gebruiken met je Multi-Mind en Claude Code
 datum: 2026-12-08
-themas: context-engineering, samenwerken, agentic-tools
+themas: kennis-delen
 samenvatting: Open elke Mind als Obsidian-vault, houd Obsidian buiten Git, en werk zo dat je in Obsidian leest en beoordeelt terwijl Claude Code ophaalt, voorstelt en deelt.
 artikel: obsidian
 duur: 30 min

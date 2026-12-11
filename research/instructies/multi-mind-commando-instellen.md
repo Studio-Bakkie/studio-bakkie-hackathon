@@ -1,7 +1,7 @@
 ---
 titel: Stel k-pull, k-push en k-push-deep in en gebruik ze
 datum: 2026-12-09
-themas: context-engineering, mcp-skills-hooks, samenwerken
+themas: kennisflow, ai-zoals-wij
 samenvatting: Koppel je bronnen, test de drie opdrachten en dien voorstellen in vanuit je project, losse chat of terminal.
 artikel: multi-mind-usecases
 duur: 15 min voor de inrichting

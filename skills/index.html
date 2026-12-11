@@ -380,6 +380,42 @@ footer .mono { font-size: 12px; color: var(--muted); }
 @media (max-width: 640px) { .ex-grid { grid-template-columns: 1fr; } .ex-body { padding: 28px 22px 32px; } .ex-tools > div { grid-template-columns: 1fr; gap: 4px; } }
 .sw-long { white-space: pre; }
 @media (max-width: 560px) { .sw-long { display: none; } }
+@media (max-width: 520px) { .switch a.sw-share { display: none; } }
+
+/* Paginanavigatie: de secties van deze pagina zitten achter één knop naast de paginawissel,
+   zodat lange lijsten de navigatie niet breken. Werkt op elke schermbreedte hetzelfde. */
+.nav .nav-right { gap: 12px; }
+.pnav { position: relative; flex: none; }
+.nav .menu-btn { display: inline-flex; align-items: center; gap: 9px; width: auto; height: 48px; padding: 0 16px 0 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--esp); font-family: var(--f-body); font-size: 15px; transition: background-color .2s, border-color .2s, color .2s; }
+.nav .menu-btn b { font-weight: 500; white-space: nowrap; }
+.nav .menu-btn:hover { background: var(--paper); border-color: var(--esp); color: var(--esp); }
+.nav .menu-btn[aria-expanded="true"] { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+.nav .menu-btn .chev { transition: transform .2s var(--ease); }
+.nav .menu-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.nav .nav-links { position: absolute; top: calc(100% + 12px); right: 0; left: auto; z-index: 30; display: none; flex-direction: column; align-items: stretch; gap: 2px; width: max-content; min-width: 260px; max-width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 130px); overflow-y: auto; padding: 10px; background: var(--paper); border: 1.5px solid var(--esp); border-radius: 18px; box-shadow: 6px 6px 0 var(--esp); list-style: none; counter-reset: pn; }
+.nav .nav-links.open { display: flex; }
+.nav .nav-links::before { content: "Op deze pagina"; padding: 6px 12px 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.nav .nav-links li { width: 100%; counter-increment: pn; }
+.nav .nav-links a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--esp); text-decoration: none; white-space: normal; }
+.nav .nav-links a::before { content: counter(pn, decimal-leading-zero); flex: none; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.nav .nav-links a::after { display: none; }
+.nav .nav-links a:hover, .nav .nav-links a:focus-visible { background: var(--cream); }
+.nav .nav-links a.active { background: var(--foam); color: var(--esp); }
+@media (max-width: 1000px) {
+  .nav .menu-btn { width: 48px; padding: 0; justify-content: center; }
+  .nav .menu-btn b, .nav .menu-btn .chev { display: none; }
+}
+@media (max-width: 600px) {
+  .pnav { position: static; }
+  .nav .nav-links { left: 16px; right: 16px; top: calc(100% + 8px); width: auto; max-width: none; min-width: 0; box-shadow: 4px 4px 0 var(--esp); }
+}
+@media (max-width: 440px) { .nav .menu-btn { width: 40px; height: 40px; } }
+
+/* Header in dezelfde stijl als de instructiepagina's: foam met een stippenraster als werkblad */
+.hero, .intro-band { background-color: var(--foam); background-image: radial-gradient(rgba(42,29,23,.16) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; border-bottom: 1.5px solid var(--esp); }
+.hero .eyebrow, .intro-band .intro > .mono.pill { padding: 9px 16px 9px 14px; border-radius: 10px; background: var(--esp); color: var(--foam); font-size: 12.5px; transform: rotate(-1deg); transform-origin: left center; }
+.hero .hero-intro, .intro-band .lead { color: var(--esp); opacity: .8; }
+.hero .btn-secondary, .hero .ctas a:not(.btn-primary) { background: rgba(251,248,243,.55); }
 </style>
 </head>
 <body>
@@ -391,20 +427,23 @@ footer .mono { font-size: 12px; color: var(--muted); }
       <span class="logo-text">Studio Bakkie</span>
     </a>
     <div class="nav-right">
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#uitleg">Uitleg</a></li>
-        <li><a href="#begrippen">Begrippen</a></li>
-        <li><a href="#overzicht">Overzicht</a></li>
-        <li><a href="#connectors">Connectors</a></li>
-        <li><a href="#andere-tools">Andere tools</a></li>
-        <li><a href="#installeren">Installeren</a></li>
-      </ul>
       <div class="switch" data-active="skills" role="navigation" aria-label="Wissel van pagina">
         <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon<span class="sw-long"> overzicht</span></a>
         <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="../research/" target="_blank" rel="noopener">Research</a>
         <a href="#top" aria-current="page">Skills</a>
+        <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" class="sw-share" data-local="../shareable/" target="_blank" rel="noopener">Shareable</a>
       </div>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen"><span></span></button>
+      <div class="pnav">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><b class="pnav-label">Op deze pagina</b><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#uitleg">Uitleg</a></li>
+          <li><a href="#begrippen">Begrippen</a></li>
+          <li><a href="#overzicht">Overzicht</a></li>
+          <li><a href="#connectors">Connectors</a></li>
+          <li><a href="#andere-tools">Andere tools</a></li>
+          <li><a href="#installeren">Installeren</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </nav>
@@ -422,12 +461,12 @@ footer .mono { font-size: 12px; color: var(--muted); }
         </div>
       </div>
       <aside class="ticket" aria-label="In cijfers">
-        <span class="mono pill pill-dark">Stand 8 december 2026</span>
-        <div class="stat"><b>195</b><span>skills en commando's beschikbaar in een Code-sessie</span></div>
+        <span class="mono pill pill-dark">Stand 9 december 2026</span>
+        <div class="stat"><b>198</b><span>skills en commando's beschikbaar in een Code-sessie</span></div>
         <div class="divider"></div>
         <div class="stat"><b>16</b><span>plugins met skills, plus de GitHub-koppeling</span></div>
         <div class="divider"></div>
-        <div class="stat"><b>2</b><span>eigen Multi-Mind-skills: Knowledge Pull en Push</span></div>
+        <div class="stat"><b>3</b><span>eigen Multi-Mind-skills: Knowledge Pull, Push en Review, plus twee aliassen</span></div>
         <div class="divider"></div>
         <span class="note">Opgehaald uit het account van Studio Bakkie</span>
       </aside>
@@ -483,7 +522,7 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
   <ul>
     <li><b>Geen herhaling.</b> Hoe we een design reviewen of een site opleveren, schrijven we één keer op.</li>
     <li><b>Dezelfde kwaliteit bij Mike en Lars.</b> Wie de klus ook doet en in welke tool, de stappen zijn hetzelfde.</li>
-    <li><b>Kennis die blijft.</b> In de Multi-Mind zijn skills de laag met onze werkwijze. Knowledge Pull en Push zijn zelf ook skills.</li>
+    <li><b>Kennis die blijft.</b> In de Multi-Mind zijn skills de laag met onze werkwijze. Knowledge Pull, Push en Review zijn zelf ook skills.</li>
     <li><b>Zuinig met context.</b> De AI kent van elke skill alleen de naam en beschrijving, tot hij hem nodig heeft. Zo kun je veel skills hebben zonder dat elke vraag zwaarder wordt.</li>
     <li><b>Te delen als bestand.</b> Een skill is een map. Die zet je in git, review je in een pull request en deel je met het team.</li>
   </ul>
@@ -551,7 +590,8 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
   <h3>Werken met de Multi-Mind</h3>
   <div class="ex-cases">
     <div class="ex-case"><div class="ex-case-top"><b>Een klus starten met de juiste context</b><span class="ex-st ok">Bestaat</span></div><p>Maak een taakbranch in het project en vraag om een contextbrief. Knowledge Pull leest alleen wat relevant is uit de organisatie-, project- en persoonlijke Mind, noemt de bronpaden en meldt wat ontbreekt of botst.</p><pre class="ex-code">Voer Knowledge Pull uit voor mijn taak: de homepage voor de nieuwe site. Geef eerst een contextbrief. Wijzig niets.</pre><span class="ex-skill mono">Knowledge Pull</span></div>
-    <div class="ex-case"><div class="ex-case-top"><b>Vastleggen wat we leerden</b><span class="ex-st ok">Bestaat</span></div><p>Aan het eind van een sessie scheidt Knowledge Push bewijs, hypothese en besluit. Herbruikbare kennis gaat als voorstel naar de organisatie-inbox, klantkennis naar de project-inbox. De ander reviewt de pull request.</p><span class="ex-skill mono">Knowledge Push</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>Vastleggen wat we leerden</b><span class="ex-st ok">Bestaat</span></div><p>Aan het eind van een sessie scheidt Knowledge Push bewijs, hypothese en besluit. Herbruikbare kennis gaat als voorstel naar de organisatie-inbox, klantkennis naar de project-inbox. Kennis komt er zonder wachten in; we nemen haar elke vrijdag samen door.</p><span class="ex-skill mono">Knowledge Push</span></div>
+    <div class="ex-case"><div class="ex-case-top"><b>De wekelijkse kennisreview</b><span class="ex-st ok">Bestaat</span></div><p>Op vrijdag lopen we samen de voorstellen van de week door. Knowledge Review voegt voorstellen over hetzelfde onderwerp samen tot één tekst, zet ze in de vastgestelde kennis en archiveert de voorstellen, in één pull request.</p><span class="ex-skill mono">Knowledge Review</span></div>
     <div class="ex-case"><div class="ex-case-top"><b>Een klantbesluit terugvinden</b><span class="ex-st ok">Bestaat</span></div><p>"Waarom kozen we route B voor deze klant?" Knowledge Pull zoekt het besluit in de project-Mind op, met de rationale en wie het nam, in plaats van dat je door oude chats zoekt.</p><span class="ex-skill mono">Knowledge Pull</span></div>
     <div class="ex-case"><div class="ex-case-top"><b>Hetzelfde brein in Claude en ChatGPT</b><span class="ex-st half">Pilot dag 2</span></div><p>Mike schrijft met Claude de requirements voor de Studio Bakkie-site, Lars maakt in ChatGPT of Codex een homepageconcept met dezelfde requirements en organisatiekennis. Zo testen we of de kennis in beide tools hetzelfde werkt.</p><span class="ex-skill mono">Knowledge Pull &middot; Knowledge Push</span></div>
   </div>
@@ -796,12 +836,15 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
 
   // [naam, waarvoor, wanneer]
   const PLUGINS = [
-    { cat: 'multimind', naam: 'Knowledge Pull en Push', maker: 'Studio Bakkie', lvl: 'kern', bron: 'Multi-Mind repo', n: 2, wide: true,
-      wat: 'Onze eigen skills. Ze staan centraal in organization-mind/skills en worden via een kleine wrapper in Claude geladen.',
-      install: 'Wrapper in ~/.claude/skills (stap 4 van de prompt)',
+    { cat: 'multimind', naam: 'Knowledge Pull, Push en Review', maker: 'Studio Bakkie', lvl: 'kern', bron: 'Multi-Mind repo', n: 5, wide: true,
+      wat: 'Onze eigen skills. Ze staan centraal in organization-mind/skills en worden via een kleine wrapper in Claude geladen. Het installatiescript in de multi-mind zet ook de aliassen /k-pull en /k-push neer, plus hooks die bij de start van een sessie de kennis bijwerken en tijdens het werk voorstellen noteren.',
+      install: 'install.sh uit organization-mind/tooling/claude-code (laatste stap van de prompt)',
       skills: [
         ['knowledge-pull', 'Haalt relevante, toegestane kennis op uit de organisatie-, project- en persoonlijke Mind en geeft een contextbrief met bronnen', 'Aan het begin van elke taak in een project, voordat je gaat ontwerpen of bouwen'],
         ['knowledge-push', 'Classificeert inzichten uit de sessie en stelt updates voor in de juiste inbox, met datum, bron en status', 'Aan het eind van een sessie, als er iets herbruikbaars is geleerd'],
+        ['knowledge-review', 'Verwerkt de voorstellen uit de inbox in de vastgestelde kennis, als één pull request. Voorstellen over hetzelfde onderwerp worden één samenhangende tekst', 'Bij de wekelijkse kennisreview op vrijdag'],
+        ['k-pull', 'Korte alias voor knowledge-pull', 'Typ /k-pull aan het begin van een taak'],
+        ['k-push', 'Korte alias voor knowledge-push', 'Typ /k-push als je iets wilt vastleggen'],
       ] },
 
     { cat: 'design', naam: 'Figma', maker: 'Figma', lvl: 'kern', bron: 'Plugin', n: 17,
@@ -973,7 +1016,7 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
   // Hoe elke plugin geinstalleerd wordt. cli: via de marketplace (mk) en plugin-id. dir: alleen in de Anthropic Directory.
   // mm: Multi-Mind-wrapper. none: zit er al in. con: connectors die nodig zijn.
   const INST = {
-    'Knowledge Pull en Push': { t: 'mm' },
+    'Knowledge Pull, Push en Review': { t: 'mm' },
     'Figma': { t: 'cli', id: 'figma@claude-plugins-official', con: ['Figma'] },
     'Claude2Figma': { t: 'cli', mk: 'senlindesign/claude2figma', id: 'claude2figma@claude2figma', con: ['Figma'] },
     'Design': { t: 'cli', mk: 'anthropics/knowledge-work-plugins', id: 'design@knowledge-work-plugins' },
@@ -1130,7 +1173,7 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
       if (names.includes('WordPress MCP Adapter')) t += ' De WordPress MCP Adapter heeft daarna het adres van de site nodig (WP_MCP_URL). Vraag me daarom.';
       out.push(t);
     }
-    if (mm.length) out.push(`${++n}. Multi-Mind-skills. Zoek de lokale clone van github.com/Studio-Bakkie/multi-mind (meestal ~/StudioBakkie/multi-mind). Maak voor knowledge-pull en knowledge-push elk een kleine skill in ~/.claude/skills/<naam>/SKILL.md, met dezelfde name en description als het origineel. De inhoud zegt alleen: lees en volg multi-mind/organization-mind/skills/<naam>/SKILL.md (met het volledige pad). Kopieer de inhoud van het origineel niet, zodat het centraal bijgewerkt blijft. Vind je de clone niet, vraag dan waar die staat.`);
+    if (mm.length) out.push(`${++n}. Multi-Mind-skills. Zoek de lokale clone van github.com/Studio-Bakkie/multi-mind (standaard ~/Claude-projecten/studio-bakkie/multi-mind) en werk die bij met git switch main en git pull --ff-only. Vind je de clone niet, vraag dan waar die staat. Draai daarin bash organization-mind/tooling/claude-code/install.sh --claude-md --dry-run, laat me zien wat het zou doen en draai het na mijn akkoord zonder --dry-run. Dat zet knowledge-pull, knowledge-push, /k-pull, /k-push en de kennis-hooks neer. Maak daarna voor knowledge-review een kleine skill in ~/.claude/skills/knowledge-review/SKILL.md, met dezelfde name en description als het origineel. De inhoud zegt alleen: lees en volg multi-mind/organization-mind/skills/knowledge-review/SKILL.md (met het volledige pad). Kopieer de inhoud niet, zodat het centraal bijgewerkt blijft.`);
     out.push(`${++n}. Rond af met claude plugin list en een tabel met per onderdeel: naam, status en wat ik nog zelf moet doen. Zet daaronder welke connectors ik moet aanzetten via claude.ai, Instellingen, Connectors: ${con.join(', ')}. Koppelingen binnen plugins autoriseer ik via /mcp. Zeg dat ik daarna een nieuwe sessie start.`);
     out.push('Wijzig verder niets aan mijn instellingen en installeer niets dat hier niet staat.');
     return out.join('\n\n');
@@ -1169,13 +1212,23 @@ description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
 
   // Mobiel menu
   const menuBtn = document.querySelector('.menu-btn'), nav = document.getElementById('nav-links');
-  menuBtn.addEventListener('click', () => { const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen'); });
+  menuBtn.addEventListener('click', () => { const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Paginanavigatie sluiten' : 'Op deze pagina'); });
   nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 })();
 </script>
 <script>
 // Op GitHub Pages en lokaal blijven de links tussen de pagina's binnen de site.
 if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
+</script>
+<script>
+  // Paginanavigatie sluiten bij een klik ernaast of met Escape
+  (() => {
+    const btn = document.querySelector('.pnav .menu-btn'), list = document.getElementById('nav-links');
+    if (!btn || !list) return;
+    const close = () => { if (!list.classList.contains('open')) return; list.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Op deze pagina'); };
+    document.addEventListener('click', e => { if (!e.target.closest('.pnav')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && list.classList.contains('open')) { close(); btn.focus(); } });
+  })();
 </script>
 </body>
 </html>

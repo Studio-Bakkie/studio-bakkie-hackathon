@@ -1,7 +1,7 @@
 ---
 titel: Uitkomsten van de hackathon
 datum: 2026-12-08
-themas: samenwerken, design-naar-code, stackkeuze, mcp-skills-hooks
+themas: gedeeld-geheugen, idee-naar-live
 samenvatting: Alleen wat we hebben afgerond: de uitkomsten van de sessies, en waar we daarna dieper op ingaan.
 ---
 

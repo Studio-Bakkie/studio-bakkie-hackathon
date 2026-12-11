@@ -2,7 +2,7 @@
 titel: Lumos & Stacki: van starter naar eigen merkidentiteit
 datum: 2026-12-09
 bijgewerkt: 2026-12-09
-themas: stackkeuze, design-naar-code, agentic-tools, mcp-skills-hooks
+themas: idee-naar-live, ontwerpen-met-ai
 samenvatting: Begin een Astro-website met Timothy Ricks' Lumos-starter, richt eerst het designsysteem in en ontwikkel vervolgens met Claude Code en Stacki.
 bron: https://lumosframework.com/
 status: lopend

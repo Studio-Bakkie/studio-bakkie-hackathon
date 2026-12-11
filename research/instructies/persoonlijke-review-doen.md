@@ -1,7 +1,7 @@
 ---
 titel: Doe je wekelijkse persoonlijke review met /p-review
 datum: 2026-12-09
-themas: context-engineering, mcp-skills-hooks
+themas: drie-lagen, kennisflow
 samenvatting: Je inbox is leeg en wat erin stond, zit verwerkt in profile.md en preferences.md.
 artikel: persoonlijke-review
 duur: 10 min
