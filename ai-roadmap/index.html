@@ -178,7 +178,8 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .ph-card { min-width: 0; background: var(--paper); border: 1.5px solid var(--esp); border-radius: 20px; box-shadow: 5px 5px 0 var(--esp); transition: box-shadow .2s var(--ease), border-color .2s, background-color .2s; }
 .phase.done .ph-card { border-color: var(--line); box-shadow: none; }
 .phase.done .ph-card:hover { border-color: var(--esp); }
-.phase.locked .ph-card { background: transparent; border: 1.5px dashed #CDBDA8; box-shadow: none; }
+.phase.locked .ph-card { background: rgba(251,248,243,.55); border: 1.5px dashed #BFAA93; box-shadow: none; }
+.phase.locked .ph-card:hover { border-color: var(--esp); }
 .ph-head { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; text-align: left; padding: 16px 20px; border-radius: 20px; }
 .ph-title { display: grid; gap: 4px; min-width: 0; }
 .ph-title .mono { font-size: 11px; color: var(--accent-dark); }
@@ -187,7 +188,8 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .phase.done .ph-title .mono { color: var(--muted); }
 .phase.done .ph-title h3 { font-size: 21px; }
 .phase.done .ph-head { padding-top: 12px; padding-bottom: 12px; }
-.phase.locked .ph-title .mono, .phase.locked .ph-title h3, .phase.locked .ph-title p { color: #A8937F; }
+.phase.locked .ph-title .mono, .phase.locked .ph-title p { color: #8C7766; }
+.phase.locked .ph-title h3 { color: var(--muted); }
 .ph-meta { display: flex; align-items: center; gap: 12px; }
 /* Vlaggetje: de mijlpaal van de fase, of anders de laatste stap */
 .ph-flag { display: inline-flex; align-items: center; gap: 8px; max-width: 260px; min-height: 32px; padding: 0 12px 0 10px; border-radius: 999px; font-size: 14px; font-weight: 500; line-height: 1.2; }
@@ -202,7 +204,8 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .ph-head[aria-expanded="true"] .ph-chev { transform: rotate(180deg); }
 .ph-body { padding: 4px 20px 22px; }
 .ph-body[hidden] { display: none; }
-.ph-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 20px 16px; font-size: 14.5px; color: #A8937F; }
+.ph-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 20px 14px; font-size: 14.5px; color: #8C7766; }
+.ph-lock svg { flex: none; }
 .ph-lock button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border-radius: 999px; border: 1px dashed #CDBDA8; color: var(--muted); font-size: 14px; transition: border-color .2s, color .2s; }
 .ph-lock button:hover { border-color: var(--esp); border-style: solid; color: var(--esp); }
 
@@ -235,8 +238,8 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .node.available:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--esp); }
 .node.done { border-color: var(--esp); }
 .node.done .ico { background: var(--esp); border-color: var(--esp); color: var(--foam); }
-.node.locked { background: transparent; border-style: dashed; border-color: #D9CBB8; opacity: .55; filter: grayscale(1); }
-.node.locked:hover { opacity: .85; }
+.node.locked { background: rgba(251,248,243,.6); border-style: dashed; border-color: #CDBDA8; opacity: .78; cursor: pointer; }
+.node.locked:hover, .node.locked[aria-current="step"] { opacity: 1; border-color: var(--esp); }
 .node.locked .t b { color: var(--muted); }
 .node.locked .ico { background: transparent; border-style: dashed; border-color: #CDBDA8; }
 .node.recheck { border-color: var(--esp); background: var(--foam); }
@@ -826,7 +829,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
     if (steps.some(s => status(s.id) !== 'locked')) return 'active';
     return 'locked';
   };
-  const isOpen = z => (z.id in openOverride ? openOverride[z.id] : zoneState(z) === 'active');
+  // Afgeronde fases klappen in; actieve en nog dichte fases staan open, zodat je vooruit kunt kijken
+  const isOpen = z => (z.id in openOverride ? openOverride[z.id] : zoneState(z) !== 'done');
   const PH_STATE = { done: 'Gehaald', active: 'Doel', locked: 'Op slot' };
   const FLAG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>';
   const CHEV = '<svg class="ph-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -854,7 +858,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
             <span class="ph-title"><span class="mono">Fase ${z.nr}</span><h3>${esc(z.t)}</h3><p>${esc(sub)}</p></span>
             <span class="ph-meta"><span class="ph-count">${d}/${steps.length}</span>${(() => { const m = steps.find(x => x.mile), goal = m ? m.mile : steps[steps.length - 1].t; return `<span class="ph-flag" title="${m ? 'Mijlpaal' : 'Laatste stap'}: ${esc(goal)} (${PH_STATE[zs].toLowerCase()})">${zs === 'done' ? ICON.check : FLAG}<span>${esc(goal)}</span></span>`; })()}${CHEV}</span>
           </button>
-          ${entry.length && !open ? `<div class="ph-lock">Gaat open zodra af is: ${entry.map(r => `<button type="button" data-go="${r}">${esc(BY[r].t)}</button>`).join('')}</div>` : ''}
+          ${entry.length ? `<div class="ph-lock">${ICON.lock} Op slot. Je kunt de stappen al bekijken; ze gaan open zodra af is: ${entry.map(r => `<button type="button" data-go="${r}">${esc(BY[r].t)}</button>`).join('')}</div>` : ''}
           <div class="ph-body" id="ph-${z.id}"${open ? '' : ' hidden'}>${body}</div>
         </div>
       </li>`;
