@@ -153,37 +153,60 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 
 /* Kaart + stapdetail */
 .rm { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px; align-items: start; }
-.map { position: relative; display: grid; gap: 18px; }
-.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
-.wires path { fill: none; stroke-width: 2.2; stroke-linecap: round; }
-.wires .w-done { stroke: var(--esp); }
-.wires .w-open { stroke: var(--accent); stroke-dasharray: 7 7; animation: march 1.2s linear infinite; }
-.wires .w-locked { stroke: #CDBDA8; stroke-dasharray: 2 7; }
-.wires circle { fill: var(--esp); }
-.wires circle.w-open { fill: var(--accent); }
-.wires circle.w-locked { fill: #CDBDA8; }
-@keyframes march { to { stroke-dashoffset: -14; } }
 
-.zone { position: relative; z-index: 1; border-radius: 22px; padding: 18px 18px 22px; border: 1.5px dashed transparent; }
-.zone-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
-.zone-head h3, .zone-sub { background: var(--cream); border-radius: 8px; box-shadow: 0 0 0 4px var(--cream); }
-.zone-head h3 { font-family: var(--f-head); font-weight: 700; font-size: 24px; letter-spacing: -.015em; line-height: 1.1; }
-.zone-sub { color: var(--muted); font-size: 15px; flex: 1 1 200px; }
-.zone-count { font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
-.zone-count .bar { width: 64px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
-.zone-count .bar b { display: block; height: 100%; background: var(--esp); width: 0; transition: width .5s var(--ease); }
-.zone.complete .zone-count { color: var(--esp); }
+/* Verticale tijdlijn met fases: alleen de actieve fase staat open */
+.tl { list-style: none; display: grid; gap: 14px; }
+.phase { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; align-items: start; }
+.phase::before { content: ""; position: absolute; left: 27px; top: 58px; bottom: -16px; width: 2px; background: #D9CBB8; }
+.phase:last-child::before { display: none; }
+.phase.done::before { background: var(--esp); }
+.phase.active::before { background: repeating-linear-gradient(var(--accent) 0 7px, transparent 7px 13px); }
+.ph-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--cream); border: 1.5px dashed #CDBDA8; color: #A8937F; font-family: var(--f-mono); font-size: 14px; font-weight: 500; }
+.ph-dot > * { position: relative; }
+.phase.done .ph-dot { background: var(--esp); border: 1.5px solid var(--esp); color: var(--foam); }
+.phase.active .ph-dot { border: 0; color: var(--esp); font-weight: 700; background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), color-mix(in srgb, var(--accent) 20%, var(--cream)) 0); }
+.phase.active .ph-dot::before { content: ""; position: absolute; inset: 6px; border-radius: 999px; background: var(--foam); }
+.ph-card { min-width: 0; background: var(--paper); border: 1.5px solid var(--esp); border-radius: 20px; box-shadow: 5px 5px 0 var(--esp); transition: box-shadow .2s var(--ease), border-color .2s, background-color .2s; }
+.phase.done .ph-card { border-color: var(--line); box-shadow: none; }
+.phase.done .ph-card:hover { border-color: var(--esp); }
+.phase.locked .ph-card { background: transparent; border: 1.5px dashed #CDBDA8; box-shadow: none; }
+.ph-head { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; text-align: left; padding: 16px 20px; border-radius: 20px; }
+.ph-title { display: grid; gap: 4px; min-width: 0; }
+.ph-title .mono { font-size: 11px; color: var(--accent-dark); }
+.ph-title h3 { font-family: var(--f-head); font-weight: 700; font-size: 26px; letter-spacing: -.015em; line-height: 1.1; }
+.ph-title p { color: var(--muted); font-size: 15px; }
+.phase.done .ph-title .mono { color: var(--muted); }
+.phase.done .ph-title h3 { font-size: 21px; }
+.phase.done .ph-head { padding-top: 12px; padding-bottom: 12px; }
+.phase.locked .ph-title .mono, .phase.locked .ph-title h3, .phase.locked .ph-title p { color: #A8937F; }
+.ph-meta { display: flex; align-items: center; gap: 12px; }
+.ph-state { display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.ph-state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.phase.done .ph-state { background: var(--esp); color: #9BE3A8; }
+.phase.active .ph-state { background: var(--accent); color: var(--paper); }
+.phase.locked .ph-state { border: 1px dashed #CDBDA8; color: #A8937F; }
+.ph-count { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ph-chev { color: var(--muted); transition: transform .25s var(--ease); }
+.ph-head[aria-expanded="true"] .ph-chev { transform: rotate(180deg); }
+.ph-body { padding: 4px 20px 22px; }
+.ph-body[hidden] { display: none; }
+.ph-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 20px 16px; font-size: 14.5px; color: #A8937F; }
+.ph-lock button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border-radius: 999px; border: 1px dashed #CDBDA8; color: var(--muted); font-size: 14px; transition: border-color .2s, color .2s; }
+.ph-lock button:hover { border-color: var(--esp); border-style: solid; color: var(--esp); }
 
-.z-row { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 28px; }
-.z-mm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "a b d" "a c d"; gap: 14px 28px; align-items: center; }
-.z-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.route { display: grid; gap: 28px; align-content: start; padding: 14px 12px 16px; border-radius: 18px; background: rgba(251,248,243,.6); border: 1px solid var(--line); }
-.route .node { grid-template-columns: 36px 1fr; gap: 10px; padding: 10px 10px 10px 9px; }
-.route .node .ico { width: 36px; height: 36px; font-size: 11px; }
+.z-row { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 22px; }
+.z-row > .node:not(:first-child)::before { content: ""; position: absolute; left: -18px; top: 50%; width: 14px; height: 2px; background: #D9CBB8; }
+.z-mm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "a b d" "a c d"; gap: 12px 22px; align-items: center; }
+.z-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.route { display: grid; gap: 12px; align-content: start; padding: 12px 10px 12px; border-radius: 16px; background: var(--cream); border: 1px solid var(--line); }
+.route .node { grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 10px 10px 9px; }
+.route .node .ico { width: 34px; height: 34px; font-size: 11px; }
 .route .node .t b { font-size: 14.5px; }
-.route-head { display: flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: -12px; }
+.route-head { display: flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .route-head svg { flex: none; color: var(--accent); }
 .route.done .route-head { color: var(--esp); }
+.route.closed .route-head { color: #A8937F; }
+.route.closed .route-head svg { color: #CDBDA8; }
 
 /* Stap op de kaart */
 .node { position: relative; width: 100%; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; text-align: left; padding: 12px 14px 12px 12px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line); transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s, opacity .25s, background-color .2s; }
@@ -199,7 +222,8 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .node.available:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--esp); }
 .node.done { border-color: var(--esp); }
 .node.done .ico { background: var(--esp); border-color: var(--esp); color: var(--foam); }
-.node.locked { background: color-mix(in srgb, var(--paper) 55%, transparent); border-style: dashed; border-color: #CDBDA8; }
+.node.locked { background: transparent; border-style: dashed; border-color: #D9CBB8; opacity: .55; filter: grayscale(1); }
+.node.locked:hover { opacity: .85; }
 .node.locked .t b { color: var(--muted); }
 .node.locked .ico { background: transparent; border-style: dashed; border-color: #CDBDA8; }
 .node.recheck { border-color: var(--esp); background: var(--foam); }
@@ -290,6 +314,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
   :root { --pad-x: 40px; }
   .rm { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
   .z-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .z-row { --n: 2 !important; }
+  .z-row > .node:not(:first-child)::before { display: none; }
 }
 @media (max-width: 960px) {
   :root { --pad-x: 24px; }
@@ -298,9 +324,17 @@ footer .mono { font-size: 12px; color: var(--muted); }
   .rm { grid-template-columns: 1fr; }
   .rm > .detail-home { display: none; }
   .rm-bar { position: static; grid-template-columns: 1fr; }
-  .z-row, .z-mm, .z-routes { display: grid; grid-template-columns: 1fr; grid-template-areas: none; gap: 22px; }
+  .z-row, .z-mm, .z-routes { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 10px; }
+  .route { min-width: 0; padding: 10px 8px; }
   .z-mm > * { grid-area: auto !important; }
-  .route { gap: 22px; }
+  .phase { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .phase::before { left: 19px; top: 42px; }
+  .ph-dot { width: 40px; height: 40px; font-size: 12px; }
+  .phase.active .ph-dot::before { inset: 5px; }
+  .ph-head { grid-template-columns: 1fr; padding: 14px 16px; }
+  .ph-title h3 { font-size: 22px; }
+  .ph-body { padding: 2px 12px 14px; }
+  .ph-lock { padding: 0 16px 14px; }
   .detail { position: relative; top: 0; max-height: none; overflow: visible; margin: -6px 0 4px; box-shadow: 4px 4px 0 var(--esp); }
   .about { grid-template-columns: 1fr; }
   section { padding: 48px 0 72px; }
@@ -313,7 +347,6 @@ footer .mono { font-size: 12px; color: var(--muted); }
   .switch { padding: 3px; }
   .nav-right { gap: 6px; }
   .nav .menu-btn { width: 40px; height: 40px; }
-  .zone { padding: 14px 6px 18px; }
   .team button { padding: 0 11px; font-size: 13px; }
   .detail { padding: 20px; }
   .detail h2 { font-size: 26px; }
@@ -395,7 +428,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
       <div class="labels-row" id="labels" aria-label="Kleur de kaart per thema"></div>
 
       <div class="rm">
-        <div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg></div>
+        <ol class="tl" id="map" aria-label="Fases van de roadmap"></ol>
         <aside class="detail-home" id="detail-home"><div class="detail" id="detail" aria-live="polite"></div></aside>
       </div>
 
@@ -671,7 +704,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
   const STATE_T = { done: 'Afgerond', available: 'Nu mogelijk', locked: 'Op slot', recheck: 'Opnieuw controleren' };
 
   let selected = null, activeLabel = null, justDone = null;
-  const map = $('#map'), wires = $('#wires');
+  const map = $('#map');
+  const openOverride = {}; // fase-id -> true/false als iemand een fase open- of dichtklapt
 
   const nodeHTML = s => {
     const st = status(s.id), nr = String(ORDER.indexOf(s.id) + 1).padStart(2, '0');
@@ -685,59 +719,47 @@ footer .mono { font-size: 12px; color: var(--muted); }
     </button>`;
   };
 
+  const zoneState = z => {
+    const steps = STEPS.filter(s => s.zone === z.id);
+    if (steps.every(s => status(s.id) === 'done')) return 'done';
+    if (steps.some(s => status(s.id) !== 'locked')) return 'active';
+    return 'locked';
+  };
+  const isOpen = z => (z.id in openOverride ? openOverride[z.id] : zoneState(z) === 'active');
+  const PH_STATE = { done: 'Afgerond', active: 'Nu bezig', locked: 'Op slot' };
+  const CHEV = '<svg class="ph-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
   function renderMap() {
-    const html = ZONES.map(z => {
+    map.innerHTML = ZONES.map(z => {
       const steps = STEPS.filter(s => s.zone === z.id);
-      const d = steps.filter(s => isDone(s.id)).length;
+      const d = steps.filter(s => isDone(s.id)).length, zs = zoneState(z), open = isOpen(z);
       let body;
       if (z.layout === 'routes') {
         body = `<div class="z-routes">${ROUTES.map(r => {
-          const rs = steps.filter(s => s.route === r.id), rd = rs.every(s => isDone(s.id));
-          return `<div class="route${rd ? ' done' : ''}"><div class="route-head">${ICON.branch}${esc(r.t)}</div>${rs.map(nodeHTML).join('')}</div>`;
+          const rs = steps.filter(s => s.route === r.id), rd = rs.every(s => isDone(s.id)), closed = rs.every(s => status(s.id) === 'locked');
+          return `<div class="route${rd ? ' done' : ''}${closed ? ' closed' : ''}"><div class="route-head">${ICON.branch}${esc(r.t)}</div>${rs.map(nodeHTML).join('')}</div>`;
         }).join('')}</div>`;
       } else if (z.layout === 'mm') body = `<div class="z-mm">${steps.map(nodeHTML).join('')}</div>`;
       else body = `<div class="z-row" style="--n:${z.n}">${steps.map(nodeHTML).join('')}</div>`;
-      return `<section class="zone${d === steps.length ? ' complete' : ''}" data-zone="${z.id}" aria-labelledby="z-${z.id}">
-        <header class="zone-head"><span class="mono pill"><span class="num">${z.nr}</span>Gebied</span><h3 id="z-${z.id}">${esc(z.t)}</h3><span class="zone-sub">${esc(z.sub)}</span>
-          <span class="zone-count">${d}/${steps.length}<span class="bar"><b style="width:${(d / steps.length) * 100}%"></b></span></span></header>
-        ${body}
-      </section>`;
+      // Wat moet er eerst af voordat deze fase opengaat?
+      const entry = zs === 'locked' ? [...new Set(steps.flatMap(s => s.req).filter(r => BY[r].zone !== z.id && !isDone(r)))] : [];
+      const dot = zs === 'done' ? ICON.check : zs === 'locked' ? ICON.lock : `<span>${z.nr}</span>`;
+      const sub = zs === 'done' ? `${d} van ${steps.length} stappen afgerond` : z.sub;
+      return `<li class="phase ${zs}" data-zone="${z.id}" style="--p:${d / steps.length}">
+        <span class="ph-dot" aria-hidden="true">${dot}</span>
+        <div class="ph-card">
+          <button type="button" class="ph-head" data-phase="${z.id}" aria-expanded="${open}" aria-controls="ph-${z.id}">
+            <span class="ph-title"><span class="mono">Fase ${z.nr}</span><h3>${esc(z.t)}</h3><p>${esc(sub)}</p></span>
+            <span class="ph-meta"><span class="ph-count">${d}/${steps.length}</span><span class="ph-state">${PH_STATE[zs]}</span>${CHEV}</span>
+          </button>
+          ${entry.length && !open ? `<div class="ph-lock">Gaat open zodra af is: ${entry.map(r => `<button type="button" data-go="${r}">${esc(BY[r].t)}</button>`).join('')}</div>` : ''}
+          <div class="ph-body" id="ph-${z.id}"${open ? '' : ' hidden'}>${body}</div>
+        </div>
+      </li>`;
     }).join('');
-    map.querySelectorAll('.zone').forEach(z => z.remove());
-    map.insertAdjacentHTML('beforeend', html);
     if (activeLabel) map.querySelectorAll('.node').forEach(n => n.classList.toggle('dim', !BY[n.dataset.id].labels.includes(activeLabel)));
     map.querySelectorAll('.node').forEach(n => { if (n.dataset.id === selected) n.setAttribute('aria-current', 'step'); });
     justDone = null;
-  }
-
-  // Getekende verbindingen: licht scheve bochten, per verbinding altijd dezelfde
-  const wobble = (a, b) => { let h = 0; for (const c of a + b) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h % 13) - 6); };
-  function drawWires() {
-    const box = map.getBoundingClientRect();
-    const stacked = matchMedia('(max-width: 960px)').matches;
-    const rect = id => {
-      const n = map.querySelector(`.node[data-id="${id}"]`); if (!n) return null;
-      const r = (stacked ? n.querySelector('.ico') : n).getBoundingClientRect();
-      return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top, cx: r.left - box.left + r.width / 2, cy: r.top - box.top + r.height / 2 };
-    };
-    let out = '';
-    STEPS.forEach(s => s.req.forEach(q => {
-      const a = rect(q), b = rect(s.id); if (!a || !b) return;
-      const cls = isDone(q) && isDone(s.id) ? 'w-done' : isDone(q) ? 'w-open' : 'w-locked';
-      const w = wobble(q, s.id);
-      let d, ex, ey;
-      if (b.t >= a.b - 4) {
-        const x1 = a.cx, y1 = a.b + 2, x2 = b.cx, y2 = b.t - 6, dy = Math.max(24, (y2 - y1) * .55);
-        d = `M${x1},${y1} C${x1 + w},${y1 + dy} ${x2 - w},${y2 - dy} ${x2},${y2}`; ex = x2; ey = y2;
-      } else if (b.l >= a.r - 4) {
-        const x1 = a.r + 2, y1 = a.cy, x2 = b.l - 6, y2 = b.cy, dx = (x2 - x1) * .5;
-        d = `M${x1},${y1} C${x1 + dx},${y1 + w * 1.5} ${x2 - dx},${y2 - w * 1.5} ${x2},${y2}`; ex = x2; ey = y2;
-      } else {
-        d = `M${a.cx},${a.cy} L${b.cx},${b.cy}`; ex = b.cx; ey = b.cy;
-      }
-      out += `<path class="${cls}" d="${d}"/><circle class="${cls}" cx="${ex}" cy="${ey}" r="3.6"/>`;
-    }));
-    wires.innerHTML = out;
   }
 
   function renderBar() {
@@ -801,7 +823,6 @@ footer .mono { font-size: 12px; color: var(--muted); }
   function render() {
     $('#detail-home').append($('#detail')); // eerst terug, anders verdwijnt het detail met de kaart
     renderBar(); renderLabels(); renderMap(); renderDetail(); placeDetail();
-    requestAnimationFrame(drawWires);
   }
 
   let toastTimer;
@@ -812,7 +833,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   }
 
   function select(id, scroll) {
-    selected = id; render();
+    selected = id; openOverride[BY[id].zone] = true; render();
     if (scroll) {
       const stacked = matchMedia('(max-width: 960px)').matches;
       const el = stacked ? map.querySelector(`.node[data-id="${id}"]`) : map.querySelector(`.node[data-id="${id}"]`);
@@ -844,23 +865,21 @@ footer .mono { font-size: 12px; color: var(--muted); }
   /* ---------- Interactie ---------- */
   document.addEventListener('click', e => {
     const node = e.target.closest('.node[data-id]'); if (node && map.contains(node)) return select(node.dataset.id, false);
+    const ph = e.target.closest('[data-phase]'); if (ph) { const z = ZONES.find(x => x.id === ph.dataset.phase); openOverride[z.id] = !isOpen(z); return render(); }
     const go = e.target.closest('[data-go]'); if (go) return select(go.dataset.go, true);
     const a = e.target.closest('[data-act]'); if (a && !a.disabled) return act(a.dataset.act);
     const t = e.target.closest('[data-team]');
-    if (t) { state.team = t.dataset.team; save(); selected = firstOpen(); return render(); }
+    if (t) { state.team = t.dataset.team; save(); for (const k in openOverride) delete openOverride[k]; selected = firstOpen(); return render(); }
     const l = e.target.closest('[data-label]');
     if (l) { activeLabel = l.dataset.label && activeLabel !== l.dataset.label ? l.dataset.label : null; return render(); }
   });
-  $('#reset').addEventListener('click', () => { state.progress = clone(SEED); save(); selected = firstOpen(); render(); toast('Voorbeeldvoortgang teruggezet.'); });
+  $('#reset').addEventListener('click', () => { state.progress = clone(SEED); for (const k in openOverride) delete openOverride[k]; save(); selected = firstOpen(); render(); toast('Voorbeeldvoortgang teruggezet.'); });
 
   const firstOpen = () => ORDER.find(id => status(id) === 'recheck') || ORDER.find(id => status(id) === 'available') || ORDER[ORDER.length - 1];
   selected = firstOpen();
 
   let raf;
-  const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { placeDetail(); drawWires(); }); };
-  new ResizeObserver(redraw).observe(map);
-  addEventListener('resize', redraw);
-  document.fonts && document.fonts.ready.then(redraw);
+  addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(placeDetail); });
 
   function localLinks(root) {
     if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) root.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
