@@ -123,7 +123,7 @@ section { padding: 64px 0 96px; }
 h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.025em; }
 
 /* Statusbalk boven de kaart */
-.rm-bar { position: relative; z-index: 12; display: grid; grid-template-columns: auto auto 1fr; gap: 14px 28px; align-items: center; padding: 14px 16px; margin-bottom: 28px; background: color-mix(in srgb, var(--paper) 95%, transparent); backdrop-filter: blur(10px); border: 1.5px solid var(--esp); border-radius: 20px; }
+.rm-bar { position: relative; z-index: 12; display: grid; grid-template-columns: auto 1fr; gap: 14px 28px; align-items: center; padding: 14px 16px; margin-bottom: 28px; background: color-mix(in srgb, var(--paper) 95%, transparent); backdrop-filter: blur(10px); border: 1.5px solid var(--esp); border-radius: 20px; }
 .bar-block { display: grid; gap: 6px; min-width: 0; }
 .bar-label { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .team { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--cream); border: 1.5px solid var(--line); }
@@ -142,6 +142,29 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(32px, 3.6vw,
 .now-chip.recheck { border-color: var(--esp); background: var(--foam); }
 .now-chip.recheck::before { background: var(--esp); animation: none; }
 @keyframes pulse { 50% { transform: scale(1.5); opacity: .5; } }
+
+/* Profielkiezer */
+.prof-info p { font-size: 15.5px; color: var(--muted); max-width: 720px; }
+.prof { position: relative; }
+.prof-btn { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 6px 14px 6px 16px; border-radius: 14px; background: var(--esp); color: var(--cream); text-align: left; transition: background-color .2s; }
+.prof-btn:hover { background: var(--esp-card); }
+.prof-btn > span { display: grid; gap: 1px; }
+.prof-btn b { font-weight: 500; font-size: 15px; white-space: nowrap; }
+.prof-btn small { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--foam); opacity: .8; white-space: nowrap; }
+.prof-btn .chev { flex: none; color: var(--foam); transition: transform .2s var(--ease); }
+.prof-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.prof-menu { position: absolute; top: calc(100% + 10px); left: 0; z-index: 40; display: grid; gap: 4px; width: min(420px, calc(100vw - 32px)); padding: 10px; background: var(--paper); border: 1.5px solid var(--esp); border-radius: 18px; box-shadow: 6px 6px 0 var(--esp); }
+.prof-menu[hidden] { display: none; }
+.prof-menu::before { content: "Kies een profiel"; padding: 4px 10px 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.prof-opt { display: grid; grid-template-columns: 22px 1fr; gap: 4px 12px; align-items: start; padding: 11px 12px; border-radius: 12px; text-align: left; transition: background-color .2s; }
+.prof-opt:hover { background: var(--cream); }
+.prof-opt[aria-pressed="true"] { background: var(--foam); }
+.prof-opt i { grid-row: span 3; width: 18px; height: 18px; margin-top: 2px; border-radius: 999px; border: 1.5px solid var(--line); }
+.prof-opt[aria-pressed="true"] i { border: 5px solid var(--esp); }
+.prof-opt b { font-weight: 500; font-size: 15.5px; }
+.prof-opt small { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--accent-dark); }
+.prof-opt span { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.note-open.tip { background: var(--cream); border: 1.5px solid var(--esp); }
 
 /* Thema-labels: klik om de kaart te kleuren */
 .labels-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -8px 0 26px; }
@@ -196,6 +219,7 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 
 .z-row { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 22px; }
 .z-row > .node:not(:first-child)::before { content: ""; position: absolute; left: -18px; top: 50%; width: 14px; height: 2px; background: #D9CBB8; }
+.z-row[data-cols="3"] > .node:nth-child(3n+1)::before { display: none; }
 .z-mm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "a b d" "a c d"; gap: 12px 22px; align-items: center; }
 .z-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .route { display: grid; gap: 12px; align-content: start; padding: 12px 10px 12px; border-radius: 16px; background: var(--cream); border: 1px solid var(--line); }
@@ -323,7 +347,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
   .legend-card { justify-self: start; transform: none; }
   .rm { grid-template-columns: 1fr; }
   .rm > .detail-home { display: none; }
-  .rm-bar { position: static; grid-template-columns: 1fr; }
+  .rm-bar { grid-template-columns: 1fr; }
+  .prof-btn { width: 100%; justify-content: space-between; }
   .z-row, .z-mm, .z-routes { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 10px; }
   .route { min-width: 0; padding: 10px 8px; }
   .z-mm > * { grid-area: auto !important; }
@@ -391,7 +416,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
       <div>
         <span class="eyebrow mono pill">AI hackathon &nbsp;/&nbsp; AI-roadmap</span>
         <h1>Van eerste repo tot een team dat het zelf kan.</h1>
-        <p class="hero-intro">Een routekaart voor het werken vanuit &eacute;&eacute;n gedeelde bron van kennis. Kies je team en zie wat al werkt, welke stappen nu mogelijk zijn en wat er eerst nodig is.</p>
+        <p class="hero-intro">Een routekaart voor het werken vanuit &eacute;&eacute;n gedeelde bron van kennis. Kies het profiel van je organisatie en zie wat al werkt, welke stappen nu mogelijk zijn en wat er eerst nodig is.</p>
         <div class="ctas">
           <a href="#routekaart" class="btn btn-primary">Naar de routekaart <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a href="#opzet" class="btn btn-secondary">Over deze opzet</a>
@@ -412,20 +437,17 @@ footer .mono { font-size: 12px; color: var(--muted); }
     <div class="wrap">
       <div class="rm-bar" aria-label="Status">
         <div class="bar-block">
-          <span class="bar-label">Team</span>
-          <div class="team" id="team" role="group" aria-label="Kies een team"></div>
+          <span class="bar-label">Profiel</span>
+          <div class="prof">
+            <button type="button" class="prof-btn" id="prof-btn" aria-expanded="false" aria-controls="team"><span><b id="prof-name"></b><small id="prof-meta"></small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="prof-menu" id="team" role="group" aria-label="Kies een profiel" hidden></div>
+          </div>
         </div>
-        <div class="bar-block">
-          <span class="bar-label">Laatste mijlpaal</span>
-          <span class="milestone" id="mile"></span>
-        </div>
-        <div class="bar-block">
-          <span class="bar-label">Nu mogelijk</span>
-          <div class="now-list" id="now"></div>
+        <div class="bar-block prof-info">
+          <span class="bar-label">Wat dit profiel anders maakt</span>
+          <p id="prof-desc"></p>
         </div>
       </div>
-
-      <div class="labels-row" id="labels" aria-label="Kleur de kaart per thema"></div>
 
       <div class="rm">
         <ol class="tl" id="map" aria-label="Fases van de roadmap"></ol>
@@ -451,7 +473,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
           <h3>Wat dit is</h3>
           <ul>
             <li>Het scherm waarop &eacute;&eacute;n kennisronde af is en meerdere vervolgroutes opengaan. Kies &ldquo;Studio Bakkie&rdquo; om dat te zien.</li>
-            <li>Twee teamvarianten: een gelijkwaardig duo en een team met gedeeld beheer. Dezelfde stap, een andere rolverdeling en een ander criterium.</li>
+            <li>Vijf profielen: Studio Bakkie als duo, een klein plat bedrijf, gedeeld beheer, een hiërarchisch bedrijf en een grote organisatie. Per profiel verschillen de rollen, criteria en tips, en strengere profielen krijgen extra stappen.</li>
             <li>Bron: <code>organization-mind/inbox/2026-12-15-ai-implementatieroadmap.md</code> in de Multi-Mind (status: voorstel).</li>
           </ul>
         </div>
@@ -502,9 +524,13 @@ footer .mono { font-size: 12px; color: var(--muted); }
     team:    { t: 'Samenwerken in een team', c: '#8A7262' },
   };
 
+  // Profielen: elk profiel geeft eigen rollen, criteria, tips en soms extra stappen
   const TEAMS = {
-    duo:     { t: 'Studio Bakkie', long: 'Studio Bakkie, gelijkwaardig duo' },
-    gedeeld: { t: 'Gedeeld beheer', long: 'Team met gedeeld beheer' },
+    duo:     { t: 'Studio Bakkie', long: 'Studio Bakkie, gelijkwaardig duo', meta: 'Duo · weinig toegangseisen', desc: 'Twee mensen met gelijk beheer. Alles is gedeeld en je reviewt elkaars voorstellen.' },
+    klein:   { t: 'Klein bedrijf, plat', long: 'Klein bedrijf met een platte structuur', meta: '3 tot 15 mensen · weinig toegangseisen', desc: 'Iedereen leest en stelt voor. Een roulerende kennisbeheerder houdt de inbox bij.' },
+    gedeeld: { t: 'Gedeeld beheer', long: 'Team met gedeeld beheer', meta: 'Eigenaren en bijdragers · gemiddeld', desc: 'Twee eigenaren beslissen; bijdragers stellen voor en bewerken aangewezen kennis.' },
+    hier:    { t: 'Hiërarchisch bedrijf', long: 'Hiërarchisch bedrijf met afdelingen', meta: 'Afdelingen · veel toegangseisen', desc: 'Domeinbeheerders per afdeling, rechten per rol en afgeschermde bronnen voor gevoelige kennis.' },
+    groot:   { t: 'Grote organisatie', long: 'Grote organisatie met meerdere teams', meta: '100+ mensen · beleid van IT en security', desc: 'Een kernteam kennis, uitrol team voor team en toetsing door IT, privacy of legal.' },
   };
 
   const ZONES = [
@@ -655,18 +681,104 @@ footer .mono { font-size: 12px; color: var(--muted); }
       done: 'Er is een eigenaar, een herhaalbare workflow en onboarding die werkt.',
       open: 'De voorwaarden voor opschalen zijn een voorstel en nog niet afgestemd.' },
   ];
+  /* ---------- Per profiel ---------- */
+  // Soort taak per stap; daarmee krijgt elk profiel zijn eigen rolverdeling
+  const KIND = { f1: 'kies', f2: 'beheer', f3: 'beheer', f3b: 'beheer', f4: 'ieder', m1: 'inricht', m2: 'inricht', m3: 'ieder', m4: 'review',
+    h1: 'review', h2: 'review', h2b: 'review', h3: 'ieder', h4: 'ieder', h5: 'test', h6: 'test', h7: 'beheer', h8: 'ieder', o1: 'ieder', o2: 'inricht', o2b: 'kies', o3: 'kies' };
+  const ROLESET = {
+    klein: {
+      kies: [['Eigenaar of teamleider', 'hakt de knoop door'], ['Team', 'denkt mee']],
+      beheer: [['Eén beheerder', 'regelt het technisch; een aparte goedkeuring is niet nodig']],
+      inricht: [['Kennisbeheerder', 'zet de basis neer'], ['Iedereen', 'vult aan met eigen kennis']],
+      ieder: [['Iedereen', 'doet dit zelf, met de instructie']],
+      review: [['Iedereen', 'mag voorstellen en een voorstel van een ander goedkeuren'], ['Kennisbeheerder (roulerend)', 'houdt de inbox bij']],
+      test: [['Collega', 'voert uit'], ['Andere collega', 'reviewt']] },
+    gedeeld: {
+      kies: [['Eigenaren', 'beslissen samen'], ['Bijdrager', 'denkt mee']],
+      beheer: [['Eigenaar', 'regelt het technisch']],
+      inricht: [['Eigenaren', 'bepalen de structuur'], ['Bijdrager', 'levert kennis aan als voorstel']],
+      ieder: [['Iedereen', 'doet dit met de eigen rechten']],
+      review: [['Bijdrager', 'dient voorstellen in'], ['Eigenaar', 'keurt goed of stuurt terug']],
+      test: [['Bijdrager', 'voert uit'], ['Eigenaar', 'reviewt']] },
+    hier: {
+      kies: [['Directie of MT', 'besluit en wijst eigenaren aan'], ['Afdelingshoofd', 'draagt een project aan']],
+      beheer: [['IT of beheer', 'richt repo’s en rechten in'], ['Eigenaar', 'keurt de toegangsregels goed']],
+      inricht: [['Eigenaar', 'bepaalt de structuur'], ['Domeinbeheerders', 'vullen hun eigen vakgebied']],
+      ieder: [['Medewerker', 'doet dit met de eigen rechten'], ['IT', 'helpt bij toegang']],
+      review: [['Bijdrager', 'dient voorstellen in'], ['Domeinbeheerder', 'keurt goed binnen het eigen domein'], ['Eigenaar', 'beslist over kennis voor de hele organisatie']],
+      test: [['Medewerker', 'voert uit'], ['Domeinbeheerder', 'reviewt']] },
+    groot: {
+      kies: [['Stuurgroep', 'kiest het pilotteam en het project'], ['Teamleider pilot', 'is het aanspreekpunt']],
+      beheer: [['IT en security', 'richten toegang in volgens beleid'], ['Privacy of legal', 'toetst wat waar mag staan']],
+      inricht: [['Kernteam kennis', 'zet de organisatiekennis neer'], ['Teams', 'krijgen een eigen Project Mind']],
+      ieder: [['Medewerker', 'volgt de instructie'], ['Ambassadeur van het team', 'helpt bij vragen']],
+      review: [['Bijdrager', 'dient voorstellen in'], ['Domeinbeheerder', 'keurt goed binnen het domein'], ['Kernteam kennis', 'bewaakt de samenhang']],
+      test: [['Teamlid', 'voert uit'], ['Ambassadeur', 'reviewt en verzamelt verbeteringen']] },
+  };
+  const MORE_DONE = {
+    f3: { klein: 'Iedereen kan lezen en voorstellen, en er is afgesproken wie de inbox bijhoudt.',
+          hier: 'De rechten per rol staan in GitHub: een lezer kan geen kennis wijzigen en een domeinbeheerder keurt alleen het eigen domein goed.',
+          groot: 'Toegang volgt het beleid van IT en security, en een steekproef laat zien dat de grenzen werken.' },
+    m4: { klein: 'Twee collega’s deden elk een voorstel, iemand anders keurde het goed en iedereen haalt het op in een nieuwe sessie.',
+          hier: 'Een voorstel is via de domeinbeheerder goedgekeurd en een medewerker zonder schrijfrechten haalt het op.',
+          groot: 'Het pilotteam deed een volledige ronde met goedkeuring door een domeinbeheerder, en het kernteam controleerde de samenhang.' },
+  };
+  const TIPS = {
+    f1: { klein: 'Kies een klus die iedereen kent, zodat de hele groep meteen kan meedoen.',
+          hier: 'Kies een project binnen één afdeling. Dan heb je één domeinbeheerder en minder rechten om te regelen.',
+          groot: 'Kies een team dat open staat voor experimenten, niet het drukste of meest gevoelige project.' },
+    f2: { hier: 'Vraag IT om de repo binnen de bestaande GitHub-organisatie aan te maken, met de gebruikelijke beveiliging.',
+          groot: 'Leg vooraf vast welke soorten informatie er niet in mogen, zoals persoonsgegevens of klantcontracten.' },
+    f3: { klein: 'Houd het licht: één beheerder en iedereen schrijfrechten. Afspraken zijn hier belangrijker dan technische grenzen.',
+          hier: 'Behandel lezen, voorstellen, bewerken, goedkeuren en beheren als losse rechten en wijs ze per rol toe.',
+          groot: 'Sluit aan op de bestaande rollen en groepen van IT, zodat in- en uitdiensttreding vanzelf goed gaat.' },
+    m1: { klein: 'Begin klein: werkwijze, toon en de vijf vragen die klanten het vaakst stellen.',
+          hier: 'Geef elke afdeling een eigen map met een eigen domeinbeheerder.',
+          groot: 'Zet alleen kennis neer die voor alle teams geldt. Teamkennis hoort in de Project Minds.' },
+    o1: { klein: 'Laat de nieuwste collega het proberen: die ziet het snelst waar de instructie hapert.',
+          hier: 'Laat iemand van een andere afdeling instappen, met alleen leesrechten op jouw domein.',
+          groot: 'Laat een ambassadeur een collega uit een ander team begeleiden zonder het zelf voor te doen.' },
+  };
+  Object.entries(MORE_DONE).forEach(([id, d]) => { const st = STEPS.find(x => x.id === id); Object.assign(st.doneBy, d); });
+  Object.entries(TIPS).forEach(([id, t]) => { STEPS.find(x => x.id === id).tip = t; });
+  // Extra stappen die alleen bij sommige profielen horen
+  const after = (id, step) => STEPS.splice(STEPS.findIndex(x => x.id === id) + 1, 0, step);
+  after('f3', { id: 'f3b', only: ['hier', 'groot'], zone: 'fundament', t: 'Afgeschermde bronnen inrichten', labels: ['git', 'team'], req: ['f3'],
+    action: 'Zet kennis met strengere toegang, zoals HR of klantdata, in een eigen bron met eigen rechten.',
+    why: 'Eén repo met alles erin dwingt je tot de strengste toegang voor iedereen. Losse bronnen houden de gedeelde kennis open.',
+    how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind'), I('multi-mind-met-rollen-opzetten', 'Een Multi-Mind met rollen opzetten')],
+    done: 'Afgeschermde kennis staat in een eigen bron, en wie daar geen toegang toe heeft, ziet die ook niet in een AI-sessie.' });
+  after('h2', { id: 'h2b', only: ['hier', 'groot'], zone: 'harnas', route: 'kennis', t: 'Goedkeuren per domein', labels: ['team', 'git'], req: ['h1'],
+    action: 'Laat domeinbeheerders voorstellen in hun eigen vakgebied goedkeuren.',
+    why: 'Eén eigenaar wordt bij veel voorstellen een flessenhals. Per domein beslist wie er het meeste van weet.',
+    how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind')],
+    done: 'Een voorstel is door een domeinbeheerder goedgekeurd, zonder tussenkomst van de eigenaar.' });
+  after('o2', { id: 'o2b', only: ['groot'], zone: 'opschalen', t: 'Uitrollen per team', labels: ['team'], req: ['o2'],
+    action: 'Rol team voor team uit, met een ambassadeur per team.',
+    why: 'Een grote organisatie neemt een werkwijze niet in één keer over. Per team leren houdt het herkenbaar.',
+    how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind'), I('repository-clonen', 'Een GitHub-repository clonen')],
+    done: 'Minstens één extra team werkt zelfstandig met de kennisronde.',
+    open: 'Een uitrolplan per team is nog niet uitgewerkt.' });
+  // Extra voorwaarden per profiel
+  STEPS.find(x => x.id === 'f4').reqFor = { hier: ['f3b'], groot: ['f3b'] };
+  STEPS.find(x => x.id === 'o1').reqFor = { hier: ['h2b'], groot: ['h2b'] };
+  STEPS.find(x => x.id === 'o3').reqFor = { groot: ['o2b'] };
+
   const BY = Object.fromEntries(STEPS.map(s => [s.id, s]));
-  const ORDER = STEPS.map(s => s.id);
+  const VIS = () => STEPS.filter(s => !s.only || s.only.includes(state.team));
+  const ORD = () => VIS().map(s => s.id);
+  const reqOf = s => s.req.concat((s.reqFor && s.reqFor[state.team]) || []);
   const routeName = id => (ROUTES.find(r => r.id === id) || {}).t;
   const zoneOf = s => ZONES.find(z => z.id === s.zone);
 
   /* ---------- Voortgang ---------- */
   // Voorbeeld: het duo heeft de eerste kennisronde rond, het team met gedeeld beheer zit bij de rechten.
-  const SEED = { duo: { done: ['f1', 'f2', 'f3', 'f4', 'm1', 'm2', 'm3', 'm4'], recheck: [] }, gedeeld: { done: ['f1', 'f2'], recheck: [] } };
+  const SEED = { duo: { done: ['f1', 'f2', 'f3', 'f4', 'm1', 'm2', 'm3', 'm4'], recheck: [] }, klein: { done: ['f1', 'f2', 'f3'], recheck: [] }, gedeeld: { done: ['f1', 'f2'], recheck: [] }, hier: { done: ['f1', 'f2'], recheck: [] }, groot: { done: ['f1'], recheck: [] } };
   const KEY = 'sb-ai-roadmap-v1';
   const clone = o => JSON.parse(JSON.stringify(o));
   let state = { team: 'duo', progress: clone(SEED) };
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.progress && TEAMS[s.team]) state = s; } catch (e) {}
+  Object.keys(SEED).forEach(k => { if (!state.progress[k]) state.progress[k] = clone(SEED[k]); });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const P = () => state.progress[state.team];
   const isDone = id => P().done.includes(id);
@@ -674,18 +786,18 @@ footer .mono { font-size: 12px; color: var(--muted); }
     const p = P();
     if (p.recheck.includes(id)) return 'recheck';
     if (p.done.includes(id)) return 'done';
-    return BY[id].req.every(isDone) ? 'available' : 'locked';
+    return reqOf(BY[id]).every(isDone) ? 'available' : 'locked';
   };
   const missing = id => {
     // Alle ontbrekende voorwaarden, ook verder terug, in kaartvolgorde
     const out = new Set();
-    const walk = x => BY[x].req.forEach(r => { if (!isDone(r)) { out.add(r); walk(r); } });
+    const walk = x => reqOf(BY[x]).forEach(r => { if (!isDone(r)) { out.add(r); walk(r); } });
     walk(id);
-    return ORDER.filter(x => out.has(x));
+    return ORD().filter(x => out.has(x));
   };
   const dependents = id => {
     const out = new Set();
-    const walk = x => STEPS.forEach(s => { if (s.req.includes(x) && !out.has(s.id)) { out.add(s.id); walk(s.id); } });
+    const walk = x => VIS().forEach(s => { if (reqOf(s).includes(x) && !out.has(s.id)) { out.add(s.id); walk(s.id); } });
     walk(id);
     return out;
   };
@@ -708,7 +820,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   const openOverride = {}; // fase-id -> true/false als iemand een fase open- of dichtklapt
 
   const nodeHTML = s => {
-    const st = status(s.id), nr = String(ORDER.indexOf(s.id) + 1).padStart(2, '0');
+    const st = status(s.id), nr = String(ORD().indexOf(s.id) + 1).padStart(2, '0');
     const inner = st === 'done' ? ICON.check : st === 'locked' ? ICON.lock : st === 'recheck' ? ICON.redo : s.mile ? ICON.flag : nr;
     const sub = s.mile ? `Mijlpaal · ${STATE_T[st]}` : STATE_T[st];
     return `<button type="button" class="node ${st}${s.mile ? ' mile' : ''}" data-id="${s.id}"${s.area ? ` style="grid-area:${s.area}"` : ''} aria-label="${esc(s.t)}, ${STATE_T[st]}">
@@ -720,7 +832,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   };
 
   const zoneState = z => {
-    const steps = STEPS.filter(s => s.zone === z.id);
+    const steps = VIS().filter(s => s.zone === z.id);
     if (steps.every(s => status(s.id) === 'done')) return 'done';
     if (steps.some(s => status(s.id) !== 'locked')) return 'active';
     return 'locked';
@@ -731,7 +843,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
 
   function renderMap() {
     map.innerHTML = ZONES.map(z => {
-      const steps = STEPS.filter(s => s.zone === z.id);
+      const steps = VIS().filter(s => s.zone === z.id);
       const d = steps.filter(s => isDone(s.id)).length, zs = zoneState(z), open = isOpen(z);
       let body;
       if (z.layout === 'routes') {
@@ -740,9 +852,9 @@ footer .mono { font-size: 12px; color: var(--muted); }
           return `<div class="route${rd ? ' done' : ''}${closed ? ' closed' : ''}"><div class="route-head">${ICON.branch}${esc(r.t)}</div>${rs.map(nodeHTML).join('')}</div>`;
         }).join('')}</div>`;
       } else if (z.layout === 'mm') body = `<div class="z-mm">${steps.map(nodeHTML).join('')}</div>`;
-      else body = `<div class="z-row" style="--n:${z.n}">${steps.map(nodeHTML).join('')}</div>`;
+      else body = `<div class="z-row" style="--n:${steps.length > 4 ? 3 : steps.length}" data-cols="${steps.length > 4 ? 3 : steps.length}">${steps.map(nodeHTML).join('')}</div>`;
       // Wat moet er eerst af voordat deze fase opengaat?
-      const entry = zs === 'locked' ? [...new Set(steps.flatMap(s => s.req).filter(r => BY[r].zone !== z.id && !isDone(r)))] : [];
+      const entry = zs === 'locked' ? [...new Set(steps.flatMap(reqOf).filter(r => BY[r].zone !== z.id && !isDone(r)))] : [];
       const dot = zs === 'done' ? ICON.check : zs === 'locked' ? ICON.lock : `<span>${z.nr}</span>`;
       const sub = zs === 'done' ? `${d} van ${steps.length} stappen afgerond` : z.sub;
       return `<li class="phase ${zs}" data-zone="${z.id}" style="--p:${d / steps.length}">
@@ -763,18 +875,10 @@ footer .mono { font-size: 12px; color: var(--muted); }
   }
 
   function renderBar() {
-    $('#team').innerHTML = Object.entries(TEAMS).map(([k, t]) => `<button type="button" data-team="${k}" aria-pressed="${state.team === k}" title="${esc(t.long)}">${esc(t.t)}</button>`).join('');
-    const miles = STEPS.filter(s => s.mile && isDone(s.id));
-    const routeDone = ROUTES.filter(r => STEPS.filter(s => s.route === r.id).every(s => isDone(s.id)));
-    const last = miles.length ? miles[miles.length - 1].mile : null;
-    const extra = routeDone.length && !isDone('o3') ? ` + route ${routeDone.map(r => r.t.toLowerCase()).join(', ')}` : '';
-    const m = $('#mile');
-    m.className = 'milestone' + (last ? '' : ' none');
-    m.innerHTML = last ? `<i>${ICON.flag}</i>${esc(last + extra)}` : 'Nog geen mijlpaal';
-    const rc = ORDER.filter(id => status(id) === 'recheck');
-    const av = ORDER.filter(id => status(id) === 'available');
-    $('#now').innerHTML = [...rc.map(id => `<button type="button" class="now-chip recheck" data-go="${id}">Controleer: ${esc(BY[id].t)}</button>`),
-      ...av.map(id => `<button type="button" class="now-chip" data-go="${id}">${esc(BY[id].t)}</button>`)].join('') || '<span class="bar-label">Alles is afgerond</span>';
+    const cur = TEAMS[state.team];
+    $('#prof-name').textContent = cur.t; $('#prof-meta').textContent = cur.meta;
+    $('#team').innerHTML = Object.entries(TEAMS).map(([k, t]) => `<button type="button" class="prof-opt" data-team="${k}" aria-pressed="${state.team === k}"><i></i><b>${esc(t.t)}</b><small>${esc(t.meta)}</small><span>${esc(t.desc)}</span></button>`).join('');
+    $('#prof-desc').textContent = cur.desc + ' Rollen, criteria en tips in de stappen passen zich hierop aan.';
   }
 
   function renderLabels() {
@@ -786,15 +890,16 @@ footer .mono { font-size: 12px; color: var(--muted); }
   const linkHTML = l => `<a class="lg-link" href="${l.href}" data-local="${l.local}" target="_blank" rel="noopener"><em>${l.k}</em>${esc(l.t)}</a>`;
   function renderDetail() {
     const s = BY[selected], st = status(selected), team = state.team, z = zoneOf(s);
-    const roles = s.roles[team] || [];
-    const crit = s.doneBy ? s.doneBy[team] : s.done;
+    const roles = (s.roles && s.roles[team]) || (ROLESET[team] && ROLESET[team][KIND[s.id]]) || (s.roles && s.roles.gedeeld) || [];
+    const crit = (s.doneBy && s.doneBy[team]) || s.done;
     const miss = st === 'locked' ? missing(selected) : [];
-    const variant = s.doneBy ? `<span class="lbl" style="--c:var(--accent)"><i></i>Variant: ${esc(TEAMS[team].long)}</span>` : '';
+    const variant = `<span class="lbl" style="--c:var(--accent)"><i></i>Profiel: ${esc(TEAMS[team].t)}</span>`;
+    const tip = s.tip && s.tip[team];
     let finish;
     if (st === 'available') finish = `<div class="btns"><button type="button" class="fbtn" data-act="done">${ICON.check} Stap afronden</button></div>`;
     else if (st === 'done') finish = `<div class="btns"><button type="button" class="fbtn ghost" data-act="undo">Vinkje terugdraaien</button></div>`;
     else if (st === 'recheck') {
-      const ok = s.req.every(isDone);
+      const ok = reqOf(s).every(isDone);
       finish = `<p>Een voorwaarde is teruggedraaid. Klopt deze stap nog?</p><div class="btns"><button type="button" class="fbtn" data-act="confirm"${ok ? '' : ' disabled title="Rond eerst de voorwaarden af"'}>${ICON.check} Nog steeds in orde</button><button type="button" class="fbtn ghost" data-act="undo">Terugzetten</button></div>`;
     } else finish = `<div class="btns"><button type="button" class="fbtn" disabled>${ICON.lock} Nog niet beschikbaar</button></div>`;
 
@@ -807,6 +912,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
       <div class="d-sec"><h4>Rolverdeling</h4>${variant}<div class="roles">${roles.map(([r, t]) => `<div class="role"><b>${esc(r)}</b><span>${esc(t)}</span></div>`).join('')}</div></div>
       <div class="d-sec"><h4>Waarom doen we dit?</h4><p>${esc(s.why)}</p></div>
       <div class="d-sec"><h4>Zo doe je het</h4><div class="links">${s.how.map(linkHTML).join('')}${(s.deep || []).map(linkHTML).join('')}</div></div>
+      ${tip ? `<div class="note-open tip"><b>Voor dit profiel.</b> ${esc(tip)}</div>` : ''}
       ${s.open ? `<div class="note-open"><b>Nog af te stemmen.</b> ${esc(s.open)}</div>` : ''}
       <div class="finish"><h4 class="mono" style="font-size:11px">Stap afronden</h4><p>${esc(crit)}</p>${finish}</div>`;
     localLinks($('#detail'));
@@ -822,7 +928,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
 
   function render() {
     $('#detail-home').append($('#detail')); // eerst terug, anders verdwijnt het detail met de kaart
-    renderBar(); renderLabels(); renderMap(); renderDetail(); placeDetail();
+    renderBar(); renderMap(); renderDetail(); placeDetail();
   }
 
   let toastTimer;
@@ -845,10 +951,10 @@ footer .mono { font-size: 12px; color: var(--muted); }
   function act(kind) {
     const p = P(), id = selected;
     if (kind === 'done') {
-      const before = new Set(ORDER.filter(x => status(x) === 'available'));
+      const before = new Set(ORD().filter(x => status(x) === 'available'));
       p.done.push(id); justDone = id;
-      const opened = ORDER.filter(x => status(x) === 'available' && !before.has(x));
-      const check = ORDER.filter(x => p.recheck.includes(x) && BY[x].req.every(isDone));
+      const opened = ORD().filter(x => status(x) === 'available' && !before.has(x));
+      const check = ORD().filter(x => p.recheck.includes(x) && reqOf(BY[x]).every(isDone));
       toast(opened.length ? `Afgerond. Nu open: ${opened.map(x => BY[x].t).join(', ')}.` : check.length ? `Afgerond. Controleer nu opnieuw: ${check.map(x => BY[x].t).join(', ')}.` : BY[id].mile ? `Mijlpaal gehaald: ${BY[id].mile}.` : 'Stap afgerond.');
     } else if (kind === 'undo') {
       p.done = p.done.filter(x => x !== id); p.recheck = p.recheck.filter(x => x !== id);
@@ -869,13 +975,14 @@ footer .mono { font-size: 12px; color: var(--muted); }
     const go = e.target.closest('[data-go]'); if (go) return select(go.dataset.go, true);
     const a = e.target.closest('[data-act]'); if (a && !a.disabled) return act(a.dataset.act);
     const t = e.target.closest('[data-team]');
-    if (t) { state.team = t.dataset.team; save(); for (const k in openOverride) delete openOverride[k]; selected = firstOpen(); return render(); }
+    if (e.target.closest('#prof-btn')) { const m = $('#team'), open = m.hidden; m.hidden = !open; $('#prof-btn').setAttribute('aria-expanded', open); return; }
+    if (t) { state.team = t.dataset.team; $('#team').hidden = true; $('#prof-btn').setAttribute('aria-expanded', 'false'); save(); for (const k in openOverride) delete openOverride[k]; selected = firstOpen(); return render(); }
     const l = e.target.closest('[data-label]');
     if (l) { activeLabel = l.dataset.label && activeLabel !== l.dataset.label ? l.dataset.label : null; return render(); }
   });
   $('#reset').addEventListener('click', () => { state.progress = clone(SEED); for (const k in openOverride) delete openOverride[k]; save(); selected = firstOpen(); render(); toast('Voorbeeldvoortgang teruggezet.'); });
 
-  const firstOpen = () => ORDER.find(id => status(id) === 'recheck') || ORDER.find(id => status(id) === 'available') || ORDER[ORDER.length - 1];
+  const firstOpen = () => ORD().find(id => status(id) === 'recheck') || ORD().find(id => status(id) === 'available') || ORD().slice(-1)[0];
   selected = firstOpen();
 
   let raf;
