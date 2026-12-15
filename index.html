@@ -663,7 +663,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   .nav-links a::after { display: none; }
   .nav-right { gap: 10px; }
 }
-@media (max-width: 520px) { .switch a.sw-share { display: none; } }
+@media (max-width: 520px) { .switch a.sw-share, .switch a.sw-road { display: none; } }
 
 /* Paginanavigatie: de secties van deze pagina zitten achter één knop naast de paginawissel,
    zodat lange lijsten de navigatie niet breken. Werkt op elke schermbreedte hetzelfde. */
@@ -699,6 +699,10 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
 .hero .eyebrow, .intro-band .intro > .mono.pill { padding: 9px 16px 9px 14px; border-radius: 10px; background: var(--esp); color: var(--foam); font-size: 12.5px; transform: rotate(-1deg); transform-origin: left center; }
 .hero .hero-intro, .intro-band .lead { color: var(--esp); opacity: .8; }
 .hero .btn-secondary, .hero .ctas a:not(.btn-primary) { background: rgba(251,248,243,.55); }
+
+/* Vijf tabs: onder 900px alleen het logo-icoon, onder 720px vallen de extra tabs weg */
+@media (max-width: 900px) { .nav .logo-text { display: none; } .nav .logo { padding: 9px 12px; } }
+@media (max-width: 720px) { .switch a.sw-share, .switch a.sw-road { display: none; } }
 </style>
 </head>
 <body>
@@ -715,6 +719,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
         <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="research/" target="_blank" rel="noopener">Research</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" class="sw-share" data-local="shareable/" target="_blank" rel="noopener">Shareable</a>
+        <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/ai-roadmap/" class="sw-road" data-local="ai-roadmap/" target="_blank" rel="noopener">AI-roadmap</a>
       </div>
       <div class="pnav">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><b class="pnav-label">Op deze pagina</b><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -1113,6 +1118,11 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
           <li class="log-item"><time datetime="2026-12-10T11:33">10 dec</time><div>
             <h3>Nieuwe deelafbeeldingen</h3>
             <p>De afbeeldingen die verschijnen als je een link deelt, opnieuw gemaakt van de huidige headers, voor de hackathonsite en voor Shareable.</p>
+          </div></li>
+          <li class="log-item"><time datetime="2026-12-15T15:45">15 dec</time><div>
+            <h3>Een opzet voor de AI-roadmap</h3>
+            <p>Een eigen tab met een klikbare routekaart: van pilotproject en eerste kennisronde tot opschalen. Per team zie je wat al werkt, wat nu mogelijk is en wat eerst nodig is. Uitgewerkt uit het kennisvoorstel over de AI-roadmap; nog een prototype.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/ai-roadmap/" data-local="ai-roadmap/" target="_blank" rel="noopener">AI-roadmap <span aria-hidden="true">&rarr;</span></a></div>
           </div></li>
         </ol>
       </div>

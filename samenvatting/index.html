@@ -418,7 +418,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .verder .blok h3 { font-family: var(--f-head); font-weight: 600; font-size: 21px; letter-spacing: -.01em; text-transform: none; color: var(--esp); margin-bottom: 8px; }
 .verder .blok p { color: var(--muted); font-size: 16px; }
 @media (max-width: 1080px) { .thema { grid-template-columns: 1fr; gap: 28px; } .thema-side { position: static; } .verder { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .switch a.sw-share { display: none; } }
+@media (max-width: 520px) { .switch a.sw-share, .switch a.sw-road { display: none; } }
 
 /* Paginanavigatie: de secties van deze pagina zitten achter één knop naast de paginawissel,
    zodat lange lijsten de navigatie niet breken. Werkt op elke schermbreedte hetzelfde. */
@@ -467,6 +467,10 @@ footer .mono { font-size: 12px; color: var(--muted); }
 #overzicht .st.half::before { background: linear-gradient(90deg, var(--esp) 0 47%, transparent 47% 53%, var(--line) 53%); }
 #overzicht .st.half { color: var(--muted); }
 #overzicht .legend { gap: 20px; margin-top: 4px; }
+
+/* Vijf tabs: onder 900px alleen het logo-icoon, onder 720px vallen de extra tabs weg */
+@media (max-width: 900px) { .nav .logo-text { display: none; } .nav .logo { padding: 9px 12px; } }
+@media (max-width: 720px) { .switch a.sw-share, .switch a.sw-road { display: none; } }
 </style>
 </head>
 <body>
@@ -483,6 +487,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="../research/" target="_blank" rel="noopener">Research</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" class="sw-share" data-local="../shareable/" target="_blank" rel="noopener">Shareable</a>
+        <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/ai-roadmap/" class="sw-road" data-local="../ai-roadmap/" target="_blank" rel="noopener">AI-roadmap</a>
       </div>
       <div class="pnav">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><b class="pnav-label">Op deze pagina</b><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
