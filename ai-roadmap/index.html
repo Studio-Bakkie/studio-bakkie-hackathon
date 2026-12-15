@@ -212,8 +212,9 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .z-row { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 22px; }
 .z-row > .node:not(:first-child)::before { content: ""; position: absolute; left: -18px; top: 50%; width: 14px; height: 2px; background: #D9CBB8; }
 .z-row[data-cols="3"] > .node:nth-child(3n+1)::before { display: none; }
-.z-mm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "a b d" "a c d"; gap: 12px 22px; align-items: center; }
-.z-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.z-cols { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 22px; align-items: center; }
+.z-cols .col { display: grid; gap: 12px; }
+.z-routes { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; }
 .route { display: grid; gap: 12px; align-content: start; padding: 12px 10px 12px; border-radius: 16px; background: var(--cream); border: 1px solid var(--line); }
 .route .node { grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 10px 10px 9px; }
 .route .node .ico { width: 34px; height: 34px; font-size: 11px; }
@@ -330,6 +331,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   :root { --pad-x: 40px; }
   .rm { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
   .z-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .z-cols { --n: 1 !important; }
   .z-row { --n: 2 !important; }
   .z-row > .node:not(:first-child)::before { display: none; }
 }
@@ -341,9 +343,9 @@ footer .mono { font-size: 12px; color: var(--muted); }
   .rm > .detail-home { display: none; }
   .rm-bar { grid-template-columns: 1fr; }
   .team { width: 100%; } .team button { flex: 1; }
-  .z-row, .z-mm, .z-routes { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 10px; }
+  .z-row, .z-cols, .z-routes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .z-cols .col { gap: 10px; }
   .route { min-width: 0; padding: 10px 8px; }
-  .z-mm > * { grid-area: auto !important; }
   .phase { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
   .phase::before { left: 19px; top: 42px; }
   .ph-dot { width: 40px; height: 40px; font-size: 12px; }
@@ -437,7 +439,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
           <div class="team" id="access" role="group" aria-label="Kies de toegangseisen"></div>
         </div>
         <div class="bar-block prof-info">
-          <span class="bar-label">Wat dit profiel anders maakt <button type="button" class="preset" data-preset="duo-licht">Snelkeuze: Studio Bakkie</button></span>
+          <span class="bar-label" id="presets">Wat dit profiel anders maakt</span>
           <p id="prof-desc"></p>
         </div>
       </div>
@@ -488,6 +490,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
   </section>
 </main>
 
+<script src="roadmap-data.js"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></i><span id="toast-text"></span></div>
 
 <footer>
@@ -502,274 +505,50 @@ footer .mono { font-size: 12px; color: var(--muted); }
 
 <script>
 (() => {
-  /* ---------- Inhoud ---------- */
+  /* ---------- Inhoud: komt uit roadmap-data.js ---------- */
+  const D = window.ROADMAP;
   const BASE = 'https://studio-bakkie.github.io/studio-bakkie-hackathon/';
-  // Links naar bestaande uitleg: Shareable-artikelen (A), -instructies (I) en research (R)
-  const A = (slug, t) => ({ href: `${BASE}shareable/research.html#${slug}`, local: `../shareable/research.html#${slug}`, t, k: 'Artikel' });
-  const I = (slug, t) => ({ href: `${BASE}shareable/research.html#instructie-${slug}`, local: `../shareable/research.html#instructie-${slug}`, t, k: 'Instructie' });
-  const R = (slug, t) => ({ href: `${BASE}research/#${slug}`, local: `../research/#${slug}`, t, k: 'Research' });
-
-  const LABELS = {
-    git:     { t: 'Git en GitHub', c: '#2A1D17' },
-    agent:   { t: 'Agentic coding tools', c: '#E4572E' },
-    context: { t: 'Context engineering', c: '#C99A4B' },
-    mcp:     { t: 'MCP, skills en hooks', c: '#7A8F5A' },
-    team:    { t: 'Samenwerken in een team', c: '#8A7262' },
+  // Een link in de data ({ soort, slug, titel }) wordt een link naar Shareable of Research
+  const LINK = {
+    artikel:    slug => [`shareable/research.html#${slug}`, 'Artikel'],
+    instructie: slug => [`shareable/research.html#instructie-${slug}`, 'Instructie'],
+    research:   slug => [`research/#${slug}`, 'Research'],
   };
-
-  // Profiel = grootte x toegangseisen. Elke as levert eigen rollen, criteria, tips en stappen.
-  const SIZES = {
-    duo:   { t: 'Duo', desc: 'Twee mensen die alles samen doen.' },
-    klein: { t: 'Klein team', desc: 'Een team van 3 tot 15 mensen met één eigenaar of teamleider.' },
-    groot: { t: 'Grote organisatie', desc: 'Meerdere teams met een stuurgroep en een kernteam kennis; uitrol gaat team voor team.' },
-  };
-  const ACCESS = {
-    licht:     { t: 'Licht', desc: 'Iedereen leest en stelt voor, en mag een voorstel van een ander goedkeuren.' },
-    gemiddeld: { t: 'Gemiddeld', desc: 'Eigenaren keuren goed; bijdragers stellen voor en bewerken aangewezen kennis.' },
-    streng:    { t: 'Streng', desc: 'Rechten per rol, goedkeuring per domein en afgeschermde bronnen voor gevoelige kennis.' },
-  };
-
-  const ZONES = [
-    { id: 'fundament', nr: '01', t: 'Fundament', sub: 'Vaste volgorde: eerst een plek en afspraken.', layout: 'row', n: 4 },
-    { id: 'project',   nr: '02', t: 'Multi-Mind in één project', sub: 'Tot de eerste kennisronde rond is.', layout: 'mm' },
-    { id: 'harnas',    nr: '03', t: 'Harnas uitbouwen', sub: 'Parallelle routes. Elke stap opent op eigen voorwaarden.', layout: 'routes' },
-    { id: 'opschalen', nr: '04', t: 'Opschalen', sub: 'Herhaalbaar maken voor collega’s en projecten.', layout: 'row', n: 3 },
-  ];
-  const ROUTES = [
-    { id: 'kennis', t: 'Kennisbeheer' },
-    { id: 'tools',  t: 'Meerdere AI-tools' },
-    { id: 'werk',   t: 'Projectworkflows' },
-    { id: 'auto',   t: 'Automatisering' },
-  ];
-
-  // Rolverdeling: per team een lijst [rol, taak]
-  const BOTH = 'Beide teamleden';
-  const STEPS = [
-    { id: 'f1', zone: 'fundament', t: 'Pilotproject kiezen', labels: ['team'], req: [],
-      action: 'Kies één lopend project waarop je de werkwijze een paar weken uitprobeert.',
-      why: 'Een echte opdracht laat zien of de kennis klopt en of het werk sneller gaat. Met één project blijft het overzichtelijk.',
-      roles: { duo: [[BOTH, 'kiezen samen een project']], gedeeld: [['Eigenaren', 'kiezen het project'], ['Bijdrager', 'denkt mee over wat het moet opleveren']] },
-      how: [A('gedeeld-kennisgeheugen', 'Eén gedeeld kennisgeheugen voor mens en AI')],
-      done: 'Het project is gekozen en iedereen weet waarom juist dit project.',
-      open: 'De criteria voor een pilotproject zijn nog niet afgestemd.' },
-    { id: 'f2', zone: 'fundament', t: 'Private kennisrepo aanmaken', labels: ['git'], req: ['f1'],
-      action: 'Maak een private repository aan voor de gedeelde kennis.',
-      why: 'GitHub is de verbindingslaag: elke wijziging heeft een auteur, een geschiedenis en een review.',
-      roles: { duo: [[BOTH, 'een van beiden maakt de repo aan']], gedeeld: [['Eigenaar', 'maakt de repo aan in de organisatie']] },
-      how: [A('github-als-verbindingslaag', 'GitHub als verbindingslaag')],
-      done: 'De repo bestaat en is privé.' },
-    { id: 'f3', zone: 'fundament', t: 'Toegang en review regelen', labels: ['git', 'team'], req: ['f2'],
-      action: 'Spreek af wie wat mag en zet die rechten in GitHub.',
-      why: 'Lezen, voorstellen, bewerken, goedkeuren en instellingen beheren zijn losse rechten. Leg ze vast voordat er kennis in staat. Afgeschermde kennis hoort in een bron met eigen toegang.',
-      roles: {
-        duo: [[BOTH, 'gelijkwaardig beheer: synchroniseren dezelfde kennis, stellen wijzigingen voor en beoordelen elkaars voorstellen']],
-        gedeeld: [['Eigenaren (2)', 'gelijke beheer- en goedkeuringsrechten; één eigenaar kan een voorstel goedkeuren'], ['Bijdrager', 'leest toegestane bronnen, dient voorstellen in en bewerkt eventueel aangewezen kennis']] },
-      how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind'), I('multi-mind-met-rollen-opzetten', 'Een Multi-Mind met rollen opzetten')] },
-    { id: 'f4', zone: 'fundament', t: 'Repo clonen', labels: ['git', 'agent'], req: ['f3'], mile: 'Fundament staat',
-      action: 'Clone de repo zodra die bestaat en je toegang hebt.',
-      why: 'Met een lokale kopie kan je AI-tool de kennis lezen en kun je voorstellen doen.',
-      roles: { duo: [[BOTH, 'clonen elk op hun eigen computer']], gedeeld: [['Iedereen', 'clonet de bron waarvoor diegene toegang heeft']] },
-      how: [I('repository-clonen', 'Een GitHub-repository clonen')],
-      done: 'De repo staat lokaal bij iedereen die meedoet.' },
-
-    { id: 'm1', zone: 'project', area: 'a', t: 'Organizational Mind inrichten', labels: ['context'], req: ['f4'],
-      action: 'Zet de gedeelde kennis van de organisatie neer, met één index waar elke sessie begint.',
-      why: 'Een AI-tool weet alleen wat je hem geeft. Een vaste index zorgt dat elke sessie bij dezelfde, gevalideerde kennis begint.',
-      roles: { duo: [[BOTH, 'vullen de eerste kennis samen']], gedeeld: [['Eigenaren', 'richten de structuur in'], ['Bijdrager', 'levert kennis aan als voorstel']] },
-      how: [A('multi-mind-architectuur', 'De Multi-Mind-architectuur'), I('multi-mind-opzetten', 'Multi-Mind opzetten met Claude Code')],
-      done: 'Er is een index en een instructiebestand waar elke AI-sessie begint.' },
-    { id: 'm2', zone: 'project', area: 'b', t: 'Project Mind koppelen', labels: ['context'], req: ['m1'],
-      action: 'Geef het pilotproject een eigen kennislaag die naar de organisatiekennis verwijst.',
-      why: 'Projectkennis hoort bij het project; studiokennis bij de organisatie. Zo laadt een sessie alleen wat nodig is.',
-      roles: { duo: [[BOTH, 'een van beiden koppelt, de ander controleert']], gedeeld: [['Eigenaar', 'koppelt de projectlaag'], ['Bijdrager', 'test of de projectkennis klopt']] },
-      how: [A('multi-mind-architectuur', 'De Multi-Mind-architectuur')],
-      deep: [A('personal-mind-prive-en-gedeeld', 'Verdieping: je Personal Mind')],
-      done: 'Het pilotproject heeft een eigen projectlaag die naar de organisatiekennis verwijst.' },
-    { id: 'm3', zone: 'project', area: 'c', t: 'Eén AI-tool koppelen', labels: ['agent'], req: ['m1'],
-      action: 'Laat één AI-tool bij de start van een sessie de index lezen.',
-      why: 'Begin met één tool. Werkt het daar, dan weet je wat je bij de volgende moet nabouwen.',
-      roles: { duo: [[BOTH, 'koppelen hun eigen tool']], gedeeld: [['Iedereen', 'koppelt de tool die diegene gebruikt']] },
-      how: [I('ai-tools-koppelen', 'AI-tools koppelen aan dezelfde kennis')],
-      done: 'De tool leest de index aan het begin van een sessie.' },
-    { id: 'm4', zone: 'project', area: 'd', t: 'Eerste kennisronde afronden', labels: ['context', 'team'], req: ['m2', 'm3'], mile: 'Eerste kennisronde rond',
-      action: 'Haal kennis op, stel iets nieuws voor, laat het reviewen en haal de goedgekeurde kennis op in een volgende sessie.',
-      why: 'Pas als de hele ronde werkt (ophalen, voorstellen, menselijke review, opnieuw ophalen) is de kennis echt gedeeld. Daarna kan het harnas in meerdere richtingen groeien.',
-      roles: {
-        duo: [[BOTH, 'doen elk een voorstel en reviewen dat van de ander']],
-        gedeeld: [['Bijdrager', 'dient een voorstel in'], ['Eigenaar', 'keurt goed of stuurt terug']] },
-      how: [A('kennisflow-pull-push-review', 'De kennisflow: Pull, Push en Review'), I('korte-opdrachten-instellen', 'Stel k-pull, k-push en k-push-deep in')] },
-
-    { id: 'h1', zone: 'harnas', route: 'kennis', t: 'Eén voorstel verwerken', labels: ['team', 'context'], req: ['m4'],
-      action: 'Laat een kennisbeheerder één voorstel verwerken in de bestaande kennis.',
-      why: 'Voorstellen stapelen anders op in de inbox. Verwerken betekent samenvoegen tot één leesbaar verhaal, zonder context te verliezen.',
-      roles: { duo: [[BOTH, 'om de beurt kennisbeheerder']], gedeeld: [['Eigenaar', 'verwerkt en archiveert het voorstel']] },
-      how: [A('kennisflow-pull-push-review', 'De kennisflow: Pull, Push en Review')],
-      deep: [R('obsidian', 'Verdieping: Obsidian')],
-      done: 'Het voorstel is samengevoegd met de bestaande kennis en het origineel is gearchiveerd.' },
-    { id: 'h2', zone: 'harnas', route: 'kennis', t: 'Vast reviewmoment', labels: ['team'], req: ['h1'],
-      action: 'Zet een vast moment in de agenda om nieuwe voorstellen samen door te nemen.',
-      why: 'Een ritme houdt de inbox klein en de kennis actueel, zonder dat iemand eraan hoeft te denken.',
-      roles: { duo: [[BOTH, 'reviewen samen, bijvoorbeeld op vrijdag']], gedeeld: [['Eigenaren', 'plannen en leiden de review'], ['Bijdrager', 'geeft context bij eigen voorstellen']] },
-      how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind')],
-      done: 'Er is minstens één review op het vaste moment gehouden.' },
-    { id: 'h3', zone: 'harnas', route: 'tools', t: 'Tweede tool, dezelfde kennis', labels: ['agent'], req: ['m4'],
-      action: 'Laat een collega in een tweede AI-tool dezelfde gevalideerde projectkennis ophalen.',
-      why: 'Eén waarheid, meerdere AI’s: welke tool iemand ook gebruikt, het antwoord begint bij dezelfde kennis.',
-      roles: { duo: [[BOTH, 'een van beiden test met een andere tool']], gedeeld: [['Bijdrager', 'haalt de kennis op in de eigen tool']] },
-      how: [A('een-waarheid-meerdere-ais', 'Eén waarheid, meerdere AI’s'), A('kennis-vanuit-elke-ai-tool', 'Kennis ophalen en voorstellen vanuit elke AI-tool')],
-      done: 'In een tweede tool komt dezelfde projectkennis terug.' },
-    { id: 'h4', zone: 'harnas', route: 'tools', t: 'Voorstellen vanuit elke tool', labels: ['agent', 'context'], req: ['h3'],
-      action: 'Zorg dat je ook vanuit die tweede tool een voorstel kunt doen.',
-      why: 'Ophalen is de helft. Pas als elke tool ook kan voorstellen, gaat er geen inzicht verloren.',
-      roles: { duo: [[BOTH, 'doen elk een voorstel vanuit een andere tool']], gedeeld: [['Bijdrager', 'dient een voorstel in vanuit de eigen tool']] },
-      how: [A('kennis-vanuit-elke-ai-tool', 'Kennis ophalen en voorstellen vanuit elke AI-tool'), I('korte-opdrachten-instellen', 'Stel k-pull, k-push en k-push-deep in')],
-      done: 'Er is een voorstel binnengekomen vanuit een tweede tool.' },
-    { id: 'h5', zone: 'harnas', route: 'werk', t: 'Vaste taak, zelfde instructies', labels: ['agent', 'team'], req: ['m4'],
-      action: 'Laat een collega een terugkerende taak uitvoeren en laat een ander die reviewen met dezelfde projectinstructies.',
-      why: 'Als twee mensen met dezelfde instructies tot hetzelfde resultaat komen, is de werkwijze overdraagbaar.',
-      roles: { duo: [[BOTH, 'een voert uit, de ander reviewt']], gedeeld: [['Bijdrager', 'voert de taak uit'], ['Eigenaar', 'reviewt']] },
-      how: [R('connected-workflows', 'Connected Workflows')],
-      done: 'De taak is uitgevoerd en gereviewd met dezelfde projectinstructies.' },
-    { id: 'h6', zone: 'harnas', route: 'werk', t: 'De taak vastleggen als skill', labels: ['mcp'], req: ['h5'],
-      action: 'Leg de werkwijze vast als skill in de gedeelde kennis.',
-      why: 'Een skill maakt de taak herhaalbaar, ook voor iemand die er de eerste keer niet bij was.',
-      roles: { duo: [[BOTH, 'een schrijft de skill, de ander test hem']], gedeeld: [['Eigenaar', 'keurt de skill goed'], ['Bijdrager', 'test hem op een echte taak']] },
-      how: [R('lumos-astro-stacki', 'Voorbeeld: Astro, Lumos en Stacki')],
-      done: 'De skill staat in de gedeelde kennis en werkt ook bij een tweede persoon.' },
-    { id: 'h7', zone: 'harnas', route: 'auto', t: 'Automatisch ophalen', labels: ['mcp'], req: ['h4'],
-      action: 'Laat de kennis aan het begin van elke sessie vanzelf ophalen.',
-      why: 'Automatiseer pas wat handmatig werkt. Deze stap opent zodra ophalen en voorstellen in elke gebruikte tool met de hand lukt.',
-      roles: { duo: [[BOTH, 'zetten het op hun eigen computer aan']], gedeeld: [['Eigenaar', 'kiest de instellingen'], ['Iedereen', 'zet het lokaal aan']] },
-      how: [A('kennisflow-automatiseren', 'Kennis delen zonder extra moeite')],
-      done: 'Een nieuwe sessie begint met de laatste goedgekeurde kennis, zonder handmatige stap.' },
-    { id: 'h8', zone: 'harnas', route: 'auto', t: 'Voorstellen tijdens het werk', labels: ['mcp', 'context'], req: ['h7'],
-      action: 'Laat nieuwe inzichten tijdens het werk als concept klaarzetten voor een voorstel.',
-      why: 'Wat je onderweg leert, gaat anders verloren. Een hook zet het klaar; jij beslist wat een voorstel wordt.',
-      roles: { duo: [[BOTH, 'zetten de hooks aan en bekijken de concepten']], gedeeld: [['Iedereen', 'bekijkt de eigen concepten'], ['Eigenaar', 'beheert de hooks']] },
-      how: [A('kennisflow-automatiseren', 'Kennis delen zonder extra moeite')],
-      done: 'Er is een voorstel ingediend dat begon als automatisch concept.' },
-
-    { id: 'o1', zone: 'opschalen', t: 'Collega stapt zelfstandig in', labels: ['team', 'git'], req: ['h2', 'h4'],
-      action: 'Laat iemand die er niet bij was zonder hulp instappen.',
-      why: 'Onboarding die zonder uitleg werkt, is het bewijs dat de werkwijze niet aan één persoon hangt.',
-      roles: { duo: [[BOTH, 'kijken mee zonder in te grijpen']], gedeeld: [['Nieuwe bijdrager', 'volgt de instructies'], ['Eigenaar', 'beoordeelt het eerste voorstel']] },
-      how: [I('repository-clonen', 'Een GitHub-repository clonen'), I('ai-tools-koppelen', 'AI-tools koppelen aan dezelfde kennis'), A('kennisflow-pull-push-review', 'De kennisflow')],
-      done: 'Een nieuwe collega haalt zelfstandig kennis op en dient een voorstel in.' },
-    { id: 'o2', zone: 'opschalen', t: 'Tweede project aansluiten', labels: ['context', 'team'], req: ['o1', 'h6'],
-      action: 'Sluit een tweede project aan op dezelfde organisatiekennis.',
-      why: 'Een tweede project laat zien welke kennis echt van de organisatie is en welke bij het eerste project hoorde.',
-      roles: { duo: [[BOTH, 'zetten het tweede project samen op']], gedeeld: [['Eigenaar', 'maakt de projectlaag aan'], ['Bijdrager', 'werkt erin']] },
-      how: [I('multi-mind-opzetten', 'Multi-Mind opzetten met Claude Code')],
-      deep: [A('persoonlijke-laag-meerdere-organisaties', 'Verdieping: meerdere organisaties')],
-      done: 'Het tweede project haalt de organisatiekennis op en heeft een eigen projectlaag.',
-      open: 'Een korte uitrolinstructie voor een tweede project is nog een voorstel.' },
-    { id: 'o3', zone: 'opschalen', t: 'Werkwijze herhaalbaar', labels: ['team'], req: ['o2'], mile: 'Opgeschaald',
-      action: 'Controleer of het team de werkwijze zonder hulp kan herhalen.',
-      why: 'Opschalen lukt als eigenaarschap, workflow en onboarding los van de pilot overeind blijven.',
-      roles: { duo: [[BOTH, 'lopen de voorwaarden samen na']], gedeeld: [['Eigenaren', 'beslissen of het team klaar is']] },
-      how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind')],
-      done: 'Er is een eigenaar, een herhaalbare workflow en onboarding die werkt.',
-      open: 'De voorwaarden voor opschalen zijn een voorstel en nog niet afgestemd.' },
-  ];
-  /* ---------- Per profiel ---------- */
-  // Soort taak per stap; grootte en toegang leveren elk hun deel van de rolverdeling
-  const KIND = { f1: 'kies', f2: 'beheer', f3: 'beheer', f3b: 'beheer', f4: 'ieder', m1: 'inricht', m2: 'inricht', m3: 'ieder', m4: 'review',
-    h1: 'review', h2: 'review', h2b: 'review', h3: 'ieder', h4: 'ieder', h5: 'test', h6: 'test', h7: 'beheer', h8: 'ieder', o1: 'ieder', o2: 'inricht', o2b: 'kies', o3: 'kies' };
-  // Grootte: wie doet en beslist
-  const SIZE_ROLES = {
-    duo: {
-      kies: [[BOTH, 'beslissen samen']], beheer: [['Een van beiden', 'regelt het technisch']], inricht: [[BOTH, 'vullen de kennis samen']],
-      ieder: [[BOTH, 'doen dit elk op de eigen computer']], review: [[BOTH, 'doen elk een voorstel']], test: [['Een van beiden', 'voert uit']] },
-    klein: {
-      kies: [['Eigenaar of teamleider', 'hakt de knoop door'], ['Team', 'denkt mee']], beheer: [['Eén beheerder', 'regelt het technisch']],
-      inricht: [['Kennisbeheerder', 'zet de basis neer'], ['Collega’s', 'vullen aan met eigen kennis']],
-      ieder: [['Iedereen', 'doet dit zelf, met de instructie']], review: [['Collega’s', 'stellen voor']], test: [['Collega', 'voert uit']] },
-    groot: {
-      kies: [['Stuurgroep', 'kiest en besluit'], ['Teamleider pilot', 'is het aanspreekpunt']], beheer: [['IT', 'richt het in volgens beleid']],
-      inricht: [['Kernteam kennis', 'zet de organisatiekennis neer'], ['Teams', 'krijgen een eigen Project Mind']],
-      ieder: [['Medewerker', 'volgt de instructie'], ['Ambassadeur van het team', 'helpt bij vragen']],
-      review: [['Bijdragers', 'stellen voor'], ['Kernteam kennis', 'bewaakt de samenhang']], test: [['Teamlid', 'voert uit'], ['Ambassadeur', 'verzamelt verbeteringen']] },
-  };
-  // Toegang: wie goedkeurt en welke rechten er gelden
-  const ACCESS_ROLES = {
-    licht: {
-      review: [['Iedereen', 'mag een voorstel van een ander goedkeuren']], test: [['Iedereen', 'mag reviewen']] },
-    gemiddeld: {
-      beheer: [['Eigenaar', 'bepaalt wie mag lezen, voorstellen en bewerken']], inricht: [['Eigenaar', 'bepaalt de structuur']],
-      review: [['Eigenaar', 'keurt goed of stuurt terug']], test: [['Eigenaar', 'reviewt']] },
-    streng: {
-      beheer: [['Eigenaar', 'keurt de toegangsregels goed'], ['Privacy of security', 'toetst wat waar mag staan']],
-      inricht: [['Domeinbeheerders', 'vullen hun eigen vakgebied']], ieder: [['IT', 'helpt bij toegang']],
-      review: [['Domeinbeheerder', 'keurt goed binnen het eigen domein'], ['Eigenaar', 'beslist over kennis voor de hele organisatie']],
-      test: [['Domeinbeheerder', 'reviewt']] },
-  };
-  // Criteria: per toegangsniveau, Studio Bakkie (duo + licht) houdt de eigen tekst
-  const DONE_BY = {
-    f3: { 'duo-licht': 'Beiden kunnen dezelfde kennis ophalen en hebben een wijziging van de ander verwerkt.',
-          licht: 'Iedereen kan lezen en voorstellen, en er is afgesproken wie voorstellen verwerkt.',
-          gemiddeld: 'De afgesproken lees- en bewerkgrenzen zijn gecontroleerd en een bijdrager kan de goedgekeurde kennis in een nieuwe sessie ophalen.',
-          streng: 'De rechten per rol staan in GitHub: een lezer kan geen kennis wijzigen en een domeinbeheerder keurt alleen het eigen domein goed.' },
-    m4: { 'duo-licht': 'Beide teamleden hebben een voorstel van de ander verwerkt en zien het terug in een nieuwe sessie.',
-          licht: 'Twee collega’s deden elk een voorstel, iemand anders keurde het goed en iedereen haalt het op in een nieuwe sessie.',
-          gemiddeld: 'Een bijdrager heeft een voorstel ingediend, een eigenaar heeft het goedgekeurd en de bijdrager haalt het op in een nieuwe sessie.',
-          streng: 'Een voorstel is via de domeinbeheerder goedgekeurd en een medewerker zonder schrijfrechten haalt het op.' },
-  };
-  const DONE_EXTRA = { m4: { groot: 'Het kernteam heeft de samenhang gecontroleerd.' }, f3: { groot: 'Een steekproef laat zien dat de grenzen werken.' } };
-  // Tips per as
-  const TIPS = {
-    f1: { size: { klein: 'Kies een klus die iedereen kent, zodat de hele groep meteen kan meedoen.',
-                  groot: 'Kies een team dat open staat voor experimenten, niet het drukste of meest gevoelige project.' },
-          access: { streng: 'Kies een project binnen één domein. Dan heb je één domeinbeheerder en minder rechten om te regelen.' } },
-    f2: { size: { groot: 'Vraag IT om de repo binnen de bestaande GitHub-organisatie aan te maken, met de gebruikelijke beveiliging.' },
-          access: { streng: 'Leg vooraf vast welke informatie er niet in mag, zoals persoonsgegevens of klantcontracten.' } },
-    f3: { size: { groot: 'Sluit aan op de bestaande groepen van IT, zodat in- en uitdiensttreding vanzelf goed gaat.' },
-          access: { licht: 'Houd het licht: één beheerder en iedereen schrijfrechten. Afspraken zijn hier belangrijker dan technische grenzen.',
-                    streng: 'Behandel lezen, voorstellen, bewerken, goedkeuren en beheren als losse rechten en wijs ze per rol toe.' } },
-    m1: { size: { klein: 'Begin klein: werkwijze, toon en de vijf vragen die klanten het vaakst stellen.',
-                  groot: 'Zet alleen kennis neer die voor alle teams geldt. Teamkennis hoort in de Project Minds.' },
-          access: { streng: 'Geef elk domein een eigen map met een eigen domeinbeheerder.' } },
-    o1: { size: { klein: 'Laat de nieuwste collega het proberen: die ziet het snelst waar de instructie hapert.',
-                  groot: 'Laat een ambassadeur een collega uit een ander team begeleiden zonder het zelf voor te doen.' },
-          access: { streng: 'Laat iemand van een ander domein instappen, met alleen leesrechten op jouw domein.' } },
-  };
-  Object.entries(TIPS).forEach(([id, t]) => { STEPS.find(x => x.id === id).tip = t; });
-  // Extra stappen die alleen bij sommige profielen horen
-  const after = (id, step) => STEPS.splice(STEPS.findIndex(x => x.id === id) + 1, 0, step);
-  after('f3', { id: 'f3b', only: { access: ['streng'] }, zone: 'fundament', t: 'Afgeschermde bronnen inrichten', labels: ['git', 'team'], req: ['f3'],
-    action: 'Zet kennis met strengere toegang, zoals HR of klantdata, in een eigen bron met eigen rechten.',
-    why: 'Eén repo met alles erin dwingt je tot de strengste toegang voor iedereen. Losse bronnen houden de gedeelde kennis open.',
-    how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind'), I('multi-mind-met-rollen-opzetten', 'Een Multi-Mind met rollen opzetten')],
-    done: 'Afgeschermde kennis staat in een eigen bron, en wie daar geen toegang toe heeft, ziet die ook niet in een AI-sessie.' });
-  after('h2', { id: 'h2b', only: { access: ['streng'] }, zone: 'harnas', route: 'kennis', t: 'Goedkeuren per domein', labels: ['team', 'git'], req: ['h1'],
-    action: 'Laat domeinbeheerders voorstellen in hun eigen vakgebied goedkeuren.',
-    why: 'Eén eigenaar wordt bij veel voorstellen een flessenhals. Per domein beslist wie er het meeste van weet.',
-    how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind')],
-    done: 'Een voorstel is door een domeinbeheerder goedgekeurd, zonder tussenkomst van de eigenaar.' });
-  after('o2', { id: 'o2b', only: { size: ['groot'] }, zone: 'opschalen', t: 'Uitrollen per team', labels: ['team'], req: ['o2'],
-    action: 'Rol team voor team uit, met een ambassadeur per team.',
-    why: 'Een grote organisatie neemt een werkwijze niet in één keer over. Per team leren houdt het herkenbaar.',
-    how: [A('rollen-in-de-multi-mind', 'Rollen in de Multi-Mind'), I('repository-clonen', 'Een GitHub-repository clonen')],
-    done: 'Minstens één extra team werkt zelfstandig met de kennisronde.',
-    open: 'Een uitrolplan per team is nog niet uitgewerkt.' });
-  // Extra voorwaarden die bij die stappen horen
-  STEPS.find(x => x.id === 'f4').reqIf = () => state.access === 'streng' ? ['f3b'] : [];
-  STEPS.find(x => x.id === 'o1').reqIf = () => state.access === 'streng' ? ['h2b'] : [];
-  STEPS.find(x => x.id === 'o3').reqIf = () => state.size === 'groot' ? ['o2b'] : [];
+  const toLink = l => { const [path, k] = (LINK[l.soort] || LINK.artikel)(l.slug); return { href: BASE + path, local: '../' + path, t: l.titel, k }; };
+  const LABELS = Object.fromEntries(Object.entries(D.thema).map(([k, v]) => [k, { t: v.titel, c: v.kleur }]));
+  const SIZES = Object.fromEntries(Object.entries(D.grootte).map(([k, v]) => [k, { t: v.titel, desc: v.uitleg }]));
+  const ACCESS = Object.fromEntries(Object.entries(D.toegang).map(([k, v]) => [k, { t: v.titel, desc: v.uitleg }]));
+  const SIZE_ROLES = D.rollen.grootte, ACCESS_ROLES = D.rollen.toegang;
+  const ZONES = D.fases.map((f, i) => ({ id: f.id, nr: String(i + 1).padStart(2, '0'), t: f.titel, sub: f.uitleg || '',
+    layout: f.indeling === 'routes' ? 'routes' : 'cols', routes: (f.routes || []).map(r => ({ id: r.id, t: r.titel })) }));
+  const pick = (o, size, access) => o ? [...((o.grootte && o.grootte[size]) || []), ...((o.toegang && o.toegang[access]) || [])] : [];
+  const STEPS = D.stappen.map(x => ({
+    id: x.id, zone: x.fase, route: x.route, col: x.kolom, t: x.titel, mile: x.mijlpaal, labels: x.labels || [], req: x.nodig || [],
+    extraReq: x.extraNodig, only: x.alleenVoor, kind: x.soort, action: x.actie, why: x.waarom,
+    how: (x.links || []).map(toLink), deep: (x.verdieping || []).map(toLink),
+    done: typeof x.afgerondAls === 'string' ? x.afgerondAls : null, doneBy: typeof x.afgerondAls === 'object' ? x.afgerondAls : null,
+    doneExtra: x.afgerondAlsExtra, roles: x.rollenVoorProfiel, tip: x.tips && { size: x.tips.grootte, access: x.tips.toegang }, open: x.nogAfTeStemmen,
+  }));
+  const PRESETS = D.snelkeuzes || [];
+  const SEED = Object.fromEntries(Object.entries(D.voorbeeldVoortgang || {}).map(([k, done]) => [k, { done, recheck: [] }]));
+  const ODD = D.ongebruikelijk || [];
 
   const BY = Object.fromEntries(STEPS.map(s => [s.id, s]));
-  const VIS = () => STEPS.filter(s => !s.only || ((!s.only.size || s.only.size.includes(state.size)) && (!s.only.access || s.only.access.includes(state.access))));
+  const VIS = () => STEPS.filter(s => !s.only || ((!s.only.grootte || s.only.grootte.includes(state.size)) && (!s.only.toegang || s.only.toegang.includes(state.access))));
   const ORD = () => VIS().map(s => s.id);
-  const reqOf = s => s.req.concat(s.reqIf ? s.reqIf() : []);
-  const routeName = id => (ROUTES.find(r => r.id === id) || {}).t;
+  const reqOf = s => s.req.concat(pick(s.extraReq, state.size, state.access)).filter(r => BY[r] && VIS().includes(BY[r]));
+  const routeName = id => (ZONES.flatMap(z => z.routes).find(r => r.id === id) || {}).t;
   const zoneOf = s => ZONES.find(z => z.id === s.zone);
 
   /* ---------- Voortgang ---------- */
   // Voorbeeld: het duo heeft de eerste kennisronde rond, het team met gedeeld beheer zit bij de rechten.
-  const SEED = { 'duo-licht': { done: ['f1', 'f2', 'f3', 'f4', 'm1', 'm2', 'm3', 'm4'], recheck: [] }, 'klein-gemiddeld': { done: ['f1', 'f2'], recheck: [] } };
   const KEY = 'sb-ai-roadmap-v2';
   const clone = o => JSON.parse(JSON.stringify(o));
-  let state = { size: 'duo', access: 'licht', progress: clone(SEED) };
+  const first = PRESETS[0] || {};
+  let state = { size: first.grootte || Object.keys(SIZES)[0], access: first.toegang || Object.keys(ACCESS)[0], progress: clone(SEED) };
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.progress && SIZES[s.size] && ACCESS[s.access]) state = s; } catch (e) {}
+  if (!SIZES[state.size]) state.size = Object.keys(SIZES)[0];
+  if (!ACCESS[state.access]) state.access = Object.keys(ACCESS)[0];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const combo = () => `${state.size}-${state.access}`;
   const P = () => state.progress[combo()] || (state.progress[combo()] = { done: ['f1'], recheck: [] });
@@ -815,7 +594,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
     const st = status(s.id), nr = String(ORD().indexOf(s.id) + 1).padStart(2, '0');
     const inner = st === 'done' ? ICON.check : st === 'locked' ? ICON.lock : st === 'recheck' ? ICON.redo : s.mile ? ICON.flag : nr;
     const sub = s.mile ? `Mijlpaal · ${STATE_T[st]}` : STATE_T[st];
-    return `<button type="button" class="node ${st}${s.mile ? ' mile' : ''}" data-id="${s.id}"${s.area ? ` style="grid-area:${s.area}"` : ''} aria-label="${esc(s.t)}, ${STATE_T[st]}">
+    return `<button type="button" class="node ${st}${s.mile ? ' mile' : ''}" data-id="${s.id}" aria-label="${esc(s.t)}, ${STATE_T[st]}">
       <span class="ico"><span>${inner}</span></span>
       <span class="t"><b>${esc(s.t)}</b><small>${sub}</small></span>
       ${st === 'done' ? `<span class="stamp${justDone === s.id ? ' pop' : ''}" aria-hidden="true">${ICON.stamp}</span>` : ''}
@@ -841,12 +620,19 @@ footer .mono { font-size: 12px; color: var(--muted); }
       const d = steps.filter(s => isDone(s.id)).length, zs = zoneState(z), open = isOpen(z);
       let body;
       if (z.layout === 'routes') {
-        body = `<div class="z-routes">${ROUTES.map(r => {
-          const rs = steps.filter(s => s.route === r.id), rd = rs.every(s => isDone(s.id)), closed = rs.every(s => status(s.id) === 'locked');
+        body = `<div class="z-routes" style="--n:${Math.min(z.routes.length, 4)}">${z.routes.map(r => {
+          const rs = steps.filter(s => s.route === r.id); if (!rs.length) return '';
+          const rd = rs.every(s => isDone(s.id)), closed = rs.every(s => status(s.id) === 'locked');
           return `<div class="route${rd ? ' done' : ''}${closed ? ' closed' : ''}"><div class="route-head">${ICON.branch}${esc(r.t)}</div>${rs.map(nodeHTML).join('')}</div>`;
         }).join('')}</div>`;
-      } else if (z.layout === 'mm') body = `<div class="z-mm">${steps.map(nodeHTML).join('')}</div>`;
-      else body = `<div class="z-row" style="--n:${steps.length > 4 ? 3 : steps.length}" data-cols="${steps.length > 4 ? 3 : steps.length}">${steps.map(nodeHTML).join('')}</div>`;
+      } else {
+        // Kolommen: stappen met hetzelfde kolomnummer staan onder elkaar (parallel), anders elk een eigen kolom
+        const cols = []; steps.forEach((x, i) => { const key = x.col != null ? 'k' + x.col : 's' + i; let c = cols.find(c => c.key === key); if (!c) cols.push(c = { key, items: [] }); c.items.push(x); });
+        const n = cols.length > 4 && cols.every(c => c.items.length === 1) ? 3 : Math.min(cols.length, 4);
+        body = cols.every(c => c.items.length === 1)
+          ? `<div class="z-row" style="--n:${n}" data-cols="${n}">${steps.map(nodeHTML).join('')}</div>`
+          : `<div class="z-cols" style="--n:${cols.length}">${cols.map(c => `<div class="col">${c.items.map(nodeHTML).join('')}</div>`).join('')}</div>`;
+      }
       // Wat moet er eerst af voordat deze fase opengaat?
       const entry = zs === 'locked' ? [...new Set(steps.flatMap(reqOf).filter(r => BY[r].zone !== z.id && !isDone(r)))] : [];
       const dot = zs === 'done' ? ICON.check : zs === 'locked' ? ICON.lock : `<span>${z.nr}</span>`;
@@ -872,8 +658,9 @@ footer .mono { font-size: 12px; color: var(--muted); }
     const seg = (obj, cur, k) => Object.entries(obj).map(([id, o]) => `<button type="button" data-${k}="${id}" aria-pressed="${cur === id}">${esc(o.t)}</button>`).join('');
     $('#size').innerHTML = seg(SIZES, state.size, 'size');
     $('#access').innerHTML = seg(ACCESS, state.access, 'access');
-    $('.preset').setAttribute('aria-pressed', combo() === 'duo-licht');
-    const odd = state.size === 'duo' && state.access === 'streng' ? ' <span class="odd">Ongebruikelijke combinatie: bij twee mensen zijn strenge toegangseisen zelden nodig.</span>' : '';
+    $('#presets').innerHTML = 'Wat dit profiel anders maakt ' + PRESETS.map(x => `<button type="button" class="preset" data-preset="${esc(x.grootte)}|${esc(x.toegang)}" aria-pressed="${x.grootte === state.size && x.toegang === state.access}">Snelkeuze: ${esc(x.titel)}</button>`).join('');
+    const o = ODD.find(x => x.grootte === state.size && x.toegang === state.access);
+    const odd = o ? ` <span class="odd">${esc(o.tekst)}</span>` : '';
     $('#prof-desc').innerHTML = `${esc(SIZES[state.size].desc)} ${esc(ACCESS[state.access].desc)}${odd}`;
   }
 
@@ -886,12 +673,12 @@ footer .mono { font-size: 12px; color: var(--muted); }
   const linkHTML = l => `<a class="lg-link" href="${l.href}" data-local="${l.local}" target="_blank" rel="noopener"><em>${l.k}</em>${esc(l.t)}</a>`;
   function renderDetail() {
     const s = BY[selected], st = status(selected), z = zoneOf(s);
-    const k = KIND[s.id];
+    const k = s.kind;
     // Studio Bakkie (duo, licht) en gedeeld beheer (klein, gemiddeld) houden hun eigen, specifiekere teksten
-    const own = s.roles && (combo() === 'duo-licht' ? s.roles.duo : combo() === 'klein-gemiddeld' ? s.roles.gedeeld : null);
-    const roles = own || [...(SIZE_ROLES[state.size][k] || []), ...(ACCESS_ROLES[state.access][k] || [])];
-    const db = DONE_BY[s.id], extra = DONE_EXTRA[s.id] && DONE_EXTRA[s.id][state.size];
-    const crit = (db ? (db[combo()] || db[state.access]) : s.done) + (extra ? ' ' + extra : '');
+    const own = s.roles && s.roles[combo()];
+    const roles = own || [...((SIZE_ROLES[state.size] || {})[k] || []), ...((ACCESS_ROLES[state.access] || {})[k] || [])];
+    const db = s.doneBy, extra = s.doneExtra && s.doneExtra[state.size];
+    const crit = (db ? (db[combo()] || db[state.access] || db[state.size] || '') : (s.done || '')) + (extra ? ' ' + extra : '');
     const miss = st === 'locked' ? missing(selected) : [];
     const variant = `<span class="lbl" style="--c:var(--accent)"><i></i>Profiel: ${esc(SIZES[state.size].t)} · toegang ${esc(ACCESS[state.access].t.toLowerCase())}</span>`;
     const tips = s.tip ? [s.tip.size && s.tip.size[state.size], s.tip.access && s.tip.access[state.access]].filter(Boolean) : [];
@@ -975,7 +762,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
     const go = e.target.closest('[data-go]'); if (go) return select(go.dataset.go, true);
     const a = e.target.closest('[data-act]'); if (a && !a.disabled) return act(a.dataset.act);
     const sz = e.target.closest('[data-size]'), ac = e.target.closest('[data-access]'), pr = e.target.closest('[data-preset]');
-    if (sz) state.size = sz.dataset.size; if (ac) state.access = ac.dataset.access; if (pr) [state.size, state.access] = pr.dataset.preset.split('-');
+    if (sz) state.size = sz.dataset.size; if (ac) state.access = ac.dataset.access; if (pr) [state.size, state.access] = pr.dataset.preset.split('|');
     if (sz || ac || pr) { save(); for (const k in openOverride) delete openOverride[k]; selected = firstOpen(); return render(); }
     const l = e.target.closest('[data-label]');
     if (l) { activeLabel = l.dataset.label && activeLabel !== l.dataset.label ? l.dataset.label : null; return render(); }

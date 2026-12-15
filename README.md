@@ -9,7 +9,7 @@ Statische pagina's voor de tweedaagse hackathon van Studio Bakkie. Geen build-st
 | `styleguide/` | Kleuren, typografie, componenten, iconen en patronen | https://claude.ai/artifact/TVDWCUwzG6T22Yj8qubJ27 |
 | `skills/` | Alle Claude-skills voor de Multi-Mind per categorie, met installatieprompt | (alleen op GitHub Pages) |
 | `samenvatting/` | De acht thema's van de hackathon: wat we deden, waar we staan en wat openstaat | (alleen op GitHub Pages) |
-| `ai-roadmap/` | Klikbare routekaart van pilot tot opschalen, per profiel (grootte x toegangseisen). Stappen, rollen en voortgang staan in `STEPS`, `SIZE_ROLES`, `ACCESS_ROLES`, `DONE_BY`, `TIPS` en `SEED` in de pagina | (alleen op GitHub Pages) |
+| `ai-roadmap/` | Klikbare routekaart van pilot tot opschalen, per profiel (grootte x toegangseisen). Alle inhoud staat in `ai-roadmap/roadmap-data.js`, uitleg in `ai-roadmap/README.md` | (alleen op GitHub Pages) |
 
 De skills-data staan in `skills/index.html` in de arrays `CATS` en `PLUGINS`. Pas daar een skill, label (kern, handig, optioneel) of installatieregel aan, en werk de prompt onderaan dezelfde pagina mee bij.
 
