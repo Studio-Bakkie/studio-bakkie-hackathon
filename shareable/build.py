@@ -266,6 +266,19 @@ def write_hackathon(posts: list) -> None:
     print(f"Hackathon-modals bijgewerkt: {len(items)} artikel(en)")
 
 
+def write_starter() -> None:
+    """Schrijft starter/bestanden.txt en starter/starter.json (pad, grootte, inhoud) voor starter.html."""
+    base = ROOT / "starter" / "multi-mind"
+    if not base.exists():
+        return
+    files = sorted(f for f in base.rglob("*") if f.is_file())
+    paden = [f.relative_to(base).as_posix() for f in files]
+    (ROOT / "starter" / "bestanden.txt").write_text("\n".join(paden) + "\n", encoding="utf-8")
+    data = [{"pad": p, "inhoud": f.read_text(encoding="utf-8")} for p, f in zip(paden, files)]
+    (ROOT / "starter" / "starter.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"starter.json geschreven: {len(data)} bestand(en)")
+
+
 def main():
     themas = json.loads((ROOT / "themas.json").read_text(encoding="utf-8"))
     known = {t["slug"] for t in themas}
@@ -300,6 +313,7 @@ def main():
     out = {"themas": themas, "tools": tools, "posts": posts, "decks": decks, "instructies": instructies}
     (ROOT / "posts.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"posts.json geschreven: {len(posts)} artikel(en), {len(decks)} slide-deck(s), {len(instructies)} instructie(s)")
+    write_starter()
     bad = check_refs(posts, decks, instructies)
     print(f"Verwijzingen gecontroleerd: {'alles klopt' if not bad else f'{bad} kapot'}")
 
