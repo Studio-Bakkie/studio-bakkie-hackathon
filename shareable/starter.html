@@ -415,7 +415,21 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .st-grid .card .path { justify-self: start; font-family: var(--f-mono); font-size: 12px; line-height: 1.4; color: var(--esp); background: var(--cream); border: 1px solid var(--line); padding: 2px 8px; border-radius: 6px; overflow-wrap: anywhere; }
 .st-grid .card ul { list-style: none; display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
+.st-grid .card li a { color: var(--accent); }
 .st-grid .card li::before { content: "– "; color: var(--accent); }
+.st-grid .card-extra { grid-column: 1 / -1; background: var(--cream); border-style: dashed; }
+.st-grid .card-extra ul { grid-template-columns: repeat(2, 1fr); column-gap: 28px; }
+.st-grid .card-extra a { color: var(--accent); font-weight: 600; justify-self: start; }
+@media (max-width: 640px) { .st-grid .card-extra ul { grid-template-columns: 1fr; } }
+.routes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
+.routes .level ul { list-style: none; display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
+.routes .level li::before { content: "– "; color: var(--accent); }
+.phases .level, .routes .level { align-content: start; }
+.phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
+.phases .level small { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+@media (max-width: 1100px) { .phases { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .routes, .phases { grid-template-columns: 1fr; } }
+.st-foot { margin-top: 20px; color: var(--muted); font-size: 16px; }
 .st-two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
 .st-stack { display: grid; gap: 18px; }
 .lh-steps { list-style: none; display: grid; gap: 18px; counter-reset: ls; }
@@ -423,6 +437,17 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .lh-step h3 { font-family: var(--f-head); font-weight: 600; font-size: 22px; line-height: 1.2; display: flex; gap: 12px; align-items: baseline; }
 .lh-step h3::before { content: counter(ls); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--esp); color: var(--foam); font: 500 13px/30px var(--f-mono); text-align: center; }
 .lh-step p { color: var(--muted); font-size: 16px; margin-top: 8px; }
+.lh-step-plain { grid-template-columns: 1fr; }
+.tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 36px; }
+.track { display: grid; gap: 6px; align-content: start; padding: 24px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--cream); color: inherit; text-decoration: none; }
+.track:hover { border-color: var(--accent); }
+.track small { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.track b { font-family: var(--f-head); font-weight: 600; font-size: 23px; }
+.track span { color: var(--muted); font-size: 16px; }
+.track-title { font-family: var(--f-head); font-weight: 600; font-size: 28px; margin: 40px 0 6px; scroll-margin-top: 120px; }
+.track-note { color: var(--muted); font-size: 16px; margin-bottom: 18px; max-width: 760px; }
+.track-note code { font-family: var(--f-mono); font-size: .86em; }
+@media (max-width: 640px) { .tracks { grid-template-columns: 1fr; } }
 .lh-step-code { display: grid; gap: 12px; min-width: 0; }
 @media (max-width: 960px) { .lh-step { grid-template-columns: 1fr; gap: 16px; padding: 20px; } }
 .st-note { font-size: 15px; color: rgba(244,237,226,.72); margin-top: -6px; }
@@ -431,6 +456,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .st-label { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--foam); opacity: .85; }
 .side-card p { color: rgba(244,237,226,.78); font-size: 16px; }
 .side-card a { color: var(--foam); }
+.side-card code { font-family: var(--f-mono); font-size: .86em; }
 .side-card .btn { justify-self: start; }
 .fb { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
 .fb-tree { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; max-height: 640px; overflow: auto; position: sticky; top: 110px; }
@@ -485,8 +511,9 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <ul class="nav-links" id="nav-links">
           <li><a href="#inhoud">Wat erin zit</a></li>
           <li><a href="#ophalen">Ophalen</a></li>
-          <li><a href="#stappen">Stappenplan Learning Heroes</a></li>
+          <li><a href="#stappen">Stappenplan Learning Heroes (twee sporen)</a></li>
           <li><a href="#profiel">Per profiel</a></li>
+          <li><a href="#aansluiten">Mensen aansluiten</a></li>
           <li><a href="#bestanden">Alle bestanden</a></li>
         </ul>
       </div>
@@ -506,13 +533,13 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <p class="hero-intro" data-only="lh" hidden>De starterset, al ingericht voor Learning Heroes: klein team met gemiddelde toegang. De eigenaren beslissen wat waar is, ook over het verhaal van de organisatie. Design beheert de visuele identiteit, techniek de platforms en de code, elk in een eigen map. Iedereen stelt voor via de inbox. Met een Project Mind per leertraject.</p>
         <div class="ctas">
           <a href="#ophalen" class="btn btn-primary" data-only="algemeen">Zo haal je hem op <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a href="#stappen" class="btn btn-primary" data-only="lh" hidden>Naar het stappenplan <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="#stappen" class="btn btn-primary" data-only="lh" hidden>Naar de twee sporen <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a href="#bestanden" class="btn btn-secondary">Bekijk alle bestanden</a>
         </div>
       </div>
       <aside class="ticket" aria-label="In cijfers">
         <span class="mono pill pill-dark" data-only="algemeen">Starterset · algemeen</span><span class="mono pill pill-dark" data-only="lh" hidden>Starterset · Learning Heroes</span>
-        <div class="stat"><b id="st-count">59</b><span>bestanden, allemaal Markdown, scripts of instellingen</span></div>
+        <div class="stat"><b id="st-count">63</b><span>bestanden, allemaal Markdown, scripts of instellingen</span></div>
         <div class="divider"></div>
         <div class="stat"><b>3</b><span>skills: Knowledge Pull, Push en Review</span></div>
         <div class="divider"></div>
@@ -527,16 +554,17 @@ footer .mono { font-size: 12px; color: var(--muted); }
     <div class="wrap">
       <div class="head">
         <span class="mono pill"><span class="num">01</span>Wat erin zit</span>
-        <h2 data-only="algemeen">Zes onderdelen, &eacute;&eacute;n repository.</h2><h2 data-only="lh" hidden>Zes onderdelen, plus wat Learning Heroes erbij krijgt.</h2>
+        <h2 data-only="algemeen">Zes onderdelen en een onboarding, &eacute;&eacute;n repository.</h2><h2 data-only="lh" hidden>De algemene set, plus zes aanvullingen voor Learning Heroes.</h2>
         <p>De starterset is de map <code>multi-mind/</code>. Kopieer je die naar je eigen repository, dan staat de hele structuur er in &eacute;&eacute;n keer.</p>
       </div>
       <div class="st-grid">
 <div class="card"><span class="path">organization-mind/</span><h3>Gedeelde kennis</h3><ul><li>INDEX.md waar elke sessie begint</li><li>Lege organization.md, standards/, knowledge/</li><li>Inbox met archief voor voorstellen</li><li>De workflow voor de wekelijkse review</li></ul></div>
 <div class="card"><span class="path">organization-mind/skills/</span><h3>Drie skills</h3><ul><li>knowledge-pull: context ophalen met bronnen</li><li>knowledge-push: voorstel in de juiste inbox, met recordtemplate</li><li>knowledge-review: inbox verwerken in één PR</li></ul></div>
 <div class="card"><span class="path">.github/</span><h3>Automatisch mergen en rollen</h3><ul><li>Workflow die kennis-PR's vanzelf merget</li><li>kennis-check.sh: is dit alleen kennis?</li><li>kennis-rollen.sh: mag deze auteur direct?</li><li>Voorbeeld-rollenbestand voor eigenaren en domeinen</li></ul></div>
-<div class="card"><span class="path">organization-mind/tooling/claude-code/</span><h3>Kennisflow voor Claude Code</h3><ul><li>Hooks: bij de start ophalen, onderweg concepten</li><li>install.sh met proefrun en back-up</li><li>Korte opdrachten /k-pull en /k-push</li></ul></div>
+<div class="card"><span class="path">organization-mind/tooling/claude-code/</span><h3>Kennisflow voor Claude Code</h3><ul><li>Hooks: bij de start ophalen, onderweg concepten</li><li>install.sh met proefrun en back-up</li><li>Korte opdrachten /k-pull en /k-push</li><li>Alleen Claude Code, lokaal. ChatGPT en Claude-projecten: zie <a href="#aansluiten">onboarding</a></li></ul></div>
 <div class="card"><span class="path">project-template/</span><h3>Project Mind</h3><ul><li>Kopieer naar een private repo per project</li><li>AGENTS.md en CLAUDE.md met verwijzingen</li><li>Lees- maar geen schrijfrechten op multi-mind</li></ul></div>
 <div class="card"><span class="path">personal-template/</span><h3>Personal Mind</h3><ul><li>Kopieer naar ~/personal-mind op je eigen computer</li><li>Profiel en voorkeuren, alleen voorbeeldtekst</li><li>Nooit in git of een gedeelde map</li></ul></div>
+<div class="card card-extra"><span class="path">organization-mind/onboarding/</span><h3>Extra: nieuwe mensen aansluiten</h3><ul><li>Checklist voor &eacute;&eacute;n sessie op de dag zelf, in vier fases</li><li>Twee routes: kennisdeler (alleen projecten) of bouwer (lokaal)</li><li>Claude- en ChatGPT-project koppelen, met instructie om te plakken</li><li>Bestaande chats omzetten in kennisvoorstellen</li></ul><a href="#aansluiten">Zo sluit je mensen aan &rarr;</a></div>
       </div>
       <div class="lh-extra" data-only="lh" hidden>
         <div class="st-grid">
@@ -556,37 +584,40 @@ footer .mono { font-size: 12px; color: var(--muted); }
       <div class="head">
         <span class="mono pill pill-dark"><span class="num">02</span>Ophalen</span>
         <h2>Ophalen, kopi&euml;ren, laten inrichten.</h2>
-        <p>Drie blokken. De eerste twee plak je in Terminal, de derde in Claude Code in je eigen repository.</p>
+        <p>Voor wie de Multi&#8209;Mind opzet of ermee bouwt. Drie blokken: de eerste twee plak je in Terminal, de derde in Claude Code in je eigen repository. Wie alleen kennis deelt, heeft geen lokale kopie nodig: zie <a href="#aansluiten">Mensen aansluiten</a>.</p>
       </div>
       <div class="st-two">
         <div class="st-stack">
-          <span class="st-label">1 · Alleen de starterset ophalen</span>
+          <span class="st-label">1 · Map kiezen en alleen de starterset ophalen</span>
+          <p class="st-note">Kies de map waarin je kennisrepositories komen. <code>~/kennis</code> is de standaard; wil je een andere, vervang die dan op de eerste regel, bijvoorbeeld door <code>~/Documents/kennis</code>. Plak blok 2 in hetzelfde Terminal-venster, dan kent het die map nog.</p>
           <div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code>mkdir -p ~/kennis &amp;&amp; cd ~/kennis
+<pre><code>KENNIS=~/kennis
+mkdir -p "$KENNIS" &amp;&amp; cd "$KENNIS"
 git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git multi-mind-starter
 cd multi-mind-starter &amp;&amp; git sparse-checkout set shareable/starter</code></pre>
 </div>
           <span class="st-label">2 · Naar je eigen lege repository kopi&euml;ren, inclusief .github</span>
-          <p class="st-note">De eerste versie push je bij een lege repository direct naar <code>main</code>; daarna gaat alles via pull requests. Staan de bestanden al in een map? Zie <a href="research.html#instructie-repository-clonen">een bestaande map koppelen</a>.</p>
+          <p class="st-note">De eerste versie push je bij een lege repository direct naar <code>main</code>; daarna gaat alles via pull requests.</p>
           <div class="snippet" data-only="algemeen"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code>cd ~/kennis
+<pre><code>cd "$KENNIS"
 gh repo clone &lt;organisatie&gt;/multi-mind
-cp -R ~/kennis/multi-mind-starter/shareable/starter/multi-mind/. ~/kennis/multi-mind/</code></pre>
+cp -R multi-mind-starter/shareable/starter/multi-mind/. multi-mind/
+cd multi-mind &amp;&amp; claude</code></pre>
 </div>
 <div class="snippet" data-only="lh" hidden><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code>cd ~/kennis
+<pre><code>cd "$KENNIS"
 gh repo clone &lt;organisatie&gt;/multi-mind
-cp -R ~/kennis/multi-mind-starter/shareable/starter/learning-heroes/multi-mind/. ~/kennis/multi-mind/</code></pre>
+cp -R multi-mind-starter/shareable/starter/learning-heroes/multi-mind/. multi-mind/</code></pre>
 </div>
           <span class="st-label" data-only="algemeen">3 · Claude laten inrichten voor jouw profiel</span><span class="st-label" data-only="lh" hidden>3 · Claude laten inrichten met de logins van Learning Heroes</span>
           <div class="snippet" data-only="algemeen"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code>Zet in deze lege repository een Multi-Mind op met de starterset in ~/kennis/multi-mind-starter/shareable/starter/multi-mind.
+<pre><code>Zet in deze lege repository een Multi-Mind op met de starterset in ../multi-mind-starter/shareable/starter/multi-mind.
 Organisatie: &lt;naam&gt;. Profiel: &lt;duo|klein|groot&gt; + &lt;licht|gemiddeld|streng&gt;. Eigenaren (GitHub-logins): &lt;login&gt;, &lt;login&gt;.
 Volg de instructie &quot;Multi-Mind opzetten vanaf nul&quot;: https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shareable/instructies/multi-mind-vanaf-nul.md
 Werk op een branch, laat me de diff zien en open één pull request. Merge niets. Vraag het me als iets niet duidelijk is.</code></pre>
 </div>
 <div class="snippet" data-only="lh" hidden><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code>Zet in deze lege repository de Multi-Mind van Learning Heroes op met de starterset in ~/kennis/multi-mind-starter/shareable/starter/learning-heroes/multi-mind.
+<pre><code>Zet in deze lege repository de Multi-Mind van Learning Heroes op met de starterset in ../multi-mind-starter/shareable/starter/learning-heroes/multi-mind.
 Profiel: klein team + gemiddelde toegang. Eigenaren (GitHub-logins): &lt;login&gt;, &lt;login&gt;. Design: &lt;login&gt;. Techniek: &lt;login&gt;, &lt;login&gt;.
 Volg de instructie &quot;Multi-Mind opzetten vanaf nul&quot;: https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shareable/instructies/multi-mind-vanaf-nul.md
 Het rollenbestand .github/kennis-rollen.txt staat al klaar: vervang alleen de logins. Laat de lege standaarden en workflows leeg; verzin geen inhoud.
@@ -597,10 +628,11 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
           <span class="mono pill pill-dark">Voor je begint</span>
           <ol class="steps">
             <li><span><b>Een private repository</b> <code>multi-mind</code> in je GitHub-organisatie. Zie <a href="research.html#instructie-github-inrichten">GitHub inrichten</a>.</span></li>
-            <li><span><b>Claude Code en de GitHub CLI</b> op je computer, ingelogd.</span></li>
+            <li><span><b>Claude Code, git en de GitHub CLI</b> op je computer, ingelogd. Alleen nodig voor wie opzet of bouwt.</span></li>
             <li data-only="algemeen"><span><b>Je profiel:</b> grootte (duo, klein, groot) en toegang (licht, gemiddeld, streng).</span></li><li data-only="lh" hidden><span><b>Het profiel</b> staat al vast: klein team, gemiddelde toegang.</span></li>
             <li data-only="algemeen"><span><b>De GitHub-logins</b> van de eigenaren.</span></li><li data-only="lh" hidden><span><b>De GitHub-logins</b> van de eigenaren, van design en van techniek.</span></li>
           </ol>
+          <p><b>Al een map, of later verplaatsen?</b> Git werkt in elke map. Staan de bestanden al lokaal en is de repository nog leeg, <a href="research.html#instructie-repository-clonen">koppel dan de bestaande map</a>. Gebruik je de kennisflow voor Claude Code, geef de map dan mee: <code>install.sh --root "$KENNIS"</code>. Na verplaatsen draai je dat opnieuw met de nieuwe map.</p>
           <p>De hele route staat stap voor stap in de instructie.</p>
           <a class="btn btn-primary" href="research.html#instructie-multi-mind-vanaf-nul">Multi-Mind opzetten vanaf nul <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </aside>
@@ -613,8 +645,14 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
       <div class="head">
         <span class="mono pill"><span class="num">02</span>Stappenplan</span>
         <h2>Van lege organisatie tot werkende Multi&#8209;Mind.</h2>
-        <p>Voor de GitHub-organisatie <code>Learning-Heroes-033</code>, met de repo <code>multi-mind</code> al aangemaakt. Vervang <code>&lt;login&gt;</code> door GitHub-gebruikersnamen. Op een Mac, met Claude Code.</p>
+        <p>Twee sporen. De systeemarchitect zet alles technisch neer, in Terminal en Claude Code. De gebruikers, zoals de eigenaren, hebben geen Terminal nodig: zij klikken alleen in GitHub, Claude en ChatGPT.</p>
       </div>
+      <div class="tracks">
+        <a class="track" href="#spoor-architect"><small>Spoor A · 10 stappen</small><b>Systeemarchitect</b><span>GitHub-organisatie, repo, rollen, automatisch mergen, hooks en gebruikers uitnodigen. Op een Mac, met Claude Code.</span></a>
+        <a class="track" href="#spoor-gebruikers"><small>Spoor B · 7 stappen</small><b>Gebruikers</b><span>Inloggen, je AI&#x27;s koppelen, kennis ophalen en vastleggen, en de wekelijkse review. Geen Terminal, geen lokale map.</span></a>
+      </div>
+      <h3 class="track-title" id="spoor-architect">Spoor A · Systeemarchitect</h3>
+      <p class="track-note">Voor de GitHub-organisatie <code>Learning-Heroes-033</code>, met de repo <code>multi-mind</code> al aangemaakt. Vervang <code>&lt;login&gt;</code> door GitHub-gebruikersnamen.</p>
       <ol class="lh-steps">
           <li class="lh-step"><div class="lh-step-text"><h3>Gereedschap installeren</h3><p>Eenmalig per computer, in Terminal. Geen Homebrew? Installeer dat eerst via brew.sh.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>brew install git gh
@@ -624,16 +662,17 @@ curl -fsSL https://claude.ai/install.sh | bash</code></pre>
 <pre><code>gh auth login
 gh api -X PATCH orgs/Learning-Heroes-033 -f default_repository_permission=read -F members_can_create_repositories=false</code></pre>
 </div></div></li>
-          <li class="lh-step"><div class="lh-step-text"><h3>De lege repo koppelen aan een lokale map</h3><p>De repo Learning-Heroes-033/multi-mind bestaat al op GitHub. Clonen koppelt hem aan ~/kennis/multi-mind. De melding “empty repository” is normaal.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code>mkdir -p ~/kennis &amp;&amp; cd ~/kennis
+          <li class="lh-step"><div class="lh-step-text"><h3>De lege repo koppelen aan een lokale map</h3><p>De repo Learning-Heroes-033/multi-mind bestaat al op GitHub. <code>~/kennis</code> is de standaard; wil je een andere map, vervang die dan op de eerste regel. Clonen koppelt de repo aan <code>multi-mind</code> in die map. De melding “empty repository” is normaal. Staan de bestanden al in een map? <a href="research.html#instructie-repository-clonen">Koppel die map</a> in plaats van te clonen.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>KENNIS=~/kennis
+mkdir -p "$KENNIS" &amp;&amp; cd "$KENNIS"
 gh repo clone Learning-Heroes-033/multi-mind</code></pre>
 </div></div></li>
-          <li class="lh-step"><div class="lh-step-text"><h3>De starterset erin zetten</h3><p>Haalt alleen de starterset op en kopieert de Learning Heroes-variant, inclusief .github.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code>cd ~/kennis
+          <li class="lh-step"><div class="lh-step-text"><h3>De starterset erin zetten</h3><p>Haalt alleen de starterset op en kopieert de Learning Heroes-variant, inclusief .github. In hetzelfde Terminal-venster als de vorige stap.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>cd "$KENNIS"
 git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git multi-mind-starter
 cd multi-mind-starter &amp;&amp; git sparse-checkout set shareable/starter
-cp -R ~/kennis/multi-mind-starter/shareable/starter/learning-heroes/multi-mind/. ~/kennis/multi-mind/
-cd ~/kennis/multi-mind &amp;&amp; claude</code></pre>
+cp -R "$KENNIS"/multi-mind-starter/shareable/starter/learning-heroes/multi-mind/. "$KENNIS"/multi-mind/
+cd "$KENNIS"/multi-mind &amp;&amp; claude</code></pre>
 </div></div></li>
           <li class="lh-step"><div class="lh-step-text"><h3>Logins invullen en de eerste versie pushen</h3><p>Een lege repo heeft nog geen main, dus de eerste versie gaat direct naar main. Daarna gaat alles via pull requests.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Dit is de Multi-Mind van Learning Heroes (GitHub: Learning-Heroes-033/multi-mind), gevuld met de starterset. Lees README.md en organization-mind/INDEX.md.
@@ -653,10 +692,47 @@ gh api -X PUT orgs/Learning-Heroes-033/teams/design/memberships/&lt;login&gt; -f
           <li class="lh-step"><div class="lh-step-text"><h3>Testen met een eerste voorstel</h3><p>Binnen een minuut hoort deze PR vanzelf te mergen. Zo niet: kijk in het tabblad Actions.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Volg organization-mind/skills/knowledge-push/SKILL.md voor dit inzicht: &quot;Learning Heroes gebruikt één Multi-Mind als gedeelde kennisbron.&quot; Eén record in de inbox, op een branch, push en open een PR. Merge niets zelf.</code></pre>
 </div></div></li>
-          <li class="lh-step"><div class="lh-step-text"><h3>Collega's laten aansluiten</h3><p>Iedereen cloont de repo in de eigen map ~/kennis en koppelt de eigen AI-tool.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
-<pre><code>mkdir -p ~/kennis &amp;&amp; cd ~/kennis
-gh repo clone Learning-Heroes-033/multi-mind</code></pre>
+          <li class="lh-step"><div class="lh-step-text"><h3>Je eigen kennisflow aanzetten</h3><p>Alleen voor jou als bouwer: de hooks halen bij elke start van Claude Code de nieuwste kennis op en vangen concepten op. Gebruik dezelfde map als in stap 3.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>bash "$KENNIS"/multi-mind/organization-mind/tooling/claude-code/install.sh --root "$KENNIS" --claude-md --dry-run
+bash "$KENNIS"/multi-mind/organization-mind/tooling/claude-code/install.sh --root "$KENNIS" --claude-md</code></pre>
 </div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Gebruikers uitnodigen</h3><p>Op de dag van de onboarding. Nodig iedereen uit in de organisatie en zet ze in het juiste team; zet de logins ook in <code>.github/kennis-rollen.txt</code> via een PR die je zelf merget. Controleer dat de Claude GitHub App toegang heeft tot <code>multi-mind</code>. Daarna volgen zij spoor B.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>gh api -X PUT orgs/Learning-Heroes-033/memberships/&lt;login&gt; -f role=member
+gh api -X PUT orgs/Learning-Heroes-033/teams/eigenaren/memberships/&lt;login&gt; -f role=member</code></pre>
+</div></div></li>
+      </ol>
+      <h3 class="track-title" id="spoor-gebruikers">Spoor B · Gebruikers</h3>
+      <p class="track-note">Alleen de essentie, in de browser of de app. Geen Terminal, geen lokale map. De systeemarchitect zit erbij en doet de rest.</p>
+      <ol class="lh-steps">
+          <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Inloggen</h3><p>Maak een gratis account op github.com, geef je login door en accepteer de uitnodiging in je mail. Log in op Claude en ChatGPT. Wachtwoorden typ je zelf.</p></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Je AI&#x27;s koppelen</h3><p>Claude: nieuw project &ldquo;Learning Heroes&rdquo;, bij Projectkennis GitHub, <code>multi-mind</code>, map <code>organization-mind/</code>, en plak deze instructie. ChatGPT: hetzelfde, met GitHub als app. Test: &ldquo;Wat staat er in onze INDEX?&rdquo;</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Projectinstructie</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Je werkt voor Learning Heroes. De projectkennis is de Multi-Mind uit GitHub (organization-mind/). Begin bij INDEX.md.
+- Gebruik de Multi-Mind als bron van waarheid voor ons aanbod, verhaal, tone of voice, design, didactiek en werkwijzen. Noem het bestand waar je iets vandaan haalt.
+- Staat iets er niet of staat er &quot;in te vullen&quot;, zeg dat dan en gok niet.
+- Komt er een besluit, les of herbruikbare aanpak langs die nog niet in de Multi-Mind staat, stel dan aan het eind voor om er een kennisvoorstel van te maken in het formaat van organization-mind/skills/knowledge-push/templates/knowledge-record.md.
+- Geen klantnamen, deelnemersgegevens of privézaken in kennisvoorstellen.
+- Schrijf in het Nederlands, tenzij ik anders vraag.</code></pre>
+</div></div></li>
+          <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Kennis synchroniseren</h3><p>Claude leest de kennis pas opnieuw als je in het project bij de GitHub-bron op <b>Sync</b> klikt. Doe dat na elke review, of als Claude iets ouds zegt. ChatGPT en Claude Code lezen altijd de nieuwste versie.</p></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Kennis uit oude chats halen</h3><p>Eenmalig. Stel deze vraag in een gewone chat, niet in het project, zodat Claude en ChatGPT je eerdere gesprekken gebruiken. Bewaar de antwoorden; die gebruik je in de volgende stap.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Vraag in een gewone chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Vat alles samen wat je uit onze eerdere gesprekken weet over Learning Heroes. Gebruik deze kopjes en zet per punt hoe zeker je bent (zeker / waarschijnlijk / aanname):
+
+1. Aanbod: welke leertrajecten, voor wie, in welke vorm
+2. Team en rollen (functies, geen privégegevens)
+3. Kernbegrippen en woorden met een vaste betekenis
+4. Missie, visie, kernwaarden, positionering
+5. Tone of voice: aanspreekvorm, toon, woorden die we wel en niet gebruiken, met voorbeeldzinnen
+6. Didactiek: hoe we leertrajecten opbouwen
+7. Besluiten die we hebben genomen, met datum als je die weet
+8. Tools en platforms die we gebruiken
+
+Laat klantnamen, deelnemersgegevens en privézaken weg. Verzin niets: laat een kopje leeg als je het niet weet.</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Uploaden naar de Multi-Mind</h3><p>Open claude.ai/code en kies <code>multi-mind</code>. Plak wat je wilt vastleggen, zoals de antwoorden uit de vorige stap of een voorstel uit een chat. Claude zet het in de inbox; dat gaat vanzelf.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Zeg tegen Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Leg dit vast als kennisvoorstel:</code></pre>
+</div></div></li>
+          <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Kennis vanzelf laten bijhouden</h3><p>Je hoeft niet zelf te onthouden wat belangrijk is. Door de projectinstructie stelt Claude aan het eind van een gesprek zelf een kennisvoorstel voor als er een besluit of les langskwam. Neem dat over in claude.ai/code zoals in stap 5.</p></div></li>
+          <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Kennisreviews</h3><p>Elke vrijdag een half uur: de eigenaren lopen samen de voorstellen in de inbox door en beslissen wat waar is. Claude verwerkt het, daarna klikt iedereen op Sync. Binnenkort komt hier een overzicht met wat er per review is veranderd.</p></div></li>
       </ol>
     </div>
   </section>
@@ -685,10 +761,31 @@ gh repo clone Learning-Heroes-033/multi-mind</code></pre>
     </div>
   </section>
 
+  <section id="aansluiten" class="bordered bg-paper">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono pill"><span class="num">04</span>Mensen aansluiten</span>
+        <h2>Iedereen aan de slag in &eacute;&eacute;n sessie.</h2>
+        <p>Een extra onderdeel van de starterset: <code>organization-mind/onboarding/</code>. De checklist om nieuwe mensen aan te sluiten op de Multi&#8209;Mind, zonder voorbereiding vooraf. De beheerder doet het technische werk, de nieuwe persoon klikt alleen. <a href="#bestanden">Lees de bestanden hieronder</a>.</p>
+      </div>
+      <div class="routes">
+        <div class="level"><h3>Kennisdeler</h3><p>Voor wie kennis gebruikt en aanvult, zoals de eigenaren. De meeste mensen. Geen lokale map nodig.</p><ul><li>Nodig: GitHub-account, Claude, eventueel ChatGPT</li><li>Lezen: Claude- en ChatGPT-project, gekoppeld aan GitHub</li><li>Vastleggen: Claude Code op het web (claude.ai/code), dat een PR naar de inbox opent</li><li>Bijwerken: Sync in het Claude-project na elke review</li></ul></div>
+        <div class="level"><h3>Bouwer</h3><p>Voor wie met Claude Code bouwt, ontwerpt of de Multi&#8209;Mind beheert. Werkt ook lokaal.</p><ul><li>Nodig: daarnaast Claude Code, git en de GitHub CLI</li><li>Een clone van <code>multi-mind</code> in een map naar keuze</li><li>Hooks met <code>install.sh --root &lt;map&gt;</code> halen bij elke start de nieuwste versie op</li><li>Vastleggen: lokaal met <code>/k-push</code></li></ul></div>
+      </div>
+      <div class="phases">
+        <div class="level"><small>Fase 1 · 20 min</small><h3>Accounts en toegang</h3><p>Exports starten, GitHub-accounts en uitnodigingen, logins in het rollenbestand, GitHub koppelen in Claude en ChatGPT.</p></div>
+        <div class="level"><small>Fase 2 · 25 min</small><h3>Projecten inrichten</h3><p>Claude-project en ChatGPT-project met de instructie om te plakken, en Claude Code op het web voor vastleggen.</p></div>
+        <div class="level"><small>Fase 3 · 30 tot 45 min</small><h3>Kennis ophalen</h3><p>Een vaste vraag in Claude en ChatGPT over wat ze al weten, en samen de voorstellen voor de eerste kennis doorlopen.</p></div>
+        <div class="level"><small>Fase 4 · 10 min</small><h3>Afspraken en afronden</h3><p>De eerste PR mergen, Sync klikken, en de wekelijkse review afspreken.</p></div>
+      </div>
+      <p class="st-foot">Wat met alleen projecten niet kan: zelf naar GitHub schrijven. Daarvoor is Claude Code nodig, op het web of lokaal. Een Claude-project haalt wijzigingen pas op na <b>Sync</b>.</p>
+    </div>
+  </section>
+
   <section id="bestanden" class="bordered bg-paper">
     <div class="wrap">
       <div class="head">
-        <span class="mono pill"><span class="num">04</span>Alle bestanden</span>
+        <span class="mono pill"><span class="num">05</span>Alle bestanden</span>
         <h2>Kijk in elk bestand.</h2>
         <p>Klik een bestand om het te lezen of te kopi&euml;ren. Zo zie je precies wat je in je repository zet, voordat je het ophaalt.</p>
       </div>

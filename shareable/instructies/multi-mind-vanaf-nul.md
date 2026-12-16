@@ -36,7 +36,7 @@ tools: github
 
 ## Haal de starterset op
 
-- Open Terminal en haal alleen de starterset op:
+- Open Terminal en haal alleen de starterset op. `~/kennis` is een voorbeeld; elke map werkt. Kies je een andere, gebruik die dan overal waar hier `~/kennis` staat:
 
 ```bash
 mkdir -p ~/kennis && cd ~/kennis

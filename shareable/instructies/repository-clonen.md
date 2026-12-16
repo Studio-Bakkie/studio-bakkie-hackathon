@@ -31,7 +31,8 @@ gh auth login
 
 ## Maak de werkmap
 
-- Maak één map waarin alle repositories naast elkaar komen:
+- Maak één map waarin alle repositories naast elkaar komen. `~/kennis` is een voorbeeld; elke map werkt. Kies je een andere, gebruik die dan overal waar hier `~/kennis` staat, en geef hem mee aan de kennisflow voor Claude Code met `install.sh --root <map>`.
+- Werk je alleen via een Claude- of ChatGPT-project en Claude Code op het web? Dan heb je geen lokale map nodig en kun je deze instructie overslaan.
 
 ```bash
 mkdir -p ~/kennis
