@@ -182,13 +182,14 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .phase.locked .ph-card:hover { border-color: var(--esp); }
 .ph-head { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; text-align: left; padding: 16px 20px; border-radius: 20px; }
 .ph-title { display: grid; gap: 4px; min-width: 0; }
-.ph-title .mono { font-size: 11px; color: var(--accent-dark); }
+.ph-title .mono { justify-self: start; display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 6px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; background: var(--esp); color: var(--foam); }
 .ph-title h3 { font-family: var(--f-head); font-weight: 700; font-size: 26px; letter-spacing: -.015em; line-height: 1.1; }
 .ph-title p { color: var(--muted); font-size: 15px; }
-.phase.done .ph-title .mono { color: var(--muted); }
+.phase.done .ph-title .mono { background: var(--foam); color: var(--esp); }
 .phase.done .ph-title h3 { font-size: 21px; }
 .phase.done .ph-head { padding-top: 12px; padding-bottom: 12px; }
-.phase.locked .ph-title .mono, .phase.locked .ph-title p { color: #8C7766; }
+.phase.locked .ph-title p { color: #8C7766; }
+.phase.locked .ph-title .mono { background: transparent; color: #8C7766; border: 1px dashed #CDBDA8; }
 .phase.locked .ph-title h3 { color: var(--muted); }
 .ph-meta { display: flex; align-items: center; gap: 12px; }
 /* Vlaggetje: de mijlpaal van de fase, of anders de laatste stap */
@@ -275,7 +276,7 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .detail h2 { font-size: 30px; line-height: 1.08; }
 .d-action { font-size: 17px; }
 .d-sec { display: grid; gap: 8px; }
-.d-sec h4 { font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); }
+.d-sec h4, .need h4, .finish h4 { justify-self: start; display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 6px; font-family: var(--f-mono); font-weight: 500; font-size: 10.5px !important; letter-spacing: .08em; text-transform: uppercase; background: var(--foam); color: var(--esp); border: 1px solid var(--esp); }
 .d-sec p { color: var(--muted); font-size: 15.5px; }
 .d-sec p.d-prof { font-size: 14px; margin-top: -2px; }
 .d-prof b { font-weight: 500; color: var(--esp); }
@@ -296,14 +297,14 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .lg-link:hover .arr { transform: translateX(3px); color: var(--accent-dark); }
 .lg-link.for-prof { border-color: var(--esp); background: var(--cream); }
 .need { display: grid; gap: 8px; padding: 16px; border-radius: 14px; border: 1.5px dashed #CDBDA8; background: var(--cream); }
-.need h4 { color: var(--esp); }
+.need h4 { background: var(--paper); border-style: dashed; }
 .need button { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: 15px; font-weight: 500; transition: border-color .2s; }
 .need button:hover { border-color: var(--esp); }
 .need button span { color: var(--accent); }
 .note-open { padding: 12px 14px; border-radius: 12px; background: var(--foam); font-size: 14.5px; }
 .note-open b { font-weight: 500; }
 .finish { display: grid; gap: 12px; padding: 16px; border-radius: 16px; background: var(--esp); color: var(--cream); }
-.finish h4 { color: var(--foam); }
+.finish h4 { background: transparent; color: var(--foam); border-color: var(--foam); }
 .finish p { color: rgba(244,237,226,.85); font-size: 15.5px; }
 .finish .btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .fbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--paper); font-weight: 500; font-size: 15px; transition: background-color .2s, color .2s, transform .15s var(--ease); }
