@@ -418,6 +418,9 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .st-grid .card li::before { content: "– "; color: var(--accent); }
 .st-two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
 .st-stack { display: grid; gap: 18px; }
+.st-note { font-size: 15px; color: rgba(244,237,226,.72); margin-top: -6px; }
+.st-note a { color: var(--foam); }
+.st-note code { font-family: var(--f-mono); font-size: .86em; }
 .st-label { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--foam); opacity: .85; }
 .side-card p { color: rgba(244,237,226,.78); font-size: 16px; }
 .side-card a { color: var(--foam); }
@@ -555,6 +558,7 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie
 cd multi-mind-starter &amp;&amp; git sparse-checkout set shareable/starter</code></pre>
 </div>
           <span class="st-label">2 · Naar je eigen lege repository kopi&euml;ren, inclusief .github</span>
+          <p class="st-note">De eerste versie push je bij een lege repository direct naar <code>main</code>; daarna gaat alles via pull requests. Staan de bestanden al in een map? Zie <a href="research.html#instructie-repository-clonen">een bestaande map koppelen</a>.</p>
           <div class="snippet" data-only="algemeen"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>cd ~/kennis
 gh repo clone &lt;organisatie&gt;/multi-mind

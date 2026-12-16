@@ -68,6 +68,22 @@ gh repo clone <organisatie>/project-a
 4. Kies de repository en als map `~/kennis`.
 5. Herhaal voor je projectrepository.
 
+## Of: koppel een bestaande map aan een lege repository
+
+- Heb je de bestanden al in een map op je computer en is de repository op GitHub nog leeg? Clone dan niet, maar koppel de map:
+
+```bash
+cd ~/kennis/multi-mind
+git init -b main
+git add -A
+git commit -m "Eerste versie"
+git remote add origin https://github.com/<organisatie>/multi-mind.git
+git push -u origin main
+```
+
+- Bestaat de repository op GitHub nog niet? Dan maak en koppel je hem in één keer vanuit de map: `gh repo create <organisatie>/multi-mind --private --source . --push`.
+- Een lege repository clonen kan ook: `gh repo clone <organisatie>/multi-mind` geeft de melding "You appear to have cloned an empty repository". Dat is normaal; zet er daarna je bestanden in en push naar `main`.
+
 ## Haal de laatste versie op
 
 - Doe dit elke keer voor je begint, in `multi-mind` en in je project:
