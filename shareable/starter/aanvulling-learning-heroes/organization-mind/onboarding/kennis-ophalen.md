@@ -25,6 +25,10 @@ Laat klantnamen, deelnemersgegevens en privézaken weg. Verzin niets: laat een k
 
 Kopieer de antwoorden naar één document. Doe dit per persoon en per tool.
 
+## Grondiger: deep scan per chat
+
+Voor de belangrijkste oude chats: plak de prompt uit [deep-scan.md](deep-scan.md) aan het eind van die chat. Die gaat chronologisch door de hele chat, levert een downloadbaar bestand en scheidt organisatiekennis van persoonlijke punten, die je daarna zelf naloopt.
+
 ## Grondiger: data-export
 
 Gebruik dit als de snelle route te weinig oplevert, of als je een archief wilt.

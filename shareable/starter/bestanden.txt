@@ -16,6 +16,7 @@ organization-mind/knowledge/decisions.md
 organization-mind/onboarding/README.md
 organization-mind/onboarding/chatgpt-project.md
 organization-mind/onboarding/claude-project.md
+organization-mind/onboarding/deep-scan.md
 organization-mind/onboarding/kennis-ophalen.md
 organization-mind/organization.md
 organization-mind/skills/knowledge-pull/SKILL.md
