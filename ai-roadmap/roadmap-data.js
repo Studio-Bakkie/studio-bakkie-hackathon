@@ -252,6 +252,11 @@ window.ROADMAP = {
       "waarom": "GitHub is de verbindingslaag: elke wijziging heeft een auteur, een geschiedenis en een review.",
       "links": [
         {
+          "soort": "instructie",
+          "slug": "multi-mind-vanaf-nul",
+          "titel": "Multi-Mind opzetten vanaf nul (met starterset)"
+        },
+        {
           "soort": "artikel",
           "slug": "github-account-of-organisatie",
           "titel": "GitHub-account of organisatie: wat kies je?"
@@ -455,6 +460,11 @@ window.ROADMAP = {
           "alleenVoor": {
             "toegang": ["streng"]
           }
+        },
+        {
+          "soort": "instructie",
+          "slug": "multi-mind-vanaf-nul/5",
+          "titel": "Starterset kopiëren met Claude"
         }
       ],
       "afgerondAls": "Er is een index en een instructiebestand waar elke AI-sessie begint.",
@@ -618,6 +628,11 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "multi-mind-architectuur",
           "titel": "De Multi-Mind-architectuur"
+        },
+        {
+          "soort": "instructie",
+          "slug": "eerste-project-kiezen",
+          "titel": "Een eerste project kiezen en aansluiten"
         }
       ],
       "afgerondAls": "Het project is gekozen en iedereen weet waarom juist dit project.",
@@ -698,6 +713,11 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "kennisflow-pull-push-review",
           "titel": "De kennisflow: Pull, Push en Review"
+        },
+        {
+          "soort": "instructie",
+          "slug": "voorstel-verwerken",
+          "titel": "Eén voorstel verwerken in de kennis"
         }
       ],
       "verdieping": [
@@ -802,6 +822,11 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "kennis-vanuit-elke-ai-tool",
           "titel": "Kennis ophalen en voorstellen vanuit elke AI-tool"
+        },
+        {
+          "soort": "instructie",
+          "slug": "tweede-ai-tool-koppelen",
+          "titel": "Een tweede AI-tool op dezelfde kennis"
         }
       ],
       "afgerondAls": "In een tweede tool komt dezelfde projectkennis terug.",
@@ -861,6 +886,11 @@ window.ROADMAP = {
           "soort": "research",
           "slug": "connected-workflows",
           "titel": "Connected Workflows"
+        },
+        {
+          "soort": "instructie",
+          "slug": "vaste-taak-overdragen",
+          "titel": "Een vaste taak overdraagbaar maken"
         }
       ],
       "afgerondAls": "De taak is uitgevoerd en gereviewd met dezelfde projectinstructies.",
@@ -889,6 +919,11 @@ window.ROADMAP = {
           "soort": "research",
           "slug": "lumos-astro-stacki",
           "titel": "Voorbeeld: Astro, Lumos en Stacki"
+        },
+        {
+          "soort": "instructie",
+          "slug": "taak-als-skill-vastleggen",
+          "titel": "Een taak vastleggen als skill"
         }
       ],
       "afgerondAls": "De skill staat in de gedeelde kennis en werkt ook bij een tweede persoon.",
@@ -917,6 +952,16 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "kennisflow-automatiseren",
           "titel": "Kennis delen zonder extra moeite"
+        },
+        {
+          "soort": "instructie",
+          "slug": "kennisflow-automatiseren-instellen/6",
+          "titel": "Automatisch ophalen testen"
+        },
+        {
+          "soort": "instructie",
+          "slug": "kennisflow-automatiseren-instellen",
+          "titel": "Kennisflow automatiseren instellen"
         }
       ],
       "afgerondAls": "Een nieuwe sessie begint met de laatste goedgekeurde kennis, zonder handmatige stap.",
@@ -945,6 +990,11 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "kennisflow-automatiseren",
           "titel": "Kennis delen zonder extra moeite"
+        },
+        {
+          "soort": "instructie",
+          "slug": "kennisflow-automatiseren-instellen/7",
+          "titel": "Voorstellen tijdens het werk testen"
         }
       ],
       "afgerondAls": "Er is een voorstel ingediend dat begon als automatisch concept.",
@@ -1099,6 +1149,11 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "rollen-in-de-multi-mind",
           "titel": "Rollen in de Multi-Mind"
+        },
+        {
+          "soort": "instructie",
+          "slug": "werkwijze-herhaalbaar-maken",
+          "titel": "Controleren of de werkwijze herhaalbaar is"
         }
       ],
       "afgerondAls": "Er is een eigenaar, een herhaalbare workflow en onboarding die werkt.",

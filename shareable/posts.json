@@ -76,7 +76,7 @@
       "slug": "github-account-of-organisatie",
       "titel": "GitHub-account of GitHub-organisatie: wat kies je?",
       "datum": "2026-12-16",
-      "tijd": "",
+      "tijd": "09:45",
       "bijgewerkt": "2026-12-16",
       "themas": [
         "git-github",
@@ -457,6 +457,200 @@
         "GitHub CLI"
       ],
       "stappen": 6,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "eerste-project-kiezen",
+      "titel": "Een eerste project kiezen en aansluiten",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "samenwerken",
+        "context-engineering"
+      ],
+      "samenvatting": "Kies één lopend project dat als eerste een eigen Project Mind krijgt, met criteria per teamgrootte en toegangsniveau, en zet de projectrepository klaar vanuit de template.",
+      "artikel": "multi-mind-architectuur",
+      "duur": "30 min overleg, 30 min inrichten",
+      "nodig": [
+        "Een werkende Multi-Mind met goedgekeurde algemene kennis",
+        "De eigenaren",
+        "Claude Code",
+        "GitHub CLI"
+      ],
+      "stappen": 5,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "kennisflow-automatiseren-instellen",
+      "titel": "Kennisflow automatiseren instellen",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "mcp-skills-hooks",
+        "agentic-tools",
+        "context-engineering"
+      ],
+      "samenvatting": "Claude Code haalt bij elke start de nieuwste Multi-Mind op (automatisch ophalen) en zet tijdens het werk zelf conceptvoorstellen klaar (voorstellen tijdens het werk), zodat je alleen nog /k-push doet. Per persoon, lokaal, en de hooks pushen nooit zelf.",
+      "artikel": "kennisflow-automatiseren",
+      "duur": "15 min per persoon",
+      "nodig": [
+        "Een Multi-Mind uit de starterset",
+        "macOS",
+        "Claude Code",
+        "git",
+        "jq",
+        "Ophalen en voorstellen lukt al met de hand"
+      ],
+      "stappen": 7,
+      "tools": []
+    },
+    {
+      "slug": "multi-mind-vanaf-nul",
+      "titel": "Multi-Mind opzetten vanaf nul",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "context-engineering",
+        "agentic-tools",
+        "git-github",
+        "samenwerken"
+      ],
+      "samenvatting": "Begin hier als je met een nieuw Claude-account of in een nieuwe organisatie een Multi-Mind wilt neerzetten. Je haalt de openbare starterset op, kiest je profiel en laat Claude de roadmap doorlopen tot de kennisbron staat.",
+      "artikel": "multi-mind-architectuur",
+      "duur": "2 tot 3 uur, verspreid over een paar dagen",
+      "nodig": [
+        "Een computer met Terminal",
+        "Claude Code",
+        "GitHub CLI",
+        "Een GitHub-account met tweestapsverificatie",
+        "De eigenaren van de organisatie voor een gesprek van 30 minuten"
+      ],
+      "stappen": 7,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "taak-als-skill-vastleggen",
+      "titel": "Een taak vastleggen als skill",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "mcp-skills-hooks",
+        "agentic-tools",
+        "samenwerken"
+      ],
+      "samenvatting": "Maak van een werkwijze die al overdraagbaar is een skill in de gedeelde kennis, zodat Claude de taak herhaalbaar uitvoert, ook voor iemand die er de eerste keer niet bij was.",
+      "artikel": "kennis-vanuit-elke-ai-tool",
+      "duur": "45 min",
+      "nodig": [
+        "Een werkinstructie die één keer is uitgevoerd en gereviewd",
+        "Claude Code",
+        "Een collega om te testen"
+      ],
+      "stappen": 4,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "tweede-ai-tool-koppelen",
+      "titel": "Een tweede AI-tool op dezelfde kennis",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "agentic-tools",
+        "context-engineering"
+      ],
+      "samenvatting": "Test of een collega in een andere AI-tool (bijvoorbeeld ChatGPT of Codex naast Claude) dezelfde gevalideerde projectkennis ophaalt, met dezelfde vraag en een vergelijking van de antwoorden.",
+      "artikel": "een-waarheid-meerdere-ais",
+      "duur": "30 min",
+      "nodig": [
+        "Een werkende Project Mind",
+        "Een tweede AI-tool",
+        "Een collega"
+      ],
+      "stappen": 4,
+      "tools": [
+        "github",
+        "chatgpt"
+      ]
+    },
+    {
+      "slug": "vaste-taak-overdragen",
+      "titel": "Een vaste taak overdraagbaar maken",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "samenwerken",
+        "context-engineering",
+        "agentic-tools"
+      ],
+      "samenvatting": "Laat een collega een terugkerende taak uitvoeren met de projectinstructies en laat een ander het resultaat reviewen met dezelfde instructies. Zo zie je of de werkwijze overdraagbaar is.",
+      "artikel": "kennisflow-pull-push-review",
+      "duur": "1 uur, verdeeld over twee mensen",
+      "nodig": [
+        "Een werkende Project Mind",
+        "Een terugkerende taak",
+        "Twee collega's"
+      ],
+      "stappen": 4,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "voorstel-verwerken",
+      "titel": "Eén voorstel verwerken in de kennis",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "samenwerken",
+        "context-engineering"
+      ],
+      "samenvatting": "Verwerk één voorstel uit de inbox in de goedgekeurde kennis, als oefening voor de wekelijkse review. Samenvoegen tot één leesbaar verhaal, zonder context te verliezen, en het origineel archiveren.",
+      "artikel": "kennisflow-pull-push-review",
+      "duur": "20 min",
+      "nodig": [
+        "Een Multi-Mind met de skill knowledge-review",
+        "Minstens één voorstel in de inbox",
+        "Claude Code"
+      ],
+      "stappen": 4,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "werkwijze-herhaalbaar-maken",
+      "titel": "Controleren of de werkwijze herhaalbaar is",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "samenwerken",
+        "context-engineering"
+      ],
+      "samenvatting": "Loop met de eigenaren na of eigenaarschap, workflow en onboarding los van het eerste project overeind blijven, met een checklist en een proef met een nieuwe collega of een nieuw project.",
+      "artikel": "rollen-in-de-multi-mind",
+      "duur": "1 uur overleg, plus een proef van een week",
+      "nodig": [
+        "Minstens twee aangesloten projecten of teams",
+        "Een paar weken wekelijkse reviews",
+        "De eigenaren"
+      ],
+      "stappen": 4,
       "tools": [
         "github"
       ]

@@ -1,0 +1,26 @@
+# Rollen in de Multi-Mind: wie kennis direct waarheid mag maken.
+# Uitleg: organization-mind/workflows/knowledge-review.md, sectie "Rollen".
+#
+# Regels (één per regel, # is commentaar, GitHub-logins zonder @):
+#   eigenaar: <login>              Kennis-PR's van deze persoon mergen direct, overal.
+#   domein <pad>: <login>, <login>  Kennis-PR's onder dit pad mergen direct voor deze personen.
+#                                   Eindigt het pad op /, dan geldt het voor de hele map.
+#                                   * betekent: iedereen met schrijfrechten.
+# Wie voor een pad geen eigenaar is en er geen domein heeft, is daar bijdrager:
+# die PR merget niet vanzelf, maar wacht tot een eigenaar hem bekijkt en merget.
+#
+# Dit bestand staat in .github/ en valt daardoor zelf altijd onder handmatige review.
+# Ontbreekt het, dan is iedereen eigenaar.
+#
+# VOORBEELD: hernoem naar .github/kennis-rollen.txt en vervang de logins.
+# Laat het weg bij lichte toegang (iedereen beslist).
+
+eigenaar: login-eigenaar-1
+eigenaar: login-eigenaar-2
+
+# Voorbeeld van een domein: de designer legt design-standaarden direct vast.
+# domein organization-mind/standards/design.md: login-designer
+
+# Voorstellen in de inbox zijn nog geen waarheid: iedereen mag ze direct toevoegen.
+# Haal deze regel weg als ook voorstellen eerst langs een eigenaar moeten.
+domein organization-mind/inbox/: *
