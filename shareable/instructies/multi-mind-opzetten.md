@@ -22,6 +22,9 @@ claude
 
 ## Bouw de Organizational Mind
 
+> **Tip:** sneller en met dezelfde skills en automatisering als de roadmap: kopieer de openbare starterset met [Multi-Mind opzetten vanaf nul](#instructie-multi-mind-vanaf-nul). De prompts hieronder bouwen een eigen variant vanaf niets.
+
+
 - Plak deze prompt en lees het plan dat Claude teruggeeft:
 
 ```prompt

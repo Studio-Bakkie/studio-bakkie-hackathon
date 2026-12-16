@@ -5,7 +5,7 @@ themas: samenwerken, git-github, context-engineering
 samenvatting: Een kennisrepository voor een nieuwe organisatie, met eigenaren, domeinen en bijdragers, waarin kennis van eigenaren direct merget en voorstellen van bijdragers op een eigenaar wachten.
 artikel: rollen-in-de-multi-mind
 duur: 60 min, plus een gesprek met de eigenaren
-nodig: Een GitHub-organisatie met beheerrechten, Toegang tot de Multi-Mind-template, Claude Code, GitHub CLI
+nodig: Een GitHub-organisatie met beheerrechten, De openbare starterset, Claude Code, GitHub CLI
 tools: github
 ---
 
@@ -26,29 +26,37 @@ mkdir -p ~/kennis && cd ~/kennis
 gh repo create <organisatie>/multi-mind --private --clone
 ```
 
-- Clone de Multi-Mind-template ernaast, zodat Claude de bestanden kan kopiëren. Weet je niet hoe? Volg [Een GitHub-repository clonen](#instructie-repository-clonen).
+- Haal de openbare starterset ernaast op, zodat Claude de bestanden kan kopiëren:
+
+```bash
+cd ~/kennis
+git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git multi-mind-starter
+cd multi-mind-starter && git sparse-checkout set shareable/starter
+```
+
+- De starterset bevat de skills, de workflow, de scripts voor de rollen en een voorbeeld-rollenbestand. Er staat geen kennis van een andere organisatie in.
 
 ## Laat Claude de structuur kopiëren
 
 - Start Claude in de nieuwe repository: `cd ~/kennis/multi-mind && claude`.
-- Plak deze prompt. Vervang het pad naar de template:
+- Plak deze prompt:
 
 ```prompt
-Zet in deze lege repository een Multi-Mind op, met de template in <pad-naar-template> als voorbeeld.
-Kopieer de structuur en de werkwijze, niet de inhoud van de organisatie van de template:
+Zet in deze lege repository een Multi-Mind op, met de starterset in ~/kennis/multi-mind-starter/shareable/starter/multi-mind.
+Kopieer de structuur en de werkwijze:
 - organization-mind/ met INDEX.md, README.md en lege organization.md, standards/, workflows/, knowledge/ en inbox/ (met inbox/archive/).
-- organization-mind/skills/ (knowledge-pull, knowledge-push, knowledge-review) en workflows/knowledge-review.md, met namen en organisatie-specifieke voorbeelden eruit.
+- organization-mind/skills/ (knowledge-pull, knowledge-push, knowledge-review) en workflows/knowledge-review.md, ongewijzigd.
 - .github/workflows/kennis-automerge.yml, .github/scripts/kennis-check.sh en .github/scripts/kennis-rollen.sh ongewijzigd.
 - project-template/, personal-template/, AGENTS.md, CLAUDE.md en README.md, met de naam van deze organisatie.
-Maak .github/kennis-rollen.txt nog niet aan. Werk op een branch, laat me de diff zien en open een PR. Merge niets.
+Laat .github/kennis-rollen.voorbeeld.txt staan; maak .github/kennis-rollen.txt nog niet aan. Werk op een branch, laat me de diff zien en open een PR. Merge niets.
 ```
 
-- Controleer de diff: geen namen, klanten of besluiten van de organisatie van de template.
+- Controleer de diff: alleen de naam van jullie organisatie, geen andere namen of besluiten.
 - Merge de PR zelf. Hij wijzigt `.github/`, dus hij merget niet vanzelf.
 
 ## Vul het rollenbestand
 
-- Maak op een nieuwe branch `.github/kennis-rollen.txt` met de rollen uit stap 1:
+- Hernoem op een nieuwe branch `.github/kennis-rollen.voorbeeld.txt` naar `.github/kennis-rollen.txt` en vul de rollen uit stap 1 in:
 
 ```text
 eigenaar: <login-eigenaar-1>
