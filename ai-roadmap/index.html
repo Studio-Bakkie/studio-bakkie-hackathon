@@ -374,9 +374,18 @@ footer .mono { font-size: 12px; color: var(--muted); }
   footer .wrap { flex-wrap: wrap; }
 }
 
-/* Vijf tabs: onder 900px alleen het logo-icoon, onder 720px vallen de extra tabs weg */
+/* Vijf tabs: onder 900px alleen het logo-icoon, onder 720px een dropdown (zie onder) */
 @media (max-width: 900px) { .nav .logo-text { display: none; } .nav .logo { padding: 9px 12px; } }
-@media (max-width: 720px) { .switch a.sw-share, .switch a.sw-skills { display: none; } }
+/* Paginaswitch: past hij niet in de balk (class sw-compact, gezet door het script onderaan), dan één knop met een dropdown */
+.sw-btn, .sw-menu { display: none; }
+html.sw-compact .switch { position: relative; padding: 3px; }
+html.sw-compact .switch > a { display: none !important; }
+html.sw-compact .sw-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px 0 14px; border: 0; border-radius: 999px; background: var(--esp); color: var(--cream); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+html.sw-compact .sw-btn svg { transition: transform .2s; }
+html.sw-compact .switch.open .sw-btn svg { transform: rotate(180deg); }
+html.sw-compact .switch.open .sw-menu { display: flex; flex-direction: column; gap: 2px; position: absolute; top: calc(100% + 8px); right: 0; z-index: 80; min-width: 210px; padding: 6px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 14px 34px rgba(42,29,23,.18); }
+html.sw-compact .switch .sw-menu a { display: flex !important; justify-content: flex-start; min-height: 42px; padding: 0 14px; border-radius: 12px; font-size: 15px; color: var(--esp); }
+html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp); color: var(--cream); }
 </style>
 </head>
 <body>
@@ -798,6 +807,35 @@ footer .mono { font-size: 12px; color: var(--muted); }
 <script>
 // Op GitHub Pages en lokaal blijven de links tussen de pagina's binnen de site.
 if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.querySelectorAll('a[data-local]').forEach(a => { a.href = a.dataset.local; a.removeAttribute('target'); });
+</script>
+<script>
+/* Paginaswitch als dropdown op kleine schermen */
+(function () {
+  const sw = document.querySelector('.switch');
+  if (!sw) return;
+  const cur = sw.querySelector(':scope > a[aria-current="page"]');
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'sw-btn';
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-haspopup', 'true');
+  btn.innerHTML = (cur ? cur.textContent.trim() : 'Pagina\'s') + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const menu = document.createElement('div');
+  menu.className = 'sw-menu';
+  sw.append(btn, menu);
+  // Klapt in tot één knop zodra de tabs niet meer in de navigatiebalk passen
+  const nav = sw.closest('.nav') || sw.parentElement, root = document.documentElement;
+  const fit = () => { root.classList.remove('sw-compact'); if (nav.scrollWidth > nav.clientWidth + 1 || innerWidth <= 720) root.classList.add('sw-compact'); else set(false); };
+  const set = open => { sw.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    // Pas bij openen kopiëren, zodat de links al naar de juiste omgeving wijzen
+    menu.replaceChildren(...[...sw.querySelectorAll(':scope > a')].map(a => { const c = a.cloneNode(true); c.removeAttribute('class'); return c; }));
+    set(!sw.classList.contains('open'));
+  });
+  menu.addEventListener('click', () => set(false));
+  document.addEventListener('click', e => { if (!sw.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
 </script>
 </body>
 </html>
