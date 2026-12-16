@@ -11,3 +11,4 @@
 - [Kennis](knowledge/README.md): besluiten, research en tools
 - [Inbox](inbox/README.md): voorstellen ter review
 - [Tooling voor Claude Code](tooling/claude-code/README.md): optionele kennisflow met hooks
+- [Onboarding](onboarding/README.md): nieuwe mensen aansluiten, als kennisdeler of als bouwer

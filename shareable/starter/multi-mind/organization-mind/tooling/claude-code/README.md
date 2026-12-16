@@ -34,11 +34,11 @@ Het installatiescript maakt daarnaast `~/.claude/hooks/kennis/config.sh` (jouw p
 
 - macOS met Claude Code.
 - `git` en `jq`. Vanaf macOS 15 zit `jq` er standaard in. Anders: `brew install jq`.
-- `multi-mind` gecloned in je kennismap, standaard `~/kennis/multi-mind`.
+- `multi-mind` gecloned in je kennismap. Die map kies je zelf; standaard is `~/kennis/multi-mind`. Staat hij ergens anders, gebruik dan `--root` bij het installeren.
 
 ## Installeren
 
-1. Werk multi-mind bij en ga naar deze map:
+1. Werk multi-mind bij en ga naar deze map (staat jouw kennismap ergens anders, gebruik dan dat pad):
 
    ```bash
    cd ~/kennis/multi-mind && git switch main && git pull --ff-only

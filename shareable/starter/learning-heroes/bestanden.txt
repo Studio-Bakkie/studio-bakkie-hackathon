@@ -20,6 +20,10 @@ organization-mind/inbox/archive/README.md
 organization-mind/knowledge/README.md
 organization-mind/knowledge/decisions.md
 organization-mind/knowledge/tools.md
+organization-mind/onboarding/README.md
+organization-mind/onboarding/chatgpt-project.md
+organization-mind/onboarding/claude-project.md
+organization-mind/onboarding/kennis-ophalen.md
 organization-mind/organization.md
 organization-mind/skills/knowledge-pull/SKILL.md
 organization-mind/skills/knowledge-push/SKILL.md

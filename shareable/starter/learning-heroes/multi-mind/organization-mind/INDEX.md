@@ -18,3 +18,4 @@ Wie wat mag vastleggen staat in `.github/kennis-rollen.txt`: eigenaren overal, d
 - [Kennis](knowledge/README.md): besluiten, tools en research
 - [Inbox](inbox/README.md): voorstellen ter review, open voor iedereen
 - [Tooling voor Claude Code](tooling/claude-code/README.md): optionele kennisflow met hooks
+- [Onboarding](onboarding/README.md): nieuwe mensen aansluiten, als kennisdeler of als bouwer
