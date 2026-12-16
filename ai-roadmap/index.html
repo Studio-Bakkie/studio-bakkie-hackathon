@@ -303,6 +303,12 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .lg-link:hover { border-color: var(--esp); }
 .lg-link:hover .arr { transform: translateX(3px); color: var(--accent-dark); }
 .lg-link.for-prof { border-color: var(--esp); background: var(--cream); }
+.ai-copy { display: grid; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid var(--esp); background: var(--foam); }
+.ai-copy b { display: block; font-weight: 600; font-size: 15.5px; color: var(--esp); margin-bottom: 4px; }
+.ai-copy p { font-size: 14px; color: var(--esp); opacity: .85; }
+.copy-btn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--esp); color: var(--cream); font-weight: 500; font-size: 14.5px; transition: transform .15s var(--ease), background-color .2s; }
+.copy-btn:hover { background: #3D2A20; }
+.copy-btn:active { transform: scale(.96); }
 .need { display: grid; gap: 8px; padding: 16px; border-radius: 14px; border: 1.5px dashed #CDBDA8; background: var(--cream); }
 .need h4 { background: var(--paper); border-style: dashed; }
 .need button { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: 15px; font-weight: 500; transition: border-color .2s; }
@@ -549,7 +555,11 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
     instructie: slug => [`shareable/research.html#instructie-${slug}`, 'Instructie'],
     research:   slug => [`research/#${slug}`, 'Research'],
   };
-  const toLink = l => { const [path, k] = (LINK[l.soort] || LINK.artikel)(l.slug); return { href: BASE + path, local: '../' + path, t: l.titel, k, only: l.alleenVoor }; };
+  const toLink = l => { const [path, k] = (LINK[l.soort] || LINK.artikel)(l.slug); return { href: BASE + path, local: '../' + path, t: l.titel, k, only: l.alleenVoor, soort: l.soort || 'artikel', slug: l.slug }; };
+  // Ruwe markdown van een link, zodat Claude de instructie zelf kan lezen
+  const RAW = D.promptBron || 'https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/';
+  const RAW_PATH = { instructie: 'shareable/instructies/', artikel: 'shareable/posts/', research: 'research/posts/' };
+  const rawOf = l => { const [slug, nr] = l.slug.split('/'); return { url: RAW + (RAW_PATH[l.soort] || RAW_PATH.artikel) + slug + '.md', nr }; };
   const LABELS = Object.fromEntries(Object.entries(D.thema).map(([k, v]) => [k, { t: v.titel, c: v.kleur }]));
   const SIZES = Object.fromEntries(Object.entries(D.grootte).map(([k, v]) => [k, { t: v.titel, desc: v.uitleg }]));
   const ACCESS = Object.fromEntries(Object.entries(D.toegang).map(([k, v]) => [k, { t: v.titel, desc: v.uitleg }]));
@@ -620,6 +630,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
     flag: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
     branch: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v12M6 14c0-4 12-1 12-4"/></svg>',
     stamp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+    copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
   };
   const STATE_T = { done: 'Afgerond', available: 'Nu mogelijk', locked: 'Op slot', recheck: 'Opnieuw controleren' };
 
@@ -707,6 +718,32 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
       (activeLabel ? '<button type="button" class="lbl-reset" data-label="">Alles tonen</button>' : '');
   }
 
+  let currentPrompt = '';
+  function buildPrompt(s, z, st, roles, crit, tips, miss, links) {
+    const L = [];
+    L.push(`Help me de stap "${s.t}" van onze AI-roadmap uit te voeren.`, '');
+    L.push(`Fase: ${z.nr} ${z.t}`, `Profiel: ${SIZES[state.size].t}, toegang ${ACCESS[state.access].t.toLowerCase()}`);
+    L.push(`Doel: ${s.action}`, `Waarom: ${s.why}`, `Klaar als: ${crit}`);
+    if (roles.length) L.push('Rollen: ' + roles.map(([r, t]) => `${r} ${t}`).join('; '));
+    if (tips.length) L.push('Let op voor dit profiel: ' + tips.join(' '));
+    if (st === 'locked' && miss.length) L.push(`Deze stap staat nog op slot. Eerst nodig: ${miss.map(id => BY[id].t).join(', ')}. Controleer eerst met mij of die stappen af zijn.`);
+    const ins = links.filter(l => l.soort === 'instructie'), rest = links.filter(l => l.soort !== 'instructie');
+    if (ins.length) { L.push('', 'Instructies (lees ze eerst; ruwe markdown):'); ins.forEach(l => { const r = rawOf(l); L.push(`- ${l.t}: ${r.url}${r.nr ? ` (alleen stap ${r.nr}, de ${r.nr}e kop met ##)` : ''}`); }); }
+    if (rest.length) { L.push('', 'Achtergrond (alleen lezen als het helpt):'); rest.forEach(l => L.push(`- ${l.t}: ${rawOf(l).url}`)); }
+    L.push('', 'Werkwijze:',
+      '1. Vat in drie regels samen wat we gaan doen en welke gegevens of keuzes je van mij nodig hebt (namen, logins, mappen).',
+      '2. Voer de instructies stap voor stap uit. Gebruik de commando\'s en prompts daaruit, aangepast aan mijn situatie. Doe één stap tegelijk en laat zien wat je doet.',
+      '3. Vraag het mij bij elke keuze die bij mij ligt. Wacht op mijn akkoord voor alles wat niet terug te draaien is: rechten wijzigen, iemand uitnodigen, publiceren, mergen of verwijderen.',
+      '4. Kan je iets niet zelf (bijvoorbeeld een instelling op github.com), zeg dan precies waar ik moet klikken en wacht tot ik klaar ben.',
+      '5. Loop aan het eind met mij de punten onder "Klaar als" na en zeg of de stap af is. Stel nieuwe inzichten voor als Knowledge Push.');
+    return L.join('\n');
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
+    }
+  }
   const linkHTML = l => `<a class="lg-link${l.only ? ' for-prof' : ''}" href="${l.href}" data-local="${l.local}" target="_blank" rel="noopener"><span class="lk-meta"><em>${l.k}</em>${l.only ? '<i>Voor jouw profiel</i>' : ''}</span><b>${esc(l.t)}</b><span class="arr" aria-hidden="true">&rarr;</span></a>`;
   function renderDetail() {
     const s = BY[selected], st = status(selected), z = zoneOf(s);
@@ -727,6 +764,8 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
       finish = `<p>Een voorwaarde is teruggedraaid. Klopt deze stap nog?</p><div class="btns"><button type="button" class="fbtn" data-act="confirm"${ok ? '' : ' disabled title="Rond eerst de voorwaarden af"'}>${ICON.check} Nog steeds in orde</button><button type="button" class="fbtn ghost" data-act="undo">Terugzetten</button></div>`;
     } else finish = `<div class="btns"><button type="button" class="fbtn" disabled>${ICON.lock} Nog niet beschikbaar</button></div>`;
 
+    const links = s.how.concat(s.deep || []).filter((l, i, all) => fits(l.only) && all.findIndex(x => x.href === l.href && fits(x.only)) === i);
+    currentPrompt = buildPrompt(s, z, st, roles, crit, tips, miss, links);
     $('#detail').innerHTML = `
       <div class="d-top"><span class="mono pill"><span class="num">${z.nr}</span>${esc(z.t)}</span>${s.route ? `<span class="lbl"><i style="--c:var(--accent)"></i>Route: ${esc(routeName(s.route))}</span>` : ''}<span class="d-state ${st}">${s.mile ? 'Mijlpaal · ' : ''}${STATE_T[st]}</span></div>
       <h2>${esc(s.t)}</h2>
@@ -735,7 +774,8 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
       <div class="d-sec"><h4>Actie</h4><p class="d-action" style="color:var(--esp)">${esc(s.action)}</p></div>
       <div class="d-sec"><h4>Rolverdeling</h4>${variant}<div class="roles">${roles.map(([r, t]) => `<div class="role"><b>${esc(r)}</b><span>${esc(t)}</span></div>`).join('')}</div></div>
       <div class="d-sec"><h4>Waarom doen we dit?</h4><p>${esc(s.why)}</p></div>
-      <div class="d-sec"><h4>Zo doe je het</h4><div class="links">${s.how.concat(s.deep || []).filter((l, i, all) => fits(l.only) && all.findIndex(x => x.href === l.href && fits(x.only)) === i).map(linkHTML).join('')}</div></div>
+      <div class="d-sec"><h4>Zo doe je het</h4><div class="links">${links.map(linkHTML).join('')}</div></div>
+      <div class="ai-copy"><div><b>Met Claude uitvoeren</b><p>Kopieer een prompt met deze stap, je profiel en de instructies. Plak hem in Claude Code: Claude leest de instructies, voert de stap met je uit en vraagt je bij elke keuze.</p></div><button type="button" class="copy-btn" data-copy>${ICON.copy} Kopieer prompt voor Claude</button></div>
       ${tips.length ? `<div class="note-open tip"><b>Voor dit profiel</b>${tips.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
       ${s.open ? `<div class="note-open"><b>Nog af te stemmen.</b> ${esc(s.open)}</div>` : ''}
       <div class="finish"><h4 class="mono" style="font-size:11px">Stap afronden</h4><p>${esc(crit)}</p>${finish}</div>`;
@@ -798,6 +838,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
     const ph = e.target.closest('[data-phase]'); if (ph) { const z = ZONES.find(x => x.id === ph.dataset.phase); openOverride[z.id] = !isOpen(z); return render(); }
     const go = e.target.closest('[data-go]'); if (go) return select(go.dataset.go, true);
     const a = e.target.closest('[data-act]'); if (a && !a.disabled) return act(a.dataset.act);
+    if (e.target.closest('[data-copy]')) { copyText(currentPrompt).then(ok => toast(ok ? 'Prompt gekopieerd. Plak hem in Claude Code.' : 'Kopiëren lukte niet. Selecteer de tekst handmatig.')); return; }
     const sz = e.target.closest('[data-size]'), ac = e.target.closest('[data-access]'), pr = e.target.closest('[data-preset]');
     if (sz) state.size = sz.dataset.size; if (ac) state.access = ac.dataset.access; if (pr) [state.size, state.access] = pr.dataset.preset.split('|');
     if (sz || ac || pr) { save(); for (const k in openOverride) delete openOverride[k]; selected = firstOpen(); return render(); }

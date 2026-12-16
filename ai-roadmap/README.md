@@ -38,6 +38,10 @@ Het vlaggetje bij een fase toont de `mijlpaal` van een stap in die fase. Heeft g
 | `tips` | `{ "grootte": { … }, "toegang": { … } }`. Dit wordt de blok "Voor dit profiel". |
 | `nogAfTeStemmen` | Een open punt bij de stap. |
 
+## Prompt voor Claude
+
+Elke stap heeft de knop **Kopieer prompt voor Claude**. De prompt bevat de stap, het profiel, het criterium, de tips en de links naar de ruwe markdown van de instructies en artikelen, met een vaste werkwijze (samenvatten, stap voor stap uitvoeren, vragen bij keuzes, akkoord voor wat niet terug kan). `promptBron` is de basis-URL van die ruwe bestanden: instructies uit `shareable/instructies/`, artikelen uit `shareable/posts/`, research uit `research/posts/`.
+
 ## Profielen
 
 - `grootte` en `toegang`: de twee keuzes bovenaan. Je kunt er een waarde bij zetten of hernoemen. Zet dan ook `rollen` voor die waarde.
