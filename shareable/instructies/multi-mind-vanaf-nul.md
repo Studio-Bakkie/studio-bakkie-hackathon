@@ -69,15 +69,16 @@ Zet in deze lege repository een Multi-Mind op met de starterset in ~/kennis/mult
 Organisatie: <naam>. Profiel: <duo|klein|groot> + <licht|gemiddeld|streng>. Eigenaren (GitHub-logins): <login>, <login>. Domeinen (alleen bij gemiddeld of streng): <pad>: <login>.
 
 1. Lees eerst shareable/starter/README.md en daarna in de starterset AGENTS.md, organization-mind/INDEX.md en organization-mind/workflows/knowledge-review.md.
-2. Maak branch setup/multi-mind en kopieer de hele starterset, inclusief .github (cp -R <starterset>/. .).
+2. Kopieer de hele starterset, inclusief .github (cp -R <starterset>/. .). Heeft de repository al een main met commits, werk dan op branch setup/multi-mind.
 3. Zet de naam van de organisatie in README.md, AGENTS.md en organization-mind/organization.md. Verzin geen andere inhoud: laat de lege secties leeg.
 4. Rollen: bij licht verwijder je .github/kennis-rollen.voorbeeld.txt. Bij gemiddeld of streng hernoem je het naar .github/kennis-rollen.txt en vul je de eigenaren en domeinen in; laat de regel voor de inbox staan tenzij ik iets anders zeg.
 5. Controleer dat alle links in INDEX.md werken en dat er geen namen of besluiten van een andere organisatie in staan.
-6. Laat me de boomstructuur en de diff zien, commit, push en open één pull request. Merge niets: deze PR wijzigt .github en moet door een eigenaar gemerged worden.
+6. Laat me de boomstructuur en de diff zien en commit. Is de repository nog leeg (nog geen main), push dan direct naar main: een pull request kan pas als main bestaat. Anders: push de branch en open één pull request. Merge niets zelf: een PR die .github wijzigt, merget een eigenaar.
 Vraag het me als iets niet duidelijk is, in plaats van te gokken.
 ```
 
-- Laat een eigenaar de pull request lezen en mergen.
+- Was de repository leeg, dan staat de eerste versie nu direct op `main`. Laat een eigenaar de diff toch nog even lezen.
+- Werkte je op een branch, laat een eigenaar de pull request lezen en mergen.
 - Haal daarna de hoofdversie op: `git switch main && git pull`.
 
 ## Controleer dat automatisch mergen werkt

@@ -776,7 +776,7 @@
         "Terminal of VS Code",
         "git en GitHub CLI"
       ],
-      "stappen": 5,
+      "stappen": 6,
       "tools": [
         "vscode",
         "github"
