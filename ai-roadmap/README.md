@@ -44,6 +44,6 @@ Het vlaggetje bij een fase toont de `mijlpaal` van een stap in die fase. Heeft g
 - `rollen.grootte[waarde][soort]` en `rollen.toegang[waarde][soort]`: dit zijn lijsten `[rol, taak]`. Bij een stap worden ze samengevoegd, eerst de grootte en dan de toegang.
 - `snelkeuzes`: knoppen zoals "Studio Bakkie". De eerste is ook het profiel waarmee de pagina opent.
 - `ongebruikelijk`: een opmerking bij een vreemde combinatie.
-- `voorbeeldVoortgang`: de stappen die bij een profiel (`"duo-licht"`) al af staan. Een profiel zonder voorbeeld begint met de eerste stap af.
+- `voorbeeldVoortgang`: de stappen die bij een profiel (`"duo-licht"`) al af staan. Een profiel zonder voorbeeld begint bij de eerste stap, met niets afgerond.
 
 De voortgang van bezoekers staat in hun browser, per stap-id. Als je een id hernoemt, verdwijnt de voortgang van die stap.

@@ -120,7 +120,7 @@ window.ROADMAP = {
       "groot": {
         "kies": [
           ["Stuurgroep", "kiest en besluit"],
-          ["Teamleider pilot", "is het aanspreekpunt"]
+          ["Teamleider", "is het aanspreekpunt voor het eerste project"]
         ],
         "beheer": [
           ["IT", "richt het in volgens beleid"]
@@ -191,13 +191,19 @@ window.ROADMAP = {
     {
       "id": "fundament",
       "titel": "Fundament",
-      "uitleg": "Vaste volgorde: eerst een plek en afspraken.",
+      "uitleg": "Vaste volgorde: eerst een plek, toegang en afspraken.",
       "indeling": "kolommen"
     },
     {
-      "id": "project",
-      "titel": "Multi-Mind in één project",
-      "uitleg": "Tot de eerste kennisronde rond is.",
+      "id": "kennis",
+      "titel": "Multi-Mind en algemene kennis",
+      "uitleg": "Eerst de gedeelde kennis op orde en in sync, voordat er projecten bij komen.",
+      "indeling": "kolommen"
+    },
+    {
+      "id": "projecten",
+      "titel": "Projecten aansluiten",
+      "uitleg": "Als de algemene kennis staat: een eerste project krijgt een eigen laag die naar de organisatiekennis verwijst.",
       "indeling": "kolommen"
     },
     {
@@ -233,48 +239,11 @@ window.ROADMAP = {
   ],
   "stappen": [
     {
-      "id": "f1",
-      "fase": "fundament",
-      "titel": "Pilotproject kiezen",
-      "labels": ["team"],
-      "nodig": [],
-      "soort": "kies",
-      "actie": "Kies één lopend project waarop je de werkwijze een paar weken uitprobeert.",
-      "waarom": "Een echte opdracht laat zien of de kennis klopt en of het werk sneller gaat. Met één project blijft het overzichtelijk.",
-      "links": [
-        {
-          "soort": "artikel",
-          "slug": "gedeeld-kennisgeheugen",
-          "titel": "Eén gedeeld kennisgeheugen voor mens en AI"
-        }
-      ],
-      "afgerondAls": "Het project is gekozen en iedereen weet waarom juist dit project.",
-      "rollenVoorProfiel": {
-        "duo-licht": [
-          ["Beide teamleden", "kiezen samen een project"]
-        ],
-        "klein-gemiddeld": [
-          ["Eigenaren", "kiezen het project"],
-          ["Bijdrager", "denkt mee over wat het moet opleveren"]
-        ]
-      },
-      "tips": {
-        "grootte": {
-          "klein": "Kies een klus die iedereen kent, zodat de hele groep meteen kan meedoen.",
-          "groot": "Kies een team dat open staat voor experimenten, niet het drukste of meest gevoelige project."
-        },
-        "toegang": {
-          "streng": "Kies een project binnen één domein. Dan heb je één domeinbeheerder en minder rechten om te regelen."
-        }
-      },
-      "nogAfTeStemmen": "De criteria voor een pilotproject zijn nog niet afgestemd."
-    },
-    {
       "id": "f2",
       "fase": "fundament",
       "titel": "Private kennisrepo aanmaken",
       "labels": ["git"],
-      "nodig": ["f1"],
+      "nodig": [],
       "soort": "beheer",
       "actie": "Maak een private repository aan voor de gedeelde kennis.",
       "waarom": "GitHub is de verbindingslaag: elke wijziging heeft een auteur, een geschiedenis en een review.",
@@ -457,7 +426,7 @@ window.ROADMAP = {
     },
     {
       "id": "m1",
-      "fase": "project",
+      "fase": "kennis",
       "kolom": 1,
       "titel": "Organizational Mind inrichten",
       "labels": ["context"],
@@ -497,7 +466,6 @@ window.ROADMAP = {
       },
       "tips": {
         "grootte": {
-          "klein": "Begin klein: werkwijze, toon en de vijf vragen die klanten het vaakst stellen.",
           "groot": "Zet alleen kennis neer die voor alle teams geldt. Teamkennis hoort in de Project Minds."
         },
         "toegang": {
@@ -506,48 +474,8 @@ window.ROADMAP = {
       }
     },
     {
-      "id": "m2",
-      "fase": "project",
-      "kolom": 2,
-      "titel": "Project Mind koppelen",
-      "labels": ["context"],
-      "nodig": ["m1"],
-      "soort": "inricht",
-      "actie": "Geef het pilotproject een eigen kennislaag die naar de organisatiekennis verwijst.",
-      "waarom": "Projectkennis hoort bij het project; studiokennis bij de organisatie. Zo laadt een sessie alleen wat nodig is.",
-      "links": [
-        {
-          "soort": "artikel",
-          "slug": "multi-mind-architectuur",
-          "titel": "De Multi-Mind-architectuur"
-        },
-        {
-          "soort": "instructie",
-          "slug": "multi-mind-opzetten/5",
-          "titel": "Een projectrepository opzetten"
-        }
-      ],
-      "verdieping": [
-        {
-          "soort": "artikel",
-          "slug": "personal-mind-prive-en-gedeeld",
-          "titel": "Verdieping: je Personal Mind"
-        }
-      ],
-      "afgerondAls": "Het pilotproject heeft een eigen projectlaag die naar de organisatiekennis verwijst.",
-      "rollenVoorProfiel": {
-        "duo-licht": [
-          ["Beide teamleden", "een van beiden koppelt, de ander controleert"]
-        ],
-        "klein-gemiddeld": [
-          ["Eigenaar", "koppelt de projectlaag"],
-          ["Bijdrager", "test of de projectkennis klopt"]
-        ]
-      }
-    },
-    {
       "id": "m3",
-      "fase": "project",
+      "fase": "kennis",
       "kolom": 2,
       "titel": "Eén AI-tool koppelen",
       "labels": ["agent"],
@@ -581,16 +509,67 @@ window.ROADMAP = {
       }
     },
     {
+      "id": "m5",
+      "fase": "kennis",
+      "kolom": 2,
+      "titel": "Algemene kennis aanvullen",
+      "labels": ["context", "team"],
+      "nodig": ["m1"],
+      "soort": "ieder",
+      "actie": "Vul de organisatiekennis aan met wat voor iedereen geldt: werkwijze, standaarden, tools en genomen besluiten.",
+      "waarom": "Elke AI-sessie begint bij deze kennis. Hoe vollediger en actueler die is, hoe minder je per project opnieuw uitlegt. Projecten bouwen hier later op voort.",
+      "links": [
+        {
+          "soort": "artikel",
+          "slug": "gedeeld-kennisgeheugen",
+          "titel": "Eén gedeeld kennisgeheugen voor mens en AI"
+        },
+        {
+          "soort": "instructie",
+          "slug": "korte-opdrachten-instellen/4",
+          "titel": "Kennis voorstellen met k-push"
+        },
+        {
+          "soort": "instructie",
+          "slug": "kennisreview-houden",
+          "titel": "Een wekelijkse kennisreview houden"
+        }
+      ],
+      "afgerondAls": {
+        "licht": "De index verwijst naar de werkwijze, minstens één standaard en de belangrijkste besluiten, en een nieuwe sessie kan daar zonder extra uitleg mee werken.",
+        "gemiddeld": "Een eigenaar heeft de eerste onderwerpen goedgekeurd: werkwijze, minstens één standaard en de belangrijkste besluiten staan in de index.",
+        "streng": "Elk domein heeft zijn eerste kennis, goedgekeurd door de domeinbeheerder, en de index verwijst ernaar."
+      },
+      "rollenVoorProfiel": {
+        "duo-licht": [
+          ["Beide teamleden", "vullen elk een onderwerp aan en lezen dat van de ander"]
+        ],
+        "klein-gemiddeld": [
+          ["Eigenaren", "bepalen welke onderwerpen eerst moeten en keuren goed"],
+          ["Bijdragers", "stellen kennis voor via de inbox"]
+        ]
+      },
+      "tips": {
+        "grootte": {
+          "klein": "Begin klein: werkwijze, toon en de vijf vragen die klanten het vaakst stellen.",
+          "groot": "Laat elk team één onderwerp aanleveren via de inbox. Het kernteam voegt samen wat voor iedereen geldt."
+        },
+        "toegang": {
+          "streng": "Zet per domein alleen kennis neer die de domeinbeheerder heeft goedgekeurd. Gevoelige kennis gaat naar de afgeschermde bron."
+        }
+      }
+    },
+    {
       "id": "m4",
-      "fase": "project",
+      "fase": "kennis",
       "kolom": 3,
       "titel": "Eerste kennisronde afronden",
-      "mijlpaal": "Eerste kennisronde rond",
+      "mijlpaal": "Kennisbron staat",
       "labels": ["context", "team"],
-      "nodig": ["m2", "m3"],
+      "nodig": ["m3", "m5"],
       "soort": "review",
       "actie": "Haal kennis op, stel iets nieuws voor, laat het reviewen en haal de goedgekeurde kennis op in een volgende sessie.",
-      "waarom": "Pas als de hele ronde werkt (ophalen, voorstellen, menselijke review, opnieuw ophalen) is de kennis echt gedeeld. Daarna kan het harnas in meerdere richtingen groeien.",
+      "waarom": "Pas als de hele ronde werkt (ophalen, voorstellen, menselijke review, opnieuw ophalen) is de algemene kennis echt gedeeld en in sync. Daarna kunnen projecten aansluiten en kan het harnas groeien.",
       "links": [
         {
           "soort": "artikel",
@@ -621,6 +600,85 @@ window.ROADMAP = {
           ["Eigenaar", "keurt goed of stuurt terug"]
         ]
       }
+    },
+    {
+      "id": "f1",
+      "fase": "projecten",
+      "titel": "Eerste project kiezen",
+      "labels": ["team"],
+      "nodig": ["m4"],
+      "soort": "kies",
+      "actie": "Kies één lopend project dat als eerste een eigen kennislaag krijgt.",
+      "waarom": "De algemene kennis staat en is getest. Met een echte opdracht zie je of die kennis klopt en wat er per project bij komt. Met één project blijft het overzichtelijk.",
+      "links": [
+        {
+          "soort": "artikel",
+          "slug": "multi-mind-architectuur",
+          "titel": "De Multi-Mind-architectuur"
+        }
+      ],
+      "afgerondAls": "Het project is gekozen en iedereen weet waarom juist dit project.",
+      "rollenVoorProfiel": {
+        "duo-licht": [
+          ["Beide teamleden", "kiezen samen een project"]
+        ],
+        "klein-gemiddeld": [
+          ["Eigenaren", "kiezen het project"],
+          ["Bijdrager", "denkt mee over wat het moet opleveren"]
+        ]
+      },
+      "tips": {
+        "grootte": {
+          "klein": "Kies een klus die iedereen kent, zodat de hele groep meteen kan meedoen.",
+          "groot": "Kies een team dat open staat voor experimenten, niet het drukste of meest gevoelige project."
+        },
+        "toegang": {
+          "streng": "Kies een project binnen één domein. Dan heb je één domeinbeheerder en minder rechten om te regelen."
+        }
+      },
+      "nogAfTeStemmen": "De criteria voor het eerste project zijn nog niet afgestemd.",
+      "kolom": 1
+    },
+    {
+      "id": "m2",
+      "fase": "projecten",
+      "kolom": 2,
+      "titel": "Project Mind koppelen",
+      "labels": ["context"],
+      "nodig": ["f1"],
+      "soort": "inricht",
+      "actie": "Geef het gekozen project een eigen kennislaag die naar de organisatiekennis verwijst.",
+      "waarom": "Projectkennis hoort bij het project; studiokennis bij de organisatie. Zo laadt een sessie alleen wat nodig is.",
+      "links": [
+        {
+          "soort": "artikel",
+          "slug": "multi-mind-architectuur",
+          "titel": "De Multi-Mind-architectuur"
+        },
+        {
+          "soort": "instructie",
+          "slug": "multi-mind-opzetten/5",
+          "titel": "Een projectrepository opzetten"
+        }
+      ],
+      "verdieping": [
+        {
+          "soort": "artikel",
+          "slug": "personal-mind-prive-en-gedeeld",
+          "titel": "Verdieping: je Personal Mind"
+        }
+      ],
+      "afgerondAls": "Het project heeft een eigen projectlaag die naar de organisatiekennis verwijst, en een sessie in het project haalt beide lagen op.",
+      "rollenVoorProfiel": {
+        "duo-licht": [
+          ["Beide teamleden", "een van beiden koppelt, de ander controleert"]
+        ],
+        "klein-gemiddeld": [
+          ["Eigenaar", "koppelt de projectlaag"],
+          ["Bijdrager", "test of de projectkennis klopt"]
+        ]
+      },
+      "mijlpaal": "Eerste project aangesloten"
     },
     {
       "id": "h1",
@@ -791,7 +849,7 @@ window.ROADMAP = {
       "route": "werk",
       "titel": "Vaste taak, zelfde instructies",
       "labels": ["agent", "team"],
-      "nodig": ["m4"],
+      "nodig": ["m4", "m2"],
       "soort": "test",
       "actie": "Laat een collega een terugkerende taak uitvoeren en laat een ander die reviewen met dezelfde projectinstructies.",
       "waarom": "Als twee mensen met dezelfde instructies tot hetzelfde resultaat komen, is de werkwijze overdraagbaar.",
@@ -1032,7 +1090,7 @@ window.ROADMAP = {
       },
       "soort": "kies",
       "actie": "Controleer of het team de werkwijze zonder hulp kan herhalen.",
-      "waarom": "Opschalen lukt als eigenaarschap, workflow en onboarding los van de pilot overeind blijven.",
+      "waarom": "Opschalen lukt als eigenaarschap, workflow en onboarding los van het eerste project overeind blijven.",
       "links": [
         {
           "soort": "artikel",
@@ -1053,7 +1111,7 @@ window.ROADMAP = {
     }
   ],
   "voorbeeldVoortgang": {
-    "duo-licht": ["f1", "f2", "f3", "f4", "m1", "m2", "m3", "m4"],
-    "klein-gemiddeld": ["f1", "f2"]
+    "duo-licht": ["f1", "f2", "f3", "f4", "m1", "m2", "m3", "m4", "m5"],
+    "klein-gemiddeld": ["f2"]
   }
 };

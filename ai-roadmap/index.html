@@ -284,6 +284,7 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .role { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 15px; }
 .role b { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
 .role span { color: var(--muted); padding-top: 2px; }
+@media (max-width: 520px) { .role { grid-template-columns: 1fr; gap: 4px; } .role b { justify-self: start; white-space: normal; } }
 .links { display: grid; gap: 8px; }
 .lg-link { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); transition: border-color .2s, transform .2s var(--ease); }
 .lg-link .lk-meta { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1; }
@@ -497,7 +498,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
         <div class="blok">
           <h3>Nog af te stemmen</h3>
           <ul>
-            <li>De criteria voor een pilotproject.</li>
+            <li>De criteria voor het eerste project.</li>
             <li>De voorwaarden om op te schalen. Nu voorgesteld: eigenaarschap, een herhaalbare workflow en werkende onboarding.</li>
             <li>Een korte uitrolinstructie voor een tweede project.</li>
             <li>Gedeelde voortgang: in teamgebruik hoort die per organisatie bewaard te worden, niet in de browser.</li>
@@ -575,7 +576,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
   if (!ACCESS[state.access]) state.access = Object.keys(ACCESS)[0];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const combo = () => `${state.size}-${state.access}`;
-  const P = () => state.progress[combo()] || (state.progress[combo()] = { done: ['f1'], recheck: [] });
+  const P = () => state.progress[combo()] || (state.progress[combo()] = { done: [], recheck: [] });
   const isDone = id => P().done.includes(id);
   const status = id => {
     const p = P();
