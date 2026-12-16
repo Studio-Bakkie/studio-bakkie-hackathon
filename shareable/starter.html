@@ -418,6 +418,13 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .st-grid .card li::before { content: "– "; color: var(--accent); }
 .st-two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
 .st-stack { display: grid; gap: 18px; }
+.lh-steps { list-style: none; display: grid; gap: 18px; counter-reset: ls; }
+.lh-step { counter-increment: ls; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px; align-items: start; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 28px; }
+.lh-step h3 { font-family: var(--f-head); font-weight: 600; font-size: 22px; line-height: 1.2; display: flex; gap: 12px; align-items: baseline; }
+.lh-step h3::before { content: counter(ls); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--esp); color: var(--foam); font: 500 13px/30px var(--f-mono); text-align: center; }
+.lh-step p { color: var(--muted); font-size: 16px; margin-top: 8px; }
+.lh-step-code { display: grid; gap: 12px; min-width: 0; }
+@media (max-width: 960px) { .lh-step { grid-template-columns: 1fr; gap: 16px; padding: 20px; } }
 .st-note { font-size: 15px; color: rgba(244,237,226,.72); margin-top: -6px; }
 .st-note a { color: var(--foam); }
 .st-note code { font-family: var(--f-mono); font-size: .86em; }
@@ -478,6 +485,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <ul class="nav-links" id="nav-links">
           <li><a href="#inhoud">Wat erin zit</a></li>
           <li><a href="#ophalen">Ophalen</a></li>
+          <li><a href="#stappen">Stappenplan Learning Heroes</a></li>
           <li><a href="#profiel">Per profiel</a></li>
           <li><a href="#bestanden">Alle bestanden</a></li>
         </ul>
@@ -497,7 +505,8 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <p class="hero-intro" data-only="algemeen">Alles wat je nodig hebt om in je eigen organisatie een gedeeld AI-geheugen neer te zetten: de skills, de templates, de automatische kennis-merge en de rollen. Zonder kennis van een andere organisatie erin. Je haalt hem op, kopieert hem naar je eigen private repository en vult hem samen in.</p>
         <p class="hero-intro" data-only="lh" hidden>De starterset, al ingericht voor Learning Heroes: klein team met gemiddelde toegang. De eigenaren beslissen wat waar is, ook over het verhaal van de organisatie. Design beheert de visuele identiteit, techniek de platforms en de code, elk in een eigen map. Iedereen stelt voor via de inbox. Met een Project Mind per leertraject.</p>
         <div class="ctas">
-          <a href="#ophalen" class="btn btn-primary">Zo haal je hem op <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="#ophalen" class="btn btn-primary" data-only="algemeen">Zo haal je hem op <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="#stappen" class="btn btn-primary" data-only="lh" hidden>Naar het stappenplan <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a href="#bestanden" class="btn btn-secondary">Bekijk alle bestanden</a>
         </div>
       </div>
@@ -542,7 +551,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
     </div>
   </section>
 
-  <section id="ophalen" class="bg-esp">
+  <section id="ophalen" class="bg-esp" data-only="algemeen">
     <div class="wrap">
       <div class="head">
         <span class="mono pill pill-dark"><span class="num">02</span>Ophalen</span>
@@ -596,6 +605,59 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
           <a class="btn btn-primary" href="research.html#instructie-multi-mind-vanaf-nul">Multi-Mind opzetten vanaf nul <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </aside>
       </div>
+    </div>
+  </section>
+
+  <section id="stappen" class="bordered bg-paper" data-only="lh" hidden>
+    <div class="wrap">
+      <div class="head">
+        <span class="mono pill"><span class="num">02</span>Stappenplan</span>
+        <h2>Van lege organisatie tot werkende Multi&#8209;Mind.</h2>
+        <p>Voor de GitHub-organisatie <code>Learning-Heroes-033</code>, met de repo <code>multi-mind</code> al aangemaakt. Vervang <code>&lt;login&gt;</code> door GitHub-gebruikersnamen. Op een Mac, met Claude Code.</p>
+      </div>
+      <ol class="lh-steps">
+          <li class="lh-step"><div class="lh-step-text"><h3>Gereedschap installeren</h3><p>Eenmalig per computer, in Terminal. Geen Homebrew? Installeer dat eerst via brew.sh.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>brew install git gh
+curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Inloggen en de organisatie dichtzetten</h3><p>Zet eerst tweestapsverificatie aan op je persoonlijke account: Settings &gt; Password and authentication. Daarna lezen leden standaard alleen, en maken ze zelf geen repo&#x27;s aan.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>gh auth login
+gh api -X PATCH orgs/Learning-Heroes-033 -f default_repository_permission=read -F members_can_create_repositories=false</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>De lege repo koppelen aan een lokale map</h3><p>De repo Learning-Heroes-033/multi-mind bestaat al op GitHub. Clonen koppelt hem aan ~/kennis/multi-mind. De melding “empty repository” is normaal.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>mkdir -p ~/kennis &amp;&amp; cd ~/kennis
+gh repo clone Learning-Heroes-033/multi-mind</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>De starterset erin zetten</h3><p>Haalt alleen de starterset op en kopieert de Learning Heroes-variant, inclusief .github.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>cd ~/kennis
+git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git multi-mind-starter
+cd multi-mind-starter &amp;&amp; git sparse-checkout set shareable/starter
+cp -R ~/kennis/multi-mind-starter/shareable/starter/learning-heroes/multi-mind/. ~/kennis/multi-mind/
+cd ~/kennis/multi-mind &amp;&amp; claude</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Logins invullen en de eerste versie pushen</h3><p>Een lege repo heeft nog geen main, dus de eerste versie gaat direct naar main. Daarna gaat alles via pull requests.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Dit is de Multi-Mind van Learning Heroes (GitHub: Learning-Heroes-033/multi-mind), gevuld met de starterset. Lees README.md en organization-mind/INDEX.md.
+Vul in .github/kennis-rollen.txt de logins in: eigenaren &lt;login&gt;, &lt;login&gt;; design &lt;login&gt;; techniek &lt;login&gt;. Wijzig verder niets.
+Laat de diff zien. Is de repo nog leeg, commit dan &quot;Starterset Learning Heroes&quot; en push naar main. Heeft hij al commits, werk dan op branch setup/multi-mind en open een PR. Merge niets zelf.</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Automatisch mergen aanzetten</h3><p>Geeft de workflow rechten om kennis-PR&#x27;s te mergen en eigenaren als reviewer te vragen.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>gh api -X PUT repos/Learning-Heroes-033/multi-mind/actions/permissions/workflow -f default_workflow_permissions=write -F can_approve_pull_request_reviews=true</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Teams en toegang</h3><p>Vier teams met schrijfrechten op de repo. Wie wat mag vastleggen, regelt het rollenbestand. Herhaal de laatste regel per persoon en per team.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>for t in eigenaren design techniek medewerkers; do
+  gh api orgs/Learning-Heroes-033/teams -f name=$t -f privacy=closed
+  gh api -X PUT orgs/Learning-Heroes-033/teams/$t/repos/Learning-Heroes-033/multi-mind -f permission=push
+done
+gh api -X PUT orgs/Learning-Heroes-033/teams/design/memberships/&lt;login&gt; -f role=member</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Testen met een eerste voorstel</h3><p>Binnen een minuut hoort deze PR vanzelf te mergen. Zo niet: kijk in het tabblad Actions.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Volg organization-mind/skills/knowledge-push/SKILL.md voor dit inzicht: &quot;Learning Heroes gebruikt één Multi-Mind als gedeelde kennisbron.&quot; Eén record in de inbox, op een branch, push en open een PR. Merge niets zelf.</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Collega's laten aansluiten</h3><p>Iedereen cloont de repo in de eigen map ~/kennis en koppelt de eigen AI-tool.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>mkdir -p ~/kennis &amp;&amp; cd ~/kennis
+gh repo clone Learning-Heroes-033/multi-mind</code></pre>
+</div></div></li>
+      </ol>
     </div>
   </section>
 
