@@ -10,7 +10,7 @@ Doel: iemand werkt binnen een uur met Claude en ChatGPT die de kennis van Learni
 | [claude-project.md](claude-project.md) | Claude-project aanmaken en koppelen aan GitHub, met de projectinstructie om te plakken |
 | [chatgpt-project.md](chatgpt-project.md) | Hetzelfde voor ChatGPT |
 | [kennis-ophalen.md](kennis-ophalen.md) | Bestaande chats en historie omzetten in voorstellen voor de Multi-Mind |
-| [deep-scan.md](deep-scan.md) | Grondige route: per belangrijke chat alles eruit halen, met review van persoonlijke punten |
+| [deep-scan.md](deep-scan.md) | Grondige route: per belangrijke chat alles eruit halen, met kennis per klant en review van persoonlijke punten |
 
 ## Twee routes: kennisdeler of bouwer
 
@@ -94,6 +94,6 @@ Klaar als: iedereen weet waar de kennis staat, hoe je iets vastlegt en wanneer d
 
 ## Grenzen
 
-- Geen klantnamen, deelnemersgegevens, wachtwoorden of privézaken in de Multi-Mind. Exports van chats blijven op je eigen computer.
+- Klantkennis mag in de Multi-Mind, in `klanten/` (zie [klanten/README.md](../klanten/README.md)). Nooit gegevens van deelnemers of van mensen bij klanten, wachtwoorden of privézaken. Exports van chats blijven op je eigen computer.
 - De GitHub-koppeling in ChatGPT kan alleen lezen. Vastleggen loopt via Claude Code.
 - Menu-namen in Claude en ChatGPT veranderen geregeld. Klopt een stap niet meer, zoek dan op de helppagina's van Claude en OpenAI en pas dit bestand aan.

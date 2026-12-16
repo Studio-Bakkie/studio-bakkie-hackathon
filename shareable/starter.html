@@ -478,6 +478,9 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .vswitch button:not([aria-pressed="true"]):hover { background: var(--cream); color: var(--esp); }
 .vswitch-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .vswitch-wrap .mono { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+.scan-switch .vswitch, .scan-switch .mono { margin: 0; }
+[data-scan-panel][hidden] { display: none; }
+.scan-long pre { max-height: 420px; overflow: auto; }
 [data-only][hidden] { display: none !important; }
 .lh-roles { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 16px; }
 .lh-roles th, .lh-roles td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -556,7 +559,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
     <div class="wrap">
       <div class="head">
         <span class="mono pill"><span class="num">01</span>Wat erin zit</span>
-        <h2 data-only="algemeen">Zes onderdelen en een onboarding, &eacute;&eacute;n repository.</h2><h2 data-only="lh" hidden>De algemene set, plus zes aanvullingen voor Learning Heroes.</h2>
+        <h2 data-only="algemeen">Zes onderdelen en een onboarding, &eacute;&eacute;n repository.</h2><h2 data-only="lh" hidden>De algemene set, plus acht aanvullingen voor Learning Heroes.</h2>
         <p>De starterset is de map <code>multi-mind/</code>. Kopieer je die naar je eigen repository, dan staat de hele structuur er in &eacute;&eacute;n keer.</p>
       </div>
       <div class="st-grid">
@@ -574,8 +577,10 @@ footer .mono { font-size: 12px; color: var(--muted); }
           <div class="card"><span class="path">organization-mind/design/</span><h3>Domein design</h3><ul><li>visuele-identiteit.md: logo, kleur, type, beeld</li><li>ontwerpafspraken.md</li><li>Design legt dit direct vast</li></ul></div>
           <div class="card"><span class="path">organization-mind/techniek/</span><h3>Domein techniek</h3><ul><li>development.md: code, review, publiceren</li><li>platforms.md: leerplatform en koppelingen</li><li>Techniek legt dit direct vast</li></ul></div>
           <div class="card"><span class="path">organization-mind/standards/ en workflows/</span><h3>Voor iedereen</h3><ul><li>didactiek.md en schrijven.md</li><li>leertraject-ontwikkelen.md en oplevering.md</li><li>Eigenaren leggen vast, de rest stelt voor</li></ul></div>
+          <div class="card"><span class="path">organization-mind/klanten/</span><h3>Kennis per klant</h3><ul><li>Eén bestand per klant: afspraken, wat werkte</li><li>Rollen in plaats van namen, geen deelnemersgegevens</li><li>Alleen de eigenaren leggen dit vast</li></ul></div>
           <div class="card"><span class="path">.github/kennis-rollen.txt</span><h3>Rechten staan klaar</h3><ul><li>Twee eigenaren, logins nog invullen</li><li>Domeinen voor design/ en techniek/</li><li>De inbox open voor iedereen</li></ul></div>
-          <div class="card"><span class="path">project-template/project-mind/</span><h3>Project Mind per leertraject</h3><ul><li>project.md met doelgroep, leerdoelen en vorm</li><li>inhoud/ voor modules en lesmateriaal</li><li>Geen gegevens van deelnemers</li></ul></div>
+          <div class="card"><span class="path">project-template/project-mind/</span><h3>Project Mind per leertraject</h3><ul><li>project.md met doelgroep, leerdoelen en vorm</li><li>inhoud/ voor modules en lesmateriaal</li><li>Voor deelnemersgegevens of klantmateriaal: aparte private repo</li></ul></div>
+          <div class="card"><span class="path">management-template/</span><h3>Vertrouwelijk: Management Mind</h3><ul><li>Aparte private repo die alleen de eigenaren lezen</li><li>Managementgesprekken en gevoelige klantafspraken</li><li>De deep scan zet vertrouwelijke punten in deel 4</li></ul></div>
         </div>
       </div>
     </div>
@@ -712,11 +717,11 @@ gh api -X PUT orgs/Learning-Heroes-033/teams/eigenaren/memberships/&lt;login&gt;
 - Gebruik de Multi-Mind als bron van waarheid voor ons aanbod, verhaal, tone of voice, design, didactiek en werkwijzen. Noem het bestand waar je iets vandaan haalt.
 - Staat iets er niet of staat er &quot;in te vullen&quot;, zeg dat dan en gok niet.
 - Komt er een besluit, les of herbruikbare aanpak langs die nog niet in de Multi-Mind staat, stel dan aan het eind voor om er een kennisvoorstel van te maken in het formaat van organization-mind/skills/knowledge-push/templates/knowledge-record.md.
-- Geen klantnamen, deelnemersgegevens of privézaken in kennisvoorstellen.
+- Klantkennis mag in een kennisvoorstel (klantnaam in de titel, rollen in plaats van namen van mensen). Geen deelnemersgegevens of privézaken.
 - Schrijf in het Nederlands, tenzij ik anders vraag.</code></pre>
 </div></div></li>
           <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Kennis synchroniseren</h3><p>Claude leest de kennis pas opnieuw als je in het project bij de GitHub-bron op <b>Sync</b> klikt. Doe dat na elke review, of als Claude iets ouds zegt. ChatGPT en Claude Code lezen altijd de nieuwste versie.</p></div></li>
-          <li class="lh-step"><div class="lh-step-text"><h3>Kennis uit oude chats halen</h3><p>Eenmalig. Stel deze vraag in een gewone chat, niet in het project, zodat Claude en ChatGPT je eerdere gesprekken gebruiken. Bewaar de antwoorden; die gebruik je in de volgende stap. Grondiger voor je belangrijkste chats: de deep scan in <code>organization-mind/onboarding/deep-scan.md</code>. Die levert een downloadbaar bestand en zet persoonlijke punten apart, zodat je ze zelf naloopt.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Vraag in een gewone chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+          <li class="lh-step"><div class="lh-step-text"><h3>Kennis uit oude chats halen</h3><p>Eenmalig. Kies hoe grondig. <b>Simpel:</b> stel de vraag in een gewone chat, niet in het project, zodat Claude en ChatGPT je eerdere gesprekken gebruiken. <b>Grondig:</b> de deep scan, voor je belangrijkste chats. Plak hem aan het eind van die chat; hij loopt het hele gesprek door en levert een downloadbaar bestand met organisatiekennis, kennis per klant, persoonlijke punten en vertrouwelijke punten apart, die je zelf naloopt. Vertrouwelijke punten gaan alleen naar de Management Mind van de eigenaren. Hoe je die review doet, staat in <code>organization-mind/onboarding/deep-scan.md</code>. Bewaar de antwoorden buiten GitHub; die gebruik je in de volgende stap.</p></div><div class="lh-step-code"><div class="vswitch-wrap scan-switch"><span class="mono">Soort scan</span><div class="vswitch" role="group" aria-label="Kies hoe grondig je kennis uit oude chats haalt"><button type="button" data-scan="simpel" aria-pressed="true">Simpel</button><button type="button" data-scan="grondig" aria-pressed="false">Grondig</button></div></div><div class="snippet" data-scan-panel="simpel"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Vraag in een gewone chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Vat alles samen wat je uit onze eerdere gesprekken weet over Learning Heroes. Gebruik deze kopjes en zet per punt hoe zeker je bent (zeker / waarschijnlijk / aanname):
 
 1. Aanbod: welke leertrajecten, voor wie, in welke vorm
@@ -727,8 +732,63 @@ gh api -X PUT orgs/Learning-Heroes-033/teams/eigenaren/memberships/&lt;login&gt;
 6. Didactiek: hoe we leertrajecten opbouwen
 7. Besluiten die we hebben genomen, met datum als je die weet
 8. Tools en platforms die we gebruiken
+9. Klanten: per klant wat we deden, afspraken en wat werkte (rollen in plaats van namen van mensen)
 
-Laat klantnamen, deelnemersgegevens en privézaken weg. Verzin niets: laat een kopje leeg als je het niet weet.</code></pre>
+Laat deelnemersgegevens, namen van mensen en privézaken weg. Laat ook vertrouwelijke managementzaken weg: gesprekken en afspraken tussen de eigenaren, personeelszaken, tarieven en contractafspraken. Verzin niets: laat een kopje leeg als je het niet weet.</code></pre>
+</div><div class="snippet scan-long" data-scan-panel="grondig" hidden><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Plak aan het eind van een oude chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Mandatory Full Conversation Deep Scan voor kennismigratie naar de Multi-Mind van Learning Heroes
+
+Primaire opdracht
+Analyseer deze conversatie zo volledig mogelijk, vanaf het allereerste bericht tot en met het laatste bericht vóór deze prompt. Dit is een volledige historische kennisextractie, geen samenvatting van de laatste berichten. Volledigheid gaat voor beknoptheid.
+
+Fase A — Conversation Discovery
+1. Noteer de chattitel, startdatum en einddatum, als die beschikbaar zijn.
+2. Inventariseer alle beschikbare berichten. Gebruik waar je kunt eerdere-chats-zoeken, geschiedenis of geheugen om berichten terug te halen die niet in je huidige context staan.
+3. Haal gepagineerde of afgekorte delen systematisch op en zoek expliciet naar ontbrekende periodes.
+4. Begin bij het oudste beschikbare bericht. Gebruik samenvattingen van oudere berichten alleen als aanvulling op de originele berichten.
+
+Fase B — Chronologische Deep Scan
+Werk van oud naar nieuw, bij lange chats in opeenvolgende batches. Extraheer per batch voordat je verdergaat en sla geen batches over. Let op: gebruikersberichten, relevante AI-antwoorden, correcties en feedback, gedeelde bestanden en screenshots, instructies en concrete gegevens, bronnen, besluiten met argumenten, afgewezen alternatieven, veranderde inzichten, eenmalig genoemde details en instructies aan de AI. Laat alleen betekenisloze ruis weg, zoals begroetingen.
+
+Fase C — Knowledge Recovery
+Doe een tweede ronde gericht op wat makkelijk gemist wordt: dingen die ik vroeg te onthouden, zelf ontwikkelde werkwijzen, exacte aantallen, instellingen en bedragen, wat niet werkte, correcties op eerdere AI-antwoorden, tegenstrijdige of verouderde informatie (markeer als historisch, niet verwijderen) en onderwerpen die nog niet af zijn.
+
+Fase D — Consolidatie
+Maak één Markdown-bestand met vier delen.
+
+Deel 1 — Organisatiekennis. Alleen wat duidelijk over de organisatie gaat. Verdeel over deze kopjes en zet bij elk punt hoe zeker het is (bevestigd / aanname / eerder AI-advies), met datum en context waar bekend:
+1. Aanbod: leertrajecten, voor wie, in welke vorm
+2. Team en rollen (functies, geen privégegevens)
+3. Kernbegrippen en woorden met een vaste betekenis
+4. Missie, visie, kernwaarden, positionering
+5. Tone of voice, met voorbeeldzinnen
+6. Didactiek en werkwijzen
+7. Besluiten, met datum en argumenten
+8. Tools en platforms
+9. Overig dat voor de organisatie waardevol is
+
+Deel 2 — Klanten. Zakelijke kennis over klanten en opdrachtgevers, met een kopje per klant (naam van de organisatie). Per klant: sector, wat we voor ze maakten of deden en wanneer, zakelijke afspraken en wensen, contactrollen, wat werkte en wat niet, besluiten met datum. Noem mensen bij de klant alleen met hun rol, nooit met naam of contactgegevens. Zet bij elk punt hoe zeker het is (bevestigd / aanname / eerder AI-advies). Laat bedragen, tarieven en intern materiaal van de klant weg; bedragen, tarieven en gevoelige afspraken horen in deel 4.
+
+Deel 3 — Persoonlijk of twijfel. Alles wat persoonlijk is, of waarvan je niet zeker weet of het over de organisatie of een klant gaat. Jij beslist hier niet; ik loop dit deel later zelf na. Zet elk punt als genummerde regel in dit vaste formaat:
+- [P-01] &lt;het punt&gt; | Label: PERSOONLIJK, KLANT of TWIJFEL | Waarom: &lt;één zin&gt; | Mogelijk voor kopje: &lt;nummer uit deel 1, klantnaam uit deel 2, of geen&gt; | Gevoelig: ja/nee (gegevens van deelnemers, namen of contactgegevens van mensen, gezondheid, geld, privézaken van anderen)
+Een klantnaam alleen maakt een punt niet gevoelig. Bij twijfel kies je TWIJFEL, niet PERSOONLIJK, en zet je het punt hier, niet in deel 1 of 2. Laat niets weg omdat het persoonlijk is. Vertrouwelijke managementzaken horen in deel 4, niet hier.
+
+Deel 4 — Vertrouwelijk. Alles wat alleen voor de eigenaren bedoeld is: managementgesprekken, afspraken tussen de eigenaren, strategie die nog niet gedeeld is, personeelszaken op hoofdlijnen (zonder gezondheid of privézaken), en gevoelige klantafspraken zoals tarieven, bedragen, contractafspraken, onderhandelingen en conflicten. Zet elk punt als genummerde regel in dit vaste formaat:
+- [V-01] &lt;het punt&gt; | Label: VERTROUWELIJK | Soort: gesprek, afspraak, klant of overig | Klant: &lt;naam van de organisatie of geen&gt; | Datum: &lt;als bekend&gt; | Zekerheid: bevestigd / aanname / eerder AI-advies
+Noem mensen bij klanten met hun rol. Gegevens van deelnemers, gezondheid en wachtwoorden laat je ook hier weg. Twijfel je tussen deel 3 en deel 4, kies dan deel 4.
+
+Verwijder duplicaten maar behoud unieke details. Markeer tegenstrijdigheden in plaats van zelf te kiezen. Citeer mijn oorspronkelijke instructies letterlijk waar dat kan. Er is geen maximale lengte. Verzin niets.
+
+Fase E — Completeness Audit
+Controleer vóór je afrondt: oudste bericht verwerkt, alle periodes en batches verwerkt, kleine onderwerpen meegenomen, expliciet te onthouden informatie gevonden, tegenstrijdigheden gecontroleerd, bijlagen meegenomen, ontbrekende delen benoemd. Kun je een punt alsnog uitvoeren, doe dat eerst.
+
+Fase F — Dekkingsrapport
+Sluit af met: startdatum, datum oudste en nieuwste verwerkte bericht, aantal berichten en batches (alleen als meetbaar), welke delen niet toegankelijk waren, welke retrievalmethoden je gebruikte, en de status FULL, PARTIAL of UNKNOWN. Gebruik FULL alleen als volledige dekking aantoonbaar is. Verzin geen aantallen of datums.
+
+Oplevering
+Geef het resultaat als downloadbaar Markdown-bestand met de naam &lt;jjjj-mm-dd&gt;-&lt;korte-chattitel&gt;.md. Kun je geen bestand maken, zet het dan volledig in één codeblok.
+
+Begin direct met Fase A en doorloop daarna alle fasen.</code></pre>
 </div></div></li>
           <li class="lh-step"><div class="lh-step-text"><h3>Uploaden naar de Multi-Mind</h3><p>Open claude.ai/code en kies <code>multi-mind</code>. Plak wat je wilt vastleggen, zoals de antwoorden uit de vorige stap of een voorstel uit een chat. Claude zet het in de inbox; dat gaat vanzelf.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Zeg tegen Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Leg dit vast als kennisvoorstel:</code></pre>
@@ -827,6 +887,12 @@ Laat klantnamen, deelnemersgegevens en privézaken weg. Verzin niets: laat een k
     lh: { json: 'starter/learning-heroes.json', gh: 'https://github.com/Studio-Bakkie/studio-bakkie-hackathon/blob/main/shareable/starter/learning-heroes/multi-mind/' },
   };
   let GH = VAR.algemeen.gh;
+  // Keuze simpel of grondig bij kennis uit oude chats
+  document.querySelectorAll('.scan-switch button').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.scan;
+    document.querySelectorAll('[data-scan-panel]').forEach(p => { p.hidden = p.dataset.scanPanel !== v; });
+    document.querySelectorAll('.scan-switch button').forEach(x => x.setAttribute('aria-pressed', x.dataset.scan === v));
+  }));
   // Kopieerknoppen
   document.addEventListener('click', async e => {
     const btn = e.target.closest('[data-copy]'); if (!btn) return;
@@ -867,12 +933,12 @@ Laat klantnamen, deelnemersgegevens en privézaken weg. Verzin niets: laat een k
     if (!VAR[v]) v = 'algemeen';
     GH = VAR[v].gh;
     document.querySelectorAll('[data-only]').forEach(el => { el.hidden = el.dataset.only !== v; });
-    document.querySelectorAll('.vswitch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    document.querySelectorAll('.vswitch button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
     try { localStorage.setItem('starter-variant', v); } catch {}
     load(v).then(render).catch(fail);
   };
   const fail = () => { tree.innerHTML = '<p class="fb-dir">Kon de bestanden niet laden. Bekijk ze op <a href="https://github.com/Studio-Bakkie/studio-bakkie-hackathon/tree/main/shareable/starter">GitHub</a>.</p>'; };
-  document.querySelectorAll('.vswitch button').forEach(b => b.addEventListener('click', () => setVariant(b.dataset.v)));
+  document.querySelectorAll('.vswitch button[data-v]').forEach(b => b.addEventListener('click', () => setVariant(b.dataset.v)));
   let start = new URLSearchParams(location.search).get('variant') || (location.hash === '#learning-heroes' ? 'lh' : null);
   if (start === 'learning-heroes') start = 'lh';
   if (!start) { try { start = localStorage.getItem('starter-variant'); } catch {} }

@@ -18,6 +18,9 @@
 eigenaar: login-eigenaar-1
 eigenaar: login-eigenaar-2
 
+# Klantkennis in organization-mind/klanten/ is alleen van de eigenaren: daar komt
+# bewust geen domeinregel, dus een PR van een ander wacht op een eigenaar.
+
 # Domein design: visuele identiteit en ontwerpafspraken. Meer mensen: komma ertussen.
 domein organization-mind/design/: login-designer
 
