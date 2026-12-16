@@ -52,6 +52,7 @@ cp -R ~/kennis/multi-mind/organization-mind/skills/knowledge-push ~/.claude/skil
 
 ## Koppel Claude op claude.ai
 
+- Werk je met strenge toegang? Gebruik alleen de tools en accounts die IT heeft goedgekeurd, en koppel nooit een afgeschermde bron aan een chat-tool. Zie [Afgeschermde kennisbronnen inrichten](#instructie-afgeschermde-bronnen-inrichten).
 - Maak in Claude een Project.
 - Kies bij de projectkennis **GitHub** en selecteer in `multi-mind` alleen `organization-mind/`, zonder `inbox/`.
 - Plak in de projectinstructies:

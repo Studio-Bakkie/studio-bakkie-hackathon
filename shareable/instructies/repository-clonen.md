@@ -27,6 +27,8 @@ gh auth login
 
 > **Let op:** gebruik je eigen account, nooit een gedeeld wachtwoord.
 
+- Logt je organisatie in via de bedrijfsaccount (SSO)? Open dan op GitHub **Settings > Applications > Authorized OAuth Apps > GitHub CLI** en klik bij je organisatie op **Grant** of **Authorize**. Anders zie je de repositories van de organisatie niet.
+
 ## Maak de werkmap
 
 - Maak één map waarin alle repositories naast elkaar komen:
