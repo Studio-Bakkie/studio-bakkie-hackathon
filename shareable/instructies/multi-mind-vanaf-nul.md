@@ -14,7 +14,7 @@ tools: github
 - Een **Multi-Mind** is één private GitHub-repository met de gedeelde kennis van de organisatie. Elke AI-tool begint daar.
 - Je bouwt drie lagen: de **Organizational Mind** (wat voor iedereen geldt), een **Project Mind** per project (in een eigen repository) en een **Personal Mind** per persoon (alleen lokaal).
 - Nieuwe kennis gaat als voorstel naar een inbox. Een vast reviewmoment maakt er goedgekeurde kennis van.
-- Alles wat je nodig hebt staat openbaar in de **starterset**: skills, templates, de workflow die kennis automatisch merget en de scripts voor rollen. Er staat geen kennis van een andere organisatie in.
+- Alles wat je nodig hebt staat openbaar in de **starterset**: skills, templates, de workflow die kennis automatisch merget en de scripts voor rollen. Er staat geen kennis van een andere organisatie in. Bekijk vooraf elk bestand op de pagina [Starterset](starter.html).
 - De volgorde komt uit de AI-roadmap: eerst het fundament (GitHub, toegang, clonen), dan de algemene kennis, pas daarna projecten.
 
 ## Kies je profiel

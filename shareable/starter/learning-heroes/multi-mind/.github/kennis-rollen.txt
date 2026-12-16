@@ -1,0 +1,28 @@
+# Rollen in de Multi-Mind van Learning Heroes: wie kennis direct waarheid mag maken.
+# Uitleg: organization-mind/workflows/knowledge-review.md, sectie "Rollen".
+#
+# Regels (één per regel, # is commentaar, GitHub-logins zonder @):
+#   eigenaar: <login>              Kennis-PR's van deze persoon mergen direct, overal.
+#   domein <pad>: <login>, <login>  Kennis-PR's onder dit pad mergen direct voor deze personen.
+#                                   Eindigt het pad op /, dan geldt het voor de hele map.
+#                                   * betekent: iedereen met schrijfrechten.
+# Wie voor een pad geen eigenaar is en er geen domein heeft, is daar bijdrager:
+# die PR merget niet vanzelf, maar wacht tot een eigenaar hem bekijkt en merget.
+#
+# Dit bestand staat in .github/ en valt daardoor zelf altijd onder handmatige review.
+#
+# VUL IN: vervang de logins hieronder door de echte GitHub-logins.
+
+# De twee eigenaren: bepalen wat Learning Heroes als waarheid vastlegt,
+# ook het verhaal en de toon in organization-mind/identiteit/.
+eigenaar: login-eigenaar-1
+eigenaar: login-eigenaar-2
+
+# Domein design: visuele identiteit en ontwerpafspraken. Meer mensen: komma ertussen.
+domein organization-mind/design/: login-designer
+
+# Domein techniek: development en platforms.
+domein organization-mind/techniek/: login-developer
+
+# Voorstellen in de inbox zijn nog geen waarheid: iedereen mag ze direct toevoegen.
+domein organization-mind/inbox/: *
