@@ -436,6 +436,19 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .fb-gh:hover { border-color: var(--foam); }
 .fb-note { margin-top: 14px; font-size: 15px; color: var(--muted); }
 .fb-note a, .head p a { color: var(--accent-dark); }
+.vswitch { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--esp); margin: 0 0 22px; flex-wrap: wrap; }
+.vswitch button { border: 0; background: none; min-height: 38px; padding: 0 18px; border-radius: 999px; font: 500 15px/1 var(--f-body); color: var(--muted); cursor: pointer; }
+.vswitch button[aria-pressed="true"] { background: var(--esp); color: var(--cream); }
+.vswitch button:not([aria-pressed="true"]):hover { background: var(--cream); color: var(--esp); }
+.vswitch-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.vswitch-wrap .mono { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+[data-only][hidden] { display: none !important; }
+.lh-roles { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 16px; }
+.lh-roles th, .lh-roles td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lh-roles th { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--cream); }
+.lh-roles td code { font-family: var(--f-mono); font-size: .86em; background: var(--cream); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+.lh-scroll { overflow-x: auto; }
+.lh-extra { margin-top: 20px; }
 @media (max-width: 1100px) { .st-grid { grid-template-columns: repeat(2, 1fr); } .st-two { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .fb { grid-template-columns: 1fr; } .fb-tree { position: static; max-height: 320px; } }
 @media (max-width: 640px) { .st-grid { grid-template-columns: 1fr; } }
@@ -474,21 +487,24 @@ footer .mono { font-size: 12px; color: var(--muted); }
   <header class="hero">
     <div class="wrap">
       <div>
+        <div class="vswitch-wrap"><span class="mono">Variant</span><div class="vswitch" role="group" aria-label="Kies de variant van de starterset"><button type="button" data-v="algemeen" aria-pressed="true">Algemeen</button><button type="button" data-v="lh" aria-pressed="false">Learning Heroes</button></div></div>
         <span class="eyebrow mono pill">Multi-Mind &nbsp;/&nbsp; Starterset</span>
-        <h1>Een lege Multi&#8209;Mind,<br>klaar om te kopi&euml;ren.</h1>
-        <p class="hero-intro">Alles wat je nodig hebt om in je eigen organisatie een gedeeld AI-geheugen neer te zetten: de skills, de templates, de automatische kennis-merge en de rollen. Zonder kennis van een andere organisatie erin. Je haalt hem op, kopieert hem naar je eigen private repository en vult hem samen in.</p>
+        <h1 data-only="algemeen">Een lege Multi&#8209;Mind,<br>klaar om te kopi&euml;ren.</h1>
+        <h1 data-only="lh" hidden>De Multi&#8209;Mind<br>voor Learning Heroes.</h1>
+        <p class="hero-intro" data-only="algemeen">Alles wat je nodig hebt om in je eigen organisatie een gedeeld AI-geheugen neer te zetten: de skills, de templates, de automatische kennis-merge en de rollen. Zonder kennis van een andere organisatie erin. Je haalt hem op, kopieert hem naar je eigen private repository en vult hem samen in.</p>
+        <p class="hero-intro" data-only="lh" hidden>De starterset, al ingericht voor Learning Heroes: klein team met gemiddelde toegang. Twee eigenaren beslissen wat waar is, de designer en de developer hebben een eigen domein, en iedereen stelt voor via de inbox. Met lege standaarden voor didactiek, schrijven, design en development, en een Project Mind per leertraject.</p>
         <div class="ctas">
           <a href="#ophalen" class="btn btn-primary">Zo haal je hem op <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a href="#bestanden" class="btn btn-secondary">Bekijk alle bestanden</a>
         </div>
       </div>
       <aside class="ticket" aria-label="In cijfers">
-        <span class="mono pill pill-dark">Starterset</span>
+        <span class="mono pill pill-dark" data-only="algemeen">Starterset · algemeen</span><span class="mono pill pill-dark" data-only="lh" hidden>Starterset · Learning Heroes</span>
         <div class="stat"><b id="st-count">59</b><span>bestanden, allemaal Markdown, scripts of instellingen</span></div>
         <div class="divider"></div>
         <div class="stat"><b>3</b><span>skills: Knowledge Pull, Push en Review</span></div>
         <div class="divider"></div>
-        <div class="stat"><b>3</b><span>lagen: organisatie, project en persoonlijk</span></div>
+        <div class="stat" data-only="algemeen"><b>3</b><span>lagen: organisatie, project en persoonlijk</span></div><div class="stat" data-only="lh" hidden><b>2</b><span>eigenaren, plus domeinen voor design en development</span></div>
         <div class="divider"></div>
         <a class="note" href="https://github.com/Studio-Bakkie/studio-bakkie-hackathon/tree/main/shareable/starter" target="_blank" rel="noopener" style="color:inherit">Openbaar op GitHub: shareable/starter &rarr;</a>
       </aside>
@@ -499,7 +515,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
     <div class="wrap">
       <div class="head">
         <span class="mono pill"><span class="num">01</span>Wat erin zit</span>
-        <h2>Zes onderdelen, &eacute;&eacute;n repository.</h2>
+        <h2 data-only="algemeen">Zes onderdelen, &eacute;&eacute;n repository.</h2><h2 data-only="lh" hidden>Zes onderdelen, plus wat Learning Heroes erbij krijgt.</h2>
         <p>De starterset is de map <code>multi-mind/</code>. Kopieer je die naar je eigen repository, dan staat de hele structuur er in &eacute;&eacute;n keer.</p>
       </div>
       <div class="st-grid">
@@ -509,6 +525,14 @@ footer .mono { font-size: 12px; color: var(--muted); }
 <div class="card"><span class="path">organization-mind/tooling/claude-code/</span><h3>Kennisflow voor Claude Code</h3><ul><li>Hooks: bij de start ophalen, onderweg concepten</li><li>install.sh met proefrun en back-up</li><li>Korte opdrachten /k-pull en /k-push</li></ul></div>
 <div class="card"><span class="path">project-template/</span><h3>Project Mind</h3><ul><li>Kopieer naar een private repo per project</li><li>AGENTS.md en CLAUDE.md met verwijzingen</li><li>Lees- maar geen schrijfrechten op multi-mind</li></ul></div>
 <div class="card"><span class="path">personal-template/</span><h3>Personal Mind</h3><ul><li>Kopieer naar ~/personal-mind op je eigen computer</li><li>Profiel en voorkeuren, alleen voorbeeldtekst</li><li>Nooit in git of een gedeelde map</li></ul></div>
+      </div>
+      <div class="lh-extra" data-only="lh" hidden>
+        <div class="st-grid">
+          <div class="card"><span class="path">organization-mind/standards/</span><h3>Vier lege standaarden</h3><ul><li>didactiek.md: hoe we leertrajecten opbouwen</li><li>schrijven.md: tone of voice</li><li>design.md: domein van de designer</li><li>development.md: domein van de developer</li></ul></div>
+          <div class="card"><span class="path">organization-mind/workflows/</span><h3>Twee eigen workflows</h3><ul><li>leertraject-ontwikkelen.md: van vraag tot eerste versie</li><li>oplevering.md: controleren, publiceren, overdragen</li></ul></div>
+          <div class="card"><span class="path">.github/kennis-rollen.txt</span><h3>Rollen staan klaar</h3><ul><li>Twee eigenaren, logins nog invullen</li><li>Domeinen voor design en development</li><li>De inbox open voor iedereen</li></ul></div>
+          <div class="card"><span class="path">project-template/project-mind/</span><h3>Project Mind per leertraject</h3><ul><li>project.md met doelgroep, leerdoelen en vorm</li><li>inhoud/ voor modules en lesmateriaal</li><li>Geen gegevens van deelnemers</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -529,16 +553,28 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie
 cd multi-mind-starter &amp;&amp; git sparse-checkout set shareable/starter</code></pre>
 </div>
           <span class="st-label">2 · Naar je eigen lege repository kopi&euml;ren, inclusief .github</span>
-          <div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+          <div class="snippet" data-only="algemeen"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>cd ~/kennis
 gh repo clone &lt;organisatie&gt;/multi-mind
 cp -R ~/kennis/multi-mind-starter/shareable/starter/multi-mind/. ~/kennis/multi-mind/</code></pre>
 </div>
-          <span class="st-label">3 · Claude laten inrichten voor jouw profiel</span>
-          <div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<div class="snippet" data-only="lh" hidden><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>cd ~/kennis
+gh repo clone &lt;organisatie&gt;/multi-mind
+cp -R ~/kennis/multi-mind-starter/shareable/starter/learning-heroes/multi-mind/. ~/kennis/multi-mind/</code></pre>
+</div>
+          <span class="st-label" data-only="algemeen">3 · Claude laten inrichten voor jouw profiel</span><span class="st-label" data-only="lh" hidden>3 · Claude laten inrichten met de logins van Learning Heroes</span>
+          <div class="snippet" data-only="algemeen"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Zet in deze lege repository een Multi-Mind op met de starterset in ~/kennis/multi-mind-starter/shareable/starter/multi-mind.
 Organisatie: &lt;naam&gt;. Profiel: &lt;duo|klein|groot&gt; + &lt;licht|gemiddeld|streng&gt;. Eigenaren (GitHub-logins): &lt;login&gt;, &lt;login&gt;.
 Volg de instructie &quot;Multi-Mind opzetten vanaf nul&quot;: https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shareable/instructies/multi-mind-vanaf-nul.md
+Werk op een branch, laat me de diff zien en open één pull request. Merge niets. Vraag het me als iets niet duidelijk is.</code></pre>
+</div>
+<div class="snippet" data-only="lh" hidden><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Zet in deze lege repository de Multi-Mind van Learning Heroes op met de starterset in ~/kennis/multi-mind-starter/shareable/starter/learning-heroes/multi-mind.
+Profiel: klein team + gemiddelde toegang. Eigenaren (GitHub-logins): &lt;login&gt;, &lt;login&gt;. Designer: &lt;login&gt;. Developer: &lt;login&gt;.
+Volg de instructie &quot;Multi-Mind opzetten vanaf nul&quot;: https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shareable/instructies/multi-mind-vanaf-nul.md
+Het rollenbestand .github/kennis-rollen.txt staat al klaar: vervang alleen de logins. Laat de lege standaarden en workflows leeg; verzin geen inhoud.
 Werk op een branch, laat me de diff zien en open één pull request. Merge niets. Vraag het me als iets niet duidelijk is.</code></pre>
 </div>
         </div>
@@ -547,8 +583,8 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
           <ol class="steps">
             <li><span><b>Een private repository</b> <code>multi-mind</code> in je GitHub-organisatie. Zie <a href="research.html#instructie-github-inrichten">GitHub inrichten</a>.</span></li>
             <li><span><b>Claude Code en de GitHub CLI</b> op je computer, ingelogd.</span></li>
-            <li><span><b>Je profiel:</b> grootte (duo, klein, groot) en toegang (licht, gemiddeld, streng).</span></li>
-            <li><span><b>De GitHub-logins</b> van de eigenaren.</span></li>
+            <li data-only="algemeen"><span><b>Je profiel:</b> grootte (duo, klein, groot) en toegang (licht, gemiddeld, streng).</span></li><li data-only="lh" hidden><span><b>Het profiel</b> staat al vast: klein team, gemiddelde toegang.</span></li>
+            <li data-only="algemeen"><span><b>De GitHub-logins</b> van de eigenaren.</span></li><li data-only="lh" hidden><span><b>De GitHub-logins</b> van de twee eigenaren, de designer en de developer.</span></li>
           </ol>
           <p>De hele route staat stap voor stap in de instructie.</p>
           <a class="btn btn-primary" href="research.html#instructie-multi-mind-vanaf-nul">Multi-Mind opzetten vanaf nul <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -561,14 +597,23 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
     <div class="wrap">
       <div class="head">
         <span class="mono pill"><span class="num">03</span>Per profiel</span>
-        <h2>Wat je aanpast bij jouw toegang.</h2>
-        <p>De starterset is voor iedereen gelijk. Het verschil zit in het rollenbestand en in de instellingen van GitHub.</p>
+        <h2 data-only="algemeen">Wat je aanpast bij jouw toegang.</h2><h2 data-only="lh" hidden>Wie wat mag bij Learning Heroes.</h2>
+        <p data-only="algemeen">De starterset is voor iedereen gelijk. Het verschil zit in het rollenbestand en in de instellingen van GitHub.</p><p data-only="lh" hidden>Gemiddelde toegang: de eigenaren bepalen wat waar is en mergen, de rest stelt voor. Dit staat al in <code>.github/kennis-rollen.txt</code>; alleen de logins vul je nog in.</p>
       </div>
-      <div class="levels">
+      <div class="levels" data-only="algemeen">
         <div class="level"><h3>Licht</h3><p>Iedereen mag kennis vastleggen. Verwijder <code>.github/kennis-rollen.voorbeeld.txt</code>: zonder rollenbestand is iedereen eigenaar en merget alle kennis vanzelf.</p></div>
         <div class="level"><h3>Gemiddeld</h3><p>Eigenaren beslissen, de rest stelt voor. Hernoem het voorbeeld naar <code>.github/kennis-rollen.txt</code> en vul de eigenaren in. Voorstellen in de inbox mergen vanzelf, wijzigingen in goedgekeurde kennis wachten op een eigenaar.</p></div>
         <div class="level"><h3>Streng</h3><p>Rechten per rol en domein. Zoals gemiddeld, plus een team per rol, <code>CODEOWNERS</code> en een ruleset op <code>main</code> (GitHub Team of hoger). Zie <a href="research.html#instructie-github-strenge-toegang">Strenge toegang inrichten</a>.</p></div>
       </div>
+      <div class="lh-scroll" data-only="lh" hidden><table class="lh-roles">
+        <thead><tr><th>Rol</th><th>Wie</th><th>Wat er met een kennis-PR gebeurt</th></tr></thead>
+        <tbody>
+          <tr><td><b>Eigenaar</b></td><td>De twee eigenaren</td><td>Merget direct, overal. Verwerkt de inbox in de wekelijkse review.</td></tr>
+          <tr><td><b>Domein design</b></td><td>De designer</td><td>Wijzigingen in <code>standards/design.md</code> mergen direct.</td></tr>
+          <tr><td><b>Domein development</b></td><td>De developer</td><td>Wijzigingen in <code>standards/development.md</code> mergen direct.</td></tr>
+          <tr><td><b>Bijdrager</b></td><td>Alle medewerkers, ook developers buiten hun domein</td><td>Een voorstel in de inbox merget direct. Een wijziging in goedgekeurde kennis wacht met het label <code>wacht-op-eigenaar</code>.</td></tr>
+        </tbody>
+      </table></div>
     </div>
   </section>
 
@@ -610,7 +655,11 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
 
 <script>
 (() => {
-  const GH = 'https://github.com/Studio-Bakkie/studio-bakkie-hackathon/blob/main/shareable/starter/multi-mind/';
+  const VAR = {
+    algemeen: { json: 'starter/starter.json', gh: 'https://github.com/Studio-Bakkie/studio-bakkie-hackathon/blob/main/shareable/starter/multi-mind/' },
+    lh: { json: 'starter/learning-heroes.json', gh: 'https://github.com/Studio-Bakkie/studio-bakkie-hackathon/blob/main/shareable/starter/learning-heroes/multi-mind/' },
+  };
+  let GH = VAR.algemeen.gh;
   // Kopieerknoppen
   document.addEventListener('click', async e => {
     const btn = e.target.closest('[data-copy]'); if (!btn) return;
@@ -622,7 +671,9 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
   });
   // Bestandsbrowser
   const tree = document.getElementById('fb-tree'), code = document.getElementById('fb-code'), path = document.getElementById('fb-path'), gh = document.getElementById('fb-gh');
-  fetch('starter/starter.json').then(r => r.json()).then(files => {
+  const cache = {};
+  const load = v => (cache[v] ||= fetch(VAR[v].json).then(r => r.json()));
+  const render = files => {
     document.getElementById('st-count').textContent = files.length;
     const groups = new Map();
     files.forEach(f => { const i = f.pad.lastIndexOf('/'); const dir = i < 0 ? '' : f.pad.slice(0, i + 1); if (!groups.has(dir)) groups.set(dir, []); groups.get(dir).push(f); });
@@ -644,7 +695,21 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
       });
     });
     if (first) show(...first);
-  }).catch(() => { tree.innerHTML = '<p class="fb-dir">Kon de bestanden niet laden. Bekijk ze op <a href="https://github.com/Studio-Bakkie/studio-bakkie-hackathon/tree/main/shareable/starter">GitHub</a>.</p>'; });
+  };
+  const setVariant = v => {
+    if (!VAR[v]) v = 'algemeen';
+    GH = VAR[v].gh;
+    document.querySelectorAll('[data-only]').forEach(el => { el.hidden = el.dataset.only !== v; });
+    document.querySelectorAll('.vswitch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    try { localStorage.setItem('starter-variant', v); } catch {}
+    load(v).then(render).catch(fail);
+  };
+  const fail = () => { tree.innerHTML = '<p class="fb-dir">Kon de bestanden niet laden. Bekijk ze op <a href="https://github.com/Studio-Bakkie/studio-bakkie-hackathon/tree/main/shareable/starter">GitHub</a>.</p>'; };
+  document.querySelectorAll('.vswitch button').forEach(b => b.addEventListener('click', () => setVariant(b.dataset.v)));
+  let start = new URLSearchParams(location.search).get('variant') || (location.hash === '#learning-heroes' ? 'lh' : null);
+  if (start === 'learning-heroes') start = 'lh';
+  if (!start) { try { start = localStorage.getItem('starter-variant'); } catch {} }
+  setVariant(start || 'algemeen');
   // Mobiel menu
   const menuBtn = document.querySelector('.menu-btn'), nav = document.getElementById('nav-links');
   menuBtn.addEventListener('click', () => { const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open); });

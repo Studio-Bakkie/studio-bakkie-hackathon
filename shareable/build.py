@@ -267,17 +267,42 @@ def write_hackathon(posts: list) -> None:
 
 
 def write_starter() -> None:
-    """Schrijft starter/bestanden.txt en starter/starter.json (pad, grootte, inhoud) voor starter.html."""
-    base = ROOT / "starter" / "multi-mind"
+    """Stelt de startersets samen en schrijft per variant bestanden.txt en een JSON (pad, inhoud) voor starter.html.
+
+    Algemeen: starter/multi-mind/. Learning Heroes: starter/multi-mind/ met daaroverheen
+    starter/aanvulling-learning-heroes/ (zonder de paden in _verwijder.txt), geschreven naar
+    starter/learning-heroes/multi-mind/. Bewerk de aanvulling, niet de samengestelde map.
+    """
+    import shutil
+    st = ROOT / "starter"
+    base = st / "multi-mind"
     if not base.exists():
         return
-    files = sorted(f for f in base.rglob("*") if f.is_file())
-    paden = [f.relative_to(base).as_posix() for f in files]
-    (ROOT / "starter" / "bestanden.txt").write_text("\n".join(paden) + "\n", encoding="utf-8")
-    data = [{"pad": p, "inhoud": f.read_text(encoding="utf-8")} for p, f in zip(paden, files)]
-    (ROOT / "starter" / "starter.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"starter.json geschreven: {len(data)} bestand(en)")
-
+    extra = st / "aanvulling-learning-heroes"
+    if extra.exists():
+        doel = st / "learning-heroes" / "multi-mind"
+        if doel.exists():
+            shutil.rmtree(doel)
+        shutil.copytree(base, doel)
+        weg = (extra / "_verwijder.txt").read_text(encoding="utf-8").split() if (extra / "_verwijder.txt").exists() else []
+        for w in weg:
+            (doel / w).unlink(missing_ok=True)
+        for f in sorted(extra.rglob("*")):
+            if f.is_file() and not f.name.startswith("_"):
+                t = doel / f.relative_to(extra)
+                t.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, t)
+    varianten = [(base, st / "bestanden.txt", st / "starter.json")]
+    if extra.exists():
+        lh = st / "learning-heroes"
+        varianten.append((lh / "multi-mind", lh / "bestanden.txt", st / "learning-heroes.json"))
+    for bron, txt, js in varianten:
+        files = sorted(f for f in bron.rglob("*") if f.is_file())
+        paden = [f.relative_to(bron).as_posix() for f in files]
+        txt.write_text("\n".join(paden) + "\n", encoding="utf-8")
+        data = [{"pad": p, "inhoud": f.read_text(encoding="utf-8")} for p, f in zip(paden, files)]
+        js.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{js.name} geschreven: {len(data)} bestand(en)")
 
 def main():
     themas = json.loads((ROOT / "themas.json").read_text(encoding="utf-8"))

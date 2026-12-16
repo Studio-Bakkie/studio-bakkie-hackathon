@@ -1,0 +1,120 @@
+# Merget pull requests automatisch als ze alleen kennis wijzigen en de auteur die kennis
+# direct mag laten mergen (eigenaar, of domein voor die paden). Anders wacht de PR op een eigenaar.
+# Regel en uitzonderingen: organization-mind/workflows/knowledge-review.md, secties
+# "Automatisch mergen" en "Rollen". Rollen staan in .github/kennis-rollen.txt.
+#
+# pull_request_target draait altijd de versie van deze workflow en het script op main,
+# zodat een PR de regel niet voor zichzelf kan versoepelen. De code van de PR wordt
+# niet uitgecheckt of uitgevoerd: alleen de lijst gewijzigde bestanden wordt opgevraagd.
+name: Kennis automatisch mergen
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: kennis-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    # Geen drafts, geen forks, en niet als iemand het label handmatige-review heeft gezet.
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !contains(github.event.pull_request.labels.*.name, 'handmatige-review')
+    steps:
+      - name: Regel van main ophalen
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github
+          persist-credentials: false
+
+      - name: Gewijzigde bestanden controleren
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          # Nieuwe en oude namen (bij hernoemen), zodat een .md niet ongemerkt een script wordt.
+          gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate \
+            --jq '.[] | .filename, (.previous_filename // empty)' | sort -u > paden.txt
+          echo "Gewijzigde paden:"; cat paden.txt
+          if [ "$(wc -l < paden.txt)" -ge 3000 ]; then
+            echo "Te veel bestanden om te controleren, handmatige review."
+            echo "kennis=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if .github/scripts/kennis-check.sh < paden.txt; then
+            echo "kennis=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "kennis=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rol van de auteur controleren
+        id: rol
+        if: steps.check.outputs.kennis == 'true'
+        env:
+          AUTEUR: ${{ github.event.pull_request.user.login }}
+        run: |
+          echo "Auteur: $AUTEUR"
+          if .github/scripts/kennis-rollen.sh "$AUTEUR" < paden.txt; then
+            echo "direct=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "direct=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mergen
+        if: steps.check.outputs.kennis == 'true' && steps.rol.outputs.direct == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # sha voorkomt dat een commit die net na de controle binnenkwam mee-merget.
+          gh api -X PUT "repos/$REPO/pulls/$PR/merge" \
+            -f merge_method=merge -f sha="$SHA"
+
+      - name: Eigenaren vragen om te kijken
+        if: steps.check.outputs.kennis == 'true' && steps.rol.outputs.direct == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTEUR: ${{ github.event.pull_request.user.login }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          echo "::notice::Deze kennis-PR wacht op een eigenaar: de auteur is bijdrager voor minstens één pad."
+          # Maar één keer melden: het label laat zien dat het al gebeurd is.
+          if echo "$LABELS" | grep -q '"wacht-op-eigenaar"'; then exit 0; fi
+          gh api "repos/$REPO/issues/$PR/labels" -f "labels[]=wacht-op-eigenaar" > /dev/null
+          # Eigenaren als reviewer vragen (niet de auteur zelf). Mislukt dat, dan staat het in de opmerking.
+          args=()
+          while IFS= read -r e; do
+            [ -n "$e" ] && [ "$e" != "${AUTEUR,,}" ] && args+=(-f "reviewers[]=$e")
+          done < <(.github/scripts/kennis-rollen.sh --eigenaren)
+          if [ "${#args[@]}" -gt 0 ]; then
+            gh api "repos/$REPO/pulls/$PR/requested_reviewers" "${args[@]}" > /dev/null || true
+          fi
+          gh api "repos/$REPO/issues/$PR/comments" -f body="Dit is kennis, maar je bent voor minstens één pad bijdrager (zie de stap Rol van de auteur controleren). Een eigenaar bekijkt dit voorstel en merget het, of geeft feedback. Rollen: \`.github/kennis-rollen.txt\`." > /dev/null
+
+      - name: Melden dat handmatige review nodig is
+        if: steps.check.outputs.kennis == 'false'
+        run: echo "::notice::Deze PR wijzigt meer dan kennis en wacht op handmatige review."
+
+      - name: Melden als mergen mislukt
+        if: failure() && steps.check.outputs.kennis == 'true' && steps.rol.outputs.direct == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api "repos/$REPO/issues/$PR/comments" -f body="Deze PR bevat alleen kennis, maar automatisch mergen lukte niet (vaak een conflict met main). Werk de branch bij met main en push opnieuw, of merge handmatig."
