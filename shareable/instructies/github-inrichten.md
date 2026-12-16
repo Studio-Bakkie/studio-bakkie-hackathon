@@ -3,7 +3,7 @@ titel: GitHub inrichten voor gedeelde kennis
 datum: 2026-12-16
 themas: git-github, samenwerken
 samenvatting: Kies het juiste GitHub-plan, maak een organisatie met veilige standaardinstellingen en een private kennisrepository, en geef de juiste mensen toegang. Met keuzes per teamgrootte en toegangsniveau.
-artikel: github-als-verbindingslaag
+artikel: github-account-of-organisatie
 duur: 30 min, bij een grote organisatie plus afstemming met IT
 nodig: Een eigen GitHub-account, Terminal, GitHub CLI, Bij een grote organisatie: iemand van IT met beheerrechten
 tools: github

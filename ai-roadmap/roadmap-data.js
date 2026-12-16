@@ -281,6 +281,11 @@ window.ROADMAP = {
       "links": [
         {
           "soort": "artikel",
+          "slug": "github-account-of-organisatie",
+          "titel": "GitHub-account of organisatie: wat kies je?"
+        },
+        {
+          "soort": "artikel",
           "slug": "github-als-verbindingslaag",
           "titel": "GitHub als verbindingslaag"
         },

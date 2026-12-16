@@ -73,6 +73,24 @@
   ],
   "posts": [
     {
+      "slug": "github-account-of-organisatie",
+      "titel": "GitHub-account of GitHub-organisatie: wat kies je?",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "git-github",
+        "samenwerken"
+      ],
+      "samenvatting": "Het verschil tussen een persoonlijk account en een organisatie, wat de plannen Free, Team en Enterprise kosten, en de voor- en nadelen per keuze. Om aan collega's uit te leggen waarom gedeelde kennis in een organisatie hoort.",
+      "bron": "",
+      "status": "afgerond",
+      "leestijd": 4,
+      "tools": [
+        "github"
+      ]
+    },
+    {
       "slug": "rollen-in-de-multi-mind",
       "titel": "Rollen in de Multi-Mind: wie bepaalt wat waar is",
       "datum": "2026-12-10",
@@ -322,7 +340,7 @@
       "slug": "afgeschermde-bronnen-inrichten",
       "titel": "Afgeschermde kennisbronnen inrichten",
       "datum": "2026-12-16",
-      "tijd": "",
+      "tijd": "08:13",
       "bijgewerkt": "2026-12-16",
       "themas": [
         "git-github",
@@ -347,14 +365,14 @@
       "slug": "github-inrichten",
       "titel": "GitHub inrichten voor gedeelde kennis",
       "datum": "2026-12-16",
-      "tijd": "",
+      "tijd": "08:13",
       "bijgewerkt": "2026-12-16",
       "themas": [
         "git-github",
         "samenwerken"
       ],
       "samenvatting": "Kies het juiste GitHub-plan, maak een organisatie met veilige standaardinstellingen en een private kennisrepository, en geef de juiste mensen toegang. Met keuzes per teamgrootte en toegangsniveau.",
-      "artikel": "github-als-verbindingslaag",
+      "artikel": "github-account-of-organisatie",
       "duur": "30 min, bij een grote organisatie plus afstemming met IT",
       "nodig": [
         "Een eigen GitHub-account",
@@ -371,7 +389,7 @@
       "slug": "github-strenge-toegang",
       "titel": "Strenge toegang inrichten in GitHub",
       "datum": "2026-12-16",
-      "tijd": "",
+      "tijd": "08:13",
       "bijgewerkt": "2026-12-16",
       "themas": [
         "git-github",
@@ -396,7 +414,7 @@
       "slug": "kennisreview-houden",
       "titel": "Een wekelijkse kennisreview houden",
       "datum": "2026-12-16",
-      "tijd": "",
+      "tijd": "08:13",
       "bijgewerkt": "2026-12-16",
       "themas": [
         "samenwerken",
@@ -421,7 +439,7 @@
       "slug": "uitrollen-per-team",
       "titel": "De Multi-Mind team voor team uitrollen",
       "datum": "2026-12-16",
-      "tijd": "",
+      "tijd": "08:13",
       "bijgewerkt": "2026-12-16",
       "themas": [
         "samenwerken",
