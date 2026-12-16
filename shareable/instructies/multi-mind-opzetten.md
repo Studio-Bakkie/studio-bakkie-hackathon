@@ -10,6 +10,7 @@ nodig: Een GitHub-organisatie, Claude Code, GitHub CLI, Een collega voor de revi
 
 ## Maak de kennisrepository
 
+- Nog geen GitHub-organisatie, of wil je eerst de rechten goed zetten? Volg [GitHub inrichten voor gedeelde kennis](#instructie-github-inrichten). Daar maak je de repository ook al aan; ga dan verder bij de volgende stap.
 - Maak een private repository en start Claude erin. Vervang `<organisatie>` door je organisatie op GitHub:
 
 ```bash

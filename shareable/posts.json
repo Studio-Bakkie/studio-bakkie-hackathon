@@ -319,6 +319,131 @@
   ],
   "instructies": [
     {
+      "slug": "afgeschermde-bronnen-inrichten",
+      "titel": "Afgeschermde kennisbronnen inrichten",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "git-github",
+        "context-engineering",
+        "samenwerken"
+      ],
+      "samenvatting": "Zet gevoelige kennis, zoals HR of klantafspraken, in een eigen repository met eigen rechten, zodat een AI-sessie die kennis alleen ziet bij mensen die er toegang toe hebben. Met goedgekeurde AI-tools en een test met twee accounts.",
+      "artikel": "rollen-in-de-multi-mind",
+      "duur": "45 min per afgeschermde bron",
+      "nodig": [
+        "Strenge toegang ingericht in GitHub",
+        "Een eigenaar van de gevoelige kennis",
+        "Claude Code",
+        "GitHub CLI"
+      ],
+      "stappen": 6,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "github-inrichten",
+      "titel": "GitHub inrichten voor gedeelde kennis",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "git-github",
+        "samenwerken"
+      ],
+      "samenvatting": "Kies het juiste GitHub-plan, maak een organisatie met veilige standaardinstellingen en een private kennisrepository, en geef de juiste mensen toegang. Met keuzes per teamgrootte en toegangsniveau.",
+      "artikel": "github-als-verbindingslaag",
+      "duur": "30 min, bij een grote organisatie plus afstemming met IT",
+      "nodig": [
+        "Een eigen GitHub-account",
+        "Terminal",
+        "GitHub CLI",
+        "Bij een grote organisatie: iemand van IT met beheerrechten"
+      ],
+      "stappen": 7,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "github-strenge-toegang",
+      "titel": "Strenge toegang inrichten in GitHub",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "git-github",
+        "samenwerken"
+      ],
+      "samenvatting": "Voor organisaties met veel toegangseisen: lezen, voorstellen, goedkeuren en beheren als losse rechten, een team per rol, goedkeuring per domein met code owners, en een controle met een testaccount.",
+      "artikel": "rollen-in-de-multi-mind",
+      "duur": "60 min, plus een gesprek met de eigenaren en IT",
+      "nodig": [
+        "GitHub Team of Enterprise",
+        "Beheerrechten in de GitHub-organisatie",
+        "De kennisrepository uit GitHub inrichten voor gedeelde kennis",
+        "GitHub CLI met admin:org",
+        "Claude Code"
+      ],
+      "stappen": 6,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "kennisreview-houden",
+      "titel": "Een wekelijkse kennisreview houden",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "samenwerken",
+        "context-engineering",
+        "git-github"
+      ],
+      "samenvatting": "Zet een vast reviewmoment neer en verwerk de voorstellen uit de inbox in de goedgekeurde kennis, als één pull request. Met de verschillen voor lichte, gemiddelde en strenge toegang, en goedkeuring per domein.",
+      "artikel": "kennisflow-pull-push-review",
+      "duur": "30 min per week, 15 min voor de inrichting",
+      "nodig": [
+        "Een Multi-Mind met de skill knowledge-review",
+        "Minstens één voorstel in de inbox",
+        "Claude Code",
+        "GitHub CLI"
+      ],
+      "stappen": 5,
+      "tools": [
+        "github"
+      ]
+    },
+    {
+      "slug": "uitrollen-per-team",
+      "titel": "De Multi-Mind team voor team uitrollen",
+      "datum": "2026-12-16",
+      "tijd": "",
+      "bijgewerkt": "2026-12-16",
+      "themas": [
+        "samenwerken",
+        "context-engineering",
+        "git-github"
+      ],
+      "samenvatting": "Voor grote organisaties: rol de werkwijze team voor team uit, met een ambassadeur per team, een eigen Project Mind en een vaste checklist, zodat elk volgend team sneller zelfstandig werkt.",
+      "artikel": "rollen-in-de-multi-mind",
+      "duur": "2 weken per team, waarvan 2 uur samen",
+      "nodig": [
+        "Een werkende kennisronde in het pilotteam",
+        "Strenge of gemiddelde toegang ingericht",
+        "Een ambassadeur per team",
+        "Claude Code",
+        "GitHub CLI"
+      ],
+      "stappen": 6,
+      "tools": [
+        "github"
+      ]
+    },
+    {
       "slug": "multi-mind-met-rollen-opzetten",
       "titel": "Een Multi-Mind met rollen opzetten",
       "datum": "2026-12-10",
@@ -416,7 +541,9 @@
         "Een collega voor de review"
       ],
       "stappen": 7,
-      "tools": []
+      "tools": [
+        "github"
+      ]
     },
     {
       "slug": "repository-clonen",

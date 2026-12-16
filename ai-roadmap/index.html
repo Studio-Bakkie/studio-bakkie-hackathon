@@ -279,8 +279,10 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .role span { color: var(--muted); padding-top: 2px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
 .lg-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); transition: border-color .2s, color .2s; }
-.lg-link em { font-style: normal; font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; background: var(--foam); color: var(--esp); }
+.lg-link em { white-space: nowrap; font-style: normal; font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; background: var(--foam); color: var(--esp); }
 .lg-link:hover { border-color: var(--accent); color: var(--accent-dark); }
+.lg-link.for-prof { border-color: var(--esp); }
+.lg-link.for-prof em { background: var(--esp); color: var(--foam); }
 .need { display: grid; gap: 8px; padding: 16px; border-radius: 14px; border: 1.5px dashed #CDBDA8; background: var(--cream); }
 .need h4 { color: var(--esp); }
 .need button { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: 15px; font-weight: 500; transition: border-color .2s; }
@@ -514,7 +516,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
     instructie: slug => [`shareable/research.html#instructie-${slug}`, 'Instructie'],
     research:   slug => [`research/#${slug}`, 'Research'],
   };
-  const toLink = l => { const [path, k] = (LINK[l.soort] || LINK.artikel)(l.slug); return { href: BASE + path, local: '../' + path, t: l.titel, k }; };
+  const toLink = l => { const [path, k] = (LINK[l.soort] || LINK.artikel)(l.slug); return { href: BASE + path, local: '../' + path, t: l.titel, k, only: l.alleenVoor }; };
   const LABELS = Object.fromEntries(Object.entries(D.thema).map(([k, v]) => [k, { t: v.titel, c: v.kleur }]));
   const SIZES = Object.fromEntries(Object.entries(D.grootte).map(([k, v]) => [k, { t: v.titel, desc: v.uitleg }]));
   const ACCESS = Object.fromEntries(Object.entries(D.toegang).map(([k, v]) => [k, { t: v.titel, desc: v.uitleg }]));
@@ -534,7 +536,9 @@ footer .mono { font-size: 12px; color: var(--muted); }
   const ODD = D.ongebruikelijk || [];
 
   const BY = Object.fromEntries(STEPS.map(s => [s.id, s]));
-  const VIS = () => STEPS.filter(s => !s.only || ((!s.only.grootte || s.only.grootte.includes(state.size)) && (!s.only.toegang || s.only.toegang.includes(state.access))));
+  // alleenVoor ({ grootte: [...], toegang: [...] }) geldt voor stappen en voor losse links
+  const fits = only => !only || ((!only.grootte || only.grootte.includes(state.size)) && (!only.toegang || only.toegang.includes(state.access)));
+  const VIS = () => STEPS.filter(s => fits(s.only));
   const ORD = () => VIS().map(s => s.id);
   const reqOf = s => s.req.concat(pick(s.extraReq, state.size, state.access)).filter(r => BY[r] && VIS().includes(BY[r]));
   const routeName = id => (ZONES.flatMap(z => z.routes).find(r => r.id === id) || {}).t;
@@ -670,7 +674,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
       (activeLabel ? '<button type="button" class="lbl-reset" data-label="">Alles tonen</button>' : '');
   }
 
-  const linkHTML = l => `<a class="lg-link" href="${l.href}" data-local="${l.local}" target="_blank" rel="noopener"><em>${l.k}</em>${esc(l.t)}</a>`;
+  const linkHTML = l => `<a class="lg-link${l.only ? ' for-prof' : ''}" href="${l.href}" data-local="${l.local}" target="_blank" rel="noopener"><em>${l.k}${l.only ? ' · jouw profiel' : ''}</em>${esc(l.t)}</a>`;
   function renderDetail() {
     const s = BY[selected], st = status(selected), z = zoneOf(s);
     const k = s.kind;
@@ -698,7 +702,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
       <div class="d-sec"><h4>Actie</h4><p class="d-action" style="color:var(--esp)">${esc(s.action)}</p></div>
       <div class="d-sec"><h4>Rolverdeling</h4>${variant}<div class="roles">${roles.map(([r, t]) => `<div class="role"><b>${esc(r)}</b><span>${esc(t)}</span></div>`).join('')}</div></div>
       <div class="d-sec"><h4>Waarom doen we dit?</h4><p>${esc(s.why)}</p></div>
-      <div class="d-sec"><h4>Zo doe je het</h4><div class="links">${s.how.map(linkHTML).join('')}${(s.deep || []).map(linkHTML).join('')}</div></div>
+      <div class="d-sec"><h4>Zo doe je het</h4><div class="links">${s.how.concat(s.deep || []).filter((l, i, all) => fits(l.only) && all.findIndex(x => x.href === l.href && fits(x.only)) === i).map(linkHTML).join('')}</div></div>
       ${tips.length ? `<div class="note-open tip"><b>Voor dit profiel</b>${tips.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
       ${s.open ? `<div class="note-open"><b>Nog af te stemmen.</b> ${esc(s.open)}</div>` : ''}
       <div class="finish"><h4 class="mono" style="font-size:11px">Stap afronden</h4><p>${esc(crit)}</p>${finish}</div>`;

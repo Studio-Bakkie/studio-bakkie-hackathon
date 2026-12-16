@@ -82,6 +82,7 @@ domein organization-mind/inbox/: *
 
 ## Maak het een slot (alleen met GitHub Team of hoger)
 
+- Bij strenge toegang, met een team per rol en een test met een testaccount: volg [Strenge toegang inrichten in GitHub](#instructie-github-strenge-toegang) in plaats van deze stap.
 - Maak `.github/CODEOWNERS` met dezelfde eigenaren en domeinen, bijvoorbeeld `* @<login-eigenaar-1> @<login-eigenaar-2>` en `organization-mind/standards/design.md @<login-designer>`.
 - Open **Settings > Rules > Rulesets** en maak een ruleset voor `main`.
 - Zet aan: **Require a pull request before merging** en **Require review from Code Owners**.

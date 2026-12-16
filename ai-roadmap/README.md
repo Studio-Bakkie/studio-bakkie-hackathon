@@ -31,7 +31,7 @@ Het vlaggetje bij een fase toont de `mijlpaal` van een stap in die fase. Heeft g
 | `alleenVoor` | De stap verschijnt alleen bij deze profielen, bijvoorbeeld `{ "grootte": ["groot"] }`. |
 | `soort` | De soort taak (`kies`, `beheer`, `inricht`, `ieder`, `review`, `test`, of een eigen soort). De rolverdeling komt uit `rollen`. |
 | `actie`, `waarom` | De tekst in het detailpaneel. |
-| `links`, `verdieping` | `{ soort: "artikel" \| "instructie" \| "research", slug, titel }`. |
+| `links`, `verdieping` | `{ soort: "artikel" \| "instructie" \| "research", slug, titel }`. Een slug mag naar één stap van een instructie wijzen: `"github-inrichten/5"`. Zet `alleenVoor` op een link (zelfde vorm als bij een stap) om hem alleen bij die profielen te tonen; hij krijgt dan het label "jouw profiel". |
 | `afgerondAls` | Wanneer de stap af is. Dit is één tekst, of een tekst per profiel: `{ "duo-licht": …, "licht": …, "streng": … }`. Eerst telt de precieze combinatie, dan het toegangsniveau, dan de grootte. |
 | `afgerondAlsExtra` | Een aanvulling per grootte. |
 | `rollenVoorProfiel` | Een eigen rolverdeling voor één combinatie, bijvoorbeeld `"duo-licht"`. Die gaat voor `rollen`. |

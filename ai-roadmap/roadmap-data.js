@@ -278,6 +278,19 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "github-als-verbindingslaag",
           "titel": "GitHub als verbindingslaag"
+        },
+        {
+          "soort": "instructie",
+          "slug": "github-inrichten",
+          "titel": "GitHub inrichten voor gedeelde kennis"
+        },
+        {
+          "soort": "instructie",
+          "slug": "github-inrichten/7",
+          "titel": "Vragen voor IT",
+          "alleenVoor": {
+            "grootte": ["groot"]
+          }
         }
       ],
       "afgerondAls": "De repo bestaat en is privé.",
@@ -315,8 +328,35 @@ window.ROADMAP = {
         },
         {
           "soort": "instructie",
+          "slug": "github-inrichten/5",
+          "titel": "Teams en toegang regelen",
+          "alleenVoor": {
+            "toegang": ["licht", "gemiddeld"]
+          }
+        },
+        {
+          "soort": "instructie",
           "slug": "multi-mind-met-rollen-opzetten",
-          "titel": "Een Multi-Mind met rollen opzetten"
+          "titel": "Een Multi-Mind met rollen opzetten",
+          "alleenVoor": {
+            "toegang": ["gemiddeld", "streng"]
+          }
+        },
+        {
+          "soort": "instructie",
+          "slug": "github-strenge-toegang",
+          "titel": "Strenge toegang inrichten in GitHub",
+          "alleenVoor": {
+            "toegang": ["streng"]
+          }
+        },
+        {
+          "soort": "instructie",
+          "slug": "github-strenge-toegang",
+          "titel": "Strenge toegang inrichten in GitHub",
+          "alleenVoor": {
+            "grootte": ["groot"]
+          }
         }
       ],
       "afgerondAls": {
@@ -367,8 +407,8 @@ window.ROADMAP = {
         },
         {
           "soort": "instructie",
-          "slug": "multi-mind-met-rollen-opzetten",
-          "titel": "Een Multi-Mind met rollen opzetten"
+          "slug": "afgeschermde-bronnen-inrichten",
+          "titel": "Afgeschermde kennisbronnen inrichten"
         }
       ],
       "afgerondAls": "Afgeschermde kennis staat in een eigen bron, en wie daar geen toegang toe heeft, ziet die ook niet in een AI-sessie."
@@ -425,6 +465,14 @@ window.ROADMAP = {
           "soort": "instructie",
           "slug": "multi-mind-opzetten",
           "titel": "Multi-Mind opzetten met Claude Code"
+        },
+        {
+          "soort": "instructie",
+          "slug": "github-strenge-toegang/3",
+          "titel": "Goedkeuring per domein vastleggen",
+          "alleenVoor": {
+            "toegang": ["streng"]
+          }
         }
       ],
       "afgerondAls": "Er is een index en een instructiebestand waar elke AI-sessie begint.",
@@ -462,6 +510,11 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "multi-mind-architectuur",
           "titel": "De Multi-Mind-architectuur"
+        },
+        {
+          "soort": "instructie",
+          "slug": "multi-mind-opzetten/5",
+          "titel": "Een projectrepository opzetten"
         }
       ],
       "verdieping": [
@@ -497,6 +550,14 @@ window.ROADMAP = {
           "soort": "instructie",
           "slug": "ai-tools-koppelen",
           "titel": "AI-tools koppelen aan dezelfde kennis"
+        },
+        {
+          "soort": "instructie",
+          "slug": "afgeschermde-bronnen-inrichten/5",
+          "titel": "Welke AI-tools de kennis mogen lezen",
+          "alleenVoor": {
+            "toegang": ["streng"]
+          }
         }
       ],
       "afgerondAls": "De tool leest de index aan het begin van een sessie.",
@@ -598,8 +659,13 @@ window.ROADMAP = {
       "links": [
         {
           "soort": "artikel",
-          "slug": "rollen-in-de-multi-mind",
-          "titel": "Rollen in de Multi-Mind"
+          "slug": "kennisflow-pull-push-review",
+          "titel": "De kennisflow: Pull, Push en Review"
+        },
+        {
+          "soort": "instructie",
+          "slug": "kennisreview-houden",
+          "titel": "Een wekelijkse kennisreview houden"
         }
       ],
       "afgerondAls": "Er is minstens één review op het vaste moment gehouden.",
@@ -631,6 +697,16 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "rollen-in-de-multi-mind",
           "titel": "Rollen in de Multi-Mind"
+        },
+        {
+          "soort": "instructie",
+          "slug": "kennisreview-houden/5",
+          "titel": "Goedkeuren per domein in de review"
+        },
+        {
+          "soort": "instructie",
+          "slug": "github-strenge-toegang/3",
+          "titel": "Goedkeuring per domein vastleggen"
         }
       ],
       "afgerondAls": "Een voorstel is door een domeinbeheerder goedgekeurd, zonder tussenkomst van de eigenaar."
@@ -840,6 +916,14 @@ window.ROADMAP = {
           "soort": "artikel",
           "slug": "kennisflow-pull-push-review",
           "titel": "De kennisflow"
+        },
+        {
+          "soort": "instructie",
+          "slug": "github-strenge-toegang/2",
+          "titel": "Een collega aan het juiste team toevoegen",
+          "alleenVoor": {
+            "toegang": ["streng"]
+          }
         }
       ],
       "afgerondAls": "Een nieuwe collega haalt zelfstandig kennis op en dient een voorstel in.",
@@ -917,8 +1001,8 @@ window.ROADMAP = {
         },
         {
           "soort": "instructie",
-          "slug": "repository-clonen",
-          "titel": "Een GitHub-repository clonen"
+          "slug": "uitrollen-per-team",
+          "titel": "De Multi-Mind team voor team uitrollen"
         }
       ],
       "afgerondAls": "Minstens één extra team werkt zelfstandig met de kennisronde.",
