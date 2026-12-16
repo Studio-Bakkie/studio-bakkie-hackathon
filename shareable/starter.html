@@ -424,7 +424,9 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .side-card .btn { justify-self: start; }
 .fb { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
 .fb-tree { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; max-height: 640px; overflow: auto; position: sticky; top: 110px; }
-.fb-dir { font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding: 10px 8px 4px; letter-spacing: .02em; overflow-wrap: anywhere; }
+.fb-dir { display: block; padding: 12px 6px 4px; }
+.fb-dir:first-child { padding-top: 2px; }
+.fb-dir code { display: inline-block; font-family: var(--f-mono); font-size: 12px; line-height: 1.4; color: var(--esp); background: var(--cream); border: 1px solid var(--line); padding: 2px 8px; border-radius: 6px; overflow-wrap: anywhere; }
 .fb-file { display: block; width: 100%; text-align: left; border: 0; background: none; font: 400 14px/1.35 var(--f-body); color: var(--esp); padding: 7px 10px; border-radius: 9px; cursor: pointer; overflow-wrap: anywhere; }
 .fb-file:hover { background: var(--cream); }
 .fb-file[aria-current="true"] { background: var(--esp); color: var(--cream); }
@@ -634,7 +636,7 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
     };
     let first = null;
     dirs.forEach(dir => {
-      const h = document.createElement('p'); h.className = 'fb-dir'; h.textContent = dir || 'multi-mind/'; tree.append(h);
+      const h = document.createElement('p'); h.className = 'fb-dir'; const c = document.createElement('code'); c.textContent = dir || 'multi-mind/'; h.append(c); tree.append(h);
       groups.get(dir).forEach(f => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'fb-file';
         b.textContent = f.pad.slice(dir.length); b.addEventListener('click', () => show(f, b)); tree.append(b);
