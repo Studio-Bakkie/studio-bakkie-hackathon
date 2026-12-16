@@ -4,6 +4,7 @@
   Uitleg per veld: zie README.md in deze map.
 */
 window.ROADMAP = {
+  "promptBron": "https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/",
   "thema": {
     "git": {
       "titel": "Git en GitHub",
