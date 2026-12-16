@@ -1,8 +1,6 @@
 # Learning Heroes
 
-Status: in te vullen. Vul dit in de eerste sessie in, samen met de eigenaren. Schrijf alleen op wat klopt; laat een sectie liever leeg dan te gokken.
-
-## Wie we zijn
+Status: in te vullen door de eigenaren. Schrijf alleen op wat klopt; laat een sectie liever leeg dan te gokken. Het verhaal en de toon staan in `identiteit/`.
 
 ## Ons aanbod
 
@@ -10,14 +8,14 @@ Welke soorten leertrajecten we maken, voor wie, en in welke vorm (online, klassi
 
 ## Team en rollen
 
-| Rol | Wat | In de Multi-Mind |
+| Rol | Wat | Mag direct vastleggen in |
 | --- | --- | --- |
-| Eigenaar | Bepaalt wat Learning Heroes als waarheid vastlegt | `eigenaar` in `.github/kennis-rollen.txt` |
-| Designer | Huisstijl en ontwerp | Domein `standards/design.md` |
-| Developer | Techniek en platforms | Domein `standards/development.md` |
-| Medewerker | Ontwikkelt en levert leertrajecten | Bijdrager: stelt voor via de inbox |
+| Eigenaren | Bepalen wat Learning Heroes als waarheid vastlegt, ook het verhaal en de toon | Alles |
+| Design | Visuele identiteit en ontwerpafspraken | `design/` |
+| Techniek | Development en platforms | `techniek/` |
+| Medewerkers | Ontwikkelen en leveren leertrajecten | Alleen `inbox/`: de rest via een voorstel |
 
-Gebruik functies, geen persoonlijke gegevens.
+Wie in een domein werkt, is daarbuiten bijdrager: design stelt dus voor bij `identiteit/`, techniek bij `design/`. Gebruik functies, geen persoonlijke gegevens.
 
 ## Kernbegrippen
 

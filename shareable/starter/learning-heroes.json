@@ -1,7 +1,7 @@
 [
  {
   "pad": ".github/kennis-rollen.txt",
-  "inhoud": "# Rollen in de Multi-Mind van Learning Heroes: wie kennis direct waarheid mag maken.\n# Uitleg: organization-mind/workflows/knowledge-review.md, sectie \"Rollen\".\n#\n# Regels (één per regel, # is commentaar, GitHub-logins zonder @):\n#   eigenaar: <login>              Kennis-PR's van deze persoon mergen direct, overal.\n#   domein <pad>: <login>, <login>  Kennis-PR's onder dit pad mergen direct voor deze personen.\n#                                   Eindigt het pad op /, dan geldt het voor de hele map.\n#                                   * betekent: iedereen met schrijfrechten.\n# Wie voor een pad geen eigenaar is en er geen domein heeft, is daar bijdrager:\n# die PR merget niet vanzelf, maar wacht tot een eigenaar hem bekijkt en merget.\n#\n# Dit bestand staat in .github/ en valt daardoor zelf altijd onder handmatige review.\n#\n# VUL IN: vervang de logins hieronder door de echte GitHub-logins.\n\n# De twee eigenaren: bepalen wat Learning Heroes als waarheid vastlegt.\neigenaar: login-eigenaar-1\neigenaar: login-eigenaar-2\n\n# Domeinen: deze mensen leggen hun eigen vakgebied direct vast.\ndomein organization-mind/standards/design.md: login-designer\ndomein organization-mind/standards/development.md: login-developer\n\n# Voorstellen in de inbox zijn nog geen waarheid: iedereen mag ze direct toevoegen.\ndomein organization-mind/inbox/: *\n"
+  "inhoud": "# Rollen in de Multi-Mind van Learning Heroes: wie kennis direct waarheid mag maken.\n# Uitleg: organization-mind/workflows/knowledge-review.md, sectie \"Rollen\".\n#\n# Regels (één per regel, # is commentaar, GitHub-logins zonder @):\n#   eigenaar: <login>              Kennis-PR's van deze persoon mergen direct, overal.\n#   domein <pad>: <login>, <login>  Kennis-PR's onder dit pad mergen direct voor deze personen.\n#                                   Eindigt het pad op /, dan geldt het voor de hele map.\n#                                   * betekent: iedereen met schrijfrechten.\n# Wie voor een pad geen eigenaar is en er geen domein heeft, is daar bijdrager:\n# die PR merget niet vanzelf, maar wacht tot een eigenaar hem bekijkt en merget.\n#\n# Dit bestand staat in .github/ en valt daardoor zelf altijd onder handmatige review.\n#\n# VUL IN: vervang de logins hieronder door de echte GitHub-logins.\n\n# De twee eigenaren: bepalen wat Learning Heroes als waarheid vastlegt,\n# ook het verhaal en de toon in organization-mind/identiteit/.\neigenaar: login-eigenaar-1\neigenaar: login-eigenaar-2\n\n# Domein design: visuele identiteit en ontwerpafspraken. Meer mensen: komma ertussen.\ndomein organization-mind/design/: login-designer\n\n# Domein techniek: development en platforms.\ndomein organization-mind/techniek/: login-developer\n\n# Voorstellen in de inbox zijn nog geen waarheid: iedereen mag ze direct toevoegen.\ndomein organization-mind/inbox/: *\n"
  },
  {
   "pad": ".github/scripts/kennis-check.sh",
@@ -25,7 +25,7 @@
  },
  {
   "pad": "README.md",
-  "inhoud": "# Multi-Mind van Learning Heroes\n\nGedeelde kennis van Learning Heroes, voor mensen en AI-tools. Eén bron van waarheid in een private GitHub-repository.\n\nProfiel: **klein team, gemiddelde toegang**. De eigenaren bepalen wat waar is en mergen wijzigingen in de goedgekeurde kennis. Iedereen, ook developers, stelt voor via de inbox.\n\n- `organization-mind/`: de gedeelde kennis. Begin bij `organization-mind/INDEX.md`.\n- `project-template/`: kopieer dit naar een aparte private repository per leertraject of per klant.\n- `personal-template/`: kopieer dit naar `~/personal-mind/` op je eigen computer. Nooit delen.\n- `.github/`: automatisch mergen van kennis en de rollen. Vul de GitHub-logins in `.github/kennis-rollen.txt` in.\n\nWerkwijze in het kort: Knowledge Pull aan het begin van een taak, Knowledge Push van nieuwe inzichten naar `organization-mind/inbox/`, en een wekelijkse review met een eigenaar die de inbox verwerkt in de goedgekeurde bestanden. Zie `organization-mind/workflows/knowledge-review.md`.\n"
+  "inhoud": "# Multi-Mind van Learning Heroes\n\nGedeelde kennis van Learning Heroes, voor mensen en AI-tools. Eén bron van waarheid in een private GitHub-repository.\n\nProfiel: **klein team, gemiddelde toegang**. De eigenaren bepalen wat waar is, ook het verhaal en de toon van de organisatie. Design beheert de visuele identiteit in `organization-mind/design/`, techniek beheert `organization-mind/techniek/`. Buiten hun eigen map stellen zij, net als alle andere medewerkers, voor via de inbox.\n\n- `organization-mind/`: de gedeelde kennis. Begin bij `organization-mind/INDEX.md`.\n- `project-template/`: kopieer dit naar een aparte private repository per leertraject of per klant.\n- `personal-template/`: kopieer dit naar `~/personal-mind/` op je eigen computer. Nooit delen.\n- `.github/`: automatisch mergen van kennis en de rollen. Vul de GitHub-logins in `.github/kennis-rollen.txt` in.\n\nWerkwijze in het kort: Knowledge Pull aan het begin van een taak, Knowledge Push van nieuwe inzichten naar `organization-mind/inbox/`, en een wekelijkse review met een eigenaar die de inbox verwerkt in de goedgekeurde bestanden. Zie `organization-mind/workflows/knowledge-review.md`.\n"
  },
  {
   "pad": "organization-mind/AGENTS.md",
@@ -37,11 +37,35 @@
  },
  {
   "pad": "organization-mind/INDEX.md",
-  "inhoud": "# Index\n\n- [Organisatie](organization.md): wie Learning Heroes is, het aanbod, het team en de rollen\n- [Standaarden](standards/README.md)\n  - [Didactiek](standards/didactiek.md): hoe we leertrajecten opbouwen\n  - [Schrijven](standards/schrijven.md): tone of voice en schrijfregels\n  - [Design](standards/design.md): huisstijl en ontwerpafspraken\n  - [Development](standards/development.md): techniek, platforms en code\n- [Workflows](workflows/README.md)\n  - [Leertraject ontwikkelen](workflows/leertraject-ontwikkelen.md)\n  - [Oplevering](workflows/oplevering.md)\n  - [Kennisritme en wekelijkse review](workflows/knowledge-review.md)\n- Skills\n  - [Knowledge Pull](skills/knowledge-pull/SKILL.md)\n  - [Knowledge Push](skills/knowledge-push/SKILL.md)\n  - [Knowledge Review](skills/knowledge-review/SKILL.md)\n- [Kennis](knowledge/README.md): besluiten, tools en research\n- [Inbox](inbox/README.md): voorstellen ter review\n- [Tooling voor Claude Code](tooling/claude-code/README.md): optionele kennisflow met hooks\n"
+  "inhoud": "# Index\n\nWie wat mag vastleggen staat in `.github/kennis-rollen.txt`: eigenaren overal, design in `design/`, techniek in `techniek/`, iedereen in `inbox/`.\n\n- [Organisatie](organization.md): het aanbod, het team en de rollen (eigenaren)\n- [Identiteit](identiteit/README.md): verhaal en tone of voice (eigenaren)\n- [Design](design/README.md): visuele identiteit en ontwerpafspraken (domein design)\n- [Techniek](techniek/README.md): development en platforms (domein techniek)\n- [Standaarden](standards/README.md): didactiek en schrijven (eigenaren)\n- [Workflows](workflows/README.md)\n  - [Leertraject ontwikkelen](workflows/leertraject-ontwikkelen.md)\n  - [Oplevering](workflows/oplevering.md)\n  - [Kennisritme en wekelijkse review](workflows/knowledge-review.md)\n- Skills\n  - [Knowledge Pull](skills/knowledge-pull/SKILL.md)\n  - [Knowledge Push](skills/knowledge-push/SKILL.md)\n  - [Knowledge Review](skills/knowledge-review/SKILL.md)\n- [Kennis](knowledge/README.md): besluiten, tools en research\n- [Inbox](inbox/README.md): voorstellen ter review, open voor iedereen\n- [Tooling voor Claude Code](tooling/claude-code/README.md): optionele kennisflow met hooks\n"
  },
  {
   "pad": "organization-mind/README.md",
   "inhoud": "# Organizational Mind\n\nGedeelde, gevalideerde organisatiekennis. Begin bij INDEX.md. Geen klantgegevens, wachtwoorden of persoonsgegevens: die horen in een private projectrepository of in je eigen Personal Mind.\n"
+ },
+ {
+  "pad": "organization-mind/design/README.md",
+  "inhoud": "# design\n\nDomein van design. De mensen in dit domein leggen wijzigingen hier direct vast; anderen stellen voor via de inbox.\n\n- [Visuele identiteit](visuele-identiteit.md): logo, kleuren, typografie, beeld en iconen.\n- [Ontwerpafspraken](ontwerpafspraken.md): hoe we leermateriaal en schermen ontwerpen, componenten en toegankelijkheid.\n\nDe visuele identiteit volgt het verhaal in [`../identiteit/`](../identiteit/README.md), maar bepaalt dat niet.\n"
+ },
+ {
+  "pad": "organization-mind/design/ontwerpafspraken.md",
+  "inhoud": "# Ontwerpafspraken\n\nStatus: in te vullen door design.\n\nHoe we leermateriaal en schermen ontwerpen: opbouw, componenten, toegankelijkheid en de overdracht naar techniek.\n"
+ },
+ {
+  "pad": "organization-mind/design/visuele-identiteit.md",
+  "inhoud": "# Visuele identiteit\n\nStatus: in te vullen door design.\n\n## Logo\n\n## Kleuren\n\n## Typografie\n\n## Beeld en iconen\n\n## Bronbestanden\n\nWaar de designbestanden staan (bijvoorbeeld Figma) en wie er toegang heeft.\n"
+ },
+ {
+  "pad": "organization-mind/identiteit/README.md",
+  "inhoud": "# identiteit\n\nWie Learning Heroes is en hoe we klinken. Alleen de eigenaren leggen dit vast; anderen stellen voor via de inbox.\n\n- [Verhaal](verhaal.md): missie, visie, kernwaarden en positionering.\n- [Tone of voice](tone-of-voice.md): hoe we klinken naar deelnemers en opdrachtgevers.\n\nDe visuele branding (logo, kleuren, typografie, beeld) staat apart in [`../design/visuele-identiteit.md`](../design/visuele-identiteit.md): dat is het domein van design.\n"
+ },
+ {
+  "pad": "organization-mind/identiteit/tone-of-voice.md",
+  "inhoud": "# Tone of voice\n\nStatus: in te vullen door de eigenaren.\n\nHoe we klinken: aanspreekvorm, toon, woorden die we wel en niet gebruiken, met voorbeelden voor deelnemers en voor opdrachtgevers.\n"
+ },
+ {
+  "pad": "organization-mind/identiteit/verhaal.md",
+  "inhoud": "# Verhaal\n\nStatus: in te vullen door de eigenaren.\n\n## Missie\n\n## Visie\n\n## Kernwaarden\n\n## Positionering\n\nVoor wie we er zijn en waarin we verschillen.\n"
  },
  {
   "pad": "organization-mind/inbox/README.md",
@@ -65,7 +89,7 @@
  },
  {
   "pad": "organization-mind/organization.md",
-  "inhoud": "# Learning Heroes\n\nStatus: in te vullen. Vul dit in de eerste sessie in, samen met de eigenaren. Schrijf alleen op wat klopt; laat een sectie liever leeg dan te gokken.\n\n## Wie we zijn\n\n## Ons aanbod\n\nWelke soorten leertrajecten we maken, voor wie, en in welke vorm (online, klassikaal, blended).\n\n## Team en rollen\n\n| Rol | Wat | In de Multi-Mind |\n| --- | --- | --- |\n| Eigenaar | Bepaalt wat Learning Heroes als waarheid vastlegt | `eigenaar` in `.github/kennis-rollen.txt` |\n| Designer | Huisstijl en ontwerp | Domein `standards/design.md` |\n| Developer | Techniek en platforms | Domein `standards/development.md` |\n| Medewerker | Ontwikkelt en levert leertrajecten | Bijdrager: stelt voor via de inbox |\n\nGebruik functies, geen persoonlijke gegevens.\n\n## Kernbegrippen\n\nWoorden met een vaste betekenis, bijvoorbeeld leertraject, module, leerdoel, deelnemer en opdrachtgever.\n"
+  "inhoud": "# Learning Heroes\n\nStatus: in te vullen door de eigenaren. Schrijf alleen op wat klopt; laat een sectie liever leeg dan te gokken. Het verhaal en de toon staan in `identiteit/`.\n\n## Ons aanbod\n\nWelke soorten leertrajecten we maken, voor wie, en in welke vorm (online, klassikaal, blended).\n\n## Team en rollen\n\n| Rol | Wat | Mag direct vastleggen in |\n| --- | --- | --- |\n| Eigenaren | Bepalen wat Learning Heroes als waarheid vastlegt, ook het verhaal en de toon | Alles |\n| Design | Visuele identiteit en ontwerpafspraken | `design/` |\n| Techniek | Development en platforms | `techniek/` |\n| Medewerkers | Ontwikkelen en leveren leertrajecten | Alleen `inbox/`: de rest via een voorstel |\n\nWie in een domein werkt, is daarbuiten bijdrager: design stelt dus voor bij `identiteit/`, techniek bij `design/`. Gebruik functies, geen persoonlijke gegevens.\n\n## Kernbegrippen\n\nWoorden met een vaste betekenis, bijvoorbeeld leertraject, module, leerdoel, deelnemer en opdrachtgever.\n"
  },
  {
   "pad": "organization-mind/skills/knowledge-pull/SKILL.md",
@@ -85,15 +109,7 @@
  },
  {
   "pad": "organization-mind/standards/README.md",
-  "inhoud": "# standards\n\nDe kwaliteitscriteria waaraan ons werk moet voldoen. Eén bestand per vakgebied. Design en development zijn een eigen domein: de designer en de developer leggen die direct vast, de rest gaat via een eigenaar.\n\n- [Didactiek](didactiek.md)\n- [Schrijven](schrijven.md)\n- [Design](design.md)\n- [Development](development.md)\n"
- },
- {
-  "pad": "organization-mind/standards/design.md",
-  "inhoud": "# Design\n\nStatus: in te vullen.\n\nHuisstijl, kleuren, typografie, beeldgebruik en afspraken over ontwerpen. Domein van de designer.\n\nVul dit aan via een voorstel in de inbox, of direct als je eigenaar bent of dit je domein is.\n"
- },
- {
-  "pad": "organization-mind/standards/development.md",
-  "inhoud": "# Development\n\nStatus: in te vullen.\n\nPlatforms, techniek, codeafspraken en hoe we publiceren. Domein van de developer.\n\nVul dit aan via een voorstel in de inbox, of direct als je eigenaar bent of dit je domein is.\n"
+  "inhoud": "# standards\n\nAfspraken over de kwaliteit van ons werk die voor iedereen gelden. De eigenaren leggen dit vast; anderen stellen voor via de inbox.\n\n- [Didactiek](didactiek.md): hoe we leertrajecten opbouwen.\n- [Schrijven](schrijven.md): schrijfregels voor lesmateriaal. De toon zelf staat in [`../identiteit/tone-of-voice.md`](../identiteit/tone-of-voice.md).\n\nDesign en techniek hebben elk een eigen map met eigen rechten: [`../design/`](../design/README.md) en [`../techniek/`](../techniek/README.md).\n"
  },
  {
   "pad": "organization-mind/standards/didactiek.md",
@@ -101,7 +117,19 @@
  },
  {
   "pad": "organization-mind/standards/schrijven.md",
-  "inhoud": "# Schrijven\n\nStatus: in te vullen.\n\nTone of voice, aanspreekvorm, schrijfregels en woorden die we wel of niet gebruiken.\n\nVul dit aan via een voorstel in de inbox, of direct als je eigenaar bent of dit je domein is.\n"
+  "inhoud": "# Schrijven\n\nStatus: in te vullen.\n\nSchrijfregels voor lesmateriaal: zinslengte, opbouw van een opdracht, begrippen en spelling. De toon staat in `../identiteit/tone-of-voice.md`.\n"
+ },
+ {
+  "pad": "organization-mind/techniek/README.md",
+  "inhoud": "# techniek\n\nDomein van de technische afdeling. De mensen in dit domein leggen wijzigingen hier direct vast; anderen stellen voor via de inbox.\n\n- [Development](development.md): codeafspraken, review en publiceren.\n- [Platforms](platforms.md): leerplatform, hosting, koppelingen en wie wat beheert.\n"
+ },
+ {
+  "pad": "organization-mind/techniek/development.md",
+  "inhoud": "# Development\n\nStatus: in te vullen door techniek.\n\nCodeafspraken, branches en review, testen en hoe we publiceren.\n"
+ },
+ {
+  "pad": "organization-mind/techniek/platforms.md",
+  "inhoud": "# Platforms\n\nStatus: in te vullen door techniek.\n\nPer platform: waarvoor, wie beheert het, waar staan de instellingen en mogen AI-tools erbij.\n"
  },
  {
   "pad": "organization-mind/tooling/claude-code/README.md",

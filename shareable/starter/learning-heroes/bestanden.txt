@@ -9,6 +9,12 @@ organization-mind/AGENTS.md
 organization-mind/CLAUDE.md
 organization-mind/INDEX.md
 organization-mind/README.md
+organization-mind/design/README.md
+organization-mind/design/ontwerpafspraken.md
+organization-mind/design/visuele-identiteit.md
+organization-mind/identiteit/README.md
+organization-mind/identiteit/tone-of-voice.md
+organization-mind/identiteit/verhaal.md
 organization-mind/inbox/README.md
 organization-mind/inbox/archive/README.md
 organization-mind/knowledge/README.md
@@ -20,10 +26,11 @@ organization-mind/skills/knowledge-push/SKILL.md
 organization-mind/skills/knowledge-push/templates/knowledge-record.md
 organization-mind/skills/knowledge-review/SKILL.md
 organization-mind/standards/README.md
-organization-mind/standards/design.md
-organization-mind/standards/development.md
 organization-mind/standards/didactiek.md
 organization-mind/standards/schrijven.md
+organization-mind/techniek/README.md
+organization-mind/techniek/development.md
+organization-mind/techniek/platforms.md
 organization-mind/tooling/claude-code/README.md
 organization-mind/tooling/claude-code/claude-md-snippet.md
 organization-mind/tooling/claude-code/hooks/common.sh

@@ -1,8 +1,8 @@
 # standards
 
-De kwaliteitscriteria waaraan ons werk moet voldoen. Eén bestand per vakgebied. Design en development zijn een eigen domein: de designer en de developer leggen die direct vast, de rest gaat via een eigenaar.
+Afspraken over de kwaliteit van ons werk die voor iedereen gelden. De eigenaren leggen dit vast; anderen stellen voor via de inbox.
 
-- [Didactiek](didactiek.md)
-- [Schrijven](schrijven.md)
-- [Design](design.md)
-- [Development](development.md)
+- [Didactiek](didactiek.md): hoe we leertrajecten opbouwen.
+- [Schrijven](schrijven.md): schrijfregels voor lesmateriaal. De toon zelf staat in [`../identiteit/tone-of-voice.md`](../identiteit/tone-of-voice.md).
+
+Design en techniek hebben elk een eigen map met eigen rechten: [`../design/`](../design/README.md) en [`../techniek/`](../techniek/README.md).

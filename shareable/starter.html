@@ -492,7 +492,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <h1 data-only="algemeen">Een lege Multi&#8209;Mind,<br>klaar om te kopi&euml;ren.</h1>
         <h1 data-only="lh" hidden>De Multi&#8209;Mind<br>voor Learning Heroes.</h1>
         <p class="hero-intro" data-only="algemeen">Alles wat je nodig hebt om in je eigen organisatie een gedeeld AI-geheugen neer te zetten: de skills, de templates, de automatische kennis-merge en de rollen. Zonder kennis van een andere organisatie erin. Je haalt hem op, kopieert hem naar je eigen private repository en vult hem samen in.</p>
-        <p class="hero-intro" data-only="lh" hidden>De starterset, al ingericht voor Learning Heroes: klein team met gemiddelde toegang. Twee eigenaren beslissen wat waar is, de designer en de developer hebben een eigen domein, en iedereen stelt voor via de inbox. Met lege standaarden voor didactiek, schrijven, design en development, en een Project Mind per leertraject.</p>
+        <p class="hero-intro" data-only="lh" hidden>De starterset, al ingericht voor Learning Heroes: klein team met gemiddelde toegang. De eigenaren beslissen wat waar is, ook over het verhaal van de organisatie. Design beheert de visuele identiteit, techniek de platforms en de code, elk in een eigen map. Iedereen stelt voor via de inbox. Met een Project Mind per leertraject.</p>
         <div class="ctas">
           <a href="#ophalen" class="btn btn-primary">Zo haal je hem op <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a href="#bestanden" class="btn btn-secondary">Bekijk alle bestanden</a>
@@ -504,7 +504,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <div class="divider"></div>
         <div class="stat"><b>3</b><span>skills: Knowledge Pull, Push en Review</span></div>
         <div class="divider"></div>
-        <div class="stat" data-only="algemeen"><b>3</b><span>lagen: organisatie, project en persoonlijk</span></div><div class="stat" data-only="lh" hidden><b>2</b><span>eigenaren, plus domeinen voor design en development</span></div>
+        <div class="stat" data-only="algemeen"><b>3</b><span>lagen: organisatie, project en persoonlijk</span></div><div class="stat" data-only="lh" hidden><b>4</b><span>rollen: eigenaren, design, techniek en medewerkers</span></div>
         <div class="divider"></div>
         <a class="note" href="https://github.com/Studio-Bakkie/studio-bakkie-hackathon/tree/main/shareable/starter" target="_blank" rel="noopener" style="color:inherit">Openbaar op GitHub: shareable/starter &rarr;</a>
       </aside>
@@ -528,9 +528,11 @@ footer .mono { font-size: 12px; color: var(--muted); }
       </div>
       <div class="lh-extra" data-only="lh" hidden>
         <div class="st-grid">
-          <div class="card"><span class="path">organization-mind/standards/</span><h3>Vier lege standaarden</h3><ul><li>didactiek.md: hoe we leertrajecten opbouwen</li><li>schrijven.md: tone of voice</li><li>design.md: domein van de designer</li><li>development.md: domein van de developer</li></ul></div>
-          <div class="card"><span class="path">organization-mind/workflows/</span><h3>Twee eigen workflows</h3><ul><li>leertraject-ontwikkelen.md: van vraag tot eerste versie</li><li>oplevering.md: controleren, publiceren, overdragen</li></ul></div>
-          <div class="card"><span class="path">.github/kennis-rollen.txt</span><h3>Rollen staan klaar</h3><ul><li>Twee eigenaren, logins nog invullen</li><li>Domeinen voor design en development</li><li>De inbox open voor iedereen</li></ul></div>
+          <div class="card"><span class="path">organization-mind/identiteit/</span><h3>Verhaal en toon</h3><ul><li>verhaal.md: missie, visie, kernwaarden</li><li>tone-of-voice.md: hoe we klinken</li><li>Alleen de eigenaren leggen dit vast</li></ul></div>
+          <div class="card"><span class="path">organization-mind/design/</span><h3>Domein design</h3><ul><li>visuele-identiteit.md: logo, kleur, type, beeld</li><li>ontwerpafspraken.md</li><li>Design legt dit direct vast</li></ul></div>
+          <div class="card"><span class="path">organization-mind/techniek/</span><h3>Domein techniek</h3><ul><li>development.md: code, review, publiceren</li><li>platforms.md: leerplatform en koppelingen</li><li>Techniek legt dit direct vast</li></ul></div>
+          <div class="card"><span class="path">organization-mind/standards/ en workflows/</span><h3>Voor iedereen</h3><ul><li>didactiek.md en schrijven.md</li><li>leertraject-ontwikkelen.md en oplevering.md</li><li>Eigenaren leggen vast, de rest stelt voor</li></ul></div>
+          <div class="card"><span class="path">.github/kennis-rollen.txt</span><h3>Rechten staan klaar</h3><ul><li>Twee eigenaren, logins nog invullen</li><li>Domeinen voor design/ en techniek/</li><li>De inbox open voor iedereen</li></ul></div>
           <div class="card"><span class="path">project-template/project-mind/</span><h3>Project Mind per leertraject</h3><ul><li>project.md met doelgroep, leerdoelen en vorm</li><li>inhoud/ voor modules en lesmateriaal</li><li>Geen gegevens van deelnemers</li></ul></div>
         </div>
       </div>
@@ -572,7 +574,7 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
 </div>
 <div class="snippet" data-only="lh" hidden><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Zet in deze lege repository de Multi-Mind van Learning Heroes op met de starterset in ~/kennis/multi-mind-starter/shareable/starter/learning-heroes/multi-mind.
-Profiel: klein team + gemiddelde toegang. Eigenaren (GitHub-logins): &lt;login&gt;, &lt;login&gt;. Designer: &lt;login&gt;. Developer: &lt;login&gt;.
+Profiel: klein team + gemiddelde toegang. Eigenaren (GitHub-logins): &lt;login&gt;, &lt;login&gt;. Design: &lt;login&gt;. Techniek: &lt;login&gt;, &lt;login&gt;.
 Volg de instructie &quot;Multi-Mind opzetten vanaf nul&quot;: https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shareable/instructies/multi-mind-vanaf-nul.md
 Het rollenbestand .github/kennis-rollen.txt staat al klaar: vervang alleen de logins. Laat de lege standaarden en workflows leeg; verzin geen inhoud.
 Werk op een branch, laat me de diff zien en open één pull request. Merge niets. Vraag het me als iets niet duidelijk is.</code></pre>
@@ -584,7 +586,7 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
             <li><span><b>Een private repository</b> <code>multi-mind</code> in je GitHub-organisatie. Zie <a href="research.html#instructie-github-inrichten">GitHub inrichten</a>.</span></li>
             <li><span><b>Claude Code en de GitHub CLI</b> op je computer, ingelogd.</span></li>
             <li data-only="algemeen"><span><b>Je profiel:</b> grootte (duo, klein, groot) en toegang (licht, gemiddeld, streng).</span></li><li data-only="lh" hidden><span><b>Het profiel</b> staat al vast: klein team, gemiddelde toegang.</span></li>
-            <li data-only="algemeen"><span><b>De GitHub-logins</b> van de eigenaren.</span></li><li data-only="lh" hidden><span><b>De GitHub-logins</b> van de twee eigenaren, de designer en de developer.</span></li>
+            <li data-only="algemeen"><span><b>De GitHub-logins</b> van de eigenaren.</span></li><li data-only="lh" hidden><span><b>De GitHub-logins</b> van de eigenaren, van design en van techniek.</span></li>
           </ol>
           <p>De hele route staat stap voor stap in de instructie.</p>
           <a class="btn btn-primary" href="research.html#instructie-multi-mind-vanaf-nul">Multi-Mind opzetten vanaf nul <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -598,7 +600,7 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
       <div class="head">
         <span class="mono pill"><span class="num">03</span>Per profiel</span>
         <h2 data-only="algemeen">Wat je aanpast bij jouw toegang.</h2><h2 data-only="lh" hidden>Wie wat mag bij Learning Heroes.</h2>
-        <p data-only="algemeen">De starterset is voor iedereen gelijk. Het verschil zit in het rollenbestand en in de instellingen van GitHub.</p><p data-only="lh" hidden>Gemiddelde toegang: de eigenaren bepalen wat waar is en mergen, de rest stelt voor. Dit staat al in <code>.github/kennis-rollen.txt</code>; alleen de logins vul je nog in.</p>
+        <p data-only="algemeen">De starterset is voor iedereen gelijk. Het verschil zit in het rollenbestand en in de instellingen van GitHub.</p><p data-only="lh" hidden>Gemiddelde toegang met domeinen: het verhaal van de organisatie is van de eigenaren, de visuele identiteit van design, de techniek van techniek. Dit staat al in <code>.github/kennis-rollen.txt</code>; alleen de logins vul je nog in.</p>
       </div>
       <div class="levels" data-only="algemeen">
         <div class="level"><h3>Licht</h3><p>Iedereen mag kennis vastleggen. Verwijder <code>.github/kennis-rollen.voorbeeld.txt</code>: zonder rollenbestand is iedereen eigenaar en merget alle kennis vanzelf.</p></div>
@@ -608,10 +610,10 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
       <div class="lh-scroll" data-only="lh" hidden><table class="lh-roles">
         <thead><tr><th>Rol</th><th>Wie</th><th>Wat er met een kennis-PR gebeurt</th></tr></thead>
         <tbody>
-          <tr><td><b>Eigenaar</b></td><td>De twee eigenaren</td><td>Merget direct, overal. Verwerkt de inbox in de wekelijkse review.</td></tr>
-          <tr><td><b>Domein design</b></td><td>De designer</td><td>Wijzigingen in <code>standards/design.md</code> mergen direct.</td></tr>
-          <tr><td><b>Domein development</b></td><td>De developer</td><td>Wijzigingen in <code>standards/development.md</code> mergen direct.</td></tr>
-          <tr><td><b>Bijdrager</b></td><td>Alle medewerkers, ook developers buiten hun domein</td><td>Een voorstel in de inbox merget direct. Een wijziging in goedgekeurde kennis wacht met het label <code>wacht-op-eigenaar</code>.</td></tr>
+          <tr><td><b>Eigenaren</b></td><td>De twee eigenaren</td><td>Mergen direct, overal: ook <code>identiteit/</code> (verhaal en toon). Verwerken de inbox in de wekelijkse review.</td></tr>
+          <tr><td><b>Design</b></td><td>De designer en eventueel meer ontwerpers</td><td>Wijzigingen in <code>design/</code> (visuele identiteit, ontwerpafspraken) mergen direct. Bij <code>identiteit/</code> stelt design voor.</td></tr>
+          <tr><td><b>Techniek</b></td><td>De developers</td><td>Wijzigingen in <code>techniek/</code> (development, platforms) mergen direct. Daarbuiten stellen ze voor.</td></tr>
+          <tr><td><b>Medewerkers</b></td><td>Iedereen met schrijfrechten</td><td>Een voorstel in <code>inbox/</code> merget direct. Een wijziging in goedgekeurde kennis wacht met het label <code>wacht-op-eigenaar</code>.</td></tr>
         </tbody>
       </table></div>
     </div>
