@@ -145,10 +145,15 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(32px, 3.6vw,
 
 /* Profiel: twee losse keuzes */
 .prof-info p { font-size: 15px; color: var(--muted); max-width: 640px; }
-.prof-info .bar-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.preset { min-height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--esp); transition: border-color .2s, background-color .2s; }
+
+.presets-block { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.pr-title { font-size: 15px; font-weight: 500; color: var(--esp); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 4px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); font-size: 14px; font-weight: 500; color: var(--esp); transition: border-color .2s, background-color .2s; }
+.pr-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--foam); border: 1px solid var(--line); font-size: 16px; line-height: 1; }
 .preset:hover { border-color: var(--esp); }
-.preset[aria-pressed="true"] { background: var(--foam); border-color: var(--esp); }
+.preset[aria-pressed="true"] { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+.preset[aria-pressed="true"] .pr-ico { background: var(--cream); border-color: var(--cream); }
 .odd { color: var(--accent-dark); }
 .note-open.tip { background: var(--cream); border: 1.5px solid var(--esp); display: grid; gap: 6px; }
 
@@ -454,6 +459,10 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
   <section id="routekaart" class="dots">
     <div class="wrap">
       <div class="rm-bar" aria-label="Status">
+        <div class="presets-block">
+          <p class="pr-title">Snelkeuze</p>
+          <div class="presets" id="presets" role="group" aria-label="Snelkeuze"></div>
+        </div>
         <div class="bar-block">
           <span class="bar-label">Grootte</span>
           <div class="team" id="size" role="group" aria-label="Kies de grootte"></div>
@@ -463,7 +472,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
           <div class="team" id="access" role="group" aria-label="Kies de toegangseisen"></div>
         </div>
         <div class="bar-block prof-info">
-          <span class="bar-label" id="presets">Wat dit profiel anders maakt</span>
+          <span class="bar-label">Wat dit profiel anders maakt</span>
           <p id="prof-desc"></p>
         </div>
       </div>
@@ -684,7 +693,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
     const seg = (obj, cur, k) => Object.entries(obj).map(([id, o]) => `<button type="button" data-${k}="${id}" aria-pressed="${cur === id}">${esc(o.t)}</button>`).join('');
     $('#size').innerHTML = seg(SIZES, state.size, 'size');
     $('#access').innerHTML = seg(ACCESS, state.access, 'access');
-    $('#presets').innerHTML = 'Wat dit profiel anders maakt ' + PRESETS.map(x => `<button type="button" class="preset" data-preset="${esc(x.grootte)}|${esc(x.toegang)}" aria-pressed="${x.grootte === state.size && x.toegang === state.access}">Snelkeuze: ${esc(x.titel)}</button>`).join('');
+    $('#presets').innerHTML = PRESETS.map(x => `<button type="button" class="preset" data-preset="${esc(x.grootte)}|${esc(x.toegang)}" aria-pressed="${x.grootte === state.size && x.toegang === state.access}">${x.icoon ? `<span class="pr-ico" aria-hidden="true">${esc(x.icoon)}</span>` : ''}<span>${esc(x.titel)}</span></button>`).join('');
     const o = ODD.find(x => x.grootte === state.size && x.toegang === state.access);
     const odd = o ? ` <span class="odd">${esc(o.tekst)}</span>` : '';
     $('#prof-desc').innerHTML = `${esc(SIZES[state.size].desc)} ${esc(ACCESS[state.access].desc)}${odd}`;

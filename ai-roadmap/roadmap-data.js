@@ -58,12 +58,14 @@ window.ROADMAP = {
     {
       "titel": "Studio Bakkie",
       "grootte": "duo",
-      "toegang": "licht"
+      "toegang": "licht",
+      "icoon": "☕"
     },
     {
       "titel": "Learning Heroes",
       "grootte": "klein",
-      "toegang": "gemiddeld"
+      "toegang": "gemiddeld",
+      "icoon": "🎓"
     }
   ],
   "ongebruikelijk": [

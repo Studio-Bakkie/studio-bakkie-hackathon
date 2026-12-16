@@ -42,7 +42,7 @@ Het vlaggetje bij een fase toont de `mijlpaal` van een stap in die fase. Heeft g
 
 - `grootte` en `toegang`: de twee keuzes bovenaan. Je kunt er een waarde bij zetten of hernoemen. Zet dan ook `rollen` voor die waarde.
 - `rollen.grootte[waarde][soort]` en `rollen.toegang[waarde][soort]`: dit zijn lijsten `[rol, taak]`. Bij een stap worden ze samengevoegd, eerst de grootte en dan de toegang.
-- `snelkeuzes`: knoppen zoals "Studio Bakkie". De eerste is ook het profiel waarmee de pagina opent.
+- `snelkeuzes`: knoppen zoals "Studio Bakkie", met `titel`, `grootte`, `toegang` en optioneel `icoon` (een emoji in een cirkel). De eerste is ook het profiel waarmee de pagina opent.
 - `ongebruikelijk`: een opmerking bij een vreemde combinatie.
 - `voorbeeldVoortgang`: de stappen die bij een profiel (`"duo-licht"`) al af staan. Een profiel zonder voorbeeld begint bij de eerste stap, met niets afgerond.
 
