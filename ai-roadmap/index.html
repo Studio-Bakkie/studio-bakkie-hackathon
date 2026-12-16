@@ -259,7 +259,9 @@ button.lbl[aria-pressed="true"] { background: var(--esp); border-color: var(--es
 .node.mile .ico { border-radius: 12px; transform: rotate(45deg) scale(.86); }
 .node.mile .ico > * { transform: rotate(-45deg); }
 .node.mile:hover .ico { transform: rotate(35deg) scale(.92); }
-.node[aria-current="step"] { outline: 2.5px solid var(--accent); outline-offset: 4px; }
+/* Gekozen stap: een stip linksboven in plaats van een rand */
+.node[aria-current="step"] { border-color: var(--esp); }
+.node[aria-current="step"]::after { content: ""; position: absolute; top: -6px; left: -6px; width: 14px; height: 14px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 3px var(--paper); z-index: 2; }
 .node.dim { opacity: .28; }
 
 /* Vinkstempel */
