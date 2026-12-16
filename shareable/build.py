@@ -304,6 +304,57 @@ def write_starter() -> None:
         js.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{js.name} geschreven: {len(data)} bestand(en)")
 
+
+def write_roadmap() -> None:
+    """Leidt roadmap-data.js (alleen Learning Heroes: klein team, gemiddelde toegang) af van ../ai-roadmap/roadmap-data.js.
+
+    Bewerk de inhoud in ../ai-roadmap/roadmap-data.js, niet hier. Links naar de interne research vallen weg.
+    """
+    bron = ROOT.parent / "ai-roadmap" / "roadmap-data.js"
+    if not bron.exists():
+        return
+    s = bron.read_text(encoding="utf-8")
+    start = s.index("window.ROADMAP = ") + len("window.ROADMAP = ")
+    d = json.loads(s[start:s.rstrip().rindex(";")])
+    G, T = "klein", "gemiddeld"
+    combo = f"{G}-{T}"
+    fits = lambda o: not o or ((not o.get("grootte") or G in o["grootte"]) and (not o.get("toegang") or T in o["toegang"]))
+    houd = lambda o: {k: {kk: vv for kk, vv in v.items() if kk == (G if k == "grootte" else T)} for k, v in o.items()} if o else o
+    d["grootte"] = {G: d["grootte"][G]}
+    d["toegang"] = {T: d["toegang"][T]}
+    d["snelkeuzes"] = [p for p in d.get("snelkeuzes", []) if p.get("grootte") == G and p.get("toegang") == T]
+    d["ongebruikelijk"] = []
+    d["rollen"] = houd(d["rollen"])
+    stappen = []
+    for x in d["stappen"]:
+        if not fits(x.get("alleenVoor")):
+            continue
+        for k in ("links", "verdieping"):
+            if k in x:
+                x[k] = [l for l in x[k] if l.get("soort") != "research" and fits(l.get("alleenVoor"))]
+                for l in x[k]:
+                    l.pop("alleenVoor", None)
+        x.pop("alleenVoor", None)
+        for k in ("tips", "extraNodig"):
+            if k in x:
+                x[k] = houd(x[k])
+        if isinstance(x.get("afgerondAls"), dict):
+            a = x["afgerondAls"]
+            x["afgerondAls"] = a.get(combo) or a.get(T) or a.get(G) or ""
+        if "afgerondAlsExtra" in x:
+            x["afgerondAlsExtra"] = {G: x["afgerondAlsExtra"][G]} if G in x["afgerondAlsExtra"] else {}
+        if "rollenVoorProfiel" in x:
+            x["rollenVoorProfiel"] = {k: v for k, v in x["rollenVoorProfiel"].items() if k == combo}
+        stappen.append(x)
+    zichtbaar = {x["id"] for x in stappen}
+    for x in stappen:
+        x["nodig"] = [n for n in x.get("nodig", []) if n in zichtbaar]
+    d["stappen"] = stappen
+    d["voorbeeldVoortgang"] = {k: v for k, v in d.get("voorbeeldVoortgang", {}).items() if k == combo}
+    kop = "/* Afgeleid van ../ai-roadmap/roadmap-data.js door build.py: alleen Learning Heroes (klein team, gemiddelde toegang). Niet met de hand bewerken. */\n"
+    (ROOT / "roadmap-data.js").write_text(kop + "window.ROADMAP = " + json.dumps(d, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    print(f"roadmap-data.js geschreven: {len(stappen)} stap(pen) voor Learning Heroes")
+
 def main():
     themas = json.loads((ROOT / "themas.json").read_text(encoding="utf-8"))
     known = {t["slug"] for t in themas}
@@ -339,6 +390,7 @@ def main():
     (ROOT / "posts.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"posts.json geschreven: {len(posts)} artikel(en), {len(decks)} slide-deck(s), {len(instructies)} instructie(s)")
     write_starter()
+    write_roadmap()
     bad = check_refs(posts, decks, instructies)
     print(f"Verwijzingen gecontroleerd: {'alles klopt' if not bad else f'{bad} kapot'}")
 

@@ -10,6 +10,7 @@ Doel: iemand werkt binnen een uur met Claude en ChatGPT die de kennis van <organ
 | [claude-project.md](claude-project.md) | Claude-project aanmaken en koppelen aan GitHub, met de projectinstructie om te plakken |
 | [chatgpt-project.md](chatgpt-project.md) | Hetzelfde voor ChatGPT |
 | [kennis-ophalen.md](kennis-ophalen.md) | Bestaande chats en historie omzetten in voorstellen voor de Multi-Mind |
+| [deep-scan.md](deep-scan.md) | Grondige route: per belangrijke chat alles eruit halen, met review van persoonlijke punten |
 
 ## Twee routes: kennisdeler of bouwer
 

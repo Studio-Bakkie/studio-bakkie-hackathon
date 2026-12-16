@@ -489,6 +489,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
 @media (max-width: 860px) { .fb { grid-template-columns: 1fr; } .fb-tree { position: static; max-height: 320px; } }
 @media (max-width: 640px) { .st-grid { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .switch a.sw-starter { display: none; } }
+@media (max-width: 860px) { .switch a.sw-road:not([aria-current]) { display: none; } }
 </style>
 </head>
 <body>
@@ -505,6 +506,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
         <a href="research.html">Research</a>
         <a href="skills.html">Skills</a>
         <a href="starter.html" class="sw-starter" aria-current="page">Starterset</a>
+        <a href="roadmap.html" class="sw-road">AI-roadmap</a>
       </div>
       <div class="pnav">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><b class="pnav-label">Op deze pagina</b><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -564,7 +566,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
 <div class="card"><span class="path">organization-mind/tooling/claude-code/</span><h3>Kennisflow voor Claude Code</h3><ul><li>Hooks: bij de start ophalen, onderweg concepten</li><li>install.sh met proefrun en back-up</li><li>Korte opdrachten /k-pull en /k-push</li><li>Alleen Claude Code, lokaal. ChatGPT en Claude-projecten: zie <a href="#aansluiten">onboarding</a></li></ul></div>
 <div class="card"><span class="path">project-template/</span><h3>Project Mind</h3><ul><li>Kopieer naar een private repo per project</li><li>AGENTS.md en CLAUDE.md met verwijzingen</li><li>Lees- maar geen schrijfrechten op multi-mind</li></ul></div>
 <div class="card"><span class="path">personal-template/</span><h3>Personal Mind</h3><ul><li>Kopieer naar ~/personal-mind op je eigen computer</li><li>Profiel en voorkeuren, alleen voorbeeldtekst</li><li>Nooit in git of een gedeelde map</li></ul></div>
-<div class="card card-extra"><span class="path">organization-mind/onboarding/</span><h3>Extra: nieuwe mensen aansluiten</h3><ul><li>Checklist voor &eacute;&eacute;n sessie op de dag zelf, in vier fases</li><li>Twee routes: kennisdeler (alleen projecten) of bouwer (lokaal)</li><li>Claude- en ChatGPT-project koppelen, met instructie om te plakken</li><li>Bestaande chats omzetten in kennisvoorstellen</li></ul><a href="#aansluiten">Zo sluit je mensen aan &rarr;</a></div>
+<div class="card card-extra"><span class="path">organization-mind/onboarding/</span><h3>Extra: nieuwe mensen aansluiten</h3><ul><li>Checklist voor &eacute;&eacute;n sessie op de dag zelf, in vier fases</li><li>Twee routes: kennisdeler (alleen projecten) of bouwer (lokaal)</li><li>Claude- en ChatGPT-project koppelen, met instructie om te plakken</li><li>Bestaande chats omzetten in kennisvoorstellen, ook met een deep scan per chat</li></ul><a href="#aansluiten">Zo sluit je mensen aan &rarr;</a></div>
       </div>
       <div class="lh-extra" data-only="lh" hidden>
         <div class="st-grid">
@@ -645,11 +647,11 @@ Werk op een branch, laat me de diff zien en open één pull request. Merge niets
       <div class="head">
         <span class="mono pill"><span class="num">02</span>Stappenplan</span>
         <h2>Van lege organisatie tot werkende Multi&#8209;Mind.</h2>
-        <p>Twee sporen. De systeemarchitect zet alles technisch neer, in Terminal en Claude Code. De gebruikers, zoals de eigenaren, hebben geen Terminal nodig: zij klikken alleen in GitHub, Claude en ChatGPT.</p>
+        <p>Twee sporen. De systeemarchitect zet alles technisch neer, in Terminal en Claude Code. Martijn en Carolien hebben geen Terminal nodig: zij klikken alleen in GitHub, Claude en ChatGPT.</p>
       </div>
       <div class="tracks">
-        <a class="track" href="#spoor-architect"><small>Spoor A · 10 stappen</small><b>Systeemarchitect</b><span>GitHub-organisatie, repo, rollen, automatisch mergen, hooks en gebruikers uitnodigen. Op een Mac, met Claude Code.</span></a>
-        <a class="track" href="#spoor-gebruikers"><small>Spoor B · 7 stappen</small><b>Gebruikers</b><span>Inloggen, je AI&#x27;s koppelen, kennis ophalen en vastleggen, en de wekelijkse review. Geen Terminal, geen lokale map.</span></a>
+        <a class="track" href="#spoor-architect"><small>Spoor A · 10 stappen</small><b>Systeemarchitect</b><span>GitHub-organisatie, repo, rollen, automatisch mergen, hooks, en Martijn en Carolien uitnodigen. Op een Mac, met Claude Code.</span></a>
+        <a class="track" href="#spoor-gebruikers"><small>Spoor B · 7 stappen</small><b>Martijn en Carolien</b><span>Inloggen, je AI&#x27;s koppelen, kennis ophalen en vastleggen, en de wekelijkse review. Geen Terminal, geen lokale map.</span></a>
       </div>
       <h3 class="track-title" id="spoor-architect">Spoor A · Systeemarchitect</h3>
       <p class="track-note">Voor de GitHub-organisatie <code>Learning-Heroes-033</code>, met de repo <code>multi-mind</code> al aangemaakt. Vervang <code>&lt;login&gt;</code> door GitHub-gebruikersnamen.</p>
@@ -696,13 +698,13 @@ gh api -X PUT orgs/Learning-Heroes-033/teams/design/memberships/&lt;login&gt; -f
 <pre><code>bash "$KENNIS"/multi-mind/organization-mind/tooling/claude-code/install.sh --root "$KENNIS" --claude-md --dry-run
 bash "$KENNIS"/multi-mind/organization-mind/tooling/claude-code/install.sh --root "$KENNIS" --claude-md</code></pre>
 </div></div></li>
-          <li class="lh-step"><div class="lh-step-text"><h3>Gebruikers uitnodigen</h3><p>Op de dag van de onboarding. Nodig iedereen uit in de organisatie en zet ze in het juiste team; zet de logins ook in <code>.github/kennis-rollen.txt</code> via een PR die je zelf merget. Controleer dat de Claude GitHub App toegang heeft tot <code>multi-mind</code>. Daarna volgen zij spoor B.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+          <li class="lh-step"><div class="lh-step-text"><h3>Martijn en Carolien uitnodigen</h3><p>Op de dag van de onboarding. Nodig ze uit in de organisatie en zet ze in het juiste team; zet de logins ook in <code>.github/kennis-rollen.txt</code> via een PR die je zelf merget. Controleer dat de Claude GitHub App toegang heeft tot <code>multi-mind</code>. Daarna volgen zij spoor B.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>gh api -X PUT orgs/Learning-Heroes-033/memberships/&lt;login&gt; -f role=member
 gh api -X PUT orgs/Learning-Heroes-033/teams/eigenaren/memberships/&lt;login&gt; -f role=member</code></pre>
 </div></div></li>
       </ol>
-      <h3 class="track-title" id="spoor-gebruikers">Spoor B · Gebruikers</h3>
-      <p class="track-note">Alleen de essentie, in de browser of de app. Geen Terminal, geen lokale map. De systeemarchitect zit erbij en doet de rest.</p>
+      <h3 class="track-title" id="spoor-gebruikers">Spoor B · Martijn en Carolien</h3>
+      <p class="track-note">Voor Martijn en Carolien, de eigenaren. Alleen de essentie, in de browser of de app. Geen Terminal, geen lokale map. Lars zit erbij als systeemarchitect en doet de rest.</p>
       <ol class="lh-steps">
           <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Inloggen</h3><p>Maak een gratis account op github.com, geef je login door en accepteer de uitnodiging in je mail. Log in op Claude en ChatGPT. Wachtwoorden typ je zelf.</p></div></li>
           <li class="lh-step"><div class="lh-step-text"><h3>Je AI&#x27;s koppelen</h3><p>Claude: nieuw project &ldquo;Learning Heroes&rdquo;, bij Projectkennis GitHub, <code>multi-mind</code>, map <code>organization-mind/</code>, en plak deze instructie. ChatGPT: hetzelfde, met GitHub als app. Test: &ldquo;Wat staat er in onze INDEX?&rdquo;</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Projectinstructie</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
@@ -714,7 +716,7 @@ gh api -X PUT orgs/Learning-Heroes-033/teams/eigenaren/memberships/&lt;login&gt;
 - Schrijf in het Nederlands, tenzij ik anders vraag.</code></pre>
 </div></div></li>
           <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Kennis synchroniseren</h3><p>Claude leest de kennis pas opnieuw als je in het project bij de GitHub-bron op <b>Sync</b> klikt. Doe dat na elke review, of als Claude iets ouds zegt. ChatGPT en Claude Code lezen altijd de nieuwste versie.</p></div></li>
-          <li class="lh-step"><div class="lh-step-text"><h3>Kennis uit oude chats halen</h3><p>Eenmalig. Stel deze vraag in een gewone chat, niet in het project, zodat Claude en ChatGPT je eerdere gesprekken gebruiken. Bewaar de antwoorden; die gebruik je in de volgende stap.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Vraag in een gewone chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+          <li class="lh-step"><div class="lh-step-text"><h3>Kennis uit oude chats halen</h3><p>Eenmalig. Stel deze vraag in een gewone chat, niet in het project, zodat Claude en ChatGPT je eerdere gesprekken gebruiken. Bewaar de antwoorden; die gebruik je in de volgende stap. Grondiger voor je belangrijkste chats: de deep scan in <code>organization-mind/onboarding/deep-scan.md</code>. Die levert een downloadbaar bestand en zet persoonlijke punten apart, zodat je ze zelf naloopt.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Vraag in een gewone chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Vat alles samen wat je uit onze eerdere gesprekken weet over Learning Heroes. Gebruik deze kopjes en zet per punt hoe zeker je bent (zeker / waarschijnlijk / aanname):
 
 1. Aanbod: welke leertrajecten, voor wie, in welke vorm
@@ -775,7 +777,7 @@ Laat klantnamen, deelnemersgegevens en privézaken weg. Verzin niets: laat een k
       <div class="phases">
         <div class="level"><small>Fase 1 · 20 min</small><h3>Accounts en toegang</h3><p>Exports starten, GitHub-accounts en uitnodigingen, logins in het rollenbestand, GitHub koppelen in Claude en ChatGPT.</p></div>
         <div class="level"><small>Fase 2 · 25 min</small><h3>Projecten inrichten</h3><p>Claude-project en ChatGPT-project met de instructie om te plakken, en Claude Code op het web voor vastleggen.</p></div>
-        <div class="level"><small>Fase 3 · 30 tot 45 min</small><h3>Kennis ophalen</h3><p>Een vaste vraag in Claude en ChatGPT over wat ze al weten, en samen de voorstellen voor de eerste kennis doorlopen.</p></div>
+        <div class="level"><small>Fase 3 · 30 tot 45 min</small><h3>Kennis ophalen</h3><p>Een vaste vraag in Claude en ChatGPT over wat ze al weten, of een deep scan per belangrijke chat. Daarna samen de voorstellen voor de eerste kennis doorlopen.</p></div>
         <div class="level"><small>Fase 4 · 10 min</small><h3>Afspraken en afronden</h3><p>De eerste PR mergen, Sync klikken, en de wekelijkse review afspreken.</p></div>
       </div>
       <p class="st-foot">Wat met alleen projecten niet kan: zelf naar GitHub schrijven. Daarvoor is Claude Code nodig, op het web of lokaal. Een Claude-project haalt wijzigingen pas op na <b>Sync</b>.</p>
