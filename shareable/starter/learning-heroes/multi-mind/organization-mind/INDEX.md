@@ -8,6 +8,7 @@ Wie wat mag vastleggen staat in `.github/kennis-rollen.txt`: eigenaren overal, d
 - [Techniek](techniek/README.md): development en platforms (domein techniek)
 - [Standaarden](standards/README.md): didactiek en schrijven (eigenaren)
 - [Klanten](klanten/README.md): zakelijke kennis per klant, zonder persoonsgegevens (eigenaren)
+- Vertrouwelijk (managementgesprekken, tarieven, contracten): niet hier, maar in de aparte Management Mind van de eigenaren. Zie [management-template/README.md](../management-template/README.md).
 - [Workflows](workflows/README.md)
   - [Leertraject ontwikkelen](workflows/leertraject-ontwikkelen.md)
   - [Oplevering](workflows/oplevering.md)

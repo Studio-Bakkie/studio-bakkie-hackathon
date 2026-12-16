@@ -6,6 +6,7 @@ Profiel: **klein team, gemiddelde toegang**. De eigenaren bepalen wat waar is, o
 
 - `organization-mind/`: de gedeelde kennis. Begin bij `organization-mind/INDEX.md`.
 - `project-template/`: kopieer dit naar een aparte private repository per leertraject, als er deelnemersgegevens of intern materiaal van een klant in moeten. Zakelijke klantkennis staat in `organization-mind/klanten/`.
+- `management-template/`: kopieer dit naar een aparte private repository `management-mind` die alleen de eigenaren kunnen lezen, voor managementgesprekken en gevoelige klantafspraken. Lees eerst de README: de GitHub-rechten moeten kloppen.
 - `personal-template/`: kopieer dit naar `~/personal-mind/` op je eigen computer. Nooit delen.
 - `.github/`: automatisch mergen van kennis en de rollen. Vul de GitHub-logins in `.github/kennis-rollen.txt` in.
 

@@ -25,7 +25,7 @@ Ook niet in een private repository, vanwege de AVG:
 - Namen, e-mailadressen of telefoonnummers van mensen bij de klant. Noem de rol.
 - Gezondheid, privézaken of andere bijzondere persoonsgegevens van wie dan ook.
 - Wachtwoorden, toegangscodes of tokens.
-- Bedragen en tarieven per klant: die blijven in de administratie.
+- Bedragen en tarieven per klant, contractafspraken, onderhandelingen en conflicten: die staan alleen in de Management Mind van de eigenaren (`management-mind/klanten/`, zie `management-template/README.md`) en in de administratie.
 - Vertrouwelijk materiaal van de klant zelf (hun interne documenten), tenzij de klant daar schriftelijk mee heeft ingestemd.
 
 Werk je met deelnemersgegevens of klantmateriaal in een traject, gebruik dan een aparte private Project Mind (`project-template/`) voor dat traject.

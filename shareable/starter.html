@@ -559,7 +559,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
     <div class="wrap">
       <div class="head">
         <span class="mono pill"><span class="num">01</span>Wat erin zit</span>
-        <h2 data-only="algemeen">Zes onderdelen en een onboarding, &eacute;&eacute;n repository.</h2><h2 data-only="lh" hidden>De algemene set, plus zeven aanvullingen voor Learning Heroes.</h2>
+        <h2 data-only="algemeen">Zes onderdelen en een onboarding, &eacute;&eacute;n repository.</h2><h2 data-only="lh" hidden>De algemene set, plus acht aanvullingen voor Learning Heroes.</h2>
         <p>De starterset is de map <code>multi-mind/</code>. Kopieer je die naar je eigen repository, dan staat de hele structuur er in &eacute;&eacute;n keer.</p>
       </div>
       <div class="st-grid">
@@ -580,6 +580,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
           <div class="card"><span class="path">organization-mind/klanten/</span><h3>Kennis per klant</h3><ul><li>Eén bestand per klant: afspraken, wat werkte</li><li>Rollen in plaats van namen, geen deelnemersgegevens</li><li>Alleen de eigenaren leggen dit vast</li></ul></div>
           <div class="card"><span class="path">.github/kennis-rollen.txt</span><h3>Rechten staan klaar</h3><ul><li>Twee eigenaren, logins nog invullen</li><li>Domeinen voor design/ en techniek/</li><li>De inbox open voor iedereen</li></ul></div>
           <div class="card"><span class="path">project-template/project-mind/</span><h3>Project Mind per leertraject</h3><ul><li>project.md met doelgroep, leerdoelen en vorm</li><li>inhoud/ voor modules en lesmateriaal</li><li>Voor deelnemersgegevens of klantmateriaal: aparte private repo</li></ul></div>
+          <div class="card"><span class="path">management-template/</span><h3>Vertrouwelijk: Management Mind</h3><ul><li>Aparte private repo die alleen de eigenaren lezen</li><li>Managementgesprekken en gevoelige klantafspraken</li><li>De deep scan zet vertrouwelijke punten in deel 4</li></ul></div>
         </div>
       </div>
     </div>
@@ -720,7 +721,7 @@ gh api -X PUT orgs/Learning-Heroes-033/teams/eigenaren/memberships/&lt;login&gt;
 - Schrijf in het Nederlands, tenzij ik anders vraag.</code></pre>
 </div></div></li>
           <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Kennis synchroniseren</h3><p>Claude leest de kennis pas opnieuw als je in het project bij de GitHub-bron op <b>Sync</b> klikt. Doe dat na elke review, of als Claude iets ouds zegt. ChatGPT en Claude Code lezen altijd de nieuwste versie.</p></div></li>
-          <li class="lh-step"><div class="lh-step-text"><h3>Kennis uit oude chats halen</h3><p>Eenmalig. Kies hoe grondig. <b>Simpel:</b> stel de vraag in een gewone chat, niet in het project, zodat Claude en ChatGPT je eerdere gesprekken gebruiken. <b>Grondig:</b> de deep scan, voor je belangrijkste chats. Plak hem aan het eind van die chat; hij loopt het hele gesprek door en levert een downloadbaar bestand met organisatiekennis, kennis per klant en persoonlijke punten apart, die je zelf naloopt. Hoe je die review doet, staat in <code>organization-mind/onboarding/deep-scan.md</code>. Bewaar de antwoorden buiten GitHub; die gebruik je in de volgende stap.</p></div><div class="lh-step-code"><div class="vswitch-wrap scan-switch"><span class="mono">Soort scan</span><div class="vswitch" role="group" aria-label="Kies hoe grondig je kennis uit oude chats haalt"><button type="button" data-scan="simpel" aria-pressed="true">Simpel</button><button type="button" data-scan="grondig" aria-pressed="false">Grondig</button></div></div><div class="snippet" data-scan-panel="simpel"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Vraag in een gewone chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+          <li class="lh-step"><div class="lh-step-text"><h3>Kennis uit oude chats halen</h3><p>Eenmalig. Kies hoe grondig. <b>Simpel:</b> stel de vraag in een gewone chat, niet in het project, zodat Claude en ChatGPT je eerdere gesprekken gebruiken. <b>Grondig:</b> de deep scan, voor je belangrijkste chats. Plak hem aan het eind van die chat; hij loopt het hele gesprek door en levert een downloadbaar bestand met organisatiekennis, kennis per klant, persoonlijke punten en vertrouwelijke punten apart, die je zelf naloopt. Vertrouwelijke punten gaan alleen naar de Management Mind van de eigenaren. Hoe je die review doet, staat in <code>organization-mind/onboarding/deep-scan.md</code>. Bewaar de antwoorden buiten GitHub; die gebruik je in de volgende stap.</p></div><div class="lh-step-code"><div class="vswitch-wrap scan-switch"><span class="mono">Soort scan</span><div class="vswitch" role="group" aria-label="Kies hoe grondig je kennis uit oude chats haalt"><button type="button" data-scan="simpel" aria-pressed="true">Simpel</button><button type="button" data-scan="grondig" aria-pressed="false">Grondig</button></div></div><div class="snippet" data-scan-panel="simpel"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Vraag in een gewone chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Vat alles samen wat je uit onze eerdere gesprekken weet over Learning Heroes. Gebruik deze kopjes en zet per punt hoe zeker je bent (zeker / waarschijnlijk / aanname):
 
 1. Aanbod: welke leertrajecten, voor wie, in welke vorm
@@ -733,7 +734,7 @@ gh api -X PUT orgs/Learning-Heroes-033/teams/eigenaren/memberships/&lt;login&gt;
 8. Tools en platforms die we gebruiken
 9. Klanten: per klant wat we deden, afspraken en wat werkte (rollen in plaats van namen van mensen)
 
-Laat deelnemersgegevens, namen van mensen en privézaken weg. Verzin niets: laat een kopje leeg als je het niet weet.</code></pre>
+Laat deelnemersgegevens, namen van mensen en privézaken weg. Laat ook vertrouwelijke managementzaken weg: gesprekken en afspraken tussen de eigenaren, personeelszaken, tarieven en contractafspraken. Verzin niets: laat een kopje leeg als je het niet weet.</code></pre>
 </div><div class="snippet scan-long" data-scan-panel="grondig" hidden><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Plak aan het eind van een oude chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>Mandatory Full Conversation Deep Scan voor kennismigratie naar de Multi-Mind van Learning Heroes
 
@@ -753,7 +754,7 @@ Fase C — Knowledge Recovery
 Doe een tweede ronde gericht op wat makkelijk gemist wordt: dingen die ik vroeg te onthouden, zelf ontwikkelde werkwijzen, exacte aantallen, instellingen en bedragen, wat niet werkte, correcties op eerdere AI-antwoorden, tegenstrijdige of verouderde informatie (markeer als historisch, niet verwijderen) en onderwerpen die nog niet af zijn.
 
 Fase D — Consolidatie
-Maak één Markdown-bestand met drie delen.
+Maak één Markdown-bestand met vier delen.
 
 Deel 1 — Organisatiekennis. Alleen wat duidelijk over de organisatie gaat. Verdeel over deze kopjes en zet bij elk punt hoe zeker het is (bevestigd / aanname / eerder AI-advies), met datum en context waar bekend:
 1. Aanbod: leertrajecten, voor wie, in welke vorm
@@ -766,11 +767,15 @@ Deel 1 — Organisatiekennis. Alleen wat duidelijk over de organisatie gaat. Ver
 8. Tools en platforms
 9. Overig dat voor de organisatie waardevol is
 
-Deel 2 — Klanten. Zakelijke kennis over klanten en opdrachtgevers, met een kopje per klant (naam van de organisatie). Per klant: sector, wat we voor ze maakten of deden en wanneer, zakelijke afspraken en wensen, contactrollen, wat werkte en wat niet, besluiten met datum. Noem mensen bij de klant alleen met hun rol, nooit met naam of contactgegevens. Zet bij elk punt hoe zeker het is (bevestigd / aanname / eerder AI-advies). Laat bedragen, tarieven en intern materiaal van de klant weg; noem ze hooguit in deel 3.
+Deel 2 — Klanten. Zakelijke kennis over klanten en opdrachtgevers, met een kopje per klant (naam van de organisatie). Per klant: sector, wat we voor ze maakten of deden en wanneer, zakelijke afspraken en wensen, contactrollen, wat werkte en wat niet, besluiten met datum. Noem mensen bij de klant alleen met hun rol, nooit met naam of contactgegevens. Zet bij elk punt hoe zeker het is (bevestigd / aanname / eerder AI-advies). Laat bedragen, tarieven en intern materiaal van de klant weg; bedragen, tarieven en gevoelige afspraken horen in deel 4.
 
 Deel 3 — Persoonlijk of twijfel. Alles wat persoonlijk is, of waarvan je niet zeker weet of het over de organisatie of een klant gaat. Jij beslist hier niet; ik loop dit deel later zelf na. Zet elk punt als genummerde regel in dit vaste formaat:
 - [P-01] &lt;het punt&gt; | Label: PERSOONLIJK, KLANT of TWIJFEL | Waarom: &lt;één zin&gt; | Mogelijk voor kopje: &lt;nummer uit deel 1, klantnaam uit deel 2, of geen&gt; | Gevoelig: ja/nee (gegevens van deelnemers, namen of contactgegevens van mensen, gezondheid, geld, privézaken van anderen)
-Een klantnaam alleen maakt een punt niet gevoelig. Bij twijfel kies je TWIJFEL, niet PERSOONLIJK, en zet je het punt hier, niet in deel 1 of 2. Laat niets weg omdat het persoonlijk is.
+Een klantnaam alleen maakt een punt niet gevoelig. Bij twijfel kies je TWIJFEL, niet PERSOONLIJK, en zet je het punt hier, niet in deel 1 of 2. Laat niets weg omdat het persoonlijk is. Vertrouwelijke managementzaken horen in deel 4, niet hier.
+
+Deel 4 — Vertrouwelijk. Alles wat alleen voor de eigenaren bedoeld is: managementgesprekken, afspraken tussen de eigenaren, strategie die nog niet gedeeld is, personeelszaken op hoofdlijnen (zonder gezondheid of privézaken), en gevoelige klantafspraken zoals tarieven, bedragen, contractafspraken, onderhandelingen en conflicten. Zet elk punt als genummerde regel in dit vaste formaat:
+- [V-01] &lt;het punt&gt; | Label: VERTROUWELIJK | Soort: gesprek, afspraak, klant of overig | Klant: &lt;naam van de organisatie of geen&gt; | Datum: &lt;als bekend&gt; | Zekerheid: bevestigd / aanname / eerder AI-advies
+Noem mensen bij klanten met hun rol. Gegevens van deelnemers, gezondheid en wachtwoorden laat je ook hier weg. Twijfel je tussen deel 3 en deel 4, kies dan deel 4.
 
 Verwijder duplicaten maar behoud unieke details. Markeer tegenstrijdigheden in plaats van zelf te kiezen. Citeer mijn oorspronkelijke instructies letterlijk waar dat kan. Er is geen maximale lengte. Verzin niets.
 

@@ -21,14 +21,14 @@ Vat alles samen wat je uit onze eerdere gesprekken weet over Learning Heroes. Ge
 8. Tools en platforms die we gebruiken
 9. Klanten: per klant wat we deden, afspraken en wat werkte (rollen in plaats van namen van mensen)
 
-Laat deelnemersgegevens, namen van mensen en privézaken weg. Verzin niets: laat een kopje leeg als je het niet weet.
+Laat deelnemersgegevens, namen van mensen en privézaken weg. Laat ook vertrouwelijke managementzaken weg: gesprekken en afspraken tussen de eigenaren, personeelszaken, tarieven en contractafspraken. Verzin niets: laat een kopje leeg als je het niet weet.
 ```
 
 Kopieer de antwoorden naar één document. Doe dit per persoon en per tool.
 
 ## Grondiger: deep scan per chat
 
-Voor de belangrijkste oude chats: plak de prompt uit [deep-scan.md](deep-scan.md) aan het eind van die chat. Die gaat chronologisch door de hele chat, levert een downloadbaar bestand en scheidt organisatiekennis, kennis per klant en persoonlijke punten. Die laatste twee loop je daarna zelf na.
+Voor de belangrijkste oude chats: plak de prompt uit [deep-scan.md](deep-scan.md) aan het eind van die chat. Die gaat chronologisch door de hele chat, levert een downloadbaar bestand en scheidt organisatiekennis, kennis per klant, persoonlijke punten en vertrouwelijke punten. Die laatste drie loop je daarna zelf na; de vertrouwelijke gaan alleen naar de Management Mind van de eigenaren.
 
 ## Grondiger: data-export
 

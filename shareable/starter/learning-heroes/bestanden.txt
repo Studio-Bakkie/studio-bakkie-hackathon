@@ -5,6 +5,13 @@
 AGENTS.md
 CLAUDE.md
 README.md
+management-template/AGENTS.md
+management-template/CLAUDE.md
+management-template/README.md
+management-template/management-mind/INDEX.md
+management-template/management-mind/gesprekken/README.md
+management-template/management-mind/inbox/README.md
+management-template/management-mind/klanten/README.md
 organization-mind/AGENTS.md
 organization-mind/CLAUDE.md
 organization-mind/INDEX.md
