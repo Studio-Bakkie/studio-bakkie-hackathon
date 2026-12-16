@@ -17,6 +17,7 @@ organization-mind/identiteit/tone-of-voice.md
 organization-mind/identiteit/verhaal.md
 organization-mind/inbox/README.md
 organization-mind/inbox/archive/README.md
+organization-mind/klanten/README.md
 organization-mind/knowledge/README.md
 organization-mind/knowledge/decisions.md
 organization-mind/knowledge/tools.md

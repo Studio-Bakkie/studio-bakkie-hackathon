@@ -7,6 +7,7 @@ Wie wat mag vastleggen staat in `.github/kennis-rollen.txt`: eigenaren overal, d
 - [Design](design/README.md): visuele identiteit en ontwerpafspraken (domein design)
 - [Techniek](techniek/README.md): development en platforms (domein techniek)
 - [Standaarden](standards/README.md): didactiek en schrijven (eigenaren)
+- [Klanten](klanten/README.md): zakelijke kennis per klant, zonder persoonsgegevens (eigenaren)
 - [Workflows](workflows/README.md)
   - [Leertraject ontwikkelen](workflows/leertraject-ontwikkelen.md)
   - [Oplevering](workflows/oplevering.md)

@@ -27,8 +27,8 @@ Kennis blijft alleen bewaard als ze in de repository staat. Dit ritme zorgt dat 
 - Verwante voorstellen worden in de review samengevoegd tot één doorlopende tekst per onderwerp, in de woorden van de auteurs, met bronregel en zonder tegenstrijdigheden glad te strijken. Wordt een onderwerp te groot (ongeveer 400 woorden of drie eigen kopjes), dan stelt Claude voor het af te splitsen naar een eigen bestand. Details in de skill `knowledge-review`.
 - Eens per maand, 15 minuten: lees de approved bestanden door op dubbele of achterhaalde tekst.
 - Kennis merget automatisch (zie hieronder). Een record in `inbox/` op `main` blijft `proposed`; pas na de wekelijkse review staat kennis in de approved bestanden.
-- Approved bestanden (`organization.md`, `standards/`, `workflows/`, `knowledge/`) wijzig je alleen in de wekelijkse review, niet via een losse push.
-- Geen klantnamen, secrets of persoonsgegevens in de organisatie-inbox.
+- Approved bestanden (`organization.md`, `standards/`, `workflows/`, `knowledge/`, `klanten/`) wijzig je alleen in de wekelijkse review, niet via een losse push.
+- Klantkennis mag in de organisatie-inbox (klantnaam in de titel); een eigenaar verwerkt die in `klanten/`. Geen secrets en geen persoonsgegevens van deelnemers of van mensen bij klanten.
 - Wat niet in de repository staat, is weg als de sessie stopt.
 
 ## Lokale automatisering (optioneel, per persoon)

@@ -5,7 +5,7 @@ Gedeelde kennis van Learning Heroes, voor mensen en AI-tools. Eén bron van waar
 Profiel: **klein team, gemiddelde toegang**. De eigenaren bepalen wat waar is, ook het verhaal en de toon van de organisatie. Design beheert de visuele identiteit in `organization-mind/design/`, techniek beheert `organization-mind/techniek/`. Buiten hun eigen map stellen zij, net als alle andere medewerkers, voor via de inbox.
 
 - `organization-mind/`: de gedeelde kennis. Begin bij `organization-mind/INDEX.md`.
-- `project-template/`: kopieer dit naar een aparte private repository per leertraject of per klant.
+- `project-template/`: kopieer dit naar een aparte private repository per leertraject, als er deelnemersgegevens of intern materiaal van een klant in moeten. Zakelijke klantkennis staat in `organization-mind/klanten/`.
 - `personal-template/`: kopieer dit naar `~/personal-mind/` op je eigen computer. Nooit delen.
 - `.github/`: automatisch mergen van kennis en de rollen. Vul de GitHub-logins in `.github/kennis-rollen.txt` in.
 
