@@ -59,6 +59,11 @@ window.ROADMAP = {
       "titel": "Studio Bakkie",
       "grootte": "duo",
       "toegang": "licht"
+    },
+    {
+      "titel": "Learning Heroes",
+      "grootte": "klein",
+      "toegang": "gemiddeld"
     }
   ],
   "ongebruikelijk": [
