@@ -10,6 +10,7 @@ Statische pagina's voor de tweedaagse hackathon van Studio Bakkie. Geen build-st
 | `skills/` | Alle Claude-skills voor de Multi-Mind per categorie, met installatieprompt | (alleen op GitHub Pages) |
 | `samenvatting/` | De acht thema's van de hackathon: wat we deden, waar we staan en wat openstaat | (alleen op GitHub Pages) |
 | `ai-roadmap/` | Klikbare routekaart van pilot tot opschalen, per profiel (grootte x toegangseisen). Alle inhoud staat in `ai-roadmap/roadmap-data.js`, uitleg in `ai-roadmap/README.md` | (alleen op GitHub Pages) |
+| `shared/` | Shared: een kennisbank per bedrijf (white-label), te kiezen in de dropdown Shared. Nu: `shared/learning-heroes/` (AI Harnas). Thema's in `shared/thema/`, uitleg in `shared/README.md`. `shareable/` verwijst alleen nog door | (alleen op GitHub Pages) |
 
 De skills-data staan in `skills/index.html` in de arrays `CATS` en `PLUGINS`. Pas daar een skill, label (kern, handig, optioneel) of installatieregel aan, en werk de prompt onderaan dezelfde pagina mee bij.
 

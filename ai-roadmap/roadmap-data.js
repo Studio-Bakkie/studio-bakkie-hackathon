@@ -538,6 +538,11 @@ window.ROADMAP = {
           "titel": "Eén gedeeld kennisgeheugen voor mens en AI"
         },
         {
+          "soort": "artikel",
+          "slug": "migratiereview-kennis-uit-oude-chats",
+          "titel": "De migratiereview: kennis uit oude chats nalopen"
+        },
+        {
           "soort": "instructie",
           "slug": "korte-opdrachten-instellen/4",
           "titel": "Kennis voorstellen met k-push"

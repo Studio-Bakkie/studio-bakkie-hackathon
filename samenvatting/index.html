@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Samenvatting hackathon &middot; Studio Bakkie</title>
 <meta name="description" content="De acht thema&rsquo;s van de AI-hackathon van Studio Bakkie, met per thema wat we deden, waar we staan en wat nog openstaat.">
 <meta property="og:type" content="website">
@@ -418,7 +419,7 @@ footer .mono { font-size: 12px; color: var(--muted); }
 .verder .blok h3 { font-family: var(--f-head); font-weight: 600; font-size: 21px; letter-spacing: -.01em; text-transform: none; color: var(--esp); margin-bottom: 8px; }
 .verder .blok p { color: var(--muted); font-size: 16px; }
 @media (max-width: 1080px) { .thema { grid-template-columns: 1fr; gap: 28px; } .thema-side { position: static; } .verder { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .switch a.sw-share, .switch a.sw-road { display: none; } }
+@media (max-width: 520px) { .switch .sw-shared, .switch a.sw-road { display: none; } }
 
 /* Paginanavigatie: de secties van deze pagina zitten achter één knop naast de paginawissel,
    zodat lange lijsten de navigatie niet breken. Werkt op elke schermbreedte hetzelfde. */
@@ -480,6 +481,20 @@ html.sw-compact .switch.open .sw-btn svg { transform: rotate(180deg); }
 html.sw-compact .switch.open .sw-menu { display: flex; flex-direction: column; gap: 2px; position: absolute; top: calc(100% + 8px); right: 0; z-index: 80; min-width: 210px; padding: 6px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 14px 34px rgba(42,29,23,.18); }
 html.sw-compact .switch .sw-menu a { display: flex !important; justify-content: flex-start; min-height: 42px; padding: 0 14px; border-radius: 12px; font-size: 15px; color: var(--esp); }
 html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp); color: var(--cream); }
+
+/* Shared-dropdown: een kennisbank per bedrijf (white-label). Keuzes komen uit shared/thema/merken.json via python3 shared/merk.py nav */
+.sw-shared { position: relative; display: flex; }
+.sw-shared-btn { display: flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 16px 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-weight: 500; font-size: 15px; color: var(--muted); cursor: pointer; white-space: nowrap; transition: color .25s var(--ease), background-color .2s var(--ease); }
+.sw-shared-btn:hover, .sw-shared.open .sw-shared-btn { color: var(--esp); background: var(--cream); }
+.sw-shared-btn svg { transition: transform .2s; }
+.sw-shared.open .sw-shared-btn svg { transform: rotate(180deg); }
+.sw-shared-menu { display: none; }
+.sw-shared.open .sw-shared-menu { display: flex; flex-direction: column; gap: 2px; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 80; min-width: 200px; padding: 6px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 14px 34px rgba(42,29,23,.18); }
+.sw-shared-menu::before { content: "Kennisbank per bedrijf"; white-space: nowrap; padding: 8px 12px 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.switch .sw-shared-menu a { display: flex; justify-content: flex-start; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--esp); text-decoration: none; white-space: nowrap; }
+.switch .sw-shared-menu a:hover { background: var(--cream); color: var(--esp); }
+html.sw-compact .sw-shared { display: none !important; }
+html.sw-compact .switch .sw-menu a { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -495,7 +510,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
         <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon<span class="sw-long"> overzicht</span></a>
         <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="../research/" target="_blank" rel="noopener">Research</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
-        <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" class="sw-share" data-local="../shareable/" target="_blank" rel="noopener">Shareable</a>
+        <!-- SHARED:START (python3 shared/merk.py nav) --><span class="sw-shared"><button type="button" class="sw-shared-btn" aria-expanded="false" aria-haspopup="true">Shared <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="sw-shared-menu" role="menu"><a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/" data-local="../shared/learning-heroes/" target="_blank" rel="noopener">Learning Heroes</a></span></span><!-- SHARED:END -->
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/ai-roadmap/" class="sw-road" data-local="../ai-roadmap/" target="_blank" rel="noopener">AI-roadmap</a>
       </div>
       <div class="pnav">
@@ -720,13 +735,26 @@ if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.q
   btn.addEventListener('click', e => {
     e.stopPropagation();
     // Pas bij openen kopiëren, zodat de links al naar de juiste omgeving wijzen
-    menu.replaceChildren(...[...sw.querySelectorAll(':scope > a')].map(a => { const c = a.cloneNode(true); c.removeAttribute('class'); return c; }));
+    menu.replaceChildren(...[...sw.querySelectorAll(':scope > a, .sw-shared-menu a')].map(a => { const c = a.cloneNode(true); c.removeAttribute('class'); if (a.closest('.sw-shared-menu')) c.textContent = 'Shared · ' + a.textContent; return c; }));
     set(!sw.classList.contains('open'));
   });
   menu.addEventListener('click', () => set(false));
   document.addEventListener('click', e => { if (!sw.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
   fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+
+<script>
+/* Shared-dropdown openen en sluiten */
+(function () {
+  const w = document.querySelector('.sw-shared');
+  if (!w) return;
+  const b = w.querySelector('.sw-shared-btn');
+  const set = o => { w.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!w.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 </script>
 </body>

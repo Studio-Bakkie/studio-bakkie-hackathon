@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Styleguide Studio Bakkie</title>
 <meta name="claude:search" content="Styleguide van een kleine webdesignstudio: kleurtokens met hexwaarden, typografie, spacing en radius, en alle componenten met hun states, zoals knoppen, pill-labels, chips, schakelaar, kaarten en checklist. Je bekijkt en test de componenten live en kopieert kleurwaarden met een klik. Warme koffiekleuren: crème, espresso en een oranje accent. Ook wel een design system of componentenbibliotheek.">
 <meta name="color-scheme" content="light">
@@ -153,6 +154,10 @@ section.sg { padding-block: 72px; border-top: 1px solid var(--line); }
 .sg-head { display: grid; gap: 14px; margin-bottom: 36px; max-width: 760px; }
 h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.025em; }
 .sg-head p { color: var(--muted); font-size: 18px; }
+.thema-kies { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 16px; }
+.thema-knop { padding: 9px 18px; border-radius: 999px; font-size: 15px; color: var(--muted); }
+.thema-knop.on { background: var(--esp); color: var(--cream); }
+.thema-frame { display: block; width: 100%; height: 760px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
 h3.sub { font-family: var(--f-head); font-weight: 600; font-size: 20px; margin: 40px 0 14px; }
 h3.sub:first-of-type { margin-top: 0; }
 
@@ -680,8 +685,9 @@ input:checked + .tick svg { opacity: 1; transform: none; }
 .rv-side i:first-child { margin-top: 20px; }
 .rv-swatch-shadow { display: inline-flex; align-items: center; gap: 12px; }
 .bk-short { display: none; }
-@media (max-width: 1100px) { .toc-links a { padding: 0 7px !important; font-size: 13.5px !important; } }
-@media (max-width: 1480px) { .toc-links { gap: 0; } .toc-links a { padding: 0 9px; font-size: 14px; } .nav .logo-text { display: none; } .bk-long { display: none; } .bk-short { display: inline; } }
+@media (max-width: 1260px) { .toc-links a { padding: 0 7px !important; font-size: 13.5px !important; } }
+@media (max-width: 1180px) { .toc-links { flex-wrap: nowrap; } .toc-links a { padding: 0 5px !important; font-size: 13px !important; } }
+@media all { .toc-links { gap: 0; } .toc-links a { padding: 0 9px; font-size: 14px; } .nav .logo-text { display: none; } .bk-long { display: none; } .bk-short { display: inline; } }
 @media (max-width: 1000px) { .rv-cols { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 860px) { .rv-how, .rv-hrow, .rv-side { grid-template-columns: minmax(0,1fr); } .rv-side i:first-child { margin-top: 0; } }
 @media (max-width: 600px) { .rv-cols, .rv-vote, .rv-qs li { grid-template-columns: minmax(0,1fr); } .rv-block { padding: 20px; } .rv-corner { margin-left: 0; } .rv-big { font-size: 64px; } }
@@ -705,6 +711,7 @@ input:checked + .tick svg { opacity: 1; transform: none; }
       <a href="#iconen">Iconen</a>
       <a href="#patronen">Patronen</a>
       <a href="#werkblad">Werkblad</a>
+      <a href="#themas">Thema's</a>
     </div>
     <a class="btn btn-primary btn-back" href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&larr;</span> <span class="bk-long">Terug naar overzicht</span><span class="bk-short">Overzicht</span></a>
   </div>
@@ -1257,6 +1264,46 @@ input:checked + .tick svg { opacity: 1; transform: none; }
     </div>
   </section>
 
+  <section class="sg" id="themas">
+    <div class="wrap">
+      <div class="sg-head">
+        <span class="mono pill"><span class="num">10</span>Thema's</span>
+        <h2>Eén platform, elk merk.</h2>
+        <p>De Shared-pagina's zijn white-label: alle kleuren, lettertypes, het logo en de naam komen uit één themabestand per merk. Zo zet je dezelfde kennisbank neer voor een ander bedrijf, met eigen huisstijl. Kies hieronder een merk en zie dezelfde componenten in die stijl.</p>
+      </div>
+
+      <h3 class="sub">Merkwisselaar</h3>
+      <div class="thema-kies" role="tablist" aria-label="Kies een merk">
+        <button type="button" class="thema-knop on" role="tab" aria-selected="true" data-merk="standaard">Algemeen</button>
+        <button type="button" class="thema-knop" role="tab" aria-selected="false" data-merk="learning-heroes">Learning Heroes</button>
+      </div>
+      <iframe class="thema-frame" id="thema-frame" title="Componenten in het gekozen thema" loading="lazy"
+        src="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/thema/voorbeeld.html?merk=standaard"
+        data-local="../shared/thema/voorbeeld.html"></iframe>
+      <p class="spec">Het voorbeeld laadt <code>shared/thema/voorbeeld.html?merk=…</code>: dezelfde knoppen, labels, kaarten en tokens als op de Shared-pagina's. De tegels onderaan lezen de waarden live uit het themabestand.</p>
+
+      <h3 class="sub">Een merk toevoegen</h3>
+      <div class="two">
+        <div class="panel">
+          <span class="mono pill"><span class="num">1</span>Themabestand</span>
+          <p class="spec">Kopieer <code>shared/thema/standaard.css</code> naar <code>&lt;merk&gt;.css</code> en pas de waarden aan: basiskleuren, status, de <code>-rgb</code>-varianten, de fonts (de <code>@import</code> bovenaan en <code>--f-head</code>, <code>--f-body</code>) en de knoptokens. Een merk met een opvallende knopkleur zet die in <code>--cta</code> en laat <code>--btn-bg</code> ernaar wijzen.</p>
+        </div>
+        <div class="panel">
+          <span class="mono pill"><span class="num">2</span>Logo en naam</span>
+          <p class="spec">Zet het beeldmerk als <code>logo-&lt;merk&gt;.svg</code> in dezelfde map (zonder <code>width</code> en <code>height</code>; vlakken met <code>style="stroke:none"</code>). Voeg het merk toe aan <code>merken.json</code> met naam, label, css, logo en de logomaten voor navigatie en footer.</p>
+        </div>
+        <div class="panel">
+          <span class="mono pill"><span class="num">3</span>Klantmap maken</span>
+          <p class="spec"><code>python3 shared/merk.py nieuw &lt;merk&gt; --van learning-heroes</code> maakt <code>shared/&lt;merk&gt;/</code> in het nieuwe merk en zet het bedrijf in de Shared-dropdown. Pas daarna de inhoud aan. <code>python3 shared/merk.py export &lt;merk&gt; &lt;map&gt;</code> schrijft een losse site voor de eigen repository van het bedrijf.</p>
+        </div>
+        <div class="panel">
+          <span class="mono pill"><span class="num">4</span>Regels</span>
+          <p class="spec">Geen hexcodes in de pagina's, alleen <code>var(--…)</code>. Doorzichtig via <code>rgba(var(--esp-rgb), .16)</code>. SVG-lijnen via <code>class="stroke-accent"</code>. <code>--cta</code> is alleen een knopvlak met donkere tekst, nooit tekstkleur. Alle tokens staan in <code>shared/thema/README.md</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -1269,7 +1316,7 @@ input:checked + .tick svg { opacity: 1; transform: none; }
       <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon</a>
       <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="../research/" target="_blank" rel="noopener">Research</a>
       <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
-      <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" data-local="../shareable/" target="_blank" rel="noopener">Shareable</a>
+      <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/" data-local="../shared/learning-heroes/" target="_blank" rel="noopener">Shared · Learning Heroes</a>
       <a href="#kleur" aria-current="page">Styleguide</a>
     </nav>
   </div>
@@ -1428,6 +1475,20 @@ if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.q
   });
   document.querySelector('[data-copy=rv-out]').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(document.getElementById('rv-out').textContent); } catch (_) {} b.textContent = 'Gekopieerd'; b.classList.add('done'); setTimeout(() => { b.textContent = 'Kopieer'; b.classList.remove('done'); }, 1600); });
 }
+
+/* Sectie 10: merkwisselaar */
+(() => {
+  const frame = document.getElementById('thema-frame');
+  if (!frame) return;
+  const lokaal = /github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  const basis = lokaal ? frame.dataset.local : frame.src.split('?')[0];
+  if (lokaal) frame.src = basis + '?merk=standaard';
+  document.querySelectorAll('.thema-knop').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.thema-knop').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    frame.src = basis + '?merk=' + b.dataset.merk;
+  }));
+  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.themaHoogte) frame.style.height = (e.data.themaHoogte + 2) + 'px'; });
+})();
 </script>
 </body>
 </html>

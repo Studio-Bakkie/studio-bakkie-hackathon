@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kennisreview</title>
+<meta name="claude:search" content="Reviewtool voor de wekelijkse kennisreview van de Multi-Mind: lees inboxrecords (Markdown) in, zie per label en per keuze hoeveel punten er zijn, en kies per punt accepteren, aanpassen of afwijzen met iconknoppen. In de stap Afronden kopieer je de keuzes als opdracht voor de skill knowledge-review in Claude Code. Paarse kop, witte kaarten met inktranden en gekleurde schaduwen, werkt volledig in de browser.">
+<style>
+:root{--paars:#4b2a7b;--paars-licht:#efe9f7;--groen:#1f9d6b;--groen-donker:#177a53;--inkt:#1d1b22;--stil:#625e6b;--lijn:#dcd7e3;--rood:#e11d48;--rood-licht:#ffe4e8;--geel:#f5b400;--wit:#fff;--achter:#f8f7fa;--org:#1d6ff2;--klant:#0e9aa7}
+:root,html,body{color-scheme:light only}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--inkt);background:var(--achter);line-height:1.45}
+header{background:var(--paars);color:var(--wit);padding:22px 24px 20px}
+.titelrij{display:flex;align-items:center;gap:12px}
+.merk{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--wit);color:var(--paars);border:2px solid var(--inkt);box-shadow:3px 3px 0 var(--inkt)}
+.merk svg{width:24px;height:24px}
+.boven{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+h1{margin:0;font-size:24px;line-height:1.15}
+.intro{margin:10px 0 0;max-width:540px;font-size:14px;opacity:.92;line-height:1.5}
+main{padding:0 24px 40px}
+@media(min-width:800px){body{padding:32px 16px 48px}.app{max-width:760px;margin:0 auto;border:2px solid var(--inkt);border-radius:18px;overflow:clip;box-shadow:6px 6px 0 var(--paars)}}
+.stepbalk{position:sticky;top:0;z-index:5;background:var(--achter);padding:14px 0 8px}
+.stepper{list-style:none;margin:0;padding:0;display:flex}
+.stepper li{flex:1 1 0;position:relative}
+.stepper li:not(:last-child)::after{content:"";position:absolute;top:19px;left:calc(50% + 21px);right:calc(-50% + 21px);height:2px;background:var(--lijn)}
+.stepper li:has(.gedaan):not(:last-child)::after{background:var(--groen)}
+.stepper button{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 2px;min-height:0;color:var(--stil);font-size:12px;position:relative;z-index:1}
+.bol{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--lijn);background:var(--wit);font-weight:700}
+.huidig{color:var(--paars)!important;font-weight:600}.huidig .bol{border-color:var(--paars);background:var(--paars);color:var(--wit)}
+.gedaan .bol{border-color:var(--groen);background:var(--groen);color:var(--wit)}
+.kaart{background:var(--wit);border:1px solid var(--lijn);border-radius:10px;padding:18px 20px;margin:10px 0 18px}
+.kaart h2{margin:0 0 4px;font-size:17px}
+.stil{color:var(--stil);font-size:14px}
+button{font:inherit;font-size:14px;border-radius:8px;padding:8px 14px;border:1px solid var(--lijn);background:var(--wit);color:var(--inkt);cursor:pointer;min-height:40px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--paars);outline-offset:2px}
+button.hoofd{background:var(--groen);border-color:var(--groen);color:var(--wit);font-weight:600}
+button.hoofd:hover{background:var(--groen-donker)}
+.ico{width:15px;height:15px;flex:none}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.vak{text-align:left;background:var(--wit);border:2px solid var(--inkt);border-radius:12px;padding:10px 12px;box-shadow:4px 4px 0 var(--kleur);margin:0 4px 4px 0;transition:transform .08s,box-shadow .08s}
+.vak:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--kleur)}
+.vak[aria-pressed=true]{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--kleur);background:color-mix(in srgb,var(--kleur) 10%,white)}
+.vakkop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vak b{font-size:22px;color:var(--paars)}
+.vak .groot{width:26px;height:26px;padding:5px;box-sizing:content-box;border-radius:8px;color:var(--kleur);background:color-mix(in srgb,var(--kleur) 12%,white)}
+.vak>span:last-child{display:block;font-size:13px;color:var(--stil)}
+.werkbalk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px}
+.filter{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--paars-licht);color:var(--paars);border-radius:999px;padding:3px 4px 3px 10px;font-weight:600}
+.filter button{min-height:28px;padding:2px 8px;border-radius:999px;font-size:12px}
+.voortgang{height:8px;border-radius:999px;background:var(--lijn);overflow:hidden;margin-bottom:16px}
+.voortgang i{display:block;height:100%;background:var(--groen);transition:width .2s}
+.punt{border:2px solid var(--inkt);border-radius:12px;padding:12px 14px;margin:0 4px 16px 0;background:var(--wit);box-shadow:4px 4px 0 var(--kleur)}
+.punt.acc{background:#f3fbf7}.punt.adj{background:#fffaf0}
+.punt.rej{background:#f1f0f3;box-shadow:4px 4px 0 #c9c6cf;border-color:#9a96a1}
+.punt.rej h3,.punt.rej .besch,.punt.rej .nr{color:#8a8590}.punt.rej h3{text-decoration:line-through}.punt.rej .badge.label{background:#8a8590}
+.kop{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.nr{font-size:12px;color:var(--stil);margin-bottom:2px;overflow-wrap:anywhere}
+h3{font-size:16px;font-weight:650;margin:0}
+.knoppen{display:flex;gap:6px;flex:none}
+.pen{width:40px;height:40px;padding:0;display:inline-grid;place-items:center;transition:transform .1s,box-shadow .1s}
+.pen svg{width:18px;height:18px}
+@media(hover:hover) and (pointer:fine){.pen:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--inkt);border-color:var(--inkt)}}
+.pen[aria-pressed=true]{border-color:var(--inkt);color:var(--wit);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--inkt)}
+.pen[data-d=acc][aria-pressed=true]{background:var(--groen)}.pen[data-d=adj][aria-pressed=true]{background:var(--geel);color:var(--inkt)}.pen[data-d=rej][aria-pressed=true]{background:var(--rood)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--achter);border:1px solid var(--lijn);color:var(--stil)}
+.badge .ico{width:13px;height:13px}
+.badge.label{color:var(--wit);border-color:transparent;background:var(--kleur);font-weight:600}
+.badge.ok{color:var(--groen-donker);border-color:color-mix(in srgb,var(--groen) 45%,white);background:#e3f5ec}
+.badge.tw{color:#9a5b00;border-color:#ffd2ad;background:#fff6ee}
+.besch{margin:4px 0 0}
+.acties{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.uitklap{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;font-size:13px;color:var(--stil);background:var(--achter)}
+.uitklap svg{width:15px;height:15px}.uitklap .pijl{transition:transform .15s}
+.uitklap[aria-expanded=true]{color:var(--paars);border-color:#cfc3e3;background:var(--paars-licht)}.uitklap[aria-expanded=true] .pijl{transform:rotate(180deg)}
+.context{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--achter);font-size:14px}
+.context b{display:block;font-size:12px;color:var(--stil);margin:8px 0 2px}.context b:first-child{margin-top:0}
+.context p{margin:0 0 4px}.context ul{margin:2px 0 4px;padding-left:18px}
+code{font-size:.9em;background:var(--paars-licht);padding:0 5px;border-radius:4px;overflow-wrap:anywhere}
+.notitie{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--paars-licht)}
+.notitie label{display:block;font-size:13px;font-weight:600;color:var(--paars);margin-bottom:4px}
+textarea{width:100%;min-height:70px;font:16px/1.4 system-ui,sans-serif;border:1px solid var(--lijn);border-radius:8px;padding:8px 10px;background:var(--wit);color:var(--inkt)}
+.stapnav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--lijn)}
+.stapnav .hoofd{margin-left:auto}
+.eind{text-align:center;padding:8px 0 4px}
+.eind .groot{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--groen);color:var(--wit);font-size:30px;margin-bottom:8px}
+.eind.open .groot{background:var(--geel);color:var(--inkt)}
+.eind h2{font-size:20px}
+.verdeling{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px;background:var(--lijn);margin-top:14px}
+.verdeling i{display:block;min-width:6px}
+.legenda{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--stil)}
+.legenda li{display:inline-flex;align-items:center;gap:4px}.legenda .ico{color:var(--kleur)}.legenda b{color:var(--inkt)}
+.stappen{margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.stappen li{counter-increment:s;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--lijn);font-size:15px}
+.stappen li::before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--paars-licht);color:var(--paars);font-weight:700;display:grid;place-items:center}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--achter);border:1px solid var(--lijn);border-radius:8px;padding:10px;max-height:300px;overflow:auto;margin:8px 0}
+.melding{padding:10px 12px;border-radius:8px;background:var(--paars-licht);font-size:14px;margin-top:10px}
+.melding:empty{display:none}
+.voet{font-size:12px;color:var(--stil);margin:4px 0 0}
+.upload{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;margin-top:12px;border:1px solid #e6e4ea;border-radius:12px;background:#f7f6f9;text-align:center;cursor:pointer}
+.upload:hover,.upload.sleep{background:#f1eff4;border-color:#d9d5df}
+#bestanden:focus-visible+input+.upload{outline:3px solid var(--paars);outline-offset:2px}
+.plus{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--paars);color:var(--wit);font-size:26px;font-weight:600;line-height:1}
+.upload-titel{font-size:16px;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.velden{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
+.velden label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--paars)}
+.velden select,.velden input{font:16px system-ui,sans-serif;min-height:40px;padding:6px 10px;border:1px solid var(--lijn);border-radius:8px;background:var(--wit);color:var(--inkt)}
+@media(max-width:640px){header{padding:16px}h1{font-size:20px}main{padding:0 12px 48px}.kaart{padding:14px}.tegels{grid-template-columns:repeat(2,minmax(0,1fr))}.vak b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="titelrij"><div class="merk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+ <div><span class="boven">Learning Heroes · Multi-Mind</span><h1>Kennisreview</h1></div></div>
+ <p class="intro">Lees de records uit een inbox in, kies per punt wat ermee gebeurt en kopieer de opdracht voor Claude Code. Alles blijft in je eigen browser: er wordt niets opgeslagen of verstuurd.</p>
+</header>
+<main>
+ <div class="stepbalk"><ol class="stepper" id="stepper"></ol></div>
+ <section id="stap1">
+  <div class="kaart"><h2>Inboxrecords inladen</h2><p class="stil">Kies de Markdown-bestanden uit <code>inbox/</code> van de organisatie-mind of de management-mind. README.md en <code>archive/</code> worden overgeslagen.</p>
+   <input type="file" id="bestanden" accept=".md,text/markdown" multiple hidden><input type="file" id="map" webkitdirectory hidden>
+   <label class="upload" id="drop" for="bestanden"><span class="plus">+</span><span class="upload-titel">Kies of sleep bestanden</span><span class="stil">Een of meer .md-bestanden</span></label>
+   <div class="acties"><button id="kiesmap">Kies de hele inboxmap</button><button id="voorbeeld">Eerst proberen met een voorbeeld</button></div>
+   <p class="melding" id="lmelding" role="status"></p>
+   <div class="stapnav"><button class="hoofd" data-naar="2" id="naarreview" disabled>Naar review</button></div>
+  </div>
+ </section>
+ <section id="stap2" hidden>
+  <div class="kaart"><h2>Overzicht</h2><p class="stil">Tik op een blok om alleen die punten te zien.</p><div class="tegels" id="tegels"></div></div>
+  <div class="kaart">
+   <h2>Review per punt</h2>
+   <div class="werkbalk"><span class="stil" id="telling"></span><span id="filterchip"></span></div>
+   <div class="voortgang"><i id="balk"></i></div>
+   <div id="lijst"></div>
+   <div class="stapnav"><button data-naar="1">Terug naar inladen</button><button class="hoofd" data-naar="3">Naar afronden</button></div>
+  </div>
+ </section>
+ <section id="stap3" hidden>
+  <div class="kaart">
+   <div class="eind" id="eind"></div>
+   <div class="verdeling" id="verdeling"></div><ul class="legenda" id="legenda"></ul>
+   <div class="velden"><label>Repository<select id="repo"><option>learning-heroes-033/multi-mind</option><option>management-mind</option></select></label><label>Reviewers<input id="wie" placeholder="Bijvoorbeeld Carolien en Martijn"></label></div>
+   <ol class="stappen">
+    <li>Kopieer de opdracht.<pre id="res"></pre><button class="hoofd" id="kopieer">Kopieer opdracht</button><p class="melding" id="kmelding" role="status"></p></li>
+    <li>Plak hem in Claude Code of in claude.ai/code, met de repository hierboven geselecteerd.</li>
+    <li>Claude volgt de skill knowledge-review, laat je de tekst en de diff zien en opent daarna één PR.</li>
+   </ol>
+   <div class="stapnav"><button data-naar="2">Terug naar review</button><button id="wis">Keuzes wissen</button></div>
+  </div>
+ </section>
+ <p class="voet">Format uit organization-mind/tooling/kennisreview/ (zie README.md). Je keuzes blijven alleen in deze browser.</p>
+</main>
+</div>
+<script id="records" type="application/json">[]</script>
+<script>
+{
+const $=i=>document.getElementById(i),h=window.claude?.hot;
+let R=[],S={},F='',stap=1,K='';const open={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const md=t=>t.split(/\n\s*\n/).filter(b=>b.trim()).map(b=>/^\s*[-*] /.test(b)?'<ul>'+b.split(/\n(?=\s*[-*] )/).map(l=>'<li>'+inl(l.replace(/^\s*[-*] /,''))+'</li>').join('')+'</ul>':'<p>'+inl(b)+'</p>').join('');
+const first=t=>(t.split(/\n\s*\n/).find(b=>b.trim())||'').replace(/\n\s*[-*] /g,' · ').replace(/^\s*[-*] /,'');
+const P={ORG:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/>',KLANT:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+MAN:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/>',DOC:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/>',
+open:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',acc:'<path d="M20 6 9 17l-5-5"/>',adj:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+rej:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>',ctx:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',pijl:'<path d="m6 9 6 6 6-6"/>'};
+const soort=l=>l=='ORG'?'ORG':l=='KLANT'?'KLANT':/^MAN/.test(l)?'MAN':'DOC';
+const ico=(k,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||P[soort(k)]}</svg>`;
+const KS={ORG:'var(--org)',KLANT:'var(--klant)',MAN:'#1b2f8f',DOC:'#8a8590'};
+const KL={open:'var(--paars)',acc:'var(--groen)',adj:'var(--geel)',rej:'var(--rood)'};
+const kl=k=>KL[k]||KS[soort(k)];
+const NM={ORG:'Organisatie',KLANT:'Klant',open:'Nog te beoordelen',acc:'Accepteren',adj:'Aanpassen',rej:'Afwijzen'};
+const nm=k=>NM[k]||k.charAt(0)+k.slice(1).toLowerCase();
+const tn={insight:'inzicht',decision:'besluit',reference:'referentie',workflow:'werkwijze',standard:'standaard'};
+function parse(f,tekst){
+ const m=tekst.replace(/\r/g,'').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/),fm={},body=m?m[2]:tekst;
+ if(m)for(const l of m[1].split('\n')){const x=l.match(/^([\w-]+):\s*(.*)$/);if(x)fm[x[1]]=x[2].replace(/^["']|["']$/g,'')}
+ const sec=[];body.replace(/^## (.+)\n([\s\S]*?)(?=^## |(?![\s\S]))/gm,(_,k,v)=>sec.push([k.trim(),v.trim()]));
+ const src=fm.source||'',sc=(fm.scope||'').toLowerCase();
+ const label=(fm.label||fm.labels||(src.match(/label ([A-Z][A-Z\/-]+)/)||[])[1]||(sc.startsWith('manag')?'MANAGEMENT':sc.startsWith('klant')||sc=='client'?'KLANT':'ORG')).split(/[,\s]/)[0].toUpperCase();
+ return{f,title:fm.title||f.replace(/\.md$/,''),type:fm.type||'',label,author:fm.author||'',date:fm.date||'',src,rel:fm.relates_to||'',
+  c:(src.match(/\bC-\d+/)||[''])[0],ok:/review:\s*goedgekeurd/i.test(src),twijfel:/TWIJFEL/.test(src),sec:sec.length?sec:[['Tekst',body.trim()]]};
+}
+function laad(lijst,bron){
+ const L=lijst.filter(x=>/\.md$/i.test(x.f)&&!/(^|\/)README\.md$/i.test(x.f)&&!/(^|\/)archive\//.test(x.f));
+ R=L.map(x=>parse(x.f.replace(/^.*?inbox\//,''),x.t)).sort((a,b)=>a.f.localeCompare(b.f));
+ R.forEach((r,i)=>r.id='R'+i);
+ K='lh-kennisreview:'+R.map(r=>r.f).join('|');S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+ const weg=lijst.length-L.length;
+ $('lmelding').textContent=R.length?`${R.length} records ingeladen${bron?' ('+bron+')':''}${weg?`, ${weg} bestanden overgeslagen`:''}.`:'Geen inboxrecords gevonden. Kies .md-bestanden uit inbox/.';
+ F='';save();render();
+}
+const lees=fs=>Promise.all([...fs].map(f=>f.text().then(t=>({f:f.webkitRelativePath||f.name,t})))).then(x=>laad(x));
+const d=r=>S[r.f]?.d||'';
+const past=r=>!F||(F=='open'?!d(r):F==r.label||F==d(r));
+const save=()=>{try{K&&localStorage.setItem(K,JSON.stringify(S))}catch(e){}h?.snapshot?.(()=>({R,S,stap,K}))};
+const tel=k=>R.filter(r=>k=='open'?!d(r):k==r.label||k==d(r)).length;
+function render(){
+ const klaar=R.filter(d).length;if(!R.length&&stap>1)stap=1;
+ $('naarreview').disabled=!R.length;
+ $('stepper').innerHTML=[['1','Inladen'],['2','Review'],['3','Afronden']].map(([n,l])=>`<li><button data-naar="${n}" class="${stap==n?'huidig':stap>n?'gedaan':''}" ${!R.length&&n>1?'disabled':''} aria-current="${stap==n?'step':'false'}"><span class="bol">${stap>n?'✓':n}</span>${l}</button></li>`).join('');
+ for(const n of[1,2,3])$('stap'+n).hidden=stap!=n;
+ const labels=[...new Set(R.map(r=>r.label))];
+ $('tegels').innerHTML=[...labels,'open','acc','adj','rej'].map(k=>`<button class="vak" data-f="${esc(k)}" aria-pressed="${F==k}" style="--kleur:${kl(k)}"><span class="vakkop"><b>${tel(k)}</b>${ico(k,'ico groot')}</span><span>${esc(nm(k))}</span></button>`).join('');
+ const L=R.filter(past);
+ $('telling').textContent=`${L.length} van ${R.length} punten · ${klaar} beoordeeld`;
+ $('filterchip').innerHTML=F?`<span class="filter">${esc(nm(F))}<button data-f="">Toon alles</button></span>`:'';
+ $('balk').style.width=(R.length?klaar/R.length*100:0)+'%';
+ $('lijst').innerHTML=L.map(r=>{const k=d(r),s=S[r.f]||{},[h0,...rest]=r.sec;return `<article class="punt ${k}" style="--kleur:${kl(r.label)}" data-id="${r.id}">
+ <div class="kop"><div><div class="nr">${r.c?r.c+' · ':''}${esc(r.f)}</div><h3>${esc(r.title)}</h3></div>
+ <div class="knoppen">${['rej','adj','acc'].map(x=>`<button class="pen" data-d="${x}" aria-pressed="${k==x}" title="${NM[x]}" aria-label="${NM[x]}: ${esc(r.title)}">${ico(x)}</button>`).join('')}</div></div>
+ <div class="badges"><span class="badge label">${ico(r.label)}${esc(r.label)}</span>${r.type?`<span class="badge">${esc(tn[r.type]||r.type)}</span>`:''}${r.author?`<span class="badge">${esc(r.author)}</span>`:''}${r.date?`<span class="badge">${esc(r.date)}</span>`:''}${r.ok?'<span class="badge ok">al goedgekeurd door de auteur</span>':''}${r.twijfel?'<span class="badge tw">was twijfel</span>':''}</div>
+ <p class="besch">${inl(first(h0[1]))}</p>
+ <div class="acties"><button class="uitklap" data-ctx="${r.id}" aria-expanded="${!!open[r.id]}">${ico('ctx')}Bron en context${ico('pijl','ico pijl')}</button></div>
+ ${open[r.id]?`<div class="context">${h0[1].includes('\n')?'<b>'+esc(h0[0])+'</b>'+md(h0[1]):''}${rest.map(([a,b])=>'<b>'+esc(a)+'</b>'+md(b)).join('')}${r.src?`<b>Bron</b><p>${inl(r.src)}</p>`:''}${r.rel&&r.rel!='none'?`<b>Hoort bij</b><p><code>${esc(r.rel)}</code></p>`:''}</div>`:''}
+ ${k=='adj'||k=='rej'?`<div class="notitie"><label for="n-${r.id}">${k=='rej'?'Waarom afwijzen?':'Wat moet er anders?'}</label><textarea id="n-${r.id}">${esc(s.n||'')}</textarea></div>`:''}
+ </article>`}).join('')||'<p class="stil">Geen punten in dit filter.</p>';
+ eind();
+}
+function eind(){
+ const w={acc:'accepteren',adj:'aanpassen',rej:'afwijzen'},klaar=R.filter(d).length,o=R.length-klaar;
+ $('eind').className='eind'+(o?' open':'');
+ $('eind').innerHTML=`<div class="groot">${o?'!':'✓'}</div><h2>${o?`${klaar} van ${R.length} punten beoordeeld`:'Alle punten beoordeeld'}</h2><p class="stil">${o?`${o} punten zonder keuze blijven in de inbox staan voor de volgende review.`:'Kopieer de opdracht en laat Claude het vastleggen.'}</p>`;
+ const g=['acc','adj','rej','open'].map(k=>[k,tel(k)]).filter(x=>x[1]);
+ $('verdeling').innerHTML=g.map(([k,n])=>`<i style="flex:${n};background:${KL[k]}"></i>`).join('');
+ $('legenda').innerHTML=g.map(([k,n])=>`<li style="--kleur:${KL[k]}">${ico(k)}<b>${n}</b> ${NM[k].toLowerCase()}</li>`).join('');
+ const wie=$('wie').value.trim(),regels=R.filter(d).map(r=>`- inbox/${r.f} (${r.title}): ${w[d(r)]}${S[r.f].n?.trim()?' ('+S[r.f].n.trim().replace(/\s+/g,' ')+')':''}`);
+ const rest=R.filter(r=>!d(r)).map(r=>'inbox/'+r.f);
+ $('res').textContent=`Start de skill knowledge-review in de stand met reviewers voor ${$('repo').value}.${wie?' Reviewers: '+wie+'.':''} Verwerk deze records met deze keuzes:\n${regels.join('\n')||'- (nog geen keuzes)'}\n${rest.length?`Nog geen keuze, laat in inbox/ staan: ${rest.join(', ')}.\n`:''}Laat me de herschreven tekst en de diff zien voordat je de PR opent.`;
+}
+const VB=[["2026-01-09-intake-bij-elk-traject.md", "---\ntitle: \"Intake bij elk traject\"\nscope: organization\ntype: decision\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; label ORG; review: goedgekeurd\"\nrelates_to: none\n---\n\n## Insight\n\nWe starten elk traject met een intake van een uur met de opdrachtgever en een inhoudelijk expert.\n\n## Evidence and uncertainty\n\n- Verzonnen voorbeeld om de tool te proberen.\n\n## Proposed update\n\nOpnemen onder Werkwijzen."], ["2026-01-09-feedback-binnen-een-week.md", "---\ntitle: \"Feedback op opdrachten binnen een week\"\nscope: organization\ntype: insight\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; in de deep scan TWIJFEL\"\nrelates_to: none\n---\n\n## Insight\n\nDeelnemers haken minder af als ze binnen een week feedback krijgen.\n\n## Evidence and uncertainty\n\n- Aanname, nog niet gemeten.\n\n## Proposed update\n\nOpnemen als richting, niet als besluit."], ["2026-01-09-checklist-nieuwe-module.md", "---\ntitle: \"Checklist voor een nieuwe module\"\nscope: organization\ntype: workflow\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; label ORG; review: goedgekeurd\"\nrelates_to: workflows/\n---\n\n## Insight\n\nVoor elke nieuwe module lopen we dezelfde vijf punten na: leerdoel, doelgroep, duur, toetsing en wie de inhoud controleert.\n\n## Evidence and uncertainty\n\n- Verzonnen voorbeeld.\n- Zo gebruikt in drie trajecten.\n\n## Proposed update\n\nToevoegen als werkwijze in workflows/."], ["2026-01-09-schrijfstijl-leerteksten.md", "---\ntitle: \"Schrijfstijl voor leerteksten\"\nscope: organization\ntype: standard\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; label ORG\"\nrelates_to: standaarden/schrijfstijl.md\n---\n\n## Insight\n\nLeerteksten schrijven we in de jij-vorm, met korte zinnen en één voorbeeld per begrip.\n\n## Evidence and uncertainty\n\n- Verzonnen voorbeeld.\n- Sluit aan op wat deelnemers in evaluaties vragen.\n\n## Proposed update\n\nAanvullen in standaarden/schrijfstijl.md."], ["2026-01-09-ai-feedback-op-opdrachten.md", "---\ntitle: \"AI-feedback op schrijfopdrachten\"\nscope: organization\ntype: insight\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; label ORG; in de deep scan TWIJFEL\"\nrelates_to: none\n---\n\n## Insight\n\nEen eerste feedbackronde door AI scheelt tijd, maar trainers willen de feedback altijd zelf nalezen.\n\n## Evidence and uncertainty\n\n- Verzonnen voorbeeld.\n- Eén test, met twaalf deelnemers.\n\n## Proposed update\n\nOpnemen als ervaring, nog niet als werkwijze."], ["2026-01-09-voorbeeldklant-korte-modules.md", "---\ntitle: \"Voorbeeldklant: korte modules werkten beter\"\nscope: client\ntype: insight\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; label KLANT\"\nrelates_to: klanten/voorbeeldklant.md\n---\n\n## Insight\n\nModules van tien minuten werden vaker afgerond dan modules van een half uur.\n\n## Evidence and uncertainty\n\n- Verzonnen voorbeeld.\n\n## Proposed update\n\nVerwerken in klanten/voorbeeldklant.md."], ["2026-01-09-voorbeeldzorg-planning-rond-diensten.md", "---\ntitle: \"Voorbeeldzorg: plannen rond de diensten\"\nscope: client\ntype: insight\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; label KLANT\"\nrelates_to: klanten/voorbeeldzorg.md\n---\n\n## Insight\n\nBij deze opdrachtgever plannen we live sessies aan het begin van een dienst, niet aan het eind.\n\n## Evidence and uncertainty\n\n- Verzonnen voorbeeld.\n- Gehoord van de opdrachtgever, nog niet getest.\n\n## Proposed update\n\nVerwerken in klanten/voorbeeldzorg.md."], ["2026-01-09-tarief-maatwerkmodule.md", "---\ntitle: \"Richtprijs voor een maatwerkmodule\"\nscope: management\ntype: decision\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; label MANAGEMENT\"\nrelates_to: none\n---\n\n## Insight\n\nWe rekenen voor een maatwerkmodule een vaste prijs per leeruur, met een vaste prijs voor één revisieronde.\n\n## Evidence and uncertainty\n\n- Verzonnen voorbeeld.\n- Bedragen staan alleen in de management-mind.\n\n## Proposed update\n\nOpnemen onder Afspraken in de management-mind."], ["2026-01-09-capaciteit-voorjaar.md", "---\ntitle: \"Capaciteit in het voorjaar\"\nscope: management\ntype: insight\nauthor: Voorbeeld\ndate: 2026-01-09\nsource: \"Voorbeeld; label MANAGEMENT; in de deep scan TWIJFEL\"\nrelates_to: none\n---\n\n## Insight\n\nIn maart en april lopen de meeste trajecten tegelijk. Nieuwe opdrachten starten dan liever in mei.\n\n## Evidence and uncertainty\n\n- Verzonnen voorbeeld.\n- Gebaseerd op één jaar.\n\n## Proposed update\n\nOpnemen als aandachtspunt voor de planning."]];
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id=='voorbeeld'){laad(VB.map(([f,t])=>({f,t})),'voorbeeld');return}
+ if(t.id=='kiesmap'){$('map').click();return}
+ if(t.dataset.naar){stap=+t.dataset.naar;$('kmelding').textContent='';save();render();scrollTo(0,0);return}
+ if('f' in t.dataset){F=F==t.dataset.f?'':t.dataset.f;render();return}
+ if(t.dataset.ctx){open[t.dataset.ctx]=!open[t.dataset.ctx];render();return}
+ if(t.dataset.d){const r=R.find(x=>x.id==t.closest('.punt').dataset.id);S[r.f]=S[r.f]||{};S[r.f].d=S[r.f].d==t.dataset.d?'':t.dataset.d;save();render();if(/adj|rej/.test(S[r.f].d))$('n-'+r.id)?.focus();return}
+ if(t.id=='kopieer')navigator.clipboard.writeText($('res').textContent).then(()=>$('kmelding').textContent='Gekopieerd. Plak het in Claude Code.',()=>$('kmelding').textContent='Kopiëren lukte niet: selecteer de tekst en kopieer hem zelf.');
+ if(t.id=='wis'){S={};save();render()}
+});
+document.addEventListener('input',e=>{const m=e.target.id.match(/^n-(R\d+)$/);if(m){const r=R.find(x=>x.id==m[1]);S[r.f]=S[r.f]||{};S[r.f].n=e.target.value;save();eind()}if(e.target.id=='wie')eind()});
+document.addEventListener('change',e=>{if(e.target.id=='bestanden'||e.target.id=='map'){lees(e.target.files);e.target.value=''}if(e.target.id=='repo')eind()});
+const dz=$('drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('sleep')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('sleep'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('sleep');lees(e.dataTransfer.files)});
+const start=x=>{
+ if(x?.R?.length){R=x.R;S=x.S||{};stap=x.stap||2;K=x.K||'';render();return}
+ let ing=[];try{ing=JSON.parse($('records').textContent)}catch(e){}
+ if(ing.length){laad(ing.map(x=>({f:x.f,t:x.t})),'meegeleverd');stap=2;render();return}
+ render();
+};
+h?.ready?h.ready(start):start(null);
+}
+
+</script>
+</body>
+</html>
