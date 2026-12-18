@@ -20,7 +20,7 @@ Een deelbare versie van de research-pagina, voor mensen buiten het team. Zelfde 
 
 ## Publiceren
 
-Gedeeld als claude.ai-artifact (`97a6be72-3665-40ed-bf5c-4f4df4c8b4f3`), zodat de link geen organisatienaam bevat. Publiceer `index.html`, `roadmap.html`, `roadmap-data.js`, `thema/standaard.css`, `posts.json`, `themas.json`, `tools.json` en de bestanden in `posts/`, `slides/` (met `slides/img/`) en `instructies/`. Niet `CLAUDE.md` of `build.py`.
+Gedeeld als claude.ai-artifact (`97a6be72-3665-40ed-bf5c-4f4df4c8b4f3`), zodat de link geen organisatienaam bevat. Publiceer `index.html`, `roadmap.html`, `roadmap-data.js`, `thema/` (zonder `voorbeeld.html` mag ook), `posts.json`, `themas.json`, `tools.json` en de bestanden in `posts/`, `slides/` (met `slides/img/`) en `instructies/`. Niet `CLAUDE.md`, `build.py` of `merk.py`.
 
 ## Bron en artifact
 
@@ -37,7 +37,7 @@ Gedeeld als claude.ai-artifact (`97a6be72-3665-40ed-bf5c-4f4df4c8b4f3`), zodat d
 
 ## Thema (kleuren en lettertypes)
 
-- Kleuren en fonts staan alleen in `thema/standaard.css`; de pagina's gebruiken `var(--…)`. Zet geen hexcodes in de pagina's. Zie `thema/README.md` voor de tokens en de regels (rgba via `-rgb`-tokens, SVG-lijnen via `class="stroke-…"`). Dit is stap 1 van de white-label-opzet (Lars, 18 december 2026). `roadmap.html` volgt dezelfde regel, ook al is het een kopie van `../ai-roadmap/index.html`: zet bij het overnemen hexcodes om naar tokens.
+- Kleuren, fonts en knopstijl staan alleen in het themabestand (`thema/standaard.css`, per merk een eigen bestand, zie `thema/merken.json`); de pagina's gebruiken `var(--…)`. `python3 merk.py <merk> <uitmap>` schrijft de site in een ander merk. Zet geen hexcodes in de pagina's. Zie `thema/README.md` voor de tokens en de regels (rgba via `-rgb`-tokens, SVG-lijnen via `class="stroke-…"`). Dit is stap 1 en 2 van de white-label-opzet (Lars, 18 december 2026): Shared wordt een platform dat je snel voor een ander bedrijf neerzet. Volgende stappen: klantmap per bedrijf met eigen inhoud en een Shared-dropdown, daarna de kennisbank van Learning Heroes als export. `roadmap.html` volgt dezelfde regel, ook al is het een kopie van `../ai-roadmap/index.html`: zet bij het overnemen hexcodes om naar tokens.
 
 ## Overig
 

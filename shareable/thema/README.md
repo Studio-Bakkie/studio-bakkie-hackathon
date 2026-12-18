@@ -2,8 +2,18 @@
 
 Alle kleuren en lettertypes van de Shareable-pagina's staan in één bestand per thema. De pagina's zelf bevatten geen hexkleuren meer, alleen `var(--…)`.
 
-- `standaard.css`: crème/espresso, de stijl van de hackathonsite.
-- Elke pagina laadt het thema met `<link rel="stylesheet" href="thema/standaard.css">` vlak voor de eigen `<style>`. In de inline `:root` staan alleen nog layout-tokens (`--pad-x`, `--radius`, `--ease`, `--spring`).
+- `standaard.css`: crème/espresso, de stijl van de hackathonsite (label "Algemeen").
+- `learning-heroes.css`: paars met Gabarito en een groene hoofdknop, gelijk aan de kennisbank van Learning Heroes.
+- `merken.json`: per merk de naam (navigatie, footer, `<title>`), het label, het themabestand, het logo (`logo-<merk>.svg`) en de logomaten.
+- `voorbeeld.html?merk=<id>`: alle componenten en tokens van een merk; staat in de styleguide (sectie 10 Thema's).
+- Elke pagina laadt het thema met `<link rel="stylesheet" href="thema/standaard.css">` vlak voor de eigen `<style>`. Het themabestand laadt zelf de lettertypes (`@import` bovenaan). In de inline `:root` staan alleen nog layout-tokens (`--pad-x`, `--radius`, `--ease`, `--spring`).
+
+## Een merk toevoegen
+
+1. Kopieer `standaard.css` naar `<merk>.css` en pas de waarden aan, ook de `@import` van de fonts en de `-rgb`-varianten.
+2. Zet het beeldmerk als `logo-<merk>.svg` hier neer (zonder `width`/`height`; gevulde vlakken met `style="stroke:none"`, anders krijgen ze een lijn van `.logo svg path`).
+3. Voeg het merk toe aan `merken.json`.
+4. `python3 merk.py <merk> <uitmap>` schrijft de hele site in dat merk (themabestand, logo en naam per pagina). `python3 merk.py --lijst` toont de merken.
 
 ## Regels
 
@@ -11,7 +21,6 @@ Alle kleuren en lettertypes van de Shareable-pagina's staan in één bestand per
 - Doorzichtige varianten gaan via de `-rgb`-tokens: `rgba(var(--esp-rgb), .16)`.
 - SVG-lijnen: een `stroke`-attribuut kan geen `var()` bevatten. Gebruik `class="stroke-accent"`; de pagina heeft een regel `:where(.stroke-accent) { stroke: var(--accent); }` die net zo zwak is als het attribuut, zodat bestaande CSS (zoals `.logo svg path`) blijft winnen.
 - De labelkleuren van de AI-roadmap zet `build.py` om naar tokens (`THEMA_KLEUREN`).
-- De Google Fonts-link staat nog in de `<head>` van elke pagina. Een thema met andere fonts moet die link ook aanpassen (volgt in stap 2: `merk.json`).
 
 ## Tokens
 
@@ -31,3 +40,6 @@ Alle kleuren en lettertypes van de Shareable-pagina's staan in één bestand per
 | `--postit-*` | post-its in het hackathondeck |
 | `--cream-rgb`, `--paper-rgb`, `--esp-rgb`, `--foam-rgb`, `--schaduw-rgb` | dezelfde kleuren als r, g, b |
 | `--f-head`, `--f-body`, `--f-mono` | lettertypes |
+| `--cta` | opvallende knopkleur (alleen Learning Heroes); alleen als vlak met donkere tekst |
+| `--btn-bg`, `--btn-fg`, `--btn-border`, `--btn-hover-bg`, `--btn-hover-border`, `--btn-hover-fg` | hoofdknop (`.btn-primary`) |
+| `--eyebrow-dot` | stip voor de eyebrow-labels |

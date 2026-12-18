@@ -2,6 +2,7 @@
    Dit is de enige plek met kleuren en lettertypes voor de Shareable-pagina's.
    Een ander merk = een kopie van dit bestand met andere waarden; de pagina's gebruiken alleen var(--…).
    Zie thema/README.md voor de betekenis van elk token. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap");
 :root {
   /* Basis */
   --cream: #F4EDE2;          /* paginakleur */
@@ -49,8 +50,17 @@
   --foam-rgb: 249, 217, 168;
   --schaduw-rgb: 128, 107, 89;
 
-  /* Lettertypes (laad ze met de fonts-link in de <head>) */
+  /* Lettertypes (geladen met de @import bovenaan) */
   --f-head: "Bricolage Grotesque", system-ui, sans-serif;
   --f-body: "DM Sans", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Componenten */
+  --btn-bg: var(--esp);              /* hoofdknop */
+  --btn-fg: var(--cream);
+  --btn-border: var(--esp);
+  --btn-hover-bg: var(--accent);
+  --btn-hover-border: var(--accent);
+  --btn-hover-fg: var(--cream);
+  --eyebrow-dot: var(--accent);      /* stip voor de eyebrow-labels */
 }

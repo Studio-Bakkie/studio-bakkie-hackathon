@@ -1,0 +1,23 @@
+{
+  "_uitleg": "Een merk per item. css = themabestand in deze map, logo = svg in deze map (zonder width/height), logoNav/logoFooter = [breedte, hoogte] in px. Zie README.md.",
+  "merken": [
+    {
+      "id": "standaard",
+      "naam": "Shareable Research",
+      "label": "Algemeen",
+      "css": "standaard.css",
+      "logo": "logo-standaard.svg",
+      "logoNav": [28, 28],
+      "logoFooter": [22, 22]
+    },
+    {
+      "id": "learning-heroes",
+      "naam": "Learning Heroes • AI Harnas",
+      "label": "Learning Heroes",
+      "css": "learning-heroes.css",
+      "logo": "logo-learning-heroes.svg",
+      "logoNav": [15, 30],
+      "logoFooter": [12, 24]
+    }
+  ]
+}

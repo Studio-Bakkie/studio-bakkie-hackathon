@@ -8,7 +8,6 @@
 <meta name="description" content="Wat twee dagen AI-hackathon opleverde: acht thema's rond een gedeeld kennisgeheugen voor mens en AI, en wat het voor Learning Heroes kan betekenen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="thema/standaard.css">
 <style>
 /* Kleur voor SVG-lijnen uit het thema; :where() houdt de specificiteit op 0, net als een stroke-attribuut */
@@ -33,15 +32,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mono.pill.pill-dark .num, .mono.pill.pill-esp .num { background: var(--foam); color: var(--esp); }
 .mono.pill.pill-dark { background: rgba(var(--foam-rgb),.14); color: var(--foam); }
 .mono.pill.pill-esp { background: var(--esp); color: var(--foam); }
-.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--eyebrow-dot); }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 17px 28px; border-radius: 999px; font-weight: 500; font-size: 16px; border: 1.5px solid var(--esp); transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease); }
 .btn .arrow { display: inline-block; transition: transform .2s var(--ease); }
 .btn:hover .arrow { transform: translateX(4px); }
 .btn:active { transform: scale(.97); }
-.btn-primary { background: var(--esp); color: var(--cream); }
-.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-primary { background: var(--btn-bg); border-color: var(--btn-border); color: var(--btn-fg); }
+.btn-primary:hover { background: var(--btn-hover-bg); border-color: var(--btn-hover-border); color: var(--btn-hover-fg); }
 .btn-secondary { background: transparent; color: var(--esp); }
 .btn-secondary:hover { background: var(--esp); color: var(--cream); }
 
