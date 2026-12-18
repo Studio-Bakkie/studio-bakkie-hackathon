@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themavoorbeeld</title>
+<meta name="robots" content="noindex">
+<link id="thema-css" rel="stylesheet" href="standaard.css">
+<style>
+/* Voorbeeld van een thema: dezelfde componenten als op de Shareable-pagina's, alleen met tokens.
+   Kies het merk met ?merk=<id> (zie merken.json). Wordt in de styleguide (sectie 10) in een iframe getoond. */
+:where(.stroke-accent) { stroke: var(--accent); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--cream); color: var(--esp); font-family: var(--f-body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; padding: 24px; }
+.mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.blok { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 14px; align-content: start; }
+.blok > .mono:not(.eyebrow) { color: var(--muted); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: color-mix(in srgb, var(--cream) 92%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-bottom: 16px; }
+.logo { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: var(--esp); color: var(--cream); border-radius: 999px; padding: 8px 18px 8px 10px; font-family: var(--f-head); font-weight: 700; font-size: 17px; }
+.logo svg path { stroke: currentColor; }
+.switch { display: inline-flex; gap: 2px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.switch span { padding: 6px 14px; border-radius: 999px; font-size: 14px; color: var(--muted); }
+.switch .on { background: var(--esp); color: var(--cream); }
+h1 { font-family: var(--f-head); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; background: var(--esp); color: var(--cream); border-radius: 8px; padding: 6px 12px; transform: rotate(-1.5deg); justify-self: start; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--eyebrow-dot); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 500; border: 1.5px solid var(--esp); color: var(--esp); background: transparent; font: inherit; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.btn-primary { background: var(--btn-bg); border-color: var(--btn-border); color: var(--btn-fg); }
+.btn-primary:hover { background: var(--btn-hover-bg); border-color: var(--btn-hover-border); color: var(--btn-hover-fg); }
+.btn:not(.btn-primary):hover { background: var(--esp); color: var(--cream); }
+a.link { color: var(--accent); font-weight: 500; text-decoration: none; }
+a.link:hover { color: var(--accent-dark); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px; font-size: 13px; }
+.pill.foam { background: var(--foam); color: var(--esp); }
+.pill.accent { background: var(--accent-tint); color: var(--accent-dark); }
+.pill.lijn { border: 1px solid var(--line); color: var(--muted); }
+.pill.lock { border: 1.5px dashed var(--lock-2); color: var(--lock-4); }
+.donker { background: var(--esp); color: var(--cream); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.donker .kaart { background: var(--esp-card); border-radius: 12px; padding: 14px; }
+.donker .kaart:hover { background: var(--esp-hover); }
+.st { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.st.ok { color: var(--ok-soft); } .st.half { color: var(--foam); } .st.open { color: var(--warn-soft); }
+.snippet { background: var(--esp-deep); color: var(--cream); border-radius: 12px; padding: 14px 16px; font-family: var(--f-mono); font-size: 13px; }
+.snippet b { color: var(--foam); font-weight: 500; }
+.tokens { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 16px; }
+.tok { display: flex; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.tok i { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(var(--esp-rgb), .12); flex: none; }
+.tok code { font-family: var(--f-mono); font-size: 12px; display: block; }
+.tok small { color: var(--muted); font-family: var(--f-mono); font-size: 11px; }
+h2 { font-family: var(--f-head); font-size: 20px; margin-top: 24px; }
+.logo-text { white-space: nowrap; }
+@media (max-width: 560px) { body { padding: 12px; } .switch { display: none; } .logo { font-size: 15px; } }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <a class="logo" href="#"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z" class="stroke-accent" stroke-width="2" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" class="stroke-accent" stroke-width="2" stroke-linejoin="round"/></svg><span class="logo-text">Shared</span></a>
+    <span class="switch"><span class="on">Overzicht</span><span>Research</span><span>Starterset</span></span>
+  </div>
+
+  <div class="grid">
+    <div class="blok">
+      <span class="mono">Kop en knoppen</span>
+      <span class="eyebrow mono">Multi-Mind / Starterset</span>
+      <h1>Eén bron van kennis.</h1>
+      <div class="ctas"><button class="btn btn-primary">Hoofdknop &rarr;</button><button class="btn">Tweede knop</button></div>
+      <a class="link" href="#">Tekstlink &rarr;</a>
+    </div>
+    <div class="blok">
+      <span class="mono">Labels en status</span>
+      <div class="pills"><span class="pill foam">Foam</span><span class="pill accent">Accent</span><span class="pill lijn">Rand</span><span class="pill lock">Op slot</span></div>
+      <div class="donker">
+        <div class="kaart"><span class="st ok">Klaar</span><br>Kaart op donker</div>
+        <div class="kaart"><span class="st half">Bezig</span> · <span class="st open">Open</span></div>
+      </div>
+    </div>
+    <div class="blok">
+      <span class="mono">Code en tekst</span>
+      <div class="snippet"><b>$</b> python3 shared/merk.py nieuw acme --van learning-heroes</div>
+      <p>Lopende tekst in het bodyfont. <span style="color:var(--muted)">Secundaire tekst in muted.</span></p>
+    </div>
+  </div>
+
+  <h2>Tokens van dit thema</h2>
+  <div class="tokens" id="tokens"></div>
+
+<script>
+const KLEUREN = ['cream','paper','esp','esp-card','esp-hover','esp-press','esp-deep','esp-shadow','muted','accent','accent-dark','accent-tint','line','foam','foam-hover','cta','ok','ok-soft','warn-soft','lock-1','lock-2','lock-3','lock-4','lock-5','label-goud','label-groen','btn-bg','btn-fg','eyebrow-dot'];
+const FONTS = ['f-head','f-body','f-mono'];
+const id = new URLSearchParams(location.search).get('merk') || 'standaard';
+const toon = () => {
+  const cs = getComputedStyle(document.documentElement);
+  const el = document.getElementById('tokens');
+  el.innerHTML = KLEUREN.filter(t => cs.getPropertyValue('--' + t).trim()).map(t => {
+    const v = cs.getPropertyValue('--' + t).trim();
+    return `<div class="tok"><i style="background:var(--${t})"></i><span><code>--${t}</code><small>${v}</small></span></div>`;
+  }).join('') + FONTS.map(t => `<div class="tok"><i style="display:grid;place-items:center;font-family:var(--${t});font-size:16px">Aa</i><span><code>--${t}</code><small>${cs.getPropertyValue('--' + t).split(',')[0]}</small></span></div>`).join('');
+  parent.postMessage({ themaHoogte: document.documentElement.scrollHeight }, '*');
+};
+fetch('merken.json').then(r => r.json()).then(d => {
+  const m = d.merken.find(x => x.id === id) || d.merken[0];
+  const css = document.getElementById('thema-css');
+  const klaar = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(toon);
+  if (css.getAttribute('href') !== m.css) { css.onload = klaar; css.setAttribute('href', m.css); } else klaar();
+  document.querySelector('.logo-text').textContent = m.naam;
+  return fetch(m.logo).then(r => r.text()).then(svg => {
+    const oud = document.querySelector('.logo svg');
+    oud.insertAdjacentHTML('beforebegin', svg.trim().replace('<svg ', `<svg width="${m.logoNav[0]}" height="${m.logoNav[1]}" `));
+    oud.remove();
+  });
+}).catch(toon);
+addEventListener('resize', toon);
+</script>
+</body>
+</html>

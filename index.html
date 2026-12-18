@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Hackathon Studio Bakkie</title>
 <meta name="claude:search" content="Landingspagina met het programma van een tweedaagse AI-hackathon voor een kleine webdesignstudio: doelen, acht thema's, een tijdschema voor dag 1 en twee varianten voor dag 2. Bezoekers kunnen een variant kiezen en een voorbereidingschecklist afvinken. Warme koffiekleuren, crème en espresso met een oranje accent. Ook wel een event- of workshopagenda.">
 <meta name="color-scheme" content="light">
@@ -663,7 +664,7 @@ footer .logo { gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; backg
   .nav-links a::after { display: none; }
   .nav-right { gap: 10px; }
 }
-@media (max-width: 520px) { .switch a.sw-share, .switch a.sw-road { display: none; } }
+@media (max-width: 520px) { .switch .sw-shared, .switch a.sw-road { display: none; } }
 
 /* Paginanavigatie: de secties van deze pagina zitten achter één knop naast de paginawissel,
    zodat lange lijsten de navigatie niet breken. Werkt op elke schermbreedte hetzelfde. */
@@ -712,6 +713,20 @@ html.sw-compact .switch.open .sw-btn svg { transform: rotate(180deg); }
 html.sw-compact .switch.open .sw-menu { display: flex; flex-direction: column; gap: 2px; position: absolute; top: calc(100% + 8px); right: 0; z-index: 80; min-width: 210px; padding: 6px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 14px 34px rgba(42,29,23,.18); }
 html.sw-compact .switch .sw-menu a { display: flex !important; justify-content: flex-start; min-height: 42px; padding: 0 14px; border-radius: 12px; font-size: 15px; color: var(--esp); }
 html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp); color: var(--cream); }
+
+/* Shared-dropdown: een kennisbank per bedrijf (white-label). Keuzes komen uit shared/thema/merken.json via python3 shared/merk.py nav */
+.sw-shared { position: relative; display: flex; }
+.sw-shared-btn { display: flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 16px 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-weight: 500; font-size: 15px; color: var(--muted); cursor: pointer; white-space: nowrap; transition: color .25s var(--ease), background-color .2s var(--ease); }
+.sw-shared-btn:hover, .sw-shared.open .sw-shared-btn { color: var(--esp); background: var(--cream); }
+.sw-shared-btn svg { transition: transform .2s; }
+.sw-shared.open .sw-shared-btn svg { transform: rotate(180deg); }
+.sw-shared-menu { display: none; }
+.sw-shared.open .sw-shared-menu { display: flex; flex-direction: column; gap: 2px; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 80; min-width: 200px; padding: 6px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 14px 34px rgba(42,29,23,.18); }
+.sw-shared-menu::before { content: "Kennisbank per bedrijf"; white-space: nowrap; padding: 8px 12px 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.switch .sw-shared-menu a { display: flex; justify-content: flex-start; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--esp); text-decoration: none; white-space: nowrap; }
+.switch .sw-shared-menu a:hover { background: var(--cream); color: var(--esp); }
+html.sw-compact .sw-shared { display: none !important; }
+html.sw-compact .switch .sw-menu a { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -727,7 +742,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
         <a href="#top" aria-current="page">Hackathon<span class="sw-long"> overzicht</span></a>
         <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="research/" target="_blank" rel="noopener">Research</a>
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="skills/" target="_blank" rel="noopener">Skills</a>
-        <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" class="sw-share" data-local="shareable/" target="_blank" rel="noopener">Shareable</a>
+        <!-- SHARED:START (python3 shared/merk.py nav) --><span class="sw-shared"><button type="button" class="sw-shared-btn" aria-expanded="false" aria-haspopup="true">Shared <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="sw-shared-menu" role="menu"><a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/" data-local="shared/learning-heroes/" target="_blank" rel="noopener">Learning Heroes</a></span></span><!-- SHARED:END -->
         <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/ai-roadmap/" class="sw-road" data-local="ai-roadmap/" target="_blank" rel="noopener">AI-roadmap</a>
       </div>
       <div class="pnav">
@@ -1100,7 +1115,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
           <li class="log-item"><time datetime="2026-12-10T08:54">10 dec</time><div>
             <h3>Een deelbare versie: Shareable</h3>
             <p>Een eigen tab met neutrale artikelen over gedeeld AI-geheugen, bedoeld om te delen buiten het team. Geen namen, klanten of eigen websitewerk, voorbeelden uit het domein van de lezer. De map <code>shareable/</code> is de bron; ChatGPT en Claude werken daar allebei.</p>
-            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" data-local="shareable/" target="_blank" rel="noopener">Shareable <span aria-hidden="true">&rarr;</span></a></div>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/" data-local="shared/learning-heroes/" target="_blank" rel="noopener">Shareable <span aria-hidden="true">&rarr;</span></a></div>
           </div></li>
           <li class="log-item"><time datetime="2026-12-10T09:20">10 dec</time><div>
             <h3>Rollen in de Multi-Mind</h3>
@@ -1122,7 +1137,7 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
           <li class="log-item"><time datetime="2026-12-10T10:05">10 dec</time><div>
             <h3>Overzichtspagina&rsquo;s met tabs</h3>
             <p>De samenvatting in de nieuwe stijl, en Shareable kreeg een overzichtspagina met drie tabs en uniforme blokken over de meerwaarde.</p>
-            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/samenvatting/" data-local="samenvatting/" target="_blank" rel="noopener">Samenvatting <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" data-local="shareable/" target="_blank" rel="noopener">Shareable <span aria-hidden="true">&rarr;</span></a></div>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/samenvatting/" data-local="samenvatting/" target="_blank" rel="noopener">Samenvatting <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/" data-local="shared/learning-heroes/" target="_blank" rel="noopener">Shareable <span aria-hidden="true">&rarr;</span></a></div>
           </div></li>
           <li class="log-item"><time datetime="2026-12-10T11:33">10 dec</time><div>
             <h3>Nieuwe deelafbeeldingen</h3>
@@ -1136,12 +1151,17 @@ html.sw-compact .switch .sw-menu a[aria-current="page"] { background: var(--esp)
           <li class="log-item"><time datetime="2026-12-16T09:00">16 dec</time><div>
             <h3>Instructies per profiel bij de AI-roadmap</h3>
             <p>Vijf nieuwe instructies voor de opzet: GitHub inrichten, strenge toegang, afgeschermde kennisbronnen, de wekelijkse kennisreview en uitrollen per team. De routekaart toont per teamgrootte en toegangsniveau de instructies die bij dat profiel horen.</p>
-            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/research.html#instructie-github-inrichten" data-local="shareable/research.html#instructie-github-inrichten" target="_blank" rel="noopener">GitHub inrichten <span aria-hidden="true">&rarr;</span></a></div>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/research.html#instructie-github-inrichten" data-local="shared/learning-heroes/research.html#instructie-github-inrichten" target="_blank" rel="noopener">GitHub inrichten <span aria-hidden="true">&rarr;</span></a></div>
           </div></li>
           <li class="log-item"><time datetime="2026-12-16T12:00">16 dec</time><div>
             <h3>Starterset om de Multi-Mind elders op te zetten</h3>
             <p>Een neutrale, kopieerbare Multi-Mind in shareable/starter: skills, templates, de automatische kennis-merge en de rollenscripts. Met een startinstructie zodat een ander team, ook vanaf een ander account, zelf kan beginnen. Elke stap op de roadmap heeft nu een eigen instructie en een knop die een prompt voor Claude kopieert.</p>
-            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/research.html#instructie-multi-mind-vanaf-nul" data-local="shareable/research.html#instructie-multi-mind-vanaf-nul" target="_blank" rel="noopener">Multi-Mind opzetten vanaf nul <span aria-hidden="true">&rarr;</span></a></div>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/research.html#instructie-multi-mind-vanaf-nul" data-local="shared/learning-heroes/research.html#instructie-multi-mind-vanaf-nul" target="_blank" rel="noopener">Multi-Mind opzetten vanaf nul <span aria-hidden="true">&rarr;</span></a></div>
+          </div></li>
+          <li class="log-item"><time datetime="2026-12-18T14:00">18 dec</time><div>
+            <h3>Shared wordt een kennisbank per bedrijf</h3>
+            <p>Shareable is nu Shared: een white-label-platform met een eigen thema, logo en inhoud per bedrijf, te kiezen in de navigatie. De AI Harnas van Learning Heroes, met de nieuwe migratiestappen, is het eerste bedrijf. Alle kleuren staan in één themabestand per merk; de styleguide toont ze in sectie 10. De sites staan niet meer open voor Google.</p>
+            <div class="lg-links"><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/" data-local="shared/learning-heroes/" target="_blank" rel="noopener">Shared · Learning Heroes <span aria-hidden="true">&rarr;</span></a><a class="lg-link" href="https://studio-bakkie.github.io/studio-bakkie-hackathon/styleguide/#themas" data-local="styleguide/#themas" target="_blank" rel="noopener">Thema's in de styleguide <span aria-hidden="true">&rarr;</span></a></div>
           </div></li>
         </ol>
       </div>
@@ -1679,13 +1699,26 @@ if (/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.q
   btn.addEventListener('click', e => {
     e.stopPropagation();
     // Pas bij openen kopiëren, zodat de links al naar de juiste omgeving wijzen
-    menu.replaceChildren(...[...sw.querySelectorAll(':scope > a')].map(a => { const c = a.cloneNode(true); c.removeAttribute('class'); return c; }));
+    menu.replaceChildren(...[...sw.querySelectorAll(':scope > a, .sw-shared-menu a')].map(a => { const c = a.cloneNode(true); c.removeAttribute('class'); if (a.closest('.sw-shared-menu')) c.textContent = 'Shared · ' + a.textContent; return c; }));
     set(!sw.classList.contains('open'));
   });
   menu.addEventListener('click', () => set(false));
   document.addEventListener('click', e => { if (!sw.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
   fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+
+<script>
+/* Shared-dropdown openen en sluiten */
+(function () {
+  const w = document.querySelector('.sw-shared');
+  if (!w) return;
+  const b = w.querySelector('.sw-shared-btn');
+  const set = o => { w.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!w.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!w.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 </script>
 </body>

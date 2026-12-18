@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Styleguide Studio Bakkie</title>
 <meta name="claude:search" content="Styleguide van een kleine webdesignstudio: kleurtokens met hexwaarden, typografie, spacing en radius, en alle componenten met hun states, zoals knoppen, pill-labels, chips, schakelaar, kaarten en checklist. Je bekijkt en test de componenten live en kopieert kleurwaarden met een klik. Warme koffiekleuren: crème, espresso en een oranje accent. Ook wel een design system of componentenbibliotheek.">
 <meta name="color-scheme" content="light">
@@ -1268,7 +1269,7 @@ input:checked + .tick svg { opacity: 1; transform: none; }
       <div class="sg-head">
         <span class="mono pill"><span class="num">10</span>Thema's</span>
         <h2>Eén platform, elk merk.</h2>
-        <p>De Shareable-pagina's zijn white-label: alle kleuren, lettertypes, het logo en de naam komen uit één themabestand per merk. Zo zet je dezelfde kennisbank neer voor een ander bedrijf, met eigen huisstijl. Kies hieronder een merk en zie dezelfde componenten in die stijl.</p>
+        <p>De Shared-pagina's zijn white-label: alle kleuren, lettertypes, het logo en de naam komen uit één themabestand per merk. Zo zet je dezelfde kennisbank neer voor een ander bedrijf, met eigen huisstijl. Kies hieronder een merk en zie dezelfde componenten in die stijl.</p>
       </div>
 
       <h3 class="sub">Merkwisselaar</h3>
@@ -1277,27 +1278,27 @@ input:checked + .tick svg { opacity: 1; transform: none; }
         <button type="button" class="thema-knop" role="tab" aria-selected="false" data-merk="learning-heroes">Learning Heroes</button>
       </div>
       <iframe class="thema-frame" id="thema-frame" title="Componenten in het gekozen thema" loading="lazy"
-        src="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/thema/voorbeeld.html?merk=standaard"
-        data-local="../shareable/thema/voorbeeld.html"></iframe>
-      <p class="spec">Het voorbeeld laadt <code>shareable/thema/voorbeeld.html?merk=…</code>: dezelfde knoppen, labels, kaarten en tokens als op de Shareable-pagina's. De tegels onderaan lezen de waarden live uit het themabestand.</p>
+        src="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/thema/voorbeeld.html?merk=standaard"
+        data-local="../shared/thema/voorbeeld.html"></iframe>
+      <p class="spec">Het voorbeeld laadt <code>shared/thema/voorbeeld.html?merk=…</code>: dezelfde knoppen, labels, kaarten en tokens als op de Shared-pagina's. De tegels onderaan lezen de waarden live uit het themabestand.</p>
 
       <h3 class="sub">Een merk toevoegen</h3>
       <div class="two">
         <div class="panel">
           <span class="mono pill"><span class="num">1</span>Themabestand</span>
-          <p class="spec">Kopieer <code>shareable/thema/standaard.css</code> naar <code>&lt;merk&gt;.css</code> en pas de waarden aan: basiskleuren, status, de <code>-rgb</code>-varianten, de fonts (de <code>@import</code> bovenaan en <code>--f-head</code>, <code>--f-body</code>) en de knoptokens. Een merk met een opvallende knopkleur zet die in <code>--cta</code> en laat <code>--btn-bg</code> ernaar wijzen.</p>
+          <p class="spec">Kopieer <code>shared/thema/standaard.css</code> naar <code>&lt;merk&gt;.css</code> en pas de waarden aan: basiskleuren, status, de <code>-rgb</code>-varianten, de fonts (de <code>@import</code> bovenaan en <code>--f-head</code>, <code>--f-body</code>) en de knoptokens. Een merk met een opvallende knopkleur zet die in <code>--cta</code> en laat <code>--btn-bg</code> ernaar wijzen.</p>
         </div>
         <div class="panel">
           <span class="mono pill"><span class="num">2</span>Logo en naam</span>
           <p class="spec">Zet het beeldmerk als <code>logo-&lt;merk&gt;.svg</code> in dezelfde map (zonder <code>width</code> en <code>height</code>; vlakken met <code>style="stroke:none"</code>). Voeg het merk toe aan <code>merken.json</code> met naam, label, css, logo en de logomaten voor navigatie en footer.</p>
         </div>
         <div class="panel">
-          <span class="mono pill"><span class="num">3</span>Site maken</span>
-          <p class="spec"><code>python3 merk.py &lt;merk&gt; &lt;uitmap&gt;</code> schrijft de hele site in dat merk. Per klant andere inhoud en een eigen tab in de navigatie volgen in de volgende stap.</p>
+          <span class="mono pill"><span class="num">3</span>Klantmap maken</span>
+          <p class="spec"><code>python3 shared/merk.py nieuw &lt;merk&gt; --van learning-heroes</code> maakt <code>shared/&lt;merk&gt;/</code> in het nieuwe merk en zet het bedrijf in de Shared-dropdown. Pas daarna de inhoud aan. <code>python3 shared/merk.py export &lt;merk&gt; &lt;map&gt;</code> schrijft een losse site voor de eigen repository van het bedrijf.</p>
         </div>
         <div class="panel">
           <span class="mono pill"><span class="num">4</span>Regels</span>
-          <p class="spec">Geen hexcodes in de pagina's, alleen <code>var(--…)</code>. Doorzichtig via <code>rgba(var(--esp-rgb), .16)</code>. SVG-lijnen via <code>class="stroke-accent"</code>. <code>--cta</code> is alleen een knopvlak met donkere tekst, nooit tekstkleur. Alle tokens staan in <code>shareable/thema/README.md</code>.</p>
+          <p class="spec">Geen hexcodes in de pagina's, alleen <code>var(--…)</code>. Doorzichtig via <code>rgba(var(--esp-rgb), .16)</code>. SVG-lijnen via <code>class="stroke-accent"</code>. <code>--cta</code> is alleen een knopvlak met donkere tekst, nooit tekstkleur. Alle tokens staan in <code>shared/thema/README.md</code>.</p>
         </div>
       </div>
     </div>
@@ -1315,7 +1316,7 @@ input:checked + .tick svg { opacity: 1; transform: none; }
       <a href="https://claude.ai/artifact/Um3tXNYQaHBYX9oRaWoWUX" data-local="../" target="_blank" rel="noopener">Hackathon</a>
       <a href="https://claude.ai/artifact/6j82HC6PqmxUWoZMYu9mha" data-local="../research/" target="_blank" rel="noopener">Research</a>
       <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/skills/" data-local="../skills/" target="_blank" rel="noopener">Skills</a>
-      <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shareable/" data-local="../shareable/" target="_blank" rel="noopener">Shareable</a>
+      <a href="https://studio-bakkie.github.io/studio-bakkie-hackathon/shared/learning-heroes/" data-local="../shared/learning-heroes/" target="_blank" rel="noopener">Shared · Learning Heroes</a>
       <a href="#kleur" aria-current="page">Styleguide</a>
     </nav>
   </div>

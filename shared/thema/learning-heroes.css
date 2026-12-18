@@ -1,0 +1,78 @@
+/* Thema "learning-heroes" (paars, Gabarito). Kleuren uit de Elementor-kit van learningheroes.nl (Lars, 16 december 2026).
+   Dit is de enige plek met kleuren en lettertypes voor de Shareable-pagina's.
+   Een ander merk = een kopie van standaard.css met andere waarden; de pagina's gebruiken alleen var(--…).
+   Zie thema/README.md voor de betekenis van elk token. */
+@import url("https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap");
+:root {
+  /* Basis */
+  --cream: #F9F1FF;          /* paginakleur */
+  --paper: #FFFFFF;          /* kaarten en vlakken */
+  --esp: #230E47;            /* tekst en donkere vlakken */
+  --esp-card: #3B006C;       /* kaart op donker */
+  --esp-hover: #4E008F;      /* hover op donker */
+  --esp-press: #2E1458;      /* knop ingedrukt op donker */
+  --esp-deep: #170830;       /* codeblokken */
+  --esp-shadow: #776A90;     /* zachte grijstint (roadmap-label) */
+  --muted: #5E5275;          /* secundaire tekst */
+  --accent: #8B00FD;         /* accent: links, actieve staat, beeldmerk */
+  --accent-dark: #4E008F;    /* accent hover */
+  --accent-tint: #F1E1FF;    /* lichte accentachtergrond */
+  --line: #E4D3F8;           /* randen en scheidingslijnen */
+  --foam: #F1E1FF;           /* tweede accent, labels op donker */
+  --foam-hover: #F1E1FF;     /* hover op foam */
+
+  /* Status */
+  --ok: #2F7D4A;             /* klaar (op licht) */
+  --ok-soft: #24D76C;        /* klaar (op donker) */
+  --warn-soft: #FF6B6B;      /* open of opnieuw bekijken (op donker) */
+
+  /* Vergrendeld (roadmap), van licht naar donker */
+  --lock-1: #DDD1EE;
+  --lock-2: #D0C3E6;
+  --lock-3: #BFB0D8;
+  --lock-4: #A496BF;
+  --lock-5: #7A6D93;
+
+  /* Labelkleuren (roadmap-thema's) */
+  --label-goud: #C99A4B;
+  --label-groen: #7A8F5A;
+
+  /* Post-its (hackathondeck) */
+  --postit-geel: #F9E27D;
+  --postit-geel-licht: #F7E98E;
+  --postit-blauw: #8FD3EE;
+  --postit-roze: #F27BB5;
+
+  /* Overig */
+  --wit: #FFFFFF;
+  --foam-rand: #CDB2F2;      /* gestippelde rand op een foam-vlak */
+  --tool-bg: #F8F7FA;        /* achtergrond achter de ingebedde migratietool */
+  --fout: #9B1C1C;           /* label "niet meer actueel" */
+  --fout-donker: #6B1414;
+  --fout-bg: #FFF1F1;
+  --fout-bg-2: #FFE3E3;
+  --fout-rand: #F5B5B5;
+
+  /* Dezelfde kleuren als r,g,b, voor rgba(var(--…-rgb), alfa) */
+  --cream-rgb: 249, 241, 255;
+  --paper-rgb: 255, 255, 255;
+  --esp-rgb: 35, 14, 71;
+  --foam-rgb: 241, 225, 255;
+  --schaduw-rgb: 128, 107, 89;
+
+  /* Lettertypes (geladen met de @import bovenaan) */
+  --f-head: "Gabarito", system-ui, sans-serif;
+  --f-body: "Gabarito", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --cta: #24D76C;            /* groene hoofdknop: alleen als vlak met donkere tekst, nooit als tekstkleur */
+
+  /* Componenten */
+  --btn-bg: var(--cta);              /* hoofdknop */
+  --btn-fg: var(--esp);
+  --btn-border: var(--cta);
+  --btn-hover-bg: var(--accent);
+  --btn-hover-border: var(--accent);
+  --btn-hover-fg: var(--wit);
+  --eyebrow-dot: var(--cta);      /* stip voor de eyebrow-labels */
+}

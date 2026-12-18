@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light only">
+<title>Migratiereview · Learning Heroes</title>
+<meta name="claude:search" content="Reviewtool voor kennismigratie: lees deep-scan-bestanden in, bekijk per bestand en per label welke punten naar de organisatie-mind, de management-mind of de Personal Mind gaan, pas labels aan en kopieer het resultaat voor Claude Code. Werkt volledig in de browser, ook op mobiel.">
+<style>
+  :root {
+    --paars: #4b2a7b; --paars-licht: #efe9f7; --groen: #1f9d6b; --groen-donker: #177a53;
+    --inkt: #1d1b22; --stil: #625e6b; --lijn: #dcd7e3; --waarschuw: #e11d48; --waarschuw-licht: #ffe4e8; --geel: #f5b400;
+    --rood: #b42318; --wit: #ffffff; --achter: #f8f7fa;
+  }
+  :root, html, body { color-scheme: light only; }
+  input, textarea, select { background-color: var(--wit); color: var(--inkt); }
+  input::placeholder, textarea::placeholder { color: #8a8590; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--inkt); background: var(--achter); line-height: 1.45; }
+  header { background: var(--paars); color: var(--wit); padding: 22px 24px 20px; position: relative; overflow: hidden; }
+  header h1 { margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.01em; }
+  header p { margin: 0; font-size: 14px; }
+  header .titelrij { align-items: center; }
+  .merk { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--wit); color: var(--paars); border: 2px solid var(--inkt); box-shadow: 3px 3px 0 var(--inkt); }
+  .merk svg { width: 24px; height: 24px; }
+  .kopteksten { flex: 1 1 auto; min-width: 0; }
+  .bovenregel { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .75; margin-bottom: 2px; }
+  .kopintro { margin-top: 10px !important; max-width: 520px; opacity: .92; line-height: 1.5; }
+  main { padding: 20px 24px 40px; }
+  @media (min-width: 800px) {
+    body { padding: 32px 16px 48px; }
+    .app { max-width: 760px; margin: 0 auto; background: var(--achter); border: 2px solid var(--inkt); border-radius: 18px; overflow: clip; box-shadow: 6px 6px 0 var(--paars); }
+    .stepbalk { top: 0; }
+  }
+  .kaart { background: var(--wit); border: 1px solid var(--lijn); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  .kaart h2 { margin: 0 0 8px; font-size: 17px; }
+  .stil { color: var(--stil); font-size: 14px; }
+  .titelrij { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 8px; }
+  .titelrij h1, .titelrij h2 { flex: 1 1 auto; margin: 0; padding-right: 0 !important; align-self: center; }
+  .info { flex: none; display: grid; place-items: center; width: 34px; height: 34px; min-height: 0; padding: 0; color: var(--stil); background: var(--wit); border: 1px solid var(--lijn); border-radius: 8px; }
+  .info svg { width: 18px; height: 18px; }
+  .info:hover, .info[aria-expanded="true"] { color: var(--paars); border-color: var(--paars); background: var(--paars-licht); }
+  .uitlegtekst { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; background: var(--achter); font-size: 14px; }
+  .uitlegtekst[hidden] { display: none; }
+  header .info { color: var(--wit); background: transparent; border-color: rgba(255,255,255,.45); }
+  header .info:hover, header .info[aria-expanded="true"] { color: var(--paars); background: var(--wit); border-color: var(--wit); }
+  header .uitlegtekst { margin: 10px 0 0; background: rgba(255,255,255,.12); }
+  textarea { width: 100%; min-height: 140px; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--lijn); border-radius: 8px; padding: 10px; }
+  .rij { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  button { font: inherit; font-size: 14px; border-radius: 8px; padding: 8px 14px; border: 1px solid var(--lijn); background: var(--wit); color: var(--inkt); cursor: pointer; }
+  button.hoofd { background: var(--groen); border-color: var(--groen); color: var(--wit); font-weight: 600; }
+  button.hoofd:hover { background: var(--groen-donker); }
+  button:disabled { opacity: .5; cursor: default; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+  .tab { border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+  .tab.actief { background: var(--paars); border-color: var(--paars); color: var(--wit); }
+  .tab .aantal { display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--paars-licht); color: var(--paars); font-weight: 600; text-align: center; }
+  .tab.actief .aantal { background: var(--wit); }
+  .tab.leeg { opacity: .55; }
+  .groep { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--stil); margin: 10px 0 4px; width: 100%; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; color: var(--stil); font-weight: 600; border-bottom: 1px solid var(--lijn); padding: 6px 8px; }
+  td { border-bottom: 1px solid var(--lijn); padding: 8px; vertical-align: top; }
+  td.nr { white-space: nowrap; font-weight: 600; }
+  td.nr small { display: block; font-weight: 400; color: var(--stil); max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  td.meta { color: var(--stil); font-size: 12px; }
+  select { font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--lijn); max-width: 210px; }
+  tr.gewijzigd select { border-color: var(--paars); background: var(--paars-licht); }
+  .keuze { margin-top: 10px; padding: 8px 10px; border: 1px solid #ffd2ad; border-radius: 8px; background: #fff6ee; font-size: 13px; line-height: 1.4; color: var(--stil); }
+  .keuze b { display: block; color: var(--inkt); font-weight: 600; }
+  .keuzeknoppen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .keuzeknoppen button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 10px; font-size: 13px; font-weight: 600; border: 1.5px solid var(--kleur); color: var(--inkt); background: var(--wit); transition: transform .1s, box-shadow .1s; }
+  .keuzeknoppen button .ico { width: 15px; height: 15px; color: var(--kleur); }
+  @media (hover: hover) and (pointer: fine) { .keuzeknoppen button:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--kleur); } }
+  .voorstel { margin-top: 10px; padding: 8px 10px; border: 1px solid color-mix(in srgb, var(--waarschuw) 30%, white); border-radius: 8px; background: color-mix(in srgb, var(--waarschuw-licht) 45%, white); }
+  .voorstelkop { color: var(--stil); font-size: 13px; line-height: 1.4; }
+  .voorstelkop b { display: flex; align-items: flex-start; gap: 7px; color: var(--inkt); font-weight: 600; margin-bottom: 2px; }
+  .alertico { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 6px; background: var(--waarschuw); border: 1.5px solid var(--inkt); box-shadow: 2px 2px 0 var(--inkt); color: var(--wit); }
+  .alertico .ico { width: 13px; height: 13px; }
+  .voorstelknoppen { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .voorstelknoppen button { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 10px; font-size: 13px; border: 1px solid var(--lijn); background: var(--wit); color: var(--inkt); }
+  .voorstelknoppen button svg { width: 14px; height: 14px; }
+  .voorstelknoppen button.ja { color: var(--groen-donker); border-color: color-mix(in srgb, var(--groen) 50%, white); font-weight: 600; }
+  .voorstelknoppen button.ja:hover { background: color-mix(in srgb, var(--groen) 10%, white); }
+  .voorstelknoppen button.nee { color: var(--stil); }
+  .voorstelknoppen button.nee:hover { color: var(--inkt); }
+  .let-op { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 6px; background: var(--waarschuw-licht); color: var(--waarschuw); font-size: 12px; }
+  .melding { padding: 10px 12px; border-radius: 8px; background: var(--paars-licht); font-size: 14px; margin-top: 10px; display: none; }
+  .fout { background: #fdecea; color: var(--rood); }
+  .samenvatting { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .vak { border: 2px solid var(--inkt); border-radius: 12px; padding: 10px 12px; box-shadow: 4px 4px 0 var(--kleur, var(--inkt)); margin: 0 4px 4px 0; }
+  button.vak { text-align: left; background: var(--wit); cursor: pointer; min-height: 0; font: inherit; }
+  button.vak { transition: transform .08s, box-shadow .08s; }
+  button.vak:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--kleur, var(--inkt)); }
+  button.vak.actief { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--kleur, var(--inkt)); background: color-mix(in srgb, var(--kleur, var(--paars)) 10%, white); }
+  .vak b { display: block; font-size: 22px; color: var(--paars); }
+  .vakkop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .vak .vakkop .ico.groot { order: 2; width: 26px; height: 26px; padding: 5px; box-sizing: content-box; border-radius: 8px; color: var(--kleur, var(--paars)); background: color-mix(in srgb, var(--kleur, var(--paars)) 12%, white); }
+  .ico { width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; flex: none; }
+  .badge .ico { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; }
+  .groep .ico { width: 13px; height: 13px; vertical-align: -2px; }
+  .vak span { font-size: 13px; color: var(--stil); }
+  .verborgen { display: none !important; }
+  .stepper { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; counter-reset: stap; }
+  .stepper li { flex: 1 1 0; position: relative; }
+  .stepper li:not(:last-child)::after { content: ""; position: absolute; top: 19px; left: calc(50% + 21px); right: calc(-50% + 21px); height: 2px; border-radius: 2px; background: var(--lijn); z-index: 0; }
+  .stepper li:has(.gedaan):not(:last-child)::after { background: var(--groen); }
+  .stepper button { position: relative; z-index: 1; }
+  .stepper button { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 4px 2px; min-height: 0; color: var(--stil); font-size: 12px; text-align: center; }
+  .stepper button:disabled { cursor: default; opacity: .55; }
+  .stepper .bol { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--lijn); background: var(--wit); font-weight: 700; color: var(--stil); position: relative; }
+  .stepper .huidig .bol { border-color: var(--paars); background: var(--paars); color: var(--wit); }
+  .stepper .huidig { color: var(--paars); font-weight: 600; }
+  .stepper .gedaan .bol { border-color: var(--groen); background: var(--groen); color: var(--wit); }
+  .stepper .bol { transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .stepper button:focus-visible .bol { outline: 3px solid var(--paars-licht); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .stepper button:not(:disabled):not(.huidig) { cursor: pointer; }
+    .stepper button:not(:disabled):not(.huidig):hover { color: var(--inkt); }
+    .stepper button:not(:disabled):not(.huidig):hover .bol { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--inkt); border-color: var(--inkt); }
+  }
+  .stepbalk { position: sticky; top: 0; z-index: 5; background: var(--achter); padding: 12px 0 8px; overflow: hidden; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .upload { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 16px; border: 1px solid #e6e4ea; border-radius: 12px; background: #f7f6f9; color: var(--inkt); text-align: center; cursor: pointer; }
+  .upload:hover, .upload.sleep { background: #f1eff4; border-color: #d9d5df; }
+  .plus { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--paars); color: var(--wit); font-size: 20px; font-weight: 600; line-height: 1; flex: none; }
+  .plus.groot { width: 40px; height: 40px; font-size: 26px; margin-bottom: 2px; }
+  .upload-titel { font-size: 16px; font-weight: 600; }
+  .upload-sub { font-size: 13px; color: var(--stil); }
+  #bestanden:focus-visible + .upload { outline: 2px solid var(--paars); outline-offset: 2px; }
+  .meer { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e6e4ea; border-radius: 10px; background: #f7f6f9; color: var(--inkt); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .meer:hover, .meer.sleep { background: #f1eff4; border-color: #d9d5df; }
+  #bestanden:focus-visible ~ #ingeladen .meer { outline: 2px solid var(--paars); outline-offset: 2px; }
+  .alternatief { margin-top: 12px; }
+  .alternatief summary { cursor: pointer; font-size: 14px; color: var(--paars); font-weight: 600; padding: 6px 0; }
+  .alternatief textarea { width: 100%; margin-top: 6px; }
+  .rij.klein { margin-top: 6px; }
+  .stappen p.klein { font-size: 13px; margin: 8px 0 0; }
+  .rij.klein button { flex: none; min-height: 32px; }
+  .bestandkeuze { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; }
+  .bestandkeuze label { font-size: 14px; font-weight: 600; flex: 0 0 72px; }
+  .bestandkeuze select { flex: 1 1 auto; max-width: 420px; font-size: 15px; padding: 8px 10px; border-radius: 8px; }
+  .werkbalk { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 10px; }
+  .eind .groot.open { background: var(--waarschuw); }
+  .bestandlijst .status { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; font-size: 13px; font-weight: 700; color: var(--wit); background: var(--groen); }
+  .bestandlijst li.open .status { background: var(--waarschuw); }
+  .verdeling { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 2px; background: var(--lijn); }
+  .verdeling i { display: block; min-width: 6px; }
+  .legenda { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--stil); }
+  .legenda li { display: inline-flex; align-items: center; gap: 4px; }
+  .legenda .ico { color: var(--kleur); margin: 0; }
+  .legenda b { color: var(--inkt); }
+  .uitklap { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; font-size: 13px; font-weight: 500; color: var(--stil); background: var(--achter); border: 1px solid var(--lijn); border-radius: 8px; }
+  .uitklap svg { width: 15px; height: 15px; flex: none; }
+  .uitklap .pijl { transition: transform .15s; }
+  .uitklap[aria-expanded="true"] .pijl { transform: rotate(180deg); }
+  .uitklap:hover, .uitklap[aria-expanded="true"] { color: var(--paars); border-color: #cfc3e3; background: var(--paars-licht); }
+  .labelkies { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 100%; padding: 8px 10px; border-radius: 8px; background: var(--paars-licht); }
+  .labelkies label { font-size: 13px; font-weight: 600; color: var(--paars); }
+  .labelkies select { flex: 1 1 180px; }
+  .labelkies .uitklap { order: 4; }
+  .filterchips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .filterchip { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .filterchip .ico.groot { width: 20px; height: 20px; padding: 5px; box-sizing: content-box; margin: 0; border-radius: 8px; color: var(--kleur); background: var(--wit); border: 2px solid var(--inkt); box-shadow: 2px 2px 0 var(--kleur); flex: none; }
+  .filterchip b { overflow-wrap: anywhere; }
+  .bestandkies { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--stil); }
+  .bestandkies select { font-size: 14px; padding: 6px 8px; border-radius: 8px; max-width: 220px; width: auto !important; }
+  .hint { margin: 0 0 10px; font-size: 13px; color: var(--stil); }
+  #zichttelling { white-space: nowrap; }
+  .kaart { scroll-margin-top: 90px; }
+  .subkop { font-size: 15px; margin: 18px 0 6px; }
+  .bestandlijst { list-style: none; margin: 0 0 8px; padding: 0; border: 1px solid var(--lijn); border-radius: 10px; }
+  .bestandlijst li { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 12px; border-top: 1px solid var(--lijn); font-size: 14px; }
+  .bestandlijst li:first-child { border-top: 0; }
+  .bestandlijst .naam { flex: 1; overflow-wrap: anywhere; }
+  .bestandlijst button.geaccepteerd { background: var(--groen); border-color: var(--groen); color: var(--wit); font-weight: 600; }
+  .bestandlijst button.geaccepteerd:disabled { opacity: 1; cursor: default; }
+  .bestandlijst button.geaccepteerd:not(:disabled):hover { background: var(--groen-donker); }
+  .bestandlijst .goedtel { display: block; font-size: 12px; color: var(--waarschuw); }
+  .bestandlijst .goedtel.vol { color: var(--groen-donker); }
+  .bestandlijst .aantal { color: var(--stil); white-space: nowrap; }
+  .bestandlijst button { min-height: 36px; padding: 4px 10px; }
+  .stapnav { display: flex; gap: 10px; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--lijn); }
+  .stapnav .hoofd { margin-left: auto; }
+  .eind { text-align: center; padding: 8px 0 4px; }
+  .eind .groot { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--groen); color: var(--wit); font-size: 30px; margin-bottom: 8px; }
+  .eind h2 { font-size: 20px; }
+  .waarom { margin: 6px 0 12px; padding: 10px 12px; border-radius: 8px; background: var(--paars-licht); color: var(--inkt); font-size: 14px; line-height: 1.5; }
+  .stappen { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .stappen li { counter-increment: s; position: relative; padding: 10px 0 10px 40px; border-top: 1px solid var(--lijn); font-size: 15px; }
+  .stappen li::before { content: counter(s); position: absolute; left: 0; top: 9px; width: 28px; height: 28px; border-radius: 50%; background: var(--paars-licht); color: var(--paars); font-weight: 700; display: grid; place-items: center; }
+  .stappen li .rij { margin-top: 8px; }
+  .waarschuwbalk { padding: 10px 12px; border-radius: 8px; background: var(--waarschuw-licht); color: var(--waarschuw); font-size: 14px; margin-top: 12px; }
+  .filterbalk { display: none; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 12px; margin-bottom: 12px; border-radius: 10px; background: var(--paars-licht); }
+  .tab.klaar { background: #e3f5ec; border-color: var(--groen); color: var(--groen-donker); }
+  .tab.klaar.actief { background: var(--groen); border-color: var(--groen); color: var(--wit); }
+  .vinkje { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--groen); color: var(--wit); font-size: 12px; margin-right: 6px; }
+  .tab.klaar.actief .vinkje { background: var(--wit); color: var(--groen); }
+  .klaarbalk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 10px; background: #e3f5ec; border: 1px solid var(--groen); color: var(--groen-donker); font-weight: 600; }
+  .klaarbalk .vinkje { width: 26px; height: 26px; font-size: 15px; margin: 0; }
+  .klaarbalk button { margin-left: auto; font-weight: 400; }
+  .voortgang { width: 100%; height: 8px; border-radius: 999px; background: var(--lijn); overflow: hidden; }
+  .voortgang i { display: block; height: 100%; background: var(--groen); }
+  .punt { border: 2px solid var(--inkt); border-radius: 12px; padding: 12px 14px; margin: 0 4px 16px 0; background: var(--wit); box-shadow: 4px 4px 0 var(--kleur, var(--inkt)); }
+  .punt.gewijzigd { background: #fbf9fe; }
+  .punt.goed { background: #f3fbf7; }
+  .kop { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+  .titel { font-size: 16px; font-weight: 650; margin: 0; }
+  .nrregel { font-size: 12px; color: var(--stil); margin-bottom: 2px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--achter); border: 1px solid var(--lijn); color: var(--stil); }
+  .badge.label { color: var(--wit); border-color: transparent; background: var(--kleur, var(--paars)); font-weight: 600; }
+  .badge.bewerkt { color: var(--paars); border-color: var(--paars); }
+  .beschrijving { margin: 4px 0 0; }
+  .context { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--achter); font-size: 14px; white-space: pre-wrap; }
+  .context b { display: block; font-size: 12px; color: var(--stil); margin-bottom: 4px; }
+  .citaat { margin: 0 0 8px; padding: 8px 10px; border-left: 3px solid var(--paars); background: var(--wit); border-radius: 0 6px 6px 0; font-style: italic; white-space: normal; }
+  .citaat .wie { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--paars-licht); color: var(--paars); font-style: normal; font-size: 12px; font-weight: 600; }
+  .acties { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .acties select { flex: 1 1 200px; }
+  .link { border: 0; background: none; color: var(--paars); padding: 6px 0; font-weight: 600; min-height: 40px; }
+  .pen { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; flex: none; }
+  .pen svg { width: 18px; height: 18px; }
+  .pen { transition: transform .1s, box-shadow .1s, border-color .1s; }
+  .pen.goedknop svg { width: 20px; height: 20px; }
+  .pen.goedknop.aan { background: var(--groen); border-color: var(--inkt); color: var(--wit); transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--inkt); }
+  .pen:disabled { color: #c9c6cf; opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .pen:not(:disabled):hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--inkt); border-color: var(--inkt); }
+  }
+  .knoppen { display: flex; gap: 6px; flex: none; }
+  .punt.weg { background: #f1f0f3; box-shadow: 4px 4px 0 #c9c6cf; border-color: #9a96a1; }
+  .punt.weg .titel, .punt.weg .beschrijving, .punt.weg .nrregel { color: #8a8590; }
+  .punt.weg .titel { text-decoration: line-through; }
+  .punt.weg .badge.label { background: #8a8590; }
+  .wegmelding { margin-top: 8px; font-size: 13px; color: var(--stil); }
+  .bewerk label { display: block; font-size: 12px; color: var(--stil); margin: 8px 0 4px; }
+  .bewerk input, .bewerk textarea { width: 100%; font: inherit; font-size: 16px; border: 1px solid var(--lijn); border-radius: 8px; padding: 8px 10px; }
+  .bewerk textarea { min-height: 80px; font-family: inherit; }
+  input[type=file] { font-size: 15px; max-width: 100%; }
+  button, select { min-height: 40px; }
+  @media (max-width: 640px) {
+    header { padding: 16px; } header h1 { font-size: 20px; }
+    main { padding: 14px 12px 48px; }
+    .kaart { padding: 14px; }
+    textarea { min-height: 100px; font-size: 16px; }
+    select { font-size: 16px; max-width: 100%; width: 100%; }
+    .tabs { flex-wrap: wrap; gap: 6px; }
+    .tab { flex: none; min-height: 36px; padding: 6px 10px; font-size: 13px; }
+    .tabs .groep { margin: 6px 0 0; }
+    .samenvatting { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vak b { font-size: 20px; }
+    .acties select { flex: 1 1 100%; order: 3; }
+    .rij button { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="titelrij">
+    <div class="merk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+    <div class="kopteksten">
+      <span class="bovenregel">Learning Heroes · Kennismigratie</span>
+      <h1>Migratiereview</h1>
+    </div>
+    <button class="info" type="button" aria-expanded="false" aria-controls="uitleg0" aria-label="Lees uitleg" title="Lees uitleg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>
+  </div>
+  <p class="kopintro">Laad je deep scans in, loop ze na en keur ze goed. Daarna zet je AI alles op de juiste plek.</p>
+  <div class="uitlegtekst" id="uitleg0" hidden>De deep scans uit je migratieproject loop je hier na: per punt goedkeuren, het label aanpassen of het punt eruit halen. Daarna geef je het resultaat aan je AI (Claude of ChatGPT), die alles op de juiste plek zet. Vrijdag zie je het terug in de wekelijkse Kennisreview. Alles op deze pagina blijft in je browser: er wordt niets verstuurd of opgeslagen.</div>
+</header>
+<main>
+  <nav class="stepbalk" aria-label="Stappen">
+    <ol class="stepper" id="stepper">
+      <li><button data-stap="1"><span class="bol">1</span>Inladen</button></li>
+      <li><button data-stap="2"><span class="bol">2</span>Review</button></li>
+      <li><button data-stap="3"><span class="bol">3</span>Afronden</button></li>
+    </ol>
+  </nav>
+  <section class="kaart" id="inladen">
+    <div class="titelrij"><h2>Migratiebestanden inladen</h2><button class="info" type="button" aria-expanded="false" aria-controls="uitleg1" aria-label="Lees uitleg" title="Lees uitleg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></div>
+    <div class="uitlegtekst stil" id="uitleg1" hidden>Upload de .md-bestanden uit je migratieproject (meerdere tegelijk mag) en controleer of de lijst compleet is. Alleen regels in het vaste formaat worden gelezen: <code>- [C-01] punt | Label: ORG | ...</code></div>
+    <input type="file" id="bestanden" class="sr-only" accept=".md,.txt,.markdown" multiple>
+    <div class="verborgen" id="ingeladen">
+      <h3 class="subkop">Ingeladen bestanden</h3>
+      <p class="stil" id="ingeladentotaal"></p>
+      <ul class="bestandlijst" id="bestandlijst"></ul>
+      <label class="meer" for="bestanden"><span class="plus" aria-hidden="true">+</span>Voeg meer bestanden toe aan deze migratie</label>
+      <p class="stil">Klopt de lijst? Bevestig dan onderaan.</p>
+    </div>
+    <label class="upload" for="bestanden">
+      <span class="plus groot" aria-hidden="true">+</span>
+      <span class="upload-titel">Upload je migratiebestanden</span>
+      <span class="upload-sub">De .md-bestanden uit je migratieproject. Meerdere tegelijk mag.</span>
+    </label>
+    <details class="alternatief">
+      <summary>Lukt uploaden niet? Plak de tekst zelf</summary>
+      <p class="stil">Plak hier tekst uit je chat. Staat die al in het vaste formaat, dan wordt hij zo ingelezen. Zo niet, dan maakt de tool er zelf reviewpunten van (per alinea of opsommingsteken) met een eerste gok voor het label. Die loop je daarna na.</p>
+      <textarea id="plak" aria-label="Tekst van een migratiebestand"></textarea>
+      <div class="rij"><button class="hoofd" id="inlezen">Zet om naar reviewformaat</button></div>
+    </details>
+    <div class="rij klein">
+      <button class="link" id="voorbeeld">Eerst proberen met een voorbeeld</button>
+      <button class="link" id="wissen">Alles wissen</button>
+      <span class="stil" id="status"></span>
+    </div>
+    <div class="melding" id="melding"></div>
+    <div class="stapnav"><button class="hoofd" data-naar="2" id="naar2">Bevestig en ga naar review</button></div>
+  </section>
+
+  <section class="kaart verborgen" id="overzicht">
+    <div class="titelrij"><h2>Overzicht per plek</h2><button class="info" type="button" aria-expanded="false" aria-controls="uitleg2" aria-label="Lees uitleg" title="Lees uitleg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></div>
+    <div class="uitlegtekst stil" id="uitleg2" hidden>Tik op een plek om alle punten daarvan te bekijken, over alle bestanden heen. Nog een keer tikken toont weer alles.</div>
+    <p class="hint">Tik op een blok om alleen die punten te zien.</p>
+    <div class="samenvatting" id="samenvatting"></div>
+  </section>
+
+  <section class="kaart verborgen" id="review">
+    <div class="titelrij"><h2>Review per bestand of thema</h2><button class="info" type="button" aria-expanded="false" aria-controls="uitleg3" aria-label="Lees uitleg" title="Lees uitleg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></div>
+    <div class="uitlegtekst stil" id="uitleg3" hidden>Je ziet alle punten uit alle bestanden samen. Tik hierboven op een blok om alleen die punten te zien, of kies bij "Bestand" één bestand. Per punt: keur goed met het vinkje, pas de tekst aan met het potloodje, haal het eruit met de prullenbak, of kies een ander label. Een rode melding beantwoord je eerst. Zijn alle punten van een bestand goedgekeurd, dan is het bestand vanzelf geaccepteerd.</div>
+    <div class="werkbalk">
+      <span class="stil" id="zichttelling"></span>
+      <label class="bestandkies"><span>Bestand</span><select id="bestandkeuze" aria-label="Kies een bestand"></select></label>
+    </div>
+    <div class="filterbalk" id="filterbalk"></div>
+    <div class="rij" id="nagelopenrij" style="margin:0 0 12px"></div>
+    <div id="punten"></div>
+    <div class="stapnav"><button data-naar="1">Vorige</button><button class="hoofd" data-naar="3">Bevestig en ga naar afronding</button></div>
+  </section>
+
+  <section class="kaart verborgen" id="doorgeven">
+    <div class="eind">
+      <div class="groot" id="eindicoon" aria-hidden="true">&#10003;</div>
+      <h2 id="eindtitel">Migratie goedgekeurd</h2>
+      <p class="stil" id="eindsamenvatting"></p>
+    </div>
+    <h3 class="subkop">Bestanden en goedgekeurde punten</h3>
+    <ul class="bestandlijst" id="eindbestanden"></ul>
+    <h3 class="subkop">Waar gaat het heen</h3>
+    <div class="verdeling" id="eindverdeling" role="img"></div>
+    <ul class="legenda" id="eindlegenda"></ul>
+    <h3 class="subkop">Nu vastleggen met je AI</h3>
+    <p class="waarom"><b>Waarom deze stap?</b> Deze pagina draait alleen in je browser en heeft geen toegang tot jullie GitHub. Dat is bewust: er gaat niets weg zonder dat jij het doorgeeft. Je AI (Claude Code of ChatGPT Codex) heeft die toegang wel. Die zet elk punt in de juiste repository (organisatie-mind, management-mind of je eigen personal-mind) en maakt er een voorstel van dat je nog kunt bekijken. Later kan dit ook met één knop vanaf deze pagina.</p>
+    <div class="tabs" role="tablist" id="aikeuze">
+      <button class="tab actief" data-ai="claude" role="tab" aria-selected="true">Claude</button>
+      <button class="tab" data-ai="chatgpt" role="tab" aria-selected="false">ChatGPT</button>
+    </div>
+    <ol class="stappen">
+      <li><b>Neem het resultaat mee.</b> NIET-BEWAREN gaat nergens heen en zit er niet in.
+        <div class="rij">
+          <button class="hoofd" id="kopieerCode">Kopieer alles</button>
+          <button id="kopieerBestand">Kopieer alleen dit bestand</button>
+        </div>
+        <div class="rij">
+          <button id="downloadMd">Download als één .md</button>
+          <button id="downloadZip">Download als .zip</button>
+        </div>
+        <p class="klein stil">Kopiëren zet alles als één tekst op je klembord, niet als losse bestanden. Plak je die in Claude of ChatGPT, dan komt het als tekst in je bericht (lange tekst wordt soms vanzelf een bijlage). Werk je liever met een bestand, download dan één .md: dat leest je AI het makkelijkst. De .zip heeft een .md per migratiebestand.</p>
+        <div class="melding" id="melding2"></div>
+      </li>
+      <li data-ai="claude"><b>Open claude.ai/code</b> en selecteer de repo's <code>multi-mind</code>, <code>management-mind</code> en je eigen <code>personal-mind</code>.</li>
+      <li data-ai="chatgpt" class="verborgen"><b>Open Codex in ChatGPT</b> (chatgpt.com/codex) met GitHub gekoppeld. Codex werkt per repo: begin met <code>multi-mind</code>, en doe daarna hetzelfde voor <code>management-mind</code> en je eigen <code>personal-mind</code>.</li>
+      <li><b>Plak het resultaat of voeg het .md-bestand toe.</b> De opdracht staat er al bovenaan in; je hoeft niets meer te typen.</li>
+      <li data-ai="claude"><b>Claude zet elk punt op zijn plek</b> en maakt per repo een pull request: organisatie-mind, management-mind en je Personal Mind. Die worden automatisch verwerkt.</li>
+      <li data-ai="chatgpt" class="verborgen"><b>Codex zet de punten voor die repo op hun plek</b> en maakt een pull request. Die worden automatisch verwerkt.</li>
+      <li><b>Bewaar eventueel het reviewoverzicht</b> voor jezelf. Er staan persoonlijke punten in, dus niet delen.
+        <div class="rij"><button id="kopieerOverzicht">Kopieer reviewoverzicht</button></div>
+      </li>
+      <li><b>Vrijdag: de wekelijkse Kennisreview</b> (het weekbericht). Martijn en Carolien krijgen een overzicht van alles wat die week nieuw is in de Multi-Mind, dus ook wat uit deze migratie kwam en waar het staat. Je Personal Mind komt daar nooit in. Klik daarna in je Claude-project op <b>Sync</b>, zodat Claude de nieuwe kennis kent. De Kennisreview wordt de komende tijd verder uitgebouwd.</li>
+    </ol>
+    <div class="stapnav"><button data-naar="2">Terug naar review</button></div>
+  </section>
+</main>
+</div>
+
+<script>
+(() => {
+  const LABELS = [
+    { id: 'ORG', plek: 'Organisatie-mind', groep: 'Organisatie-mind' },
+    { id: 'KLANT', plek: 'Organisatie-mind, klanten/', groep: 'Organisatie-mind' },
+    { id: 'MANAGEMENT/geld', plek: 'Management-mind, geld/', groep: 'Management-mind' },
+    { id: 'MANAGEMENT/mensen', plek: 'Management-mind, mensen/', groep: 'Management-mind' },
+    { id: 'MANAGEMENT/strategie', plek: 'Management-mind, strategie/', groep: 'Management-mind' },
+    { id: 'MANAGEMENT/klantrelaties', plek: 'Management-mind, klantrelaties/', groep: 'Management-mind' },
+    { id: 'MANAGEMENT/contracten', plek: 'Management-mind, contracten/', groep: 'Management-mind' },
+    { id: 'TWIJFEL', plek: 'Claude kiest bij het vastleggen', groep: 'Nog te kiezen' },
+    { id: 'PERSOONLIJK/profiel', plek: 'Personal Mind, profile.md', groep: 'Personal Mind' },
+    { id: 'PERSOONLIJK/voorkeuren', plek: 'Personal Mind, preferences.md', groep: 'Personal Mind' },
+    { id: 'PERSOONLIJK/werkwijzen', plek: 'Personal Mind, skills/', groep: 'Personal Mind' },
+    { id: 'PERSOONLIJK/prive', plek: 'Personal Mind, prive/', groep: 'Personal Mind' },
+    { id: 'NIET-BEWAREN', plek: 'Nergens', groep: 'Niet bewaren' },
+  ];
+  const IDS = LABELS.map(l => l.id);
+  // Iconen per plek en per label. Tijdelijk: vervang de paden hier door eigen iconen (24x24, lijnstijl).
+  const PADEN = {
+    'Organisatie-mind': '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 10h.01M15 10h.01"/>',
+    'Management-mind': '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="M9.5 12a2.5 2.5 0 1 1 5 0v0"/><rect x="9" y="12" width="6" height="4" rx="1"/>',
+    'Nog te kiezen': '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17h.01"/>',
+    'Personal Mind': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+    'Niet bewaren': '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+    'GEWIJZIGD': '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    'LETOP': '<path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+    'ORG': '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/>',
+    'KLANT': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+    'MANAGEMENT/geld': '<circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.5 0 1.3-1.3 2.3-3 2.3a3.5 3.5 0 0 1-3-1.5"/><path d="M12 6v1.5M12 16.5V18"/>',
+    'MANAGEMENT/mensen': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.3 3.5 5"/>',
+    'MANAGEMENT/strategie': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    'MANAGEMENT/klantrelaties': '<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2.1 2.1 0 0 0-3 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a5 5 0 0 1 5.7-1L21 7l1 6-2 2"/><path d="m21 3-1 1M3 3l1 1"/><path d="M3 7 4 13l6.5 6.5a1.4 1.4 0 0 0 2-2"/><path d="M3 7l4-2 3 1"/>',
+    'MANAGEMENT/contracten': '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',
+    'TWIJFEL': '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17h.01"/>',
+    'PERSOONLIJK/profiel': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+    'PERSOONLIJK/voorkeuren': '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    'PERSOONLIJK/werkwijzen': '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 1-5-5L14 2Z" transform="rotate(0)"/><path d="m3 21 6-6"/>',
+    'PERSOONLIJK/prive': '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    'NIET-BEWAREN': '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+  };
+  const icoon = (k, cls = 'ico') => PADEN[k] ? `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PADEN[k]}</svg>` : '';
+  const KLEUR = { 'Organisatie-mind': '#1d6ff2', 'Management-mind': '#1b2f8f', 'Nog te kiezen': '#ff7a00', 'Personal Mind': '#ec3d96', 'Niet bewaren': '#8a8590' };
+  const groepVan = id => (LABELS.find(l => l.id === id) || {}).groep;
+  const kleur = id => KLEUR[(LABELS.find(l => l.id === id) || {}).groep] || '#8a8590';
+  const NAAR_CODE = id => id !== 'NIET-BEWAREN';
+
+  let punten = [];
+  let actief = 'ALLES';
+  let bestand = 'ALLE';
+  const nagelopen = new Set();
+  const isGoed = p => p.goedgekeurd || p.verwijderd;
+  const vanBestand = b => punten.filter(p => p.bron === b);
+  // TWIJFEL: de labels waartussen de deep scan twijfelt, uit Opties of anders uit Waarom.
+  function optiesVan(p) {
+    const tekst = p.velden['opties'] || p.velden['waarom'] || '';
+    return IDS.filter(id => id !== 'TWIJFEL' && new RegExp('(^|[^A-Za-z/])' + id.replace('/', '\\/') + '(?![A-Za-z])').test(tekst));
+  }
+  const isMan = id => id.startsWith('MANAGEMENT/');
+  // Goedgekeurd zonder keuze: persoonlijk wint altijd (blijft alleen bij jou), dan management boven organisatie, anders allebei.
+  function beidePlekken(p) {
+    const o = optiesVan(p);
+    if (o.length < 2) return [];
+    const isPers = x => x.startsWith('PERSOONLIJK');
+    if (o.some(isPers)) return o.filter(isPers);
+    return o.some(isMan) && o.some(x => !isMan(x)) ? o.filter(isMan) : o;
+  }
+  const labelTekst = p => p.label === 'TWIJFEL' && p.goedgekeurd && beidePlekken(p).length ? beidePlekken(p).join(' + ') : p.label;
+  const geaccepteerd = b => nagelopen.has(b) || (vanBestand(b).length > 0 && vanBestand(b).every(isGoed));
+  const goedTel = lijst => `${lijst.filter(isGoed).length} van ${lijst.length}`;
+  let stap = 1;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function normaliseer(label) {
+    if (!label) return null;
+    let l = label.trim().toUpperCase().replace(/\s+/g, '').replace(/^MANAGEMENT-/, 'MANAGEMENT/').replace(/^PERSOONLIJK-/, 'PERSOONLIJK/');
+    l = l.replace('PRIVÉ', 'PRIVE');
+    const gevonden = IDS.find(id => id.toUpperCase() === l);
+    if (gevonden) return gevonden;
+    if (l === 'MANAGEMENT') return 'MANAGEMENT/strategie';
+    if (l === 'PERSOONLIJK') return 'PERSOONLIJK/profiel';
+    if (l === 'WEG' || l === 'NIETBEWAREN') return 'NIET-BEWAREN';
+    if (l === 'ORG-ANONIEM') return 'ORG';
+    return null;
+  }
+
+  function leesTekst(tekst, bron) {
+    const uit = [];
+    const regels = tekst.split(/\r?\n/);
+    const patroon = /^\s*(?:[-*]\s*)?\[([A-Za-z]{1,3}-\d{1,4})\]\s*(.+)$/;
+    for (const regel of regels) {
+      const m = regel.match(patroon);
+      if (!m) continue;
+      const delen = m[2].split('|').map(d => d.trim());
+      const velden = {};
+      for (const d of delen.slice(1)) {
+        const i = d.indexOf(':');
+        if (i > 0) velden[d.slice(0, i).trim().toLowerCase()] = d.slice(i + 1).trim();
+      }
+      const ruw = velden['label'] || '';
+      const label = normaliseer(ruw);
+      let titel = delen[0], beschrijving = velden['beschrijving'] || '';
+      if (!beschrijving) {
+        const w = titel.split(/\s+/);
+        if (w.length > 9) { beschrijving = titel; titel = w.slice(0, 7).join(' ') + '…'; }
+      }
+      uit.push({
+        nr: m[1].toUpperCase(), bron, titel, beschrijving, context: velden['context'] || '', velden,
+        origineel: label || 'TWIJFEL', label: label || 'TWIJFEL',
+        onbekend: !label, ruwLabel: ruw, bewerkt: false, open: false, bewerken: false,
+      });
+    }
+    return uit;
+  }
+
+  // Vrije tekst (zonder vast formaat) omzetten naar reviewpunten. Label is een eerste gok; altijd nalopen.
+  function raadLabel(t) {
+    const l = t.toLowerCase();
+    if (/(wachtwoord|password|pincode|toegangscode|api[- ]?key|token|inlogcode)/.test(l)) return 'NIET-BEWAREN';
+    if (/(ziek|burn-?out|diagnose|gezondheid|medisch|therapie)/.test(l)) return /\b(ik|mijn|mij)\b/.test(l) ? 'PERSOONLIJK/prive' : 'NIET-BEWAREN';
+    if (/\b(ik|mijn|mij|me)\b/.test(l) && /(voorkeur|liefst|graag|altijd|eigen)/.test(l)) return 'PERSOONLIJK/voorkeuren';
+    if (/(contract|overeenkomst|algemene voorwaarden|nda)/.test(l)) return 'MANAGEMENT/contracten';
+    if (/(€|\beuro\b|tarief|omzet|marge|factuur|prijs|budget|kosten)/.test(l)) return 'MANAGEMENT/geld';
+    if (/(strategie|visie|plan voor 20\d\d|groei|investering)/.test(l)) return 'MANAGEMENT/strategie';
+    if (/(freelancer|medewerker|sollicit|functioneren|beoordeling|deelnemer .* (gestopt|uitgevallen))/.test(l)) return 'MANAGEMENT/mensen';
+    if (/(onderhandel|korting|verlenging|relatie met)/.test(l)) return 'MANAGEMENT/klantrelaties';
+    if (/(klant|opdrachtgever|gemeente|offerte)/.test(l)) return 'KLANT';
+    if (/\b(we|wij|ons|onze|altijd|standaard)\b/.test(l)) return 'ORG';
+    return 'TWIJFEL';
+  }
+  function zetOm(tekst, bron) {
+    const stukken = [];
+    let kopje = '', buf = [];
+    const af = () => { const t = buf.join(' ').trim(); if (t) stukken.push({ t, kopje }); buf = []; };
+    for (const ruw of tekst.split(/\r?\n/)) {
+      const r = ruw.trim();
+      if (!r) { af(); continue; }
+      const kop = r.match(/^#{1,6}\s+(.+)$/) || (r.length < 60 && /:$/.test(r) && !/^[-*\d]/.test(r) ? [r, r.slice(0, -1)] : null);
+      if (kop) { af(); kopje = kop[1].replace(/[*_`]/g, '').trim(); continue; }
+      const punt = r.match(/^(?:[-*•]|\d+[.)])\s+(.+)$/);
+      if (punt) { af(); buf.push(punt[1]); af(); continue; }
+      buf.push(r);
+    }
+    af();
+    return stukken.filter(x => x.t.split(/\s+/).length >= 3).map((x, i) => {
+      const schoon = x.t.replace(/\*\*|__|`/g, '').trim();
+      const zin = schoon.split(/(?<=[.!?])\s/)[0];
+      const w = zin.split(/\s+/);
+      const titel = w.length > 7 ? w.slice(0, 7).join(' ') + '…' : zin.replace(/[.!?]$/, '');
+      const label = raadLabel(schoon);
+      return {
+        nr: 'P-' + String(i + 1).padStart(2, '0'), bron, titel, beschrijving: schoon, context: '',
+        velden: { ...(x.kopje ? { kopje: x.kopje } : {}), citaten: `"${x.t.replace(/\s*\/\/\s*/g, ' / ')}"`, zeker: 'aanname', datum: 'onbekend', waarom: 'automatisch omgezet uit geplakte tekst' },
+        origineel: label, label, onbekend: false, ruwLabel: '', omgezet: true, bewerkt: false, open: false, bewerken: false,
+      };
+    });
+  }
+  const lees = (tekst, bron) => { const v = leesTekst(tekst, bron); return v.length ? v : zetOm(tekst, bron); };
+  let plakTeller = 0;
+
+  // Elke melding: id, wat er opvalt (tekst), de vraag, en voorstellen (labels) of een tekstknop.
+  function alleMeldingen(p) {
+    const t = [p.titel, p.beschrijving, p.context].join(' ').toLowerCase();
+    const ruweTekst = [p.titel, p.beschrijving, p.context].join(' ');
+    const uit = [];
+    if (p.verwijderd) return uit;
+    if (p.omgezet) uit.push({ id: 'omgezet', tekst: 'Automatisch omgezet uit vrije tekst.', vraag: 'Kloppen de titel en het label?', ja: 'Ja, klopt', tekstknop: true });
+    if (p.onbekend) uit.push({ id: 'onbekend', tekst: `Het label "${p.ruwLabel || 'leeg'}" ken ik niet, daarom staat dit op TWIJFEL.`, vraag: 'Kies het juiste label via Label wijzigen, of laat het op TWIJFEL.', ja: 'Laat op TWIJFEL' });
+    const geheim = /(wachtwoord|password|pincode|toegangscode|api[- ]?key|token|inlogcode)/.test(t);
+    if (geheim && p.label !== 'NIET-BEWAREN') uit.push({ id: 'geheim', tekst: 'Dit lijkt op een wachtwoord of code.', vraag: 'Moet dit punt eruit (niet bewaren)?', voorstel: ['NIET-BEWAREN'] });
+    const geld = /(€|\beuro\b|\btarief|\bomzet|\bmarge|\bfactuur|\bprijs\b|\bkost(en)?\b\s*\d|\d+\s*(k|euro)\b)/.test(t);
+    if (geld && (p.label === 'ORG' || p.label === 'KLANT')) uit.push({ id: 'geld', tekst: 'Er wordt geld genoemd.', vraag: 'Moet dit naar MANAGEMENT/geld?', voorstel: ['MANAGEMENT/geld'] });
+    const gezond = /(ziek|burn-?out|diagnose|gezondheid|medisch|zwanger|therapie|depressie)/.test(t);
+    if (gezond && !p.label.startsWith('PERSOONLIJK/') && p.label !== 'NIET-BEWAREN') uit.push({ id: 'gezond', tekst: 'Dit gaat over gezondheid.', vraag: 'Over jezelf? Dan naar PERSOONLIJK/prive. Over een ander? Dan niet bewaren.', voorstel: ['PERSOONLIJK/prive', 'NIET-BEWAREN'] });
+    const deelnemer = /(deelnemer|cursist|student|leerling)/.test(t);
+    const naam = /\b[A-Z][a-z]+ (?:van |de |der |den )?[A-Z][a-z]+\b/.test(ruweTekst);
+    if (deelnemer && naam && p.label !== 'NIET-BEWAREN') uit.push({ id: 'deelnemer', tekst: 'Hier staat mogelijk de volledige naam van een deelnemer.', vraag: 'Maak er een rol of initiaal van.', ja: 'Geen naam, klopt zo', tekstknop: true });
+    if (naam && p.label === 'ORG') uit.push({ id: 'naam', tekst: 'Hier staat mogelijk een naam.', vraag: 'Mag dit met naam in de organisatie-mind, of hoort het bij MANAGEMENT/mensen?', voorstel: ['MANAGEMENT/mensen'], nee: 'Nee, ORG klopt' });
+    return uit;
+  }
+  const meldingen = p => alleMeldingen(p).filter(m => !(p.genegeerd || []).includes(m.id));
+
+  const inBestand = () => bestand === 'ALLE' ? punten : punten.filter(p => p.bron === bestand);
+  const bronnen = () => [...new Set(punten.map(p => p.bron))];
+
+  function telling(lijst = inBestand()) {
+    const t = Object.fromEntries(IDS.map(id => [id, 0]));
+    lijst.forEach(p => t[p.label]++);
+    return t;
+  }
+
+  function teken() {
+    const leeg = punten.length === 0;
+    if (leeg && stap > 1) stap = 1;
+    Object.entries({ inladen: 1, overzicht: 2, review: 2, doorgeven: 3 }).forEach(([id, n]) => $(id).classList.toggle('verborgen', stap !== n));
+    $('ingeladen').classList.toggle('verborgen', leeg);
+    document.querySelector('.upload').classList.toggle('verborgen', !leeg);
+    $('voorbeeld').classList.toggle('verborgen', !leeg);
+    $('wissen').classList.toggle('verborgen', leeg);
+    document.querySelector('.alternatief summary').textContent = leeg ? 'Lukt uploaden niet? Plak de tekst zelf' : 'Of plak er nog tekst bij';
+    const lijstB = bronnen();
+    $('ingeladentotaal').textContent = `${lijstB.length} ${lijstB.length === 1 ? 'bestand' : 'bestanden'} met samen ${punten.length} punten.`;
+    $('bestandlijst').innerHTML = lijstB.map(b => `<li><span class="naam">${esc(b)}</span><span class="aantal">${punten.filter(p => p.bron === b).length} punten</span><button data-weg="${esc(b)}" aria-label="Verwijder ${esc(b)}">Verwijder</button></li>`).join('');
+    $('naar2').disabled = leeg;
+    $('stepper').querySelectorAll('button').forEach(b => {
+      const n = Number(b.dataset.stap);
+      b.disabled = leeg && n > 1;
+      b.classList.toggle('huidig', n === stap);
+      b.classList.toggle('gedaan', n < stap);
+      b.querySelector('.bol').innerHTML = n < stap ? '&#10003;' : n;
+      if (n === stap) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    if (leeg) return;
+    const t = telling();
+    const lijst = inBestand();
+    const alle = bronnen();
+    $('bestandkeuze').innerHTML =
+      `<option value="ALLE" ${bestand === 'ALLE' ? 'selected' : ''}>Alle bestanden (${punten.length})</option>` +
+      `<optgroup label="Per bestand">` +
+      alle.map(b => `<option value="${esc(b)}" ${bestand === b ? 'selected' : ''}>${geaccepteerd(b) ? '\u2713 ' : ''}${esc(b.replace(/\.(md|markdown|txt)$/i, ''))} (${punten.filter(p => p.bron === b).length})</option>`).join('') +
+      `</optgroup>`;
+    const goedAlle = punten.filter(isGoed).length;
+    const pct = punten.length ? Math.round(goedAlle / punten.length * 100) : 0;
+    const hier = vanBestand(bestand), goedHier = hier.filter(isGoed).length;
+    const nAcc = alle.filter(geaccepteerd).length;
+    $('nagelopenrij').innerHTML = bestand === 'ALLE'
+      ? (nAcc === alle.length
+        ? `<div class="klaarbalk"><span class="vinkje" aria-hidden="true">&#10003;</span>Alle ${alle.length} bestanden geaccepteerd</div>`
+        : `<span class="stil">${goedAlle} van ${punten.length} punten goedgekeurd · ${nAcc} van ${alle.length} bestanden geaccepteerd</span><div class="voortgang"><i style="width:${pct}%"></i></div>`)
+      : geaccepteerd(bestand)
+        ? `<div class="klaarbalk"><span class="vinkje" aria-hidden="true">&#10003;</span>Bestand geaccepteerd (${goedHier} van ${hier.length} punten goedgekeurd)${goedHier === hier.length ? '' : '<button id="nagelopenknop">Terugzetten</button>'}</div>`
+        : `<span class="stil">${goedHier} van ${hier.length} punten goedgekeurd</span><div class="voortgang"><i style="width:${hier.length ? Math.round(goedHier / hier.length * 100) : 0}%"></i></div><button class="hoofd" id="nagelopenknop">&#10003; Accepteer dit bestand</button>`;
+    $('kopieerBestand').classList.toggle('verborgen', bestand === 'ALLE');
+    $('kopieerBestand').textContent = bestand === 'ALLE' ? '' : `Kopieer alleen ${bestand}`;
+    const groepen = {};
+    LABELS.forEach(l => groepen[l.groep] = (groepen[l.groep] || 0) + t[l.id]);
+    const gewijzigd = lijst.filter(p => p.label !== p.origineel || p.bewerkt).length;
+    const letop = lijst.filter(p => meldingen(p).length).length;
+    $('samenvatting').innerHTML =
+      Object.entries(groepen).map(([g, n]) => `<button class="vak ${actief === 'GROEP:' + g ? 'actief' : ''}" data-tab="GROEP:${esc(g)}" style="--kleur:${KLEUR[g]}"><span class="vakkop">${icoon(g, 'ico groot')}<b>${n}</b></span><span>${esc(g)}</span></button>`).join('') +
+      `<button class="vak ${actief === 'GEWIJZIGD' ? 'actief' : ''}" data-tab="GEWIJZIGD" style="--kleur:var(--geel)"><span class="vakkop">${icoon('GEWIJZIGD', 'ico groot')}<b>${gewijzigd}</b></span><span>aangepast</span></button>` +
+      `<button class="vak ${actief === 'LETOP' ? 'actief' : ''}" data-tab="LETOP" style="--kleur:var(--waarschuw)"><span class="vakkop">${icoon('LETOP', 'ico groot')}<b>${letop}</b></span><span>met een melding</span></button>`;
+    const alleT = telling(punten);
+    const totGroep = {};
+    LABELS.forEach(l => totGroep[l.groep] = (totGroep[l.groep] || 0) + alleT[l.id]);
+    const groepen2 = Object.entries(totGroep).filter(([, n]) => n);
+    $('eindverdeling').innerHTML = groepen2.map(([g, n]) => `<i style="flex:${n};background:${KLEUR[g]}"></i>`).join('');
+    $('eindverdeling').setAttribute('aria-label', groepen2.map(([g, n]) => `${n} ${g}`).join(', '));
+    $('eindlegenda').innerHTML = groepen2.map(([g, n]) => `<li style="--kleur:${KLEUR[g]}">${icoon(g)}<b>${n}</b> ${esc(g)}</li>`).join('');
+    const mee = punten.filter(p => NAAR_CODE(p.label)).length;
+    const nogOpen = alle.filter(b => !geaccepteerd(b));
+    $('eindtitel').textContent = nogOpen.length ? `Nog ${nogOpen.length} van ${alle.length} ${alle.length === 1 ? 'bestand' : 'bestanden'} te accepteren` : 'Migratie goedgekeurd';
+    $('eindicoon').innerHTML = nogOpen.length ? '!' : '&#10003;';
+    $('eindicoon').classList.toggle('open', nogOpen.length > 0);
+    $('eindsamenvatting').textContent = nogOpen.length
+      ? 'Per bestand zie je hoeveel punten je hebt goedgekeurd. Accepteer het bestand hieronder, of ga terug naar de review. Doorgaan mag ook.'
+      : `Alle ${alle.length} ${alle.length === 1 ? 'bestand is' : 'bestanden zijn'} geaccepteerd. ${mee} van de ${punten.length} punten gaan mee naar je AI.`;
+    $('eindbestanden').innerHTML = alle.map(b => { const l = vanBestand(b), alleGoed = l.every(isGoed);
+      return `<li class="${geaccepteerd(b) ? 'klaar' : 'open'}"><span class="status" aria-hidden="true">${geaccepteerd(b) ? '&#10003;' : '!'}</span><span class="naam">${esc(b)}<span class="goedtel ${alleGoed ? 'vol' : ''}">${goedTel(l)} punten goedgekeurd</span></span>${alleGoed ? `<button class="geaccepteerd" disabled title="Alle punten zijn goedgekeurd">&#10003; Geaccepteerd</button>` : nagelopen.has(b) ? `<button class="geaccepteerd" data-terug="${esc(b)}" title="Tik om terug te zetten" aria-pressed="true">&#10003; Geaccepteerd</button>` : `<button data-klaar="${esc(b)}">${alleGoed ? 'Accepteren' : 'Toch accepteren'}</button>`}</li>`; }).join('');
+
+
+    const zicht = punten.map((p, i) => [p, i]).filter(([p]) => bestand === 'ALLE' || p.bron === bestand).filter(([p]) =>
+      actief === 'ALLES' ? true : actief === 'LETOP' ? meldingen(p).length > 0
+        : actief === 'GEWIJZIGD' ? (p.label !== p.origineel || p.bewerkt)
+        : actief.startsWith('GROEP:') ? groepVan(p.label) === actief.slice(6) : p.label === actief);
+    const filterNaam = actief === 'ALLES' ? '' : actief.startsWith('GROEP:') ? `Thema: ${actief.slice(6)}` : actief === 'GEWIJZIGD' ? 'Aangepaste punten' : actief === 'LETOP' ? 'Met een melding' : `Label: ${actief}`;
+    const sleutel = actief.startsWith('GROEP:') ? actief.slice(6) : actief;
+    const filterKleur = actief.startsWith('GROEP:') ? KLEUR[actief.slice(6)] : actief === 'LETOP' ? 'var(--waarschuw)' : actief === 'GEWIJZIGD' ? 'var(--geel)' : kleur(actief);
+    const BESTANDICO = '<svg class="ico groot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg>';
+    const delen = [
+      filterNaam ? `<span class="filterchip" style="--kleur:${filterKleur}">${icoon(sleutel, 'ico groot')}<b>${esc(filterNaam)}</b></span>` : '',
+      bestand !== 'ALLE' ? `<span class="filterchip" style="--kleur:var(--stil)">${BESTANDICO}<b>${esc(bestand)}</b></span>` : '',
+    ].filter(Boolean);
+    $('filterbalk').innerHTML = delen.length ? `<span class="filterchips">${delen.join('')}</span><button data-tab="ALLES">Filter wissen</button>` : '';
+    $('filterbalk').style.display = delen.length ? 'flex' : 'none';
+    $('zichttelling').textContent = `${zicht.length} ${zicht.length === 1 ? 'punt' : 'punten'}`;
+
+    const PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    const PRULLENBAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+    const VINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+    const TERUG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+    $('punten').innerHTML = zicht.length ? zicht.map(([p, i]) => {
+      const m = meldingen(p);
+      const opties = LABELS.map(l => `<option value="${esc(l.id)}" ${l.id === p.label ? 'selected' : ''}>${esc(l.id)}</option>`).join('');
+      const badges = [`<span class="badge label">${icoon(p.label)}${esc(p.verwijderd ? 'Niet meenemen' : labelTekst(p))}</span>`]
+        .concat(['kopje', 'zeker', 'datum'].filter(k => p.velden[k] && p.velden[k] !== 'onbekend').map(k => `<span class="badge">${esc(p.velden[k])}</span>`))
+        .concat(p.verwijderd ? [`<span class="badge">was ${esc(p.vorigLabel)}</span>`] : p.label !== p.origineel ? [`<span class="badge bewerkt">was ${esc(p.origineel)}</span>`] : [])
+        .concat(p.bewerkt ? ['<span class="badge bewerkt">tekst aangepast</span>'] : []).join('');
+      const citaten = (p.velden['citaten'] || '').split(/\s*\/\/\s*/).map(c => c.trim()).filter(Boolean);
+      const heeftContext = p.context || p.velden['waarom'] || citaten.length;
+      const inhoud = p.verwijderd ? `${p.beschrijving ? `<p class="beschrijving">${esc(p.beschrijving)}</p>` : ''}<div class="wegmelding">Dit punt gaat niet mee. Zet het terug met het pijltje rechtsboven.</div>` : p.bewerken ? `<div class="bewerk">
+          <label for="t${i}">Titel</label><input id="t${i}" value="${esc(p.titel)}">
+          <label for="b${i}">Beschrijving</label><textarea id="b${i}">${esc(p.beschrijving)}</textarea>
+          <label for="c${i}">Volledige context</label><textarea id="c${i}">${esc(p.context)}</textarea>
+          <div class="acties"><button class="hoofd" data-actie="opslaan" data-i="${i}">Opslaan</button><button data-actie="annuleren" data-i="${i}">Annuleren</button></div>
+        </div>` : `${p.beschrijving ? `<p class="beschrijving">${esc(p.beschrijving)}</p>` : ''}
+        ${p.open ? `<div class="context">${citaten.length ? `<b>Letterlijk uit de chat</b>${citaten.map(c => { const m = c.match(/^(Ik|AI|Claude|ChatGPT)\s*:\s*(.*)$/i); return `<blockquote class="citaat">${m ? `<span class="wie">${esc(m[1])}</span>${esc(m[2])}` : esc(c)}</blockquote>`; }).join('')}` : '<b>Letterlijk uit de chat</b><span class="stil">Geen citaten in dit punt. Vraag je AI om ze toe te voegen als je wilt nagaan waar het op rust.</span>'}${p.context ? `<b style="margin-top:10px">Toelichting</b>${esc(p.context)}` : ''}${p.velden['waarom'] ? `<b style="margin-top:8px">Waarom dit label</b>${esc(p.velden['waarom'])}` : ''}</div>` : ''}
+        ${p.label === 'TWIJFEL' ? (() => { const o = optiesVan(p), bp = beidePlekken(p);
+          return `<div class="keuze"><b>${o.length >= 2 ? `Twijfel tussen ${o.map(esc).join(' en ')}` : 'Nog geen plek gekozen'}</b>
+          <span>${o.length >= 2 ? `Kies waar dit heen gaat. Keur je goed zonder te kiezen, dan ${bp.length === o.length ? 'komt het op beide plekken' : `wordt het ${esc(bp.join(' + '))}: ${bp.some(x => x.startsWith('PERSOONLIJK')) ? 'twijfel of iets persoonlijk is, dan blijft het alleen bij jou' : 'bij twijfel tussen organisatie en management kiezen we management'}`}.` : 'Kies een plek via Label wijzigen. Keur je goed zonder te kiezen, dan kiest je AI bij het vastleggen.'}</span>
+          ${o.length >= 2 ? `<div class="keuzeknoppen">${o.map(l => `<button data-actie="kies" data-label="${esc(l)}" data-i="${i}" style="--kleur:${kleur(l)}">${icoon(l)}${esc(l)}</button>`).join('')}</div>` : ''}</div>`; })() : ''}
+        ${m.map(x => `<div class="voorstel">
+          <div class="voorstelkop"><b><span class="alertico">${icoon('LETOP')}</span>${esc(x.tekst)}</b><span>${esc(x.vraag)}</span></div>
+          <div class="voorstelknoppen">${(x.voorstel || []).map(l => `<button class="ja" data-actie="voorstel" data-label="${esc(l)}" data-i="${i}">${VINK}Ja, ${l === 'NIET-BEWAREN' ? 'niet bewaren' : `naar ${esc(l)}`}</button>`).join('')}${x.tekstknop ? `<button data-actie="bewerk" data-i="${i}">${PEN}Tekst aanpassen</button>` : ''}<button class="${x.voorstel ? 'nee' : 'ja'}" data-actie="negeer" data-melding="${x.id}" data-i="${i}">${x.voorstel ? '' : VINK}${esc(x.voorstel ? (x.nee || 'Nee, laat zo') : x.ja)}</button></div>
+        </div>`).join('')}
+        <div class="acties">
+          ${heeftContext ? `<button class="uitklap" data-actie="context" data-i="${i}" aria-expanded="${p.open}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10M7 12h10M7 17h6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>${p.open ? 'Verberg bron' : 'Bron en context'}<svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : ''}
+          ${p.labelKiezen
+            ? `<div class="labelkies"><label for="l${i}">Nieuw label</label><select id="l${i}" data-i="${i}" aria-label="Label van ${esc(p.nr)}">${opties}</select><button class="uitklap" data-actie="labelklaar" data-i="${i}">Annuleren</button></div>`
+            : `<button class="uitklap" data-actie="label" data-i="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Label wijzigen</button>`}
+        </div>`;
+      const knoppen = p.bewerken ? '' : p.verwijderd
+        ? `<button class="pen" data-actie="terug" data-i="${i}" title="Terugzetten" aria-label="Zet ${esc(p.nr)} terug">${TERUG}</button>`
+        : `${p.label !== 'NIET-BEWAREN' ? `<button class="pen" data-actie="weg" data-i="${i}" title="Niet meenemen" aria-label="Neem ${esc(p.nr)} niet mee">${PRULLENBAK}</button>` : ''}<button class="pen" data-actie="bewerk" data-i="${i}" title="Bewerken" aria-label="Bewerk ${esc(p.nr)}">${PEN}</button><button class="pen goedknop ${p.goedgekeurd ? 'aan' : ''}" data-actie="goed" data-i="${i}" ${!p.goedgekeurd && m.length ? 'disabled title="Beantwoord eerst de melding"' : `title="${p.goedgekeurd ? 'Goedgekeurd, tik om in te trekken' : 'Goedkeuren'}"`} aria-pressed="${!!p.goedgekeurd}" aria-label="${p.goedgekeurd ? 'Goedgekeurd' : 'Keur goed'}: ${esc(p.nr)}">${VINK}</button>`;
+      return `<article class="punt ${p.goedgekeurd && !p.verwijderd ? 'goed ' : ''}${p.verwijderd ? 'weg' : p.label !== p.origineel || p.bewerkt ? 'gewijzigd' : ''}" style="--kleur:${kleur(p.label)}">
+        <div class="kop"><div><div class="nrregel">${esc(p.nr)} · ${esc(p.bron)}</div><h3 class="titel">${esc(p.titel)}</h3></div>
+        <div class="knoppen">${knoppen}</div></div>
+        <div class="badges">${badges}</div>
+        ${inhoud}
+      </article>`;
+    }).join('') : `<p class="stil">Geen punten met dit label.</p>`;
+  }
+
+  function toon(id, tekst, fout) {
+    const el = $(id);
+    el.textContent = tekst;
+    el.classList.toggle('fout', !!fout);
+    el.style.display = tekst ? 'block' : 'none';
+  }
+
+  const schoon = v => String(v).replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ');
+  function regel(p) {
+    const extra = Object.entries(p.velden).filter(([k]) => !['label', 'beschrijving', 'context', 'bron', 'bewerkt'].includes(k)).map(([k, v]) => ` | ${k.charAt(0).toUpperCase() + k.slice(1)}: ${schoon(v)}`).join('');
+    const beide = labelTekst(p) !== p.label;
+    return `- [${p.nr}] ${schoon(p.titel)} | Label: ${labelTekst(p)}${beide ? ' | Keuze: goedgekeurd zonder te kiezen' : ''}${p.beschrijving ? ` | Beschrijving: ${schoon(p.beschrijving)}` : ''}${p.context ? ` | Context: ${schoon(p.context)}` : ''}${extra}${p.bewerkt ? ' | Bewerkt: ja' : ''} | Review: ${p.goedgekeurd ? 'goedgekeurd' : 'open'} | Bron: ${p.bron}`;
+  }
+
+  function tekstVoorCode(bron) {
+    const basis = bron ? punten.filter(p => p.bron === bron) : punten;
+    const deel = basis.filter(p => NAAR_CODE(p.label));
+    const wijz = basis.filter(p => (p.label !== p.origineel || p.bewerkt) && NAAR_CODE(p.label));
+    let s = 'Leg deze migratie vast volgens organization-mind/workflows/kennis-indelen.md.\n';
+    s += 'De labels hieronder zijn door mij gereviewd in de migratiereview: neem ze over, controleer alleen nog op de harde grens (stap 1 van de beslisvolgorde) en meld het als je iets toch anders zou doen.\n';
+    s += 'Staat er "Label: A + B", leg het punt dan op beide plekken vast. Bij "Review: open" heb ik het punt niet zelf goedgekeurd: leg het vast, maar noem het apart in je samenvatting.\n';
+    s += 'NIET-BEWAREN heb ik er al uitgehaald. PERSOONLIJK gaat naar mijn eigen personal-mind-repository, nooit naar multi-mind of management-mind.\n';
+    s += bron ? `Bron: ${bron}.\n\n` : `Bronnen: ${[...new Set(basis.map(p => p.bron))].join(', ')}.\n\n`;
+    for (const l of LABELS) {
+      const rij = deel.filter(p => p.label === l.id);
+      if (!rij.length) continue;
+      s += `## ${l.id} (${rij.length}): ${l.plek}\n\n` + rij.map(regel).join('\n') + '\n\n';
+    }
+    if (wijz.length) s += '## Door mij aangepast\n\n' + wijz.map(p => `- ${p.nr} (${p.bron}): ${p.label !== p.origineel ? `label ${p.origineel} naar ${p.label}` : 'label ongewijzigd'}${p.bewerkt ? ', tekst aangepast' : ''}`).join('\n') + '\n';
+    return { s, n: deel.length };
+  }
+
+  function overzicht() {
+    const t = telling();
+    let s = `# Migratiereview, ${new Date().toISOString().slice(0, 10)}\n\n| Label | Plek | Aantal | Nummers |\n| --- | --- | --- | --- |\n`;
+    for (const l of LABELS) s += `| ${l.id} | ${l.plek} | ${t[l.id]} | ${punten.filter(p => p.label === l.id).map(p => p.nr).join(', ')} |\n`;
+    const wijz = punten.filter(p => p.label !== p.origineel);
+    s += `\n## Aangepaste labels (${wijz.length})\n\n` + (wijz.length ? wijz.map(p => `- ${p.nr} (${p.bron}): ${p.origineel} naar ${p.label}`).join('\n') : 'Geen.') + '\n\n';
+    for (const l of LABELS) {
+      const rij = punten.filter(p => p.label === l.id);
+      if (!rij.length) continue;
+      s += `## ${l.id}\n\n` + rij.map(regel).join('\n') + '\n\n';
+    }
+    return s;
+  }
+
+  async function kopieer(tekst, ok) {
+    try { await navigator.clipboard.writeText(tekst); toon('melding2', ok); }
+    catch { toon('melding2', 'Kopiëren lukte niet in deze browser. Probeer het in een andere browser.', true); }
+  }
+
+  $('inlezen').addEventListener('click', async () => {
+    const nieuw = [];
+    const files = Array.from($('bestanden').files || []);
+    for (const f of files) nieuw.push(...lees(await f.text(), f.name));
+    if ($('plak').value.trim()) nieuw.push(...lees($('plak').value, `geplakte tekst ${++plakTeller}`));
+    if (!nieuw.length) { toon('melding', 'Geen punten gevonden. Is de tekst leeg of erg kort?', true); return; }
+    const sleutels = new Set(punten.map(p => p.bron + p.nr));
+    const toe = nieuw.filter(p => !sleutels.has(p.bron + p.nr));
+    punten = punten.concat(toe);
+    const bronnen = new Set(punten.map(p => p.bron)).size;
+    $('status').textContent = `${punten.length} punten uit ${bronnen} ${bronnen === 1 ? 'bron' : 'bronnen'}`;
+    const omgezet = toe.filter(p => p.omgezet).length;
+    toon('melding', `${toe.length} punten ingelezen${omgezet ? ` (${omgezet} automatisch omgezet naar reviewformaat: loop titels en labels goed na)` : ''}${nieuw.length > toe.length ? `, ${nieuw.length - toe.length} dubbele overgeslagen` : ''}.`);
+    $('bestanden').value = ''; $('plak').value = '';
+    teken();
+  });
+
+  function naarStap(n) {
+    if (n > 1 && !punten.length) return;
+    stap = n; teken();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('stepper').addEventListener('click', e => { const b = e.target.closest('[data-stap]'); if (b && !b.disabled) naarStap(Number(b.dataset.stap)); });
+  document.querySelectorAll('[data-naar]').forEach(b => b.addEventListener('click', () => naarStap(Number(b.dataset.naar))));
+
+  document.querySelectorAll('.info').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open);
+    $(b.getAttribute('aria-controls')).hidden = !open;
+  }));
+  $('bestanden').addEventListener('change', () => $('inlezen').click());
+  document.querySelectorAll('.upload, .meer').forEach(zone => {
+    ['dragenter', 'dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.add('sleep'); }));
+    ['dragleave', 'drop'].forEach(t => zone.addEventListener(t, () => zone.classList.remove('sleep')));
+    zone.addEventListener('drop', e => { e.preventDefault(); $('bestanden').files = e.dataTransfer.files; $('inlezen').click(); });
+  });
+  $('eindbestanden').addEventListener('click', e => {
+    const b = e.target.closest('[data-klaar]'), t = e.target.closest('[data-terug]');
+    if (b) { nagelopen.add(b.dataset.klaar); teken(); }
+    if (t) { nagelopen.delete(t.dataset.terug); teken(); }
+  });
+  $('bestandlijst').addEventListener('click', e => {
+    const b = e.target.closest('[data-weg]');
+    if (!b) return;
+    punten = punten.filter(p => p.bron !== b.dataset.weg); nagelopen.delete(b.dataset.weg);
+    if (bestand === b.dataset.weg) bestand = 'ALLE';
+    toon('melding', `${b.dataset.weg} verwijderd.`); teken();
+  });
+  $('aikeuze').addEventListener('click', e => {
+    const b = e.target.closest('[data-ai]');
+    if (!b) return;
+    $('aikeuze').querySelectorAll('[data-ai]').forEach(x => { x.classList.toggle('actief', x === b); x.setAttribute('aria-selected', x === b); });
+    document.querySelectorAll('.stappen [data-ai]').forEach(li => li.classList.toggle('verborgen', li.dataset.ai !== b.dataset.ai));
+  });
+
+  $('wissen').addEventListener('click', () => {
+    punten = []; actief = 'ALLES'; bestand = 'ALLE'; nagelopen.clear(); stap = 1; $('status').textContent = '';
+    toon('melding', ''); toon('melding2', ''); teken();
+  });
+
+  $('samenvatting').addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    actief = actief === b.dataset.tab ? 'ALLES' : b.dataset.tab;
+    if (actief.startsWith('GROEP:')) bestand = 'ALLE';
+    teken();
+    $('review').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('filterbalk').addEventListener('click', e => {
+    if (e.target.closest('[data-tab]')) { actief = 'ALLES'; bestand = 'ALLE'; teken(); }
+  });
+
+  $('punten').addEventListener('click', e => {
+    const b = e.target.closest('[data-actie]');
+    if (!b) return;
+    const i = Number(b.dataset.i), p = punten[i];
+    if (b.dataset.actie === 'context') p.open = !p.open;
+    if (b.dataset.actie === 'label') p.labelKiezen = true;
+    if (b.dataset.actie === 'labelklaar') p.labelKiezen = false;
+    if (b.dataset.actie === 'bewerk') p.bewerken = true;
+    if (b.dataset.actie === 'goed') p.goedgekeurd = !p.goedgekeurd;
+    if (b.dataset.actie === 'kies') { p.label = b.dataset.label; p.onbekend = false; }
+    if (b.dataset.actie === 'voorstel') { p.label = b.dataset.label; p.onbekend = false; }
+    if (b.dataset.actie === 'negeer') { p.genegeerd = (p.genegeerd || []).concat(b.dataset.melding); if (b.dataset.melding === 'onbekend') p.onbekend = false; }
+    if (b.dataset.actie === 'weg') { p.vorigLabel = p.label; p.label = 'NIET-BEWAREN'; p.verwijderd = true; p.open = false; p.labelKiezen = false; }
+    if (b.dataset.actie === 'terug') { p.label = p.vorigLabel || p.origineel; p.verwijderd = false; }
+    if (b.dataset.actie === 'annuleren') p.bewerken = false;
+    if (b.dataset.actie === 'opslaan') {
+      const t = $('t' + i).value.trim(), d = $('b' + i).value.trim(), c = $('c' + i).value.trim();
+      if (t !== p.titel || d !== p.beschrijving || c !== p.context) { p.titel = t || p.titel; p.beschrijving = d; p.context = c; p.bewerkt = true; }
+      p.bewerken = false;
+    }
+    teken();
+    if (b.dataset.actie === 'bewerk') $('t' + i)?.focus();
+    if (b.dataset.actie === 'label') $('l' + i)?.focus();
+  });
+
+  $('punten').addEventListener('change', e => {
+    if (e.target.tagName !== 'SELECT') return;
+    punten[Number(e.target.dataset.i)].label = e.target.value;
+    punten[Number(e.target.dataset.i)].onbekend = false;
+    punten[Number(e.target.dataset.i)].labelKiezen = false;
+    teken();
+  });
+
+  $('kopieerCode').addEventListener('click', () => {
+    const { s, n } = tekstVoorCode();
+    const open = bronnen().filter(b => !geaccepteerd(b)).length;
+    kopieer(s, `${n} punten als tekst gekopieerd${open ? ` (let op: ${open} bestand${open === 1 ? '' : 'en'} nog niet geaccepteerd)` : ''}. Volg nu de stappen hieronder.`);
+  });
+  $('kopieerBestand').addEventListener('click', () => {
+    if (bestand === 'ALLE') return;
+    const { s, n } = tekstVoorCode(bestand);
+    kopieer(s, `${n} punten uit ${bestand} gekopieerd. Volg nu de stappen hieronder.`);
+  });
+  $('bestandkeuze').addEventListener('change', e => { bestand = e.target.value; teken(); });
+  $('nagelopenrij').addEventListener('click', e => {
+    if (e.target.id !== 'nagelopenknop') return;
+    if (geaccepteerd(bestand)) nagelopen.delete(bestand); else nagelopen.add(bestand);
+    teken();
+  });
+  // Downloaden: één .md of een .zip (zonder compressie) met een .md per migratiebestand.
+  const datum = () => new Date().toISOString().slice(0, 10);
+  // In claude.ai via de downloads-capability (met bevestiging); los geopend via een gewone downloadlink.
+  async function bewaar(blob, naam, ok) {
+    if (window.claude && typeof window.claude.use === 'function') {
+      const dl = await window.claude.use('downloads');
+      if (!dl) { toon('melding2', 'Downloaden kan hier niet. Gebruik Kopieer alles.', true); return; }
+      try { await dl.save({ filename: naam, data: blob }); toon('melding2', ok); }
+      catch (e) { toon('melding2', e && e.code === 'declined' ? 'Download geannuleerd.' : 'Downloaden lukte niet. Gebruik Kopieer alles.', e?.code !== 'declined'); }
+      return;
+    }
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = naam;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toon('melding2', ok);
+    } catch { toon('melding2', 'Downloaden lukte niet hier. Gebruik Kopieer alles.', true); }
+  }
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = d => { let c = 0xFFFFFFFF; for (const x of d) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function maakZip(bestanden) {
+    const enc = new TextEncoder(), delen = [], centraal = []; let plek = 0;
+    const kop = (n, vul) => { const b = new DataView(new ArrayBuffer(n)); vul(b); return new Uint8Array(b.buffer); };
+    for (const [naam, tekst] of bestanden) {
+      const nm = enc.encode(naam), data = enc.encode(tekst), crc = crc32(data);
+      const lok = kop(30, b => { b.setUint32(0, 0x04034b50, true); b.setUint16(4, 20, true); b.setUint16(6, 0x0800, true); b.setUint32(14, crc, true); b.setUint32(18, data.length, true); b.setUint32(22, data.length, true); b.setUint16(26, nm.length, true); });
+      centraal.push(kop(46, b => { b.setUint32(0, 0x02014b50, true); b.setUint16(4, 20, true); b.setUint16(6, 20, true); b.setUint16(8, 0x0800, true); b.setUint32(16, crc, true); b.setUint32(20, data.length, true); b.setUint32(24, data.length, true); b.setUint16(28, nm.length, true); b.setUint32(42, plek, true); }), nm);
+      delen.push(lok, nm, data); plek += lok.length + nm.length + data.length;
+    }
+    const grootte = centraal.reduce((n, d) => n + d.length, 0);
+    const eind = kop(22, b => { b.setUint32(0, 0x06054b50, true); b.setUint16(8, bestanden.length, true); b.setUint16(10, bestanden.length, true); b.setUint32(12, grootte, true); b.setUint32(16, plek, true); });
+    return new Blob([...delen, ...centraal, eind], { type: 'application/zip' });
+  }
+  $('downloadMd').addEventListener('click', () => {
+    const { s, n } = tekstVoorCode();
+    bewaar(new Blob([s], { type: 'text/markdown' }), `migratie-${datum()}.md`, `migratie-${datum()}.md gedownload met ${n} punten. Voeg het toe in je chat en volg de stappen hieronder.`);
+  });
+  $('downloadZip').addEventListener('click', () => {
+    const lijst = bronnen().map(b => [b.replace(/\.(md|markdown|txt)$/i, '') + '.md', tekstVoorCode(b).s]);
+    bewaar(maakZip(lijst), `migratie-${datum()}.zip`, `migratie-${datum()}.zip gedownload met ${lijst.length} bestanden.`);
+  });
+  $('kopieerOverzicht').addEventListener('click', () => {
+    kopieer(overzicht(), 'Reviewoverzicht gekopieerd. Er staan ook persoonlijke punten in: niet delen.');
+  });
+
+  const VOORBEELD = {
+  "2026-11-04-offerte-gemeente.md": [
+    "- [C-01] Intake bij elk traject | Label: ORG | Kopje: Didactiek en werkwijzen | Zeker: bevestigd | Datum: onbekend | Beschrijving: We starten elk traject met een intake van een uur met de opdrachtgever en een inhoudelijk expert. | Citaten: Ik: \"zoals altijd beginnen we met een intake van een uur, opdrachtgever en expert erbij\" // AI: \"Dan neem ik de intake van een uur op als eerste fase van de offerte.\" | Context: Uit de chat over de offerte voor de gemeente. Dezelfde intake kwam in drie eerdere trajecten ook terug. | Waarom: vaste werkwijze voor alle trajecten",
+    "- [C-02] Dagtarief gemeente | Label: ORG | Kopje: Aanbod | Zeker: bevestigd | Datum: 2026-11-04 | Beschrijving: Voor de gemeente rekenden we een dagtarief van 1150 euro. | Citaten: AI: \"Op basis van je tarief na korting kom ik op 1150 euro per dag.\" // Ik: \"klopt, zo laten\" | Context: Bedrag uit de offerteversie van 4 november, na een korting op het standaardtarief. | Waarom: komt uit de offerte",
+    "- [C-03] Korte modules voor de gemeente | Label: KLANT | Kopje: klanten | Zeker: bevestigd | Datum: 2026-11-04 | Beschrijving: Gemeente Voorbeeldstad wilde modules van maximaal 15 minuten, omdat medewerkers tussen afspraken door leren. | Citaten: Ik: \"ze willen max 15 minuten per module, ze leren tussen afspraken door\" | Context: De opdrachtgever (HR-adviseur) noemde dat medewerkers alleen tussen afspraken door tijd hebben. We hebben het ontwerp daarop aangepast. | Waarom: afspraak met de klant",
+    "- [C-04] Korting bij verlenging | Label: MANAGEMENT/klantrelaties | Kopje: klantrelaties | Zeker: bevestigd | Datum: 2026-11-20 | Beschrijving: De opdrachtgever twijfelde over verlenging; we boden 10 procent korting aan. | Citaten: Ik: \"budget is krap bij ze, ik wil 10 procent korting bieden als ze een jaar verlengen\" | Context: In het gesprek van 20 november gaf de opdrachtgever aan dat het budget krap was. We stelden 10 procent korting voor bij verlenging voor een jaar. | Waarom: onderhandeling",
+    "- [C-05] Offertes kort houden | Label: PERSOONLIJK/voorkeuren | Kopje: voorkeuren | Zeker: bevestigd | Datum: onbekend | Beschrijving: Ik schrijf offertes het liefst kort, met de prijs op de eerste pagina. | Citaten: Ik: \"korter graag, max twee pagina's\" // Ik: \"zet de prijs bovenaan, dat lezen ze toch als eerste\" | Context: Ik vroeg Claude meerdere keren om de offerte in te korten tot twee pagina's en de prijs bovenaan te zetten. | Waarom: over mij"
+  ],
+  "2026-11-18-strategie-2027.md": [
+    "- [C-01] Aanbod voor zorgorganisaties | Label: MANAGEMENT/strategie | Kopje: strategie | Zeker: aanname | Datum: 2026-11-18 | Beschrijving: Idee om in 2027 een vast aanbod voor zorgorganisaties te maken. | Citaten: Ik: \"drie zorgklanten vroegen nu om bijna hetzelfde, misschien moeten we daar een vast aanbod van maken voor 2027\" | Context: Uit een brainstorm: drie zorgklanten vroegen om hetzelfde soort training. Nog niet besproken met Martijn. | Waarom: nog niet extern",
+    "- [C-02] Freelancer video | Label: MANAGEMENT/mensen | Kopje: mensen | Zeker: bevestigd | Datum: onbekend | Beschrijving: De videofreelancer kost ongeveer 600 euro per dag en levert binnen twee weken. | Citaten: Ik: \"hij rekent rond de 600 per dag en levert binnen twee weken, wel met een vast script vooraf\" | Context: Afspraak uit de samenwerking bij het traject van het voorjaar. Werkt het liefst met een vast script vooraf. | Waarom: samenwerking en kosten",
+    "- [C-03] Wachtwoord LMS | Label: NIET-BEWAREN | Kopje: niet bewaren | Zeker: bevestigd | Datum: onbekend | Beschrijving: Er stond een wachtwoord van het LMS in de chat. | Citaten: (weggelaten) | Context:  | Waarom: wachtwoord",
+    "- [C-04] Aanspreekvorm en zinslengte | Label: ORG | Kopje: Tone of voice | Zeker: bevestigd | Datum: onbekend | Beschrijving: We spreken deelnemers aan met je en houden zinnen kort. | Citaten: Ik: \"niet u, gewoon je\" // Ik: \"max 15 woorden per zin\" | Context: Herhaalde correctie in de chat: \"niet u, gewoon je\" en \"max 15 woorden per zin\". | Waarom: geldt voor iedereen",
+    "- [C-05] Storyboard in drie rondes | Label: PERSOONLIJK/werkwijzen | Kopje: werkwijzen | Zeker: bevestigd | Datum: onbekend | Beschrijving: Mijn eigen aanpak voor een storyboard: schets, tekst, beeld. | Citaten: Ik: \"ik doe het altijd zo: eerst schets op papier, dan de tekst per scherm, dan beeld en interactie\" | Context: Ronde 1 schets op papier, ronde 2 tekst per scherm, ronde 3 beeld en interactie. Zo gebruik ik het al twee jaar. | Waarom: eigen werkwijze"
+  ],
+  "2026-12-02-evaluatie-traject.md": [
+    "- [C-01] Afhaken bij module 3 | Label: ORG | Kopje: Didactiek en werkwijzen | Zeker: aanname | Datum: onbekend | Beschrijving: Groepen haken vaak af bij module 3 als die langer is dan 20 minuten. | Citaten: Ik: \"ik zie het weer: bij module 3 haken ze af, die is ook 25 minuten\" | Context: Gezien in twee trajecten; nog niet gemeten. | Waarom: patroon over deelnemers",
+    "- [C-02] Deelnemer gestopt halverwege | Label: MANAGEMENT/mensen | Kopje: mensen | Zeker: bevestigd | Datum: 2026-12-02 | Beschrijving: Deelnemer Sanne de Vries stopte halverwege vanwege drukte op het werk. | Citaten: Ik: \"de leidinggevende mailde dat ze stopt, te druk op het werk\" | Context: De leidinggevende meldde het per mail. Geen verdere gevolgen voor het traject. | Waarom: specifiek geval",
+    "- [C-03] Korte evaluatie na afloop | Label: ORG | Kopje: Didactiek en werkwijzen | Zeker: bevestigd | Datum: onbekend | Beschrijving: Na afloop sturen we altijd een korte evaluatie van vijf vragen. | Citaten: Ik: \"we sturen na afloop altijd die vijf vragen: inhoud, tempo, vorm, begeleiding, toepasbaarheid\" | Context: Vragen over inhoud, tempo, vorm, begeleiding en toepasbaarheid. | Waarom: vaste werkwijze",
+    "- [C-04] Evaluatie standaard of per klant | Label: TWIJFEL | Kopje: twijfel | Zeker: aanname | Datum: onbekend | Beschrijving: Of de evaluatie standaard of per klant moet, weet ik niet zeker. | Citaten: Ik: \"deze klant wil eigen vragen erbij, moeten we dat standaard maken of per klant?\" // AI: \"Je kunt een vaste basis houden en per klant vragen toevoegen.\" | Context: Eén klant wilde eigen vragen toevoegen; dat hebben we toen gedaan. | Waarom: niet zeker of dit voor alle klanten geldt of alleen voor deze | Opties: ORG / KLANT"
+  ]
+};
+  $('voorbeeld').addEventListener('click', () => {
+    punten = []; nagelopen.clear(); bestand = 'ALLE'; actief = 'ALLES';
+    for (const [naam, regels] of Object.entries(VOORBEELD)) punten.push(...leesTekst(regels.join('\n'), naam));
+    $('status').textContent = `${punten.length} voorbeeldpunten uit ${Object.keys(VOORBEELD).length} bestanden`;
+    toon('melding', 'Voorbeeld geladen: verzonnen punten om de tool te proberen.');
+    teken();
+  });
+  teken();
+})();
+</script>
+</body>
+</html>
