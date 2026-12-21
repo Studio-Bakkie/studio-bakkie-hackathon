@@ -27,20 +27,16 @@ jobs:
               rsync -a --delete --exclude node_modules --exclude dist --exclude .astro "/tmp/bron/shared/$pad/" "$pad/"
             fi
           done
-          # Overgang: de research-inhoud staat in de hackathonrepo nog in de oude klantmap shared/learning-heroes/.
-          # Hier komt hij op zijn nieuwe plek, inhoud/learning-heroes/research/.
-          if [ ! -d /tmp/bron/shared/inhoud/learning-heroes/research ]; then
-            mkdir -p inhoud/learning-heroes/research
-            for d in posts instructies slides; do rsync -a --delete "/tmp/bron/shared/learning-heroes/$d/" "inhoud/learning-heroes/research/$d/"; done
-            for f in posts.json themas.json tools.json; do cp "/tmp/bron/shared/learning-heroes/$f" inhoud/learning-heroes/research/; done
-          fi
-          # Overgang: de AI-roadmap-data, de starterset, de migratietools en de deelafbeelding staan ook nog in de oude
-          # klantmap. Hier komen ze in inhoud/learning-heroes/roadmap/ en inhoud/learning-heroes/bestanden/.
-          if [ ! -d /tmp/bron/shared/inhoud/learning-heroes/bestanden ]; then
-            mkdir -p inhoud/learning-heroes/roadmap inhoud/learning-heroes/bestanden
-            cp /tmp/bron/shared/learning-heroes/roadmap-data.js inhoud/learning-heroes/roadmap/
-            for d in starter migratie; do rsync -a --delete "/tmp/bron/shared/learning-heroes/$d/" "inhoud/learning-heroes/bestanden/$d/"; done
-            cp /tmp/bron/shared/learning-heroes/thumb.png inhoud/learning-heroes/bestanden/
+          # Overgang (tot de hackathonsite naar Cloudflare gaat): de research-inhoud, de AI-roadmap-data, de starterset,
+          # de migratietools en de deelafbeelding horen in de basislaag, maar staan in de hackathonrepo nog in de oude
+          # klantmap shared/learning-heroes/. Hier komen ze op hun plek in inhoud/basis/ (research/, roadmap/, bestanden/).
+          if [ ! -d /tmp/bron/shared/inhoud/basis/research ]; then
+            mkdir -p inhoud/basis/research inhoud/basis/roadmap inhoud/basis/bestanden
+            for d in posts instructies slides; do rsync -a --delete "/tmp/bron/shared/learning-heroes/$d/" "inhoud/basis/research/$d/"; done
+            for f in posts.json themas.json tools.json; do cp "/tmp/bron/shared/learning-heroes/$f" inhoud/basis/research/; done
+            cp /tmp/bron/shared/learning-heroes/roadmap-data.js inhoud/basis/roadmap/
+            for d in starter migratie; do rsync -a --delete "/tmp/bron/shared/learning-heroes/$d/" "inhoud/basis/bestanden/$d/"; done
+            cp /tmp/bron/shared/learning-heroes/thumb.png inhoud/basis/bestanden/
           fi
       - name: PR openen
         env:

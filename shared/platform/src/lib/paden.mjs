@@ -14,8 +14,11 @@ export const OUDE_PAGINAS_DIR = path.resolve(platform, process.env.OUDE_PAGINAS_
 // <merk>-prive bestaat alleen in de repo van het merk zelf en gaat nooit terug naar de hackathonrepo.
 export const LAGEN = ['basis', MERK, `${MERK}-prive`];
 
-// Overgang: zolang de oude klantmap (shared/<merk>/) nog de bron is van de research-inhoud, leest het platform
-// die daar. In de repo van het merk staat dezelfde inhoud in inhoud/<merk>/research/. Map in inhoud -> map in de oude klantmap.
+// Overgang (tot de hackathonsite naar Cloudflare gaat, besluit Lars 21 december 2026): de research-inhoud en de
+// roadmapgegevens horen in de basislaag, maar de live GitHub Pages-site leest ze nog uit de oude klantmap
+// shared/learning-heroes/. Daarom leest het platform ze voor de basislaag daar, voor elk merk.
+// In de repo van een merk staan ze in inhoud/basis/research/ en inhoud/basis/roadmap/. Map in inhoud -> map in de oude klantmap.
+export const OUDE_BASIS_DIR = path.resolve(platform, process.env.OUDE_BASIS_DIR ?? '../learning-heroes');
 export const OUDE_BRONNEN = {
   'research': '.',
   'roadmap': '.',

@@ -13,7 +13,7 @@ Alle kleuren en lettertypes van de Shared-pagina's staan in één bestand per th
 1. Kopieer `standaard.css` naar `<merk>.css` en pas de waarden aan, ook de `@import` van de fonts en de `-rgb`-varianten.
 2. Zet het beeldmerk als `logo-<merk>.svg` hier neer (zonder `width`/`height`; gevulde vlakken met `style="stroke:none"`, anders krijgen ze een lijn van `.logo svg path`).
 3. Voeg het merk toe aan `merken.json`.
-4. `python3 shared/merk.py nieuw <merk> --van learning-heroes` maakt een klantmap in dat merk; `python3 shared/merk.py --lijst` toont de merken. Zie `../README.md`.
+4. Voor het Astro-platform: `npm run nieuw-merk -- <merk>` in `shared/platform/` doet stap 1 en 3 voor je en maakt `inhoud/<merk>/` (zie `../platform/README.md`). Voor de oude klantmappen: `python3 shared/merk.py nieuw <merk> --van learning-heroes`; `python3 shared/merk.py --lijst` toont de merken.
 
 ## Regels
 

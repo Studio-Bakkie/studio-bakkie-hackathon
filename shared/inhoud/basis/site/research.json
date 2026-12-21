@@ -1,0 +1,27 @@
+{
+  "titel": "Research",
+  "beschrijving": "Inzichten over gedeeld AI-geheugen: één gedeelde waarheid voor mensen en AI-tools, met Knowledge Pull, Push en Review via GitHub.",
+  "footer": "Gedeeld AI-geheugen, in de praktijk uitgeprobeerd",
+  "hero": {
+    "eyebrow": "Shared",
+    "titel": "Eén gedeelde waarheid voor mens en AI.",
+    "intro": "Hoe je meerdere AI-tools en collega's laat werken vanuit dezelfde kennis, en hoe je die kennis samen bijhoudt met GitHub. Artikelen, slides en instructies uit een tweedaagse AI-hackathon.",
+    "zoeken": "Zoek op trefwoord in alle research"
+  },
+  "secties": {
+    "artikelen": {
+      "nr": "01",
+      "titel": "Artikelen"
+    },
+    "slides": {
+      "nr": "02",
+      "titel": "Kennis in slides",
+      "intro": "De kern van een onderzoek als één lange pagina om samen doorheen te scrollen."
+    },
+    "instructies": {
+      "nr": "03",
+      "titel": "Instructies",
+      "intro": "Een artikel teruggebracht tot de acties: stap voor stap, om af te vinken."
+    }
+  }
+}
