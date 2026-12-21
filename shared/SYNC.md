@@ -1,6 +1,6 @@
 # Synchroniseren met Learning Heroes
 
-De hackathonrepo (`shared/`) is de bron van het platform en de gedeelde inhoud. De beveiligde AI Harnas-omgeving van Learning Heroes draait op Cloudflare (Pages + Access) vanuit een eigen repo in de organisatie Learning-Heroes-033. Die wordt opgezet vanuit het Claude-account van Learning Heroes, niet vanuit Studio Bakkie (Lars, 21 december 2026).
+De hackathonrepo (`shared/`) is de bron van het platform en de gedeelde inhoud. De beveiligde AI Harnas-omgeving van Learning Heroes draait op Cloudflare (Workers met statische bestanden, achter Access) vanuit de private repo Learning-Heroes-033/ai-harnas, op https://ai-harnas.learning-heroes.workers.dev. Die wordt opgezet vanuit het Claude-account van Learning Heroes, niet vanuit Studio Bakkie (Lars, 21 december 2026).
 
 ## Wat gaat mee
 
@@ -20,8 +20,9 @@ De LH-repo heeft dus dezelfde indeling als `shared/` hier. Het platform vindt `.
 ## Hoe
 
 1. Zet `shared/platform/sync/lh-sync.yml` in de LH-repo als `.github/workflows/shared-sync.yml`. Die haalt op werkdagen (en met de hand) de mappen hierboven uit deze openbare repo en opent een PR als er iets is veranderd. De LH-eigenaren mergen die PR.
-2. Cloudflare Pages in het LH-account: root directory `platform`, build command `npm ci && npm run build`, output directory `dist/learning-heroes`, variabelen `MERK=learning-heroes` en `NODE_VERSION=22`. Alle pagina's staan in Astro; `OUDE_PAGINAS_DIR` is in de LH-repo niet nodig. Losse bestanden (starterset, migratietools, `thumb.png`) komen uit `inhoud/<laag>/bestanden/` en gaan ongewijzigd naar de site.
-3. Cloudflare Access op het domein en op `*.<project>.pages.dev`.
+2. Cloudflare Workers in het LH-account (Workers & Pages > importeer de repo): build command `cd platform && npm ci && npm run build`, deploy command `cd platform && npx wrangler deploy --assets=./dist/learning-heroes --name=ai-harnas --compatibility-date=2026-12-01` (preview: `npx wrangler versions upload` met dezelfde opties). `MERK` is standaard `learning-heroes`. Alle pagina's staan in Astro; `OUDE_PAGINAS_DIR` is in de LH-repo niet nodig. Losse bestanden (starterset, migratietools, `thumb.png`) komen uit `inhoud/<laag>/bestanden/` en gaan ongewijzigd naar de site.
+3. Cloudflare Access op het workers.dev-adres en de previews (scope All traffic), inloggen met een code per mail (One-time PIN), policy op e-maildomein `learningheroes.nl`.
+4. De starterpagina haalt repo en map van de starterset uit `starterBron` in `inhoud/<laag>/site/merk.json`; voor Learning Heroes is dat de private repo zelf. De roadmap-prompts verwijzen naar de ruwe bestanden in deze openbare repo, zodat Claude ze kan lezen.
 
 ## Afspraken
 

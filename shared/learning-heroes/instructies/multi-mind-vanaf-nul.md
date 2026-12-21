@@ -41,9 +41,9 @@ outdated: Bouwt drie lagen met een lokale Personal Mind en een vast reviewmoment
 
 ```bash
 mkdir -p ~/kennis && cd ~/kennis
-git clone --depth 1 --filter=blob:none --sparse https://github.com/learning-heroes-033/multi-mind-kennisbank.git multi-mind-starter
-cd multi-mind-starter && git sparse-checkout set starter
-ls starter/multi-mind
+git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git multi-mind-starter
+cd multi-mind-starter && git sparse-checkout set shared/learning-heroes/starter
+ls shared/learning-heroes/starter/multi-mind
 ```
 
 - Je ziet `organization-mind`, `project-template`, `personal-template`, `AGENTS.md`, `CLAUDE.md` en `README.md`. De map `.github` is verborgen; `ls -a` laat hem zien.
@@ -66,10 +66,10 @@ claude
 - Plak deze prompt. Vul je organisatie, profiel en eigenaren in:
 
 ```prompt
-Zet in deze lege repository een Multi-Mind op met de starterset in ~/kennis/multi-mind-starter/starter/multi-mind.
+Zet in deze lege repository een Multi-Mind op met de starterset in ~/kennis/multi-mind-starter/shared/learning-heroes/starter/multi-mind.
 Organisatie: <naam>. Profiel: <duo|klein|groot> + <licht|gemiddeld|streng>. Eigenaren (GitHub-logins): <login>, <login>. Domeinen (alleen bij gemiddeld of streng): <pad>: <login>.
 
-1. Lees eerst starter/README.md en daarna in de starterset AGENTS.md, organization-mind/INDEX.md en organization-mind/workflows/knowledge-review.md.
+1. Lees eerst shared/learning-heroes/starter/README.md en daarna in de starterset AGENTS.md, organization-mind/INDEX.md en organization-mind/workflows/knowledge-review.md.
 2. Kopieer de hele starterset, inclusief .github (cp -R <starterset>/. .). Heeft de repository al een main met commits, werk dan op branch setup/multi-mind.
 3. Zet de naam van de organisatie in README.md, AGENTS.md en organization-mind/organization.md. Verzin geen andere inhoud: laat de lege secties leeg.
 4. Rollen: bij licht verwijder je .github/kennis-rollen.voorbeeld.txt. Bij gemiddeld of streng hernoem je het naar .github/kennis-rollen.txt en vul je de eigenaren en domeinen in; laat de regel voor de inbox staan tenzij ik iets anders zeg.

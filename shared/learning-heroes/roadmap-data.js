@@ -1,6 +1,6 @@
 /* Afgeleid van ai-roadmap/roadmap-data.js door build.py: alleen Learning Heroes (klein team, gemiddelde toegang). Niet met de hand bewerken. */
 window.ROADMAP = {
-  "promptBron": "https://raw.githubusercontent.com/learning-heroes-033/multi-mind-kennisbank/main/",
+  "promptBron": "https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shared/learning-heroes/",
   "thema": {
     "git": {
       "titel": "Git en GitHub",
