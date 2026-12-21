@@ -2,12 +2,17 @@
 /**
  * Knop: een link in knopvorm.
  * soort: primair (themakleur --btn-*) of secundair (omlijnd). pijl: toont een pijl die bij hover opschuift.
- * rond: vierkante icoonknop van 44px (zoals "terug naar boven").
+ * rond: vierkante icoonknop van 44px (zoals "terug naar boven"). nieuwVenster: opent de link in een nieuw tabblad.
+ * Zonder href wordt het een <button> (bijv. Kopieer); extra attributen zoals data-copy gaan mee.
  */
-interface Props { href: string; soort?: 'primair' | 'secundair'; pijl?: boolean; rond?: boolean; label?: string; class?: string }
-const { href, soort = 'primair', pijl = false, rond = false, label, class: extra } = Astro.props;
+interface Props { href?: string; soort?: 'primair' | 'secundair'; pijl?: boolean; rond?: boolean; nieuwVenster?: boolean; label?: string; class?: string; [attr: string]: unknown }
+const { href, soort = 'primair', pijl = false, rond = false, nieuwVenster = false, label, class: extra, ...rest } = Astro.props;
+const klassen = ['btn', `btn-${soort === 'primair' ? 'primary' : 'secondary'}`, { rond }, extra];
+const doel = nieuwVenster ? { target: '_blank', rel: 'noopener' } : {};
 ---
-<a href={href} class:list={['btn', `btn-${soort === 'primair' ? 'primary' : 'secondary'}`, { rond }, extra]} aria-label={label}><slot />{pijl && <span class="arrow" aria-hidden="true">&rarr;</span>}</a>
+{href
+  ? <a href={href} class:list={klassen} aria-label={label} {...doel} {...rest}><slot />{pijl && <span class="arrow" aria-hidden="true">&rarr;</span>}</a>
+  : <button type="button" class:list={klassen} aria-label={label} {...rest}><slot />{pijl && <span class="arrow" aria-hidden="true">&rarr;</span>}</button>}
 
 <style>
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 17px 28px; border-radius: 999px; font-weight: 500; font-size: 16px; border: 1.5px solid var(--esp); transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease); }

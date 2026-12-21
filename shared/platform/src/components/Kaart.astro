@@ -1,0 +1,24 @@
+---
+/**
+ * Kaart: gewone kaart met een label, titel en tekst. De tekst mag links bevatten (in de accentkleur).
+ * Op een sectie met achtergrond papier wordt de kaart crème. dicht: kleinere ruimte tussen label, titel en tekst.
+ */
+import Pill from './Pill.astro';
+interface Props { label?: string; titel: string; tekst?: string; dicht?: boolean }
+const { label, titel, tekst, dicht = false } = Astro.props;
+---
+<div class:list={['kaart', { dicht }]}>
+  {label && <Pill>{label}</Pill>}
+  <h3>{titel}</h3>
+  {tekst && <p set:html={tekst} />}
+  <slot />
+</div>
+
+<style>
+  .kaart { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; align-content: start; gap: 12px; }
+  .dicht { gap: 8px; }
+  :global(.papier) .kaart { background: var(--cream); }
+  h3 { font-family: var(--f-head); font-weight: 600; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; }
+  p { font-size: 16px; color: var(--muted); }
+  p :global(a) { color: var(--accent); font-weight: 600; }
+</style>

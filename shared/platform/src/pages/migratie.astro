@@ -1,0 +1,41 @@
+---
+// Migratie: kennis uit oude chats nalopen en naar de juiste laag brengen.
+// Teksten in inhoud/<merk>/site/migratie.json, de stappen met prompts en tools in inhoud/<merk>/migratie/.
+// De tools zelf (migratie/tool.html, migratie/kennisreview.html) komen tijdens de overgang nog uit de oude map.
+import { getCollection, getEntry } from 'astro:content';
+import Pagina from '../layouts/Pagina.astro';
+import Hero from '../components/Hero.astro';
+import Ticket from '../components/Ticket.astro';
+import Knop from '../components/Knop.astro';
+import Sectie from '../components/Sectie.astro';
+import SectieKop from '../components/SectieKop.astro';
+import Raster from '../components/Raster.astro';
+import Kaart from '../components/Kaart.astro';
+import PromptLijst from '../components/PromptLijst.astro';
+import PromptKaart from '../components/PromptKaart.astro';
+
+const t = (await getEntry('site', 'migratie'))!.data as any;
+const stappen = (await getCollection('migratie')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+---
+<Pagina titel={t.titel} beschrijving={t.beschrijving} actief="migratie" pad="migratie.html" sectieLinks={t.menu} footer={{ label: t.footer }}>
+  <Hero badge={t.hero.eyebrow} titel={t.hero.titel} intro={t.hero.intro}>
+    <Fragment slot="knoppen">
+      {t.hero.knoppen.map((k: any) => <Knop href={k.href} soort={k.soort} pijl={k.soort === 'primair'}>{k.tekst}</Knop>)}
+    </Fragment>
+    <Ticket slot="zijkant" label={t.hero.ticket.label} cijfers={t.hero.ticket.cijfers} ariaLabel="Kort" />
+  </Hero>
+
+  <Sectie id="hoe" achtergrond="papier">
+    <SectieKop nr="01" {...t.secties.hoe} />
+    <Raster kolommen="4">
+      {t.kaarten.map((k: any) => <Kaart label={k.label} titel={k.titel} tekst={k.tekst} dicht />)}
+    </Raster>
+  </Sectie>
+
+  <Sectie id="teksten">
+    <SectieKop nr="02" {...t.secties.teksten} />
+    <PromptLijst>
+      {stappen.map(({ data: s, body }) => <PromptKaart id={s.anker} label={s.label} titel={s.titel} intro={s.intro} tekst={s.tool ? undefined : body} tool={s.tool} toolTitel={s.toolTitel} voorbeeld={s.voorbeeld} voorbeeldKeuzes={s.voorbeeldKeuzes} />)}
+    </PromptLijst>
+  </Sectie>
+</Pagina>

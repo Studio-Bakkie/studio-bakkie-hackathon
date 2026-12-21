@@ -32,6 +32,22 @@ export const collections = {
       laag: z.string(),
     }),
   }),
+  // Migratie: de stappen met een prompt om te kopiëren (tekst = de body) of een ingebedde tool.
+  migratie: defineCollection({
+    loader: lagen('migratie'),
+    schema: z.object({
+      volgorde: z.number(),
+      anker: z.string(),
+      label: z.string(),
+      titel: z.string(),
+      intro: z.string().optional(),
+      tool: z.string().optional(),
+      toolTitel: z.string().optional(),
+      voorbeeld: z.boolean().default(false),
+      voorbeeldKeuzes: z.record(z.string(), z.unknown()).optional(),
+      laag: z.string(),
+    }),
+  }),
   site: defineCollection({
     loader: lagen('site'),
     schema: z.object({}).passthrough(),

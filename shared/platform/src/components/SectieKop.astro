@@ -1,5 +1,5 @@
 ---
-/** SectieKop: genummerd label, titel en intro boven een sectie. De slot komt tussen titel en intro (bijv. een Label). */
+/** SectieKop: genummerd label, titel en intro boven een sectie. De slot komt tussen titel en intro (bijv. een Label). De intro mag links bevatten. */
 import Pill from './Pill.astro';
 interface Props { nr?: string; label: string; titel: string; intro?: string; donker?: boolean }
 const { nr, label, titel, intro, donker = false } = Astro.props;
@@ -8,7 +8,7 @@ const { nr, label, titel, intro, donker = false } = Astro.props;
   <Pill num={nr} soort={donker ? 'donker' : 'licht'}>{label}</Pill>
   <h2>{titel}</h2>
   <slot />
-  {intro && <p>{intro}</p>}
+  {intro && <p set:html={intro} />}
 </div>
 
 <style>
