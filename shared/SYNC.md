@@ -11,6 +11,8 @@ De hackathonrepo (`shared/`) is de bron van het platform en de gedeelde inhoud. 
 | `shared/inhoud/basis/` | `inhoud/basis/` | hackathon → LH |
 | `shared/inhoud/learning-heroes/` | `inhoud/learning-heroes/` | hackathon → LH |
 | `shared/learning-heroes/{posts,instructies,slides}`, `posts.json`, `themas.json`, `tools.json` (overgang) | `inhoud/learning-heroes/research/` | hackathon → LH |
+| `shared/learning-heroes/roadmap-data.js` (overgang) | `inhoud/learning-heroes/roadmap/` | hackathon → LH |
+| `shared/learning-heroes/{starter,migratie}/`, `thumb.png` (overgang) | `inhoud/learning-heroes/bestanden/` | hackathon → LH |
 | (bestaat hier niet) | `inhoud/learning-heroes-prive/` | alleen LH, gaat nooit terug |
 
 De LH-repo heeft dus dezelfde indeling als `shared/` hier. Het platform vindt `../thema` en `../inhoud` vanuit `platform/` zonder extra instellingen.
@@ -18,7 +20,7 @@ De LH-repo heeft dus dezelfde indeling als `shared/` hier. Het platform vindt `.
 ## Hoe
 
 1. Zet `shared/platform/sync/lh-sync.yml` in de LH-repo als `.github/workflows/shared-sync.yml`. Die haalt op werkdagen (en met de hand) de mappen hierboven uit deze openbare repo en opent een PR als er iets is veranderd. De LH-eigenaren mergen die PR.
-2. Cloudflare Pages in het LH-account: root directory `platform`, build command `npm ci && npm run build`, output directory `dist/learning-heroes`, variabelen `MERK=learning-heroes` en `NODE_VERSION=22`. Tijdens de overgang zet `OUDE_PAGINAS_DIR` naar een map met de oude pagina's, of laat hem leeg tot alle pagina's in Astro staan.
+2. Cloudflare Pages in het LH-account: root directory `platform`, build command `npm ci && npm run build`, output directory `dist/learning-heroes`, variabelen `MERK=learning-heroes` en `NODE_VERSION=22`. Alle pagina's staan in Astro; `OUDE_PAGINAS_DIR` is in de LH-repo niet nodig. Losse bestanden (starterset, migratietools, `thumb.png`) komen uit `inhoud/<laag>/bestanden/` en gaan ongewijzigd naar de site.
 3. Cloudflare Access op het domein en op `*.<project>.pages.dev`.
 
 ## Afspraken

@@ -45,6 +45,7 @@ export default function overgang() {
           const kandidaten = [];
           if (rel.startsWith('thema/')) kandidaten.push(path.join(THEMA_DIR, rel.slice(6)));
           if (rel.startsWith('slides/img/')) for (const laag of [...LAGEN].reverse()) kandidaten.push(path.join(INHOUD_DIR, laag, 'research', rel));
+          for (const laag of [...LAGEN].reverse()) kandidaten.push(path.join(INHOUD_DIR, laag, 'bestanden', rel));
           kandidaten.push(path.join(OUDE_PAGINAS_DIR, rel));
           const pad = kandidaten.find((k) => fs.existsSync(k) && fs.statSync(k).isFile());
           if (!pad || NIET_MEE.has(path.basename(pad))) return next();
@@ -60,11 +61,18 @@ export default function overgang() {
           const img = path.join(INHOUD_DIR, laag, 'research/slides/img');
           if (fs.existsSync(img)) { fs.mkdirSync(path.join(uit, 'slides/img'), { recursive: true }); kopieer(img, path.join(uit, 'slides/img'), new Set()); }
         }
+        // Het thema (de losse tools, zoals migratie/tool.html, linken naar thema/<merk>.css).
+        fs.mkdirSync(path.join(uit, 'thema'), { recursive: true });
+        kopieer(THEMA_DIR, path.join(uit, 'thema'), new Set());
+        const astro = new Set(fs.readdirSync(uit).map((n) => path.join(uit, n)));
+        // Losse bestanden per laag (inhoud/<laag>/bestanden/): starterset, migratietools, thumb.png. Een latere laag wint.
+        for (const laag of [...LAGEN].reverse()) {
+          const map = path.join(INHOUD_DIR, laag, 'bestanden');
+          if (fs.existsSync(map)) { kopieer(map, uit, astro); logger.info(`bestanden uit ${laag} toegevoegd`); }
+        }
         if (!fs.existsSync(OUDE_PAGINAS_DIR)) { logger.info(`geen oude pagina's in ${OUDE_PAGINAS_DIR}`); return; }
         const bestaand = new Set(fs.readdirSync(uit).map((n) => path.join(uit, n)));
         kopieer(OUDE_PAGINAS_DIR, uit, bestaand);
-        fs.mkdirSync(path.join(uit, 'thema'), { recursive: true });
-        kopieer(THEMA_DIR, path.join(uit, 'thema'), new Set());
         logger.info(`oude pagina's uit ${OUDE_PAGINAS_DIR} toegevoegd`);
       },
     },

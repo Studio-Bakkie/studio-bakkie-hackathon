@@ -34,6 +34,14 @@ jobs:
             for d in posts instructies slides; do rsync -a --delete "/tmp/bron/shared/learning-heroes/$d/" "inhoud/learning-heroes/research/$d/"; done
             for f in posts.json themas.json tools.json; do cp "/tmp/bron/shared/learning-heroes/$f" inhoud/learning-heroes/research/; done
           fi
+          # Overgang: de AI-roadmap-data, de starterset, de migratietools en de deelafbeelding staan ook nog in de oude
+          # klantmap. Hier komen ze in inhoud/learning-heroes/roadmap/ en inhoud/learning-heroes/bestanden/.
+          if [ ! -d /tmp/bron/shared/inhoud/learning-heroes/bestanden ]; then
+            mkdir -p inhoud/learning-heroes/roadmap inhoud/learning-heroes/bestanden
+            cp /tmp/bron/shared/learning-heroes/roadmap-data.js inhoud/learning-heroes/roadmap/
+            for d in starter migratie; do rsync -a --delete "/tmp/bron/shared/learning-heroes/$d/" "inhoud/learning-heroes/bestanden/$d/"; done
+            cp /tmp/bron/shared/learning-heroes/thumb.png inhoud/learning-heroes/bestanden/
+          fi
       - name: PR openen
         env:
           GH_TOKEN: ${{ github.token }}
