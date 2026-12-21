@@ -1,0 +1,96 @@
+---
+/**
+ * InstructieKop: de lichte kop van een instructie (foam met stippen, als een werkblad). Terugknop, link naar het artikel,
+ * badge, titel, melding Outdated, samenvatting, thema's, de kaart "Voor je begint" en de voortgangsbalk.
+ * Het script zet de voortgang (li.on, li.now en "0 / N gedaan") per bezoeker.
+ */
+import Label from '../Label.astro';
+import iconen from '../../data/thema-iconen.json';
+import { datum } from '../../lib/datum';
+interface Instructie { slug: string; titel: string; samenvatting: string; bijgewerkt: string; themas: string[]; stappen: number; duur?: string; nodig?: string[]; outdated?: string }
+interface Props { ins: Instructie; artikel?: { slug: string }; themaNaam: (s: string) => string }
+const { ins, artikel, themaNaam } = Astro.props;
+const ico = iconen as Record<string, string>;
+// "30 minuten, plus wachten op IT" wordt kern "30 minuten" met de rest als noot eronder
+function splitDuur(d: string): [string, string] {
+  const m = d.match(/^\s*(\d+(?:[-–]\d+)?\s*(?:min(?:uten)?|uur|u)\b|een\s+(?:dagdeel|middag|ochtend|dag|uur))\s*,?\s*(.*)$/i);
+  if (m) return [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1)];
+  const i = d.indexOf(',');
+  return i > 0 ? [d.slice(0, i).trim(), d.slice(i + 1).trim()] : [d, ''];
+}
+const [kern, rest] = ins.duur ? splitDuur(ins.duur) : ['', ''];
+const nr = (n: number) => String(n).padStart(2, '0');
+---
+<header class="instr-hero">
+  <div class="wrap instr-head">
+    <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Overzicht</a>{artikel && <a href={`#${artikel.slug}`} class="btn btn-esp">Waarom? Lees het artikel <span class="arrow" aria-hidden="true">&rarr;</span></a>}</div>
+    <div class="instr-cols">
+      <div class="instr-main">
+        <div class="instr-kicker"><span class="instr-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Instructie</span><Label toon="esp">Handleiding · stap voor stap</Label></div>
+        <h1>{ins.titel}</h1>
+        {ins.outdated && <p class="od-banner" role="note"><b>OUTDATED</b>{ins.outdated} Gebruik dit niet als instructiebron tot het is bijgewerkt.</p>}
+        <p class="lead">{ins.samenvatting}</p>
+        <div class="chips">{ins.themas.map((t) => <button class="tag" data-thema={t}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico[t] ?? ''} />{themaNaam(t)}</button>)}</div>
+      </div>
+      <aside class="instr-prep" aria-label="Voor je begint">
+        <Label>Voor je begint</Label>
+        <dl class="instr-facts">
+          <div><dt>Stappen</dt><dd>{ins.stappen}</dd></div>
+          {kern && <div><dt>Duur</dt><dd>{kern}</dd>{rest && <p class="fact-note">{rest}</p>}</div>}
+        </dl>
+        {ins.nodig?.length ? <div class="instr-need"><Label>Je hebt nodig</Label><ul>{ins.nodig.map((n) => <li>{n}</li>)}</ul></div> : null}
+        <Label class="instr-upd">Bijgewerkt {datum(ins.bijgewerkt)}</Label>
+      </aside>
+    </div>
+    <div class="instr-track">
+      <Label>Voortgang</Label>
+      <ol>{Array.from({ length: ins.stappen }, (_, n) => <li><button type="button" data-jump={n + 1} aria-label={`Naar stap ${n + 1}`}>{nr(n + 1)}</button></li>)}</ol>
+      <Label class="done-count" aria-live="polite">0 / {ins.stappen} gedaan</Label>
+    </div>
+  </div>
+</header>
+
+<style>
+  .instr-hero { position: relative; background-color: var(--foam); background-image: radial-gradient(rgba(var(--esp-rgb),.16) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; color: var(--esp); border-bottom: 1.5px solid var(--esp); }
+  .instr-head { padding-block: clamp(36px, 5vw, 64px) 0; }
+  .instr-cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; align-items: start; margin-top: 36px; }
+  .instr-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .instr-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 10px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
+  .instr-hero h1 { font-size: clamp(36px, 4.6vw, 60px); margin-top: 22px; max-width: 14em; text-wrap: balance; }
+  .instr-hero .lead { color: var(--esp); opacity: .8; max-width: 34em; margin-top: 18px; }
+  .instr-hero .chips { margin-top: 24px; flex-wrap: wrap; }
+  .instr-hero .tag { gap: 7px; background: rgba(255,255,255,.7); color: var(--esp); border: 1px solid rgba(var(--esp-rgb),.14); transition: background-color .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .instr-hero .tag:hover { background: var(--paper); transform: rotate(-3deg); }
+  .instr-hero .btn-esp { background: var(--esp); color: var(--foam); }
+  .instr-hero .btn-esp:hover { background: var(--esp-hover); border-color: var(--esp-hover); }
+  .instr-prep { display: grid; gap: 14px; padding: 26px; border-radius: 20px; background: var(--paper); border: 1.5px solid var(--esp); box-shadow: 6px 6px 0 var(--esp); }
+  .instr-facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; align-items: start; }
+  .instr-facts .fact-note { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .instr-facts div { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--cream); }
+  .instr-facts dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .instr-facts dd { font-family: var(--f-head); font-weight: 700; font-size: 26px; line-height: 1.1; }
+  .instr-need { display: grid; gap: 8px; padding-top: 4px; }
+  .instr-need ul { list-style: none; display: grid; gap: 8px; }
+  .instr-need li { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 10px; align-items: start; font-size: 15px; line-height: 1.4; }
+  .instr-need li::before { content: ""; width: 16px; height: 16px; margin-top: 2px; border-radius: 5px; border: 1.5px solid var(--esp); }
+  .instr-prep > :global(.instr-upd) { border-top: 1px solid var(--line); }
+  .instr-track { display: flex; align-items: center; gap: 16px; margin-top: 44px; padding: 18px 0 22px; border-top: 1.5px dashed rgba(var(--esp-rgb),.3); }
+  .instr-track ol { list-style: none; display: flex; flex: 1; gap: 6px; min-width: 0; }
+  .instr-track li { flex: 1; min-width: 0; }
+  .instr-track li button { display: grid; place-items: center; width: 100%; height: 34px; border-radius: 8px; background: rgba(255,255,255,.65); border: 1.5px solid rgba(var(--esp-rgb),.2); font-family: var(--f-mono); font-size: 12px; color: var(--muted); transition: background-color .2s var(--ease), border-color .2s, color .2s; }
+  .instr-track li button:hover { border-color: var(--esp); color: var(--esp); }
+  .instr-track li.now button { border-color: var(--esp); background: var(--paper); color: var(--esp); }
+  .instr-track li.on button { background: var(--esp); border-color: var(--esp); color: var(--foam); }
+  .instr-track > :global(.done-count) { white-space: nowrap; }
+  @media (max-width: 1000px) {
+    .instr-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .instr-prep { max-width: 520px; }
+  }
+  @media (max-width: 600px) {
+    .instr-prep { box-shadow: 4px 4px 0 var(--esp); padding: 20px; }
+    .instr-track { flex-wrap: wrap; gap: 10px 16px; }
+    .instr-track ol { order: 3; flex-basis: 100%; }
+    .instr-track li button { height: 28px; font-size: 11px; }
+  }
+
+</style>

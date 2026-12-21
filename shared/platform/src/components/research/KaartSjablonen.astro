@@ -4,6 +4,7 @@ import ArtikelKaart from './ArtikelKaart.astro';
 import DeckKaart from './DeckKaart.astro';
 import InstructieKaart from './InstructieKaart.astro';
 import ArtikelKop from './ArtikelKop.astro';
+import InstructieKop from './InstructieKop.astro';
 import ResearchKop from './ResearchKop.astro';
 import ResearchSectieKop from './ResearchSectieKop.astro';
 import UitgelichtKaart from './UitgelichtKaart.astro';
@@ -21,3 +22,4 @@ const kopIds: Record<string, string> = { artikelen: 'list-h', slides: 'deck-h', 
 {d.decks.map((x) => <template id={`kaart-deck-${x.slug}`}><DeckKaart {...x} /></template>)}
 {d.instructies.map((x) => <template id={`kaart-instructie-${x.slug}`}><InstructieKaart {...x} /></template>)}
 {d.posts.map((p) => <template id={`kop-artikel-${p.slug}`}><ArtikelKop p={p} decks={d.decks.filter((x) => x.artikel === p.slug)} instructies={d.instructies.filter((x) => x.artikel === p.slug)} themaNaam={naam} /></template>)}
+{d.instructies.map((x) => <template id={`kop-instructie-${x.slug}`}><InstructieKop ins={x} artikel={d.posts.find((p) => p.slug === x.artikel)} themaNaam={naam} /></template>)}

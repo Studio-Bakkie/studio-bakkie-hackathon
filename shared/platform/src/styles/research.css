@@ -712,50 +712,7 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 }
 /* Header van een artikel: zie components/research/ArtikelKop.astro */
 /* ---------- Instructies: een artikel teruggebracht tot acties ---------- */
-/* Header van een instructie: foam met een ruitjespatroon als werkblad, zodat hij niet op een artikel lijkt */
-.instr-hero { position: relative; background-color: var(--foam); background-image: radial-gradient(rgba(var(--esp-rgb),.16) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; color: var(--esp); border-bottom: 1.5px solid var(--esp); }
-.instr-head { padding-block: clamp(36px, 5vw, 64px) 0; }
-.instr-cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; align-items: start; margin-top: 36px; }
-.instr-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.instr-kicker > .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--esp); opacity: .7; }
-.instr-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 10px; background: var(--esp); color: var(--foam); font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
-.instr-hero h1 { font-size: clamp(36px, 4.6vw, 60px); margin-top: 22px; max-width: 14em; text-wrap: balance; }
-.instr-hero .lead { color: var(--esp); opacity: .8; max-width: 34em; margin-top: 18px; }
-.instr-hero .chips { margin-top: 24px; flex-wrap: wrap; }
-.instr-hero .tag { gap: 7px; background: rgba(255,255,255,.7); color: var(--esp); border: 1px solid rgba(var(--esp-rgb),.14); transition: background-color .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
-.instr-hero .tag:hover { background: var(--paper); transform: rotate(-3deg); }
-.instr-hero .btn-esp { background: var(--esp); color: var(--foam); }
-.instr-hero .btn-esp:hover { background: var(--esp-hover); border-color: var(--esp-hover); }
-.instr-prep { display: grid; gap: 14px; padding: 26px; border-radius: 20px; background: var(--paper); border: 1.5px solid var(--esp); box-shadow: 6px 6px 0 var(--esp); }
-.instr-prep > .mono, .instr-need > .mono, .instr-track > .mono { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.instr-facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; align-items: start; }
-.instr-facts .fact-note { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--muted); }
-.instr-facts div { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--cream); }
-.instr-facts dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.instr-facts dd { font-family: var(--f-head); font-weight: 700; font-size: 26px; line-height: 1.1; }
-.instr-need { display: grid; gap: 8px; padding-top: 4px; }
-.instr-need ul { list-style: none; display: grid; gap: 8px; }
-.instr-need li { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 10px; align-items: start; font-size: 15px; line-height: 1.4; }
-.instr-need li::before { content: ""; width: 16px; height: 16px; margin-top: 2px; border-radius: 5px; border: 1.5px solid var(--esp); }
-.instr-upd { font-size: 12px; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
-.instr-track { display: flex; align-items: center; gap: 16px; margin-top: 44px; padding: 18px 0 22px; border-top: 1.5px dashed rgba(var(--esp-rgb),.3); }
-.instr-track ol { list-style: none; display: flex; flex: 1; gap: 6px; min-width: 0; }
-.instr-track li { flex: 1; min-width: 0; }
-.instr-track li button { display: grid; place-items: center; width: 100%; height: 34px; border-radius: 8px; background: rgba(255,255,255,.65); border: 1.5px solid rgba(var(--esp-rgb),.2); font-family: var(--f-mono); font-size: 12px; color: var(--muted); transition: background-color .2s var(--ease), border-color .2s, color .2s; }
-.instr-track li button:hover { border-color: var(--esp); color: var(--esp); }
-.instr-track li.now button { border-color: var(--esp); background: var(--paper); color: var(--esp); }
-.instr-track li.on button { background: var(--esp); border-color: var(--esp); color: var(--foam); }
-.instr-track .done-count { white-space: nowrap; font-size: 13px; color: var(--esp); }
-@media (max-width: 1000px) {
-  .instr-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .instr-prep { max-width: 520px; }
-}
-@media (max-width: 600px) {
-  .instr-prep { box-shadow: 4px 4px 0 var(--esp); padding: 20px; }
-  .instr-track { flex-wrap: wrap; gap: 10px 16px; }
-  .instr-track ol { order: 3; flex-basis: 100%; }
-  .instr-track li button { height: 28px; font-size: 11px; }
-}
+/* Header van een instructie: zie components/research/InstructieKop.astro */
 .instr-sec { padding-block: 8px 112px; }
 .instr-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
 .instr-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 48px 96px; }
@@ -836,17 +793,16 @@ mark { background: var(--foam); color: var(--esp); border-radius: 4px; padding: 
 /* Paginanavigatie: de secties van deze pagina zitten achter één knop naast de paginawissel,
    zodat lange lijsten de navigatie niet breken. Werkt op elke schermbreedte hetzelfde. */
 /* Labels: kleine eyebrow-teksten boven een titel staan als label, zoals op learningheroes.nl */
-.step .mono, .mw .mono, .ex-links small, .s-overzicht .slide-body h3, .blok h3, .phases .level small, .track small, .instr-prep > .mono, .instr-need > .mono, .instr-track > .mono {
+.step .mono, .mw .mono, .ex-links small, .s-overzicht .slide-body h3, .blok h3, .phases .level small, .track small {
   display: inline-flex; align-items: center; justify-self: start; width: fit-content;
   padding: 5px 11px; border-radius: 999px; background: var(--foam); color: var(--accent-dark);
   font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; opacity: 1;
 }
-.st-label, .instr-kicker > .mono {
+.st-label {
   display: inline-flex; align-items: center; justify-self: start; width: fit-content;
   padding: 5px 11px; border-radius: 999px; background: rgba(var(--foam-rgb),.14); color: var(--foam);
   font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; opacity: 1;
 }
-.instr-kicker > .mono { background: var(--esp); color: var(--foam); }
 .od-tag, .meta .od-tag, .deck-title .od-tag { display: inline-block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--fout-bg-2); color: var(--fout); border: 1px solid var(--fout-rand); vertical-align: middle; }
 .od-banner { background: var(--fout-bg); border: 1px solid var(--fout-rand); color: var(--fout-donker); border-radius: 14px; padding: 12px 16px; font-size: 15px; line-height: 1.5; margin: 12px 0; }
 .od-banner b { font-family: var(--f-mono); letter-spacing: .06em; margin-right: 6px; }

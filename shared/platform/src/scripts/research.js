@@ -285,7 +285,6 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
 
   const DOC_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
   const SLIDES_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>';
-  const CLIP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>';
   async function renderArticle(p, sec) {
     const hlTerms = searchHl; searchHl = null;
     app.innerHTML = `
@@ -870,46 +869,12 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
   const CHECK_SVG = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="box" x="3" y="3" width="18" height="18" rx="5"/><path class="tick" fill="none" d="m8 12.5 2.5 2.5L16 9.5"/></svg>';
 
   // Duur in de kaart: het korte deel groot ("60 min", "Een dagdeel"), de toelichting klein eronder
-  const splitDuur = d => {
-    const m = d.match(/^\s*(\d+(?:[-–]\d+)?\s*(?:min(?:uten)?|uur|u)\b|een\s+(?:dagdeel|middag|ochtend|dag|uur))\s*,?\s*(.*)$/i);
-    if (m) return [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1)];
-    const i = d.indexOf(',');
-    return i > 0 ? [d.slice(0, i).trim(), d.slice(i + 1).trim()] : [d, ''];
-  };
   async function renderInstr(ins, startAt) {
     const hlTerms = searchHl; searchHl = null;
-    const art = ins.artikel && data.posts.find(p => p.slug === ins.artikel);
     app.innerHTML = `
       <div class="read-progress" aria-hidden="true"><i></i></div>
       <article>
-        <header class="instr-hero">
-          <div class="wrap instr-head">
-            <div class="head-actions"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Overzicht</a>${art ? `<a href="#${esc(art.slug)}" class="btn btn-esp">Waarom? Lees het artikel <span class="arrow" aria-hidden="true">&rarr;</span></a>` : ''}</div>
-            <div class="instr-cols">
-              <div class="instr-main">
-                <div class="instr-kicker"><span class="instr-badge">${CLIP_SVG}Instructie</span><span class="mono">Handleiding · stap voor stap</span></div>
-                <h1>${esc(ins.titel)}</h1>
-                ${odBanner(ins)}
-                <p class="lead">${esc(ins.samenvatting)}</p>
-                <div class="chips">${ins.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
-              </div>
-              <aside class="instr-prep" aria-label="Voor je begint">
-                <span class="mono">Voor je begint</span>
-                <dl class="instr-facts">
-                  <div><dt>Stappen</dt><dd>${ins.stappen}</dd></div>
-                  ${ins.duur ? (([kern, rest]) => `<div><dt>Duur</dt><dd>${esc(kern)}</dd>${rest ? `<p class="fact-note">${esc(rest)}</p>` : ''}</div>`)(splitDuur(ins.duur)) : ''}
-                </dl>
-                ${ins.nodig?.length ? `<div class="instr-need"><span class="mono">Je hebt nodig</span><ul>${ins.nodig.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
-                <p class="instr-upd mono">Bijgewerkt ${fmt(ins.bijgewerkt)}</p>
-              </aside>
-            </div>
-            <div class="instr-track">
-              <span class="mono">Voortgang</span>
-              <ol>${Array.from({ length: ins.stappen }, (_, n) => `<li><button type="button" data-jump="${n + 1}" aria-label="Naar stap ${n + 1}">${String(n + 1).padStart(2, '0')}</button></li>`).join('')}</ol>
-              <span class="done-count mono" aria-live="polite">0 / ${ins.stappen} gedaan</span>
-            </div>
-          </div>
-        </header>
+        ${sjabloon(`kop-instructie-${ins.slug}`)}
         <div class="wrap instr-body">
           <nav class="rail" aria-label="Stappen"><span class="mono pill">Stappen</span></nav>
           <div class="steps"><p class="loading" style="padding:0">Instructie laden...</p></div>
