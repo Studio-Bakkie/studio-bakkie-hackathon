@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INHOUD_DIR, LAGEN, OUDE_BASIS_DIR, OUDE_PAGINAS_DIR, THEMA_DIR } from './paden.mjs';
 
-const NIET_MEE = new Set(['CLAUDE.md', 'build.py', 'README.md', '.DS_Store']);
+const NIET_MEE = new Set(['CLAUDE.md', 'build.py', 'README.md', '.DS_Store', 'maak.mjs']);
 
 // Kopieert een map. Zonder overschrijf blijft een bestand dat er al staat (van Astro of van een specifiekere laag) staan.
 function kopieer(van, naar, overschrijf = false) {
