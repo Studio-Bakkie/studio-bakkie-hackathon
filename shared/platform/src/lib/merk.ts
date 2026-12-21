@@ -21,6 +21,8 @@ export interface SiteInstellingen {
   siteUrl: string;
   paginas: Pagina[];
   footerLinks: { tekst: string; href: string }[];
+  /** Waar de starterset staat, voor het clone-commando en de GitHub-links op de starterpagina. */
+  starterBron: { repo: string; tak: string; map: string };
 }
 
 export function merk(): Merk {

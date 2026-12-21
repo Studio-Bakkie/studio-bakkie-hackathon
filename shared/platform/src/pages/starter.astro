@@ -13,9 +13,14 @@ import Pill from '../components/Pill.astro';
 import MapKaart from '../components/MapKaart.astro';
 import '../styles/starter.css';
 import script from '../scripts/starter.js?raw';
+import { site } from '../lib/merk';
 
 const t = (await getEntry('site', 'starter'))!.data as any;
 const kop = (id: string) => { const { kaarten, aanvullingen, ...k } = t.secties[id]; return k; };
+// Waar de starterset staat (repo, tak, map): merkinstelling starterBron in inhoud/<laag>/site/merk.json.
+const { starterBron: sb } = await site();
+const ghMap = `https://github.com/${sb.repo}/tree/${sb.tak}/${sb.map}`;
+const ghBestand = `https://github.com/${sb.repo}/blob/${sb.tak}/${sb.map}/`;
 ---
 <Pagina titel={t.titel} beschrijving={t.beschrijving} actief="starter" pad="starter.html" sectieLinks={t.menu} footer={{ label: t.footer }}>
   <Hero badge={t.hero.eyebrow} titel={t.hero.titel} intro={t.hero.intro}>
@@ -61,9 +66,9 @@ gh repo clone Learning-Heroes-033/multi-mind</code></pre>
 </div></div></li>
           <li class="lh-step"><div class="lh-step-text"><h3>De starterset erin zetten</h3><p>Haalt alleen de starterset op en kopieert de Learning Heroes-variant, inclusief .github. In hetzelfde Terminal-venster als de vorige stap.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code>cd "$KENNIS"
-git clone --depth 1 --filter=blob:none --sparse https://github.com/learning-heroes-033/multi-mind-kennisbank.git multi-mind-starter
-cd multi-mind-starter &amp;&amp; git sparse-checkout set starter
-cp -R "$KENNIS"/multi-mind-starter/starter/learning-heroes/multi-mind/. "$KENNIS"/multi-mind/
+gh repo clone {sb.repo} multi-mind-starter -- --depth 1 --filter=blob:none --sparse
+cd multi-mind-starter &amp;&amp; git sparse-checkout set {sb.map}
+cp -R "$KENNIS"/multi-mind-starter/{sb.map}/learning-heroes/multi-mind/. "$KENNIS"/multi-mind/
 cd "$KENNIS"/multi-mind &amp;&amp; claude</code></pre>
 </div></div></li>
           <li class="lh-step"><div class="lh-step-text"><h3>Logins invullen en de eerste versie pushen</h3><p>Een lege repo heeft nog geen main, dus de eerste versie gaat direct naar main. Daarna gaat alles via pull requests.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
@@ -261,12 +266,12 @@ Verzin niets en voeg geen punten samen over bestanden heen.</code></pre>
   <Sectie id="bestanden" achtergrond="papier">
     <SectieKop {...kop('bestanden')} />
       <div class="fb">
-        <nav class="fb-tree" id="fb-tree" aria-label="Bestanden in de starterset"><p class="fb-dir">Bestanden laden&hellip;</p></nav>
+        <nav class="fb-tree" id="fb-tree" aria-label="Bestanden in de starterset" data-gh={ghBestand} data-gh-map={ghMap}><p class="fb-dir">Bestanden laden&hellip;</p></nav>
         <div class="fb-view">
-          <div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono" id="fb-path">&nbsp;</span><a class="fb-gh" id="fb-gh" href="https://github.com/learning-heroes-033/multi-mind-kennisbank/tree/main/starter" target="_blank" rel="noopener">GitHub &rarr;</a><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+          <div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono" id="fb-path">&nbsp;</span><a class="fb-gh" id="fb-gh" href={ghMap} target="_blank" rel="noopener">GitHub &rarr;</a><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
 <pre><code id="fb-code"></code></pre>
           </div>
-          <p class="fb-note">De workflow in <code>.github/workflows/</code> doet pas iets als hij in de root van je eigen repository staat. Alles staat ook op <a href="https://github.com/learning-heroes-033/multi-mind-kennisbank/tree/main/starter" target="_blank" rel="noopener">GitHub</a>.</p>
+          <p class="fb-note">De workflow in <code>.github/workflows/</code> doet pas iets als hij in de root van je eigen repository staat. Alles staat ook op <a href={ghMap} target="_blank" rel="noopener">GitHub</a>.</p>
         </div>
       </div>
   </Sectie>

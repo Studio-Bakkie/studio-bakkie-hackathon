@@ -24,8 +24,8 @@ Kies eerst de map waarin je kennisrepositories komen. `~/kennis` is de standaard
 ```bash
 KENNIS=~/kennis
 mkdir -p "$KENNIS" && cd "$KENNIS"
-git clone --depth 1 --filter=blob:none --sparse https://github.com/learning-heroes-033/multi-mind-kennisbank.git multi-mind-starter
-cd multi-mind-starter && git sparse-checkout set starter
+git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git multi-mind-starter
+cd multi-mind-starter && git sparse-checkout set shared/learning-heroes/starter
 ```
 
 Kopieer daarna naar je eigen lege repository, inclusief de verborgen map `.github`. Doe dit in hetzelfde Terminal-venster, zodat `$KENNIS` nog bekend is:
@@ -33,14 +33,14 @@ Kopieer daarna naar je eigen lege repository, inclusief de verborgen map `.githu
 ```bash
 cd "$KENNIS"
 gh repo clone <organisatie>/multi-mind
-cp -R multi-mind-starter/starter/multi-mind/. multi-mind/
+cp -R multi-mind-starter/shared/learning-heroes/starter/multi-mind/. multi-mind/
 ```
 
 Gebruik je de kennisflow voor Claude Code, geef dezelfde map dan mee aan het installatiescript: `install.sh --root "$KENNIS"`. Verplaats je de map later, draai het script dan opnieuw met de nieuwe map.
 
 Staan de bestanden al in een map en is de repository op GitHub nog leeg? Koppel die map dan in plaats van te clonen (`git init -b main`, `git remote add origin ...`, `git push -u origin main`).
 
-Zonder git: elk bestand uit `bestanden.txt` staat op `https://raw.githubusercontent.com/learning-heroes-033/multi-mind-kennisbank/main/starter/multi-mind/<pad>`.
+Zonder git: elk bestand uit `bestanden.txt` staat op `https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shared/learning-heroes/starter/multi-mind/<pad>`.
 
 ## Daarna
 

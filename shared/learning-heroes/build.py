@@ -329,8 +329,9 @@ THEMA_KLEUREN = {
     "#2A1D17": "var(--esp)", "#E4572E": "var(--accent)", "#C99A4B": "var(--label-goud)",
     "#7A8F5A": "var(--label-groen)", "#8A7262": "var(--esp-shadow)",
 }
-# Waar de prompts van de roadmap de instructies ophalen: de openbare kennisbank van Learning Heroes.
-PROMPT_BRON = "https://raw.githubusercontent.com/learning-heroes-033/multi-mind-kennisbank/main/"
+# Waar de prompts van de roadmap de instructies ophalen: de ruwe bestanden in deze openbare repo, zodat Claude ze kan lezen,
+# ook als de site zelf achter een login staat (Cloudflare Access). De oude openbare kennisbank gaat uit.
+PROMPT_BRON = "https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shared/learning-heroes/"
 
 
 def write_roadmap() -> None:

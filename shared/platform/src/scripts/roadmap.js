@@ -10,7 +10,8 @@
       };
   const toLink = l => { const [path, k] = (LINK[l.soort] || LINK.artikel)(l.slug); return { href: BASE + path, local: path, t: l.titel, k, only: l.alleenVoor, soort: l.soort || 'artikel', slug: l.slug }; };
   // Ruwe markdown van een link, zodat Claude de instructie zelf kan lezen
-  const RAW = D.promptBron || 'https://raw.githubusercontent.com/learning-heroes-033/multi-mind-kennisbank/main/';
+  // Openbare ruwe bestanden, zodat Claude ze kan lezen, ook als de site zelf achter een login staat.
+  const RAW = D.promptBron || 'https://raw.githubusercontent.com/Studio-Bakkie/studio-bakkie-hackathon/main/shared/learning-heroes/';
   const RAW_PATH = { instructie: 'instructies/', artikel: 'posts/' };
   const rawOf = l => { const [slug, nr] = l.slug.split('/'); return { url: RAW + (RAW_PATH[l.soort] || RAW_PATH.artikel) + slug + '.md', nr }; };
   const LABELS = Object.fromEntries(Object.entries(D.thema).map(([k, v]) => [k, { t: v.titel, c: v.kleur }]));

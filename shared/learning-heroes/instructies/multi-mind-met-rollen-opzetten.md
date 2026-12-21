@@ -31,8 +31,8 @@ gh repo create <organisatie>/multi-mind --private --clone
 
 ```bash
 cd ~/kennis
-git clone --depth 1 --filter=blob:none --sparse https://github.com/learning-heroes-033/multi-mind-kennisbank.git multi-mind-starter
-cd multi-mind-starter && git sparse-checkout set starter
+git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git multi-mind-starter
+cd multi-mind-starter && git sparse-checkout set shared/learning-heroes/starter
 ```
 
 - De starterset bevat de skills, de workflow, de scripts voor de rollen en een voorbeeld-rollenbestand. Er staat geen kennis van een andere organisatie in.
@@ -43,7 +43,7 @@ cd multi-mind-starter && git sparse-checkout set starter
 - Plak deze prompt:
 
 ```prompt
-Zet in deze lege repository een Multi-Mind op, met de starterset in ~/kennis/multi-mind-starter/starter/multi-mind.
+Zet in deze lege repository een Multi-Mind op, met de starterset in ~/kennis/multi-mind-starter/shared/learning-heroes/starter/multi-mind.
 Kopieer de structuur en de werkwijze:
 - organization-mind/ met INDEX.md, README.md en lege organization.md, standards/, workflows/, knowledge/ en inbox/ (met inbox/archive/).
 - organization-mind/skills/ (knowledge-pull, knowledge-push, knowledge-review) en workflows/knowledge-review.md, ongewijzigd.

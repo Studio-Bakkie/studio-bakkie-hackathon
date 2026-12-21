@@ -1,4 +1,9 @@
 {
   "kortNaam": "AI Harnas",
-  "siteUrl": "https://learning-heroes-033.github.io/multi-mind-kennisbank/"
+  "siteUrl": "https://ai-harnas.learning-heroes.workers.dev/",
+  "starterBron": {
+    "repo": "Learning-Heroes-033/ai-harnas",
+    "tak": "main",
+    "map": "inhoud/basis/bestanden/starter"
+  }
 }

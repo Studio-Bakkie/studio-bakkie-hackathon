@@ -42,5 +42,11 @@
       "tekst": "Research",
       "href": "research.html"
     }
-  ]
+  ],
+  "starterBron": {
+    "_uitleg": "Waar de starterset staat, voor het clone-commando en de GitHub-links op de starterpagina. map = pad in de repo met multi-mind/ en learning-heroes/multi-mind/ erin.",
+    "repo": "Studio-Bakkie/studio-bakkie-hackathon",
+    "tak": "main",
+    "map": "shared/learning-heroes/starter"
+  }
 }

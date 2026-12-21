@@ -1,8 +1,10 @@
 // Starterset: kopieerknoppen, keuze simpel of grondig, de bestandsbrowser en de sporen als tabs.
 (() => {
+  // Repo en map van de starterset komen uit de merkinstelling (data-gh en data-gh-map op #fb-tree).
+  const BRON = document.getElementById('fb-tree').dataset;
   const VAR = {
-    algemeen: { json: 'starter/starter.json', gh: 'https://github.com/learning-heroes-033/multi-mind-kennisbank/blob/main/starter/multi-mind/' },
-    lh: { json: 'starter/learning-heroes.json', gh: 'https://github.com/learning-heroes-033/multi-mind-kennisbank/blob/main/starter/learning-heroes/multi-mind/' },
+    algemeen: { json: 'starter/starter.json', gh: BRON.gh + 'multi-mind/' },
+    lh: { json: 'starter/learning-heroes.json', gh: BRON.gh + 'learning-heroes/multi-mind/' },
   };
   let GH = VAR.algemeen.gh;
   // Keuze simpel of grondig bij kennis uit oude chats
@@ -51,7 +53,7 @@
     GH = VAR[v].gh;
     load(v).then(render).catch(fail);
   };
-  const fail = () => { tree.innerHTML = '<p class="fb-dir">Kon de bestanden niet laden. Bekijk ze op <a href="https://github.com/learning-heroes-033/multi-mind-kennisbank/tree/main/starter">GitHub</a>.</p>'; };
+  const fail = () => { tree.innerHTML = '<p class="fb-dir">Kon de bestanden niet laden. Bekijk ze op <a href="' + BRON.ghMap + '">GitHub</a>.</p>'; };
   setVariant('lh');
 })();
 /* Sporen als tabs */
