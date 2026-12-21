@@ -1,0 +1,88 @@
+---
+/**
+ * ArtikelKop: de donkere kop van een artikel. Terugknop en Bullets-schakelaar, badge met leestijd, titel,
+ * melding Outdated, samenvatting, thema's, "Ook als" (slides en instructies bij dit artikel) en een rij met meta.
+ * Gebruikt de algemene stijl van .art-hero, .lead, .tag, .btn en .status uit de researchstijl.
+ */
+import Label from '../Label.astro';
+import iconen from '../../data/thema-iconen.json';
+import { datum } from '../../lib/datum';
+interface Post { slug: string; titel: string; samenvatting: string; datum: string; bijgewerkt: string; leestijd: number; themas: string[]; status?: string; bron?: string; outdated?: string }
+interface Props { p: Post; decks: { slug: string; slides: number }[]; instructies: { slug: string; titel: string; stappen: number }[]; themaNaam: (s: string) => string }
+const { p, decks, instructies, themaNaam } = Astro.props;
+const bron = /^https?:\/\//i.test(p.bron ?? '') ? p.bron : '';
+const ico = iconen as Record<string, string>;
+const heeftRel = decks.length + instructies.length > 0;
+---
+<header class="art-hero art-hero-v2">
+  <div class="wrap art-head">
+    <div class="art-bar">
+      <a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>
+      <button type="button" class="btn btn-sm view-toggle on-hero" aria-pressed="false" title="Lange alinea's tonen als korte bullets"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>Bullets</span></button>
+    </div>
+    <div class:list={['art-cols', { solo: !heeftRel }]}>
+      <div class="art-main">
+        <div class="art-kicker">
+          <span class="art-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Artikel</span>
+          <Label toon="donker">{p.leestijd} min lezen</Label>
+        </div>
+        <h1>{p.titel}</h1>
+        {p.outdated && <p class="od-banner" role="note"><b>OUTDATED</b>{p.outdated} Gebruik dit niet als instructiebron tot het is bijgewerkt.</p>}
+        <p class="lead">{p.samenvatting}</p>
+        <div class="chips">{p.themas.map((t) => <button class="tag" data-thema={t}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico[t] ?? ''} />{themaNaam(t)}</button>)}</div>
+      </div>
+      {heeftRel && (
+        <aside class="art-rel" aria-label="Ook als">
+          <Label toon="donker">Ook als</Label>
+          {decks.map((d) => <a class="rel-card" href={`#slides-${d.slug}`}><span class="rel-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></span><span class="rel-txt"><span class="mono">Slides · {d.slides} slides</span><b>Bekijk als slides</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>)}
+          {instructies.map((i) => <a class="rel-card rel-instr" href={`#instructie-${i.slug}`}><span class="rel-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><span class="rel-txt"><span class="mono">Instructie · {i.stappen} stappen</span><b>{i.titel}</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>)}
+        </aside>
+      )}
+    </div>
+    <dl class="art-meta-row">
+      {p.status && <div><dt>Status</dt><dd><span class:list={['status', p.status]}>{p.status}</span></dd></div>}
+      <div><dt>Toegevoegd</dt><dd class="date">{datum(p.datum)}</dd></div>
+      <div><dt>Bijgewerkt</dt><dd class="date">{datum(p.bijgewerkt)}</dd></div>
+      {bron && <div><dt>Bron</dt><dd><a class="src-link" href={bron} target="_blank" rel="noopener">Origineel <span aria-hidden="true">&nearr;</span></a></dd></div>}
+    </dl>
+  </div>
+</header>
+
+<style>
+  .art-hero-v2 .art-head { padding-block: clamp(36px, 5vw, 64px) 0; }
+  .art-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .art-cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; align-items: start; margin-top: 36px; }
+  .art-cols.solo { grid-template-columns: minmax(0, 1fr); }
+  .art-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .art-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 10px; background: var(--foam); color: var(--esp); font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
+  .art-hero-v2 h1 { font-size: clamp(36px, 4.6vw, 60px); margin-top: 22px; max-width: 15em; }
+  .art-hero-v2 .lead { margin-top: 18px; }
+  .art-hero-v2 .chips { margin: 24px 0 0; flex-wrap: wrap; }
+  .art-rel { display: grid; gap: 10px; }
+  .rel-card { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--esp-card); border: 1px solid rgba(var(--cream-rgb),.14); color: var(--cream); text-decoration: none; transition: background-color .2s var(--ease), border-color .2s, transform .2s var(--ease); }
+  .rel-card:hover { background: var(--esp-hover); border-color: rgba(var(--foam-rgb),.4); transform: translateY(-2px); }
+  .rel-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(var(--foam-rgb),.14); color: var(--foam); }
+  .rel-instr { background: var(--foam); color: var(--esp); border-color: var(--foam); }
+  .rel-instr:hover { background: var(--foam-hover); border-color: var(--foam); }
+  .rel-instr .rel-ico { background: var(--esp); color: var(--foam); }
+  .rel-txt { display: grid; gap: 3px; min-width: 0; }
+  .rel-txt .mono { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+  .rel-txt b { font-family: var(--f-head); font-weight: 600; font-size: 17px; line-height: 1.25; }
+  .rel-card .arrow { transition: transform .2s var(--ease); }
+  .rel-card:hover .arrow { transform: translateX(4px); }
+  .art-meta-row { display: flex; flex-wrap: wrap; margin-top: 44px; border-top: 1px solid rgba(var(--cream-rgb),.16); }
+  .art-meta-row div { display: grid; gap: 4px; padding: 18px 28px 22px; border-right: 1px solid rgba(var(--cream-rgb),.12); }
+  .art-meta-row div:first-child { padding-left: 0; }
+  .art-meta-row div:last-child { border-right: 0; }
+  .art-meta-row dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(var(--cream-rgb),.55); }
+  .art-meta-row dd { font-family: var(--f-head); font-weight: 600; font-size: 17px; color: var(--cream); }
+  @media (max-width: 1000px) {
+    .art-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .art-rel { max-width: 520px; }
+  }
+  @media (max-width: 600px) {
+    .art-meta-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .art-meta-row div { padding: 14px 0; border-right: 0; border-bottom: 1px solid rgba(var(--cream-rgb),.12); }
+    .art-meta-row dd { font-size: 15px; }
+  }
+</style>

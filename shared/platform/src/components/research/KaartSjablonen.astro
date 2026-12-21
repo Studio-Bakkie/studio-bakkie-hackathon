@@ -1,0 +1,14 @@
+---
+/** KaartSjablonen: alle kaarten en artikelkoppen van de researchpagina als <template>. Het script zet ze op hun plek. */
+import ArtikelKaart from './ArtikelKaart.astro';
+import DeckKaart from './DeckKaart.astro';
+import InstructieKaart from './InstructieKaart.astro';
+import ArtikelKop from './ArtikelKop.astro';
+import { researchData } from '../../lib/research';
+const d = researchData();
+const naam = (s: string) => d.themas.find((t) => t.slug === s)?.naam ?? s;
+---
+{d.posts.map((p) => <template id={`kaart-artikel-${p.slug}`}><ArtikelKaart {...p} themaNaam={naam} /></template>)}
+{d.decks.map((x) => <template id={`kaart-deck-${x.slug}`}><DeckKaart {...x} /></template>)}
+{d.instructies.map((x) => <template id={`kaart-instructie-${x.slug}`}><InstructieKaart {...x} /></template>)}
+{d.posts.map((p) => <template id={`kop-artikel-${p.slug}`}><ArtikelKop p={p} decks={d.decks.filter((x) => x.artikel === p.slug)} instructies={d.instructies.filter((x) => x.artikel === p.slug)} themaNaam={naam} /></template>)}

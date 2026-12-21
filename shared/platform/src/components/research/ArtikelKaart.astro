@@ -1,0 +1,30 @@
+---
+/** ArtikelKaart: een artikel in het overzicht en bij verwante artikelen. Icoon van het eerste thema, datum, leestijd, thema's. */
+import MetaRij from './MetaRij.astro';
+import iconen from '../../data/thema-iconen.json';
+import { datum } from '../../lib/datum';
+interface Props { slug: string; titel: string; samenvatting: string; datum: string; leestijd: number; themas: string[]; outdated?: string; themaNaam: (s: string) => string }
+const p = Astro.props;
+const ico = (iconen as Record<string, string>)[p.themas[0]];
+---
+<a class="card" href={`#${p.slug}`}>
+  <span class="card-top">{ico && <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={ico} /></span>}<span class="go" aria-hidden="true">&rarr;</span></span>
+  <MetaRij items={[datum(p.datum), `${p.leestijd} min`]} outdated={p.outdated} />
+  <h3>{p.titel}</h3>
+  <p>{p.samenvatting}</p>
+  <div class="chips">{p.themas.map((s) => <span class="tag">{p.themaNaam(s)}</span>)}</div>
+</a>
+
+<style>
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card:active { transform: scale(.99); }
+  h3 { font-family: var(--f-head); font-weight: 600; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; }
+  p { color: var(--muted); font-size: 16px; }
+  .card:hover .ico { background: var(--accent); color: var(--paper); transform: rotate(-6deg); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .go { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--esp); transition: background-color .2s, color .2s, border-color .2s, transform .3s var(--spring); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { white-space: nowrap; }
+  .card:hover .go { background: var(--esp); border-color: var(--esp); color: var(--foam); transform: rotate(-45deg); }
+</style>

@@ -1,0 +1,13 @@
+---
+/** MetaRij: kleine labels boven een kaarttitel (datum, leestijd, stappen) en het label Outdated. ruim: meer tussenruimte (decks). */
+interface Props { items: string[]; outdated?: string; ruim?: boolean }
+const { items, outdated, ruim = false } = Astro.props;
+---
+<span class:list={['meta mono', { ruim }]}>{items.map((t, i) => <span class:list={{ date: i === 0 }}>{t}</span>)}{outdated && <span class="od-tag" title={outdated}>Outdated</span>}</span>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; color: var(--muted); }
+  .ruim { gap: 12px; }
+  .meta > span { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--foam); color: var(--esp); font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+  .meta > span + span { background: var(--cream); border: 1px solid var(--line); padding: 4px 10px; }
+</style>

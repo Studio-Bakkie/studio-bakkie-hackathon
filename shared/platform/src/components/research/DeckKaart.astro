@@ -1,0 +1,41 @@
+---
+/** DeckKaart: een slide-deck als stapel kaarten met het aantal slides. */
+import MetaRij from './MetaRij.astro';
+import { datum } from '../../lib/datum';
+interface Props { slug: string; titel: string; samenvatting: string; datum: string; slides: number; outdated?: string }
+const d = Astro.props;
+---
+<a class="deck-card" href={`#slides-${d.slug}`}>
+  <span class="deck-stack" aria-hidden="true"><i></i><i></i><i><b>{String(d.slides).padStart(2, '0')}</b><span>slides</span></i></span>
+  <span class="deck-txt">
+    <MetaRij items={[datum(d.datum), `${d.slides} slides`]} outdated={d.outdated} ruim />
+    <h3>{d.titel}</h3>
+    <p>{d.samenvatting}</p>
+    <span class="read">Bekijk de slides <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </span>
+</a>
+
+<style>
+  .deck-card { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: center; padding: 28px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+  .deck-card:hover { border-color: var(--esp); transform: translateY(-3px); }
+  .deck-stack { position: relative; height: 120px; }
+  .deck-stack i { position: absolute; inset: 0; border-radius: 14px; transition: transform .4s var(--spring); }
+  .deck-stack i:nth-child(1) { background: var(--foam); transform: rotate(-8deg); }
+  .deck-stack i:nth-child(2) { background: var(--accent); transform: rotate(4deg); }
+  .deck-stack i:nth-child(3) { background: var(--esp); color: var(--foam); display: grid; place-content: center; text-align: center; font-style: normal; }
+  .deck-stack b { font-family: var(--f-head); font-weight: 800; font-size: 44px; line-height: 1; }
+  .deck-stack span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(var(--cream-rgb),.6); }
+  .deck-card:hover .deck-stack i:nth-child(1) { transform: rotate(-14deg) translateX(-8px); }
+  .deck-card:hover .deck-stack i:nth-child(2) { transform: rotate(9deg) translateX(8px); }
+  .deck-txt { display: grid; gap: 10px; }
+  h3 { font-family: var(--f-head); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -.015em; }
+  p { color: var(--muted); font-size: 16px; }
+  .read { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+  .arrow { transition: transform .2s var(--ease); }
+  .deck-card:hover .arrow { transform: translateX(5px); }
+  @media (max-width: 600px) {
+    .deck-card { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+    .deck-stack { width: 120px; height: 96px; }
+    .deck-stack b { font-size: 36px; }
+  }
+</style>

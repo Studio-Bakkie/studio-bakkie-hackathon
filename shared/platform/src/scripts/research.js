@@ -13,8 +13,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const when = (iso, tijd) => fmt(iso);
   const fmt = iso => { const [y, m, d] = String(iso).split('-').map(Number); if (!y) return esc(iso); return new Date(y, m - 1, d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); };
-  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
-const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M6 7v10\"/><path d=\"M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3\"/>", "agentic-tools": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 10 3 2-3 2\"/><path d=\"M13 14h4\"/>", "context-engineering": "<path d=\"M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/>", "mcp-skills-hooks": "<path d=\"M9 3v5M15 3v5\"/><path d=\"M6 8h12v3a6 6 0 0 1-12 0V8Z\"/><path d=\"M12 17v4\"/>", "design-naar-code": "<path d=\"m8 8-4 4 4 4\"/><path d=\"m16 8 4 4-4 4\"/><path d=\"m13.5 5-3 14\"/>", "stackkeuze": "<path d=\"m12 3 9 4.5-9 4.5-9-4.5L12 3Z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/>", "kwaliteit-oplevering": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.5 2.5L16 9.5\"/>", "samenwerken": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M15 14.5a5 5 0 0 1 6 5.5\"/>"};
+const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-iconen.json
   const icon = s => ICONS[s] ? `<span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[s]}</svg></span>` : '';
   let data = null;
   const mdCache = {};
@@ -280,16 +279,7 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
 
   const odTag = x => x.outdated ? `<span class="od-tag" title="${esc(x.outdated)}">Outdated</span>` : '';
   const odBanner = x => x.outdated ? `<p class="od-banner" role="note"><b>OUTDATED</b>${esc(x.outdated)} Gebruik dit niet als instructiebron tot het is bijgewerkt.</p>` : '';
-  const deckCardHtml = d => `
-    <a class="deck-card" href="#slides-${esc(d.slug)}">
-      <span class="deck-stack" aria-hidden="true"><i></i><i></i><i><b>${String(d.slides).padStart(2, '0')}</b><span>slides</span></i></span>
-      <span class="deck-txt">
-        <span class="meta mono"><span class="date">${when(d.datum, d.tijd)}</span><span>${d.slides} slides</span>${odTag(d)}</span>
-        <h3>${esc(d.titel)}</h3>
-        <p>${esc(d.samenvatting)}</p>
-        <span class="read">Bekijk de slides <span class="arrow" aria-hidden="true">&rarr;</span></span>
-      </span>
-    </a>`;
+  const deckCardHtml = d => sjabloon(`kaart-deck-${d.slug}`);
 
   // ---------- Instructies: voortgang per bezoeker in de browser ----------
   const doneKey = slug => `sb-instructie-${slug}`;
@@ -300,28 +290,19 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
       <div class="instr-grid">${list.map(instrCardHtml).join('')}</div>${moreHtml}
     </section>`;
   const instrCardHtml = i => {
+    // De voortgang staat per bezoeker in de browser: vul de meter en de teksten van het sjabloon in.
     const done = getDone(i.slug).filter(n => n >= 1 && n <= i.stappen).length;
-    return `
-    <a class="instr-card" href="#instructie-${esc(i.slug)}">
-      <span class="meta mono"><span class="date">${when(i.datum, i.tijd)}</span><span>${i.stappen} stappen</span>${i.duur ? `<span>${esc(i.duur)}</span>` : ''}${odTag(i)}</span>
-      <h3>${esc(i.titel)}</h3>
-      <p>${esc(i.samenvatting)}</p>
-      <span class="instr-meter" aria-hidden="true">${Array.from({ length: i.stappen }, (_, n) => `<i class="${n < done ? 'on' : ''}"></i>`).join('')}</span>
-      <span class="foot">
-        <span class="read">${done === i.stappen ? 'Bekijk opnieuw' : done ? 'Ga verder' : 'Start de instructie'} <span class="arrow" aria-hidden="true">&rarr;</span></span>
-        <span class="prog">${done ? `${done} van ${i.stappen} gedaan` : 'Nog niet begonnen'}</span>
-      </span>
-    </a>`;
+    const t = document.createElement('template'); t.innerHTML = sjabloon(`kaart-instructie-${i.slug}`);
+    const el = t.content.firstElementChild; if (!el) return '';
+    el.querySelectorAll('.instr-meter i').forEach((m, n) => m.classList.toggle('on', n < done));
+    const read = el.querySelector('.read'); if (read) read.firstChild.textContent = (done === i.stappen ? 'Bekijk opnieuw' : done ? 'Ga verder' : 'Start de instructie') + ' ';
+    const prog = el.querySelector('.prog'); if (prog) prog.textContent = done ? `${done} van ${i.stappen} gedaan` : 'Nog niet begonnen';
+    return el.outerHTML;
   };
 
-  const cardHtml = p => `
-    <a class="card" href="#${esc(p.slug)}">
-      <span class="card-top">${icon(p.themas[0])}<span class="go" aria-hidden="true">&rarr;</span></span>
-      <span class="meta mono"><span class="date">${when(p.datum, p.tijd)}</span><span>${esc(p.leestijd)} min</span>${odTag(p)}</span>
-      <h3>${esc(p.titel)}</h3>
-      <p>${esc(p.samenvatting)}</p>
-      <div class="chips">${p.themas.map(s => tagHtml(s, false)).join('')}</div>
-    </a>`;
+  // Kaarten komen uit de Astro-componenten (ArtikelKaart, DeckKaart, InstructieKaart) via <template id="kaart-…">.
+  const sjabloon = id => document.getElementById(id)?.innerHTML.trim() ?? '';
+  const cardHtml = p => sjabloon(`kaart-artikel-${p.slug}`);
 
   async function loadMd(slug) {
     if (mdCache[slug]) return mdCache[slug];
@@ -336,44 +317,17 @@ const ICONS = {"git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\
   const CLIP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>';
   async function renderArticle(p, sec) {
     const hlTerms = searchHl; searchHl = null;
-    const src = safeUrl(p.bron);
-    const rel = [
-      ...(data.decks || []).filter(d => d.artikel === p.slug).map(d => `<a class="rel-card" href="#slides-${esc(d.slug)}"><span class="rel-ico" aria-hidden="true">${SLIDES_SVG}</span><span class="rel-txt"><span class="mono">Slides · ${d.slides} slides</span><b>Bekijk als slides</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
-      ...(data.instructies || []).filter(i => i.artikel === p.slug).map(i => `<a class="rel-card rel-instr" href="#instructie-${esc(i.slug)}"><span class="rel-ico" aria-hidden="true">${CLIP_SVG}</span><span class="rel-txt"><span class="mono">Instructie · ${i.stappen} stappen</span><b>${esc(i.titel)}</b></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`),
-    ];
     app.innerHTML = `
       <div class="read-progress" aria-hidden="true"><i></i></div>
       <article>
-        <header class="art-hero art-hero-v2">
-          <div class="wrap art-head">
-            <div class="art-bar"><a href="#overzicht" class="btn"><span class="arrow l" aria-hidden="true">&larr;</span> Alle findings</a>${viewToggleHtml('on-hero')}</div>
-            <div class="art-cols${rel.length ? '' : ' solo'}">
-              <div class="art-main">
-                <div class="art-kicker"><span class="art-badge">${DOC_SVG}Artikel</span><span class="mono">${esc(p.leestijd)} min lezen</span></div>
-                <h1>${esc(p.titel)}</h1>
-                ${odBanner(p)}
-                <p class="lead">${esc(p.samenvatting)}</p>
-                <div class="chips">${p.themas.map(t => `<button class="tag" data-thema="${esc(t)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t] || ''}</svg>${esc(themaNaam(t))}</button>`).join('')}</div>
-              </div>
-              ${rel.length ? `<aside class="art-rel" aria-label="Ook als">
-                <span class="mono">Ook als</span>
-                ${rel.join('')}
-              </aside>` : ''}
-            </div>
-            <dl class="art-meta-row">
-              ${p.status ? `<div><dt>Status</dt><dd><span class="status ${esc(p.status)}">${esc(p.status)}</span></dd></div>` : ''}
-              <div><dt>Toegevoegd</dt><dd class="date">${when(p.datum, p.tijd)}</dd></div>
-              <div><dt>Bijgewerkt</dt><dd class="date">${fmt(p.bijgewerkt)}</dd></div>
-              ${src ? `<div><dt>Bron</dt><dd><a class="src-link" href="${esc(src)}" target="_blank" rel="noopener">Origineel <span aria-hidden="true">&nearr;</span></a></dd></div>` : ''}
-            </dl>
-          </div>
-        </header>
+        ${sjabloon(`kop-artikel-${p.slug}`)}
         <div class="wrap art-body">
           <nav class="toc" aria-label="Inhoud"><span class="mono pill">Inhoud</span></nav>
           <div class="prose"><p class="loading" style="padding:0">Artikel laden...</p></div>
         </div>
       </article>
       ${relatedHtml(p)}`;
+    setView(getView());
     window.scrollTo({ top: 0, behavior: 'instant' });
 
     const prose = app.querySelector('.prose');
