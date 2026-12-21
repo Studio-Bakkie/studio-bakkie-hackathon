@@ -1,14 +1,14 @@
-// Bestanden zoeken over de lagen heen (basis -> <merk> -> <merk>-prive), met de oude klantmap als overgang.
+// Bestanden zoeken over de lagen heen (basis -> <merk> -> <merk>-prive), met de oude klantmap als overgang voor de basis.
 // Voor ruwe bestanden die het platform ongewijzigd doorgeeft of zelf leest (Markdown voor de researchpagina, json).
 import fs from 'node:fs';
 import path from 'node:path';
-import { INHOUD_DIR, LAGEN, MERK, OUDE_PAGINAS_DIR, OUDE_BRONNEN } from './paden.mjs';
+import { INHOUD_DIR, LAGEN, OUDE_BASIS_DIR, OUDE_BRONNEN } from './paden.mjs';
 
 /** De mappen voor <map>, van algemeen naar specifiek. */
 export function mappen(map: string): string[] {
   const uit: string[] = [];
   for (const laag of LAGEN) {
-    if (laag === MERK && map in OUDE_BRONNEN) uit.push(path.join(OUDE_PAGINAS_DIR, OUDE_BRONNEN[map as keyof typeof OUDE_BRONNEN]));
+    if (laag === 'basis' && map in OUDE_BRONNEN) uit.push(path.join(OUDE_BASIS_DIR, OUDE_BRONNEN[map as keyof typeof OUDE_BRONNEN]));
     uit.push(path.join(INHOUD_DIR, laag, map));
   }
   return uit.filter((d) => fs.existsSync(d));

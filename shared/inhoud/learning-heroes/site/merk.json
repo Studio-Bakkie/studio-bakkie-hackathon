@@ -1,46 +1,4 @@
 {
   "kortNaam": "AI Harnas",
-  "siteUrl": "https://learning-heroes-033.github.io/multi-mind-kennisbank/",
-  "paginas": [
-    {
-      "id": "overzicht",
-      "titel": "Overzicht",
-      "href": "index.html"
-    },
-    {
-      "id": "research",
-      "titel": "Research",
-      "href": "research.html"
-    },
-    {
-      "id": "skills",
-      "titel": "Skills",
-      "href": "skills.html"
-    },
-    {
-      "id": "starter",
-      "titel": "Starterset",
-      "href": "starter.html"
-    },
-    {
-      "id": "migratie",
-      "titel": "Migratie",
-      "href": "migratie.html"
-    },
-    {
-      "id": "roadmap",
-      "titel": "AI-roadmap",
-      "href": "roadmap.html"
-    }
-  ],
-  "footerLinks": [
-    {
-      "tekst": "Overzicht",
-      "href": "index.html"
-    },
-    {
-      "tekst": "Research",
-      "href": "research.html"
-    }
-  ]
+  "siteUrl": "https://learning-heroes-033.github.io/multi-mind-kennisbank/"
 }
