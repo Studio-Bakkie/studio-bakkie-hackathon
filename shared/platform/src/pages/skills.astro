@@ -1,0 +1,289 @@
+---
+// Skills: welke skills we gebruiken, waarvoor en wanneer, met een installatieprompt.
+// Teksten in inhoud/<merk>/site/skills.json, de plugins en skills in inhoud/<merk>/site/skills-catalogus.json.
+// Het overzicht, de keuzelijst en de prompt tekent src/scripts/skills.js.
+import { getEntry } from 'astro:content';
+import Pagina from '../layouts/Pagina.astro';
+import Hero from '../components/Hero.astro';
+import Ticket from '../components/Ticket.astro';
+import Knop from '../components/Knop.astro';
+import Sectie from '../components/Sectie.astro';
+import SectieKop from '../components/SectieKop.astro';
+import Raster from '../components/Raster.astro';
+import Kaart from '../components/Kaart.astro';
+import Pill from '../components/Pill.astro';
+import '../styles/skills.css';
+import bron from '../scripts/skills.js?raw';
+
+const t = (await getEntry('site', 'skills'))!.data as any;
+const catalogus = (await getEntry('site', 'skills-catalogus'))!.data as any;
+const { CATS, PLUGINS, INST } = catalogus;
+const script = bron.replace('/*CATALOGUS*/{}', JSON.stringify({ CATS, PLUGINS, INST }));
+const kop = (id: string) => { const { kaarten, notitie, ...k } = t.secties[id]; return k; };
+---
+<Pagina titel={t.titel} beschrijving={t.beschrijving} actief="skills" pad="skills.html" sectieLinks={t.menu} footer={{ label: t.footer }}>
+  <Hero badge={t.hero.eyebrow} titel={t.hero.titel} intro={t.hero.intro}>
+    <Fragment slot="knoppen">
+      {t.hero.knoppen.map((k: any) => <Knop href={k.href} soort={k.soort} pijl={k.soort === 'primair'}>{k.tekst}</Knop>)}
+    </Fragment>
+    <Ticket slot="zijkant" label={t.hero.ticket.label} cijfers={t.hero.ticket.cijfers} notitie={t.hero.ticket.notitie} />
+  </Hero>
+
+  <Sectie id="database" achtergrond="papier">
+    <SectieKop {...kop('database')} />
+    <Raster kolommen="3">
+      {t.secties.database.kaarten.map((k: any) => <Kaart label={k.label} titel={k.titel} tekst={k.tekst} />)}
+    </Raster>
+    <p class="db-note" set:html={t.secties.database.notitie} />
+  </Sectie>
+  <Sectie id="uitleg" achtergrond="licht">
+    <SectieKop {...kop('uitleg')} />
+        <div class="ex-grid">
+          <button type="button" class="ex-card" data-ex="wat"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span><span class="ex-q mono">Wat is het?</span><h3>Een map met een vaste werkwijze</h3><p>Een SKILL.md met instructies die een AI pas leest als je klus erom vraagt.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+          <button type="button" class="ex-card" data-ex="waarom"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="ex-q mono">Waarom?</span><h3>Eén keer uitleggen, altijd zo werken</h3><p>Elke AI doet ons werk op dezelfde manier, bij elke collega.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+          <button type="button" class="ex-card" data-ex="llm"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="ex-q mono">Per AI</span><h3>Eén standaard voor elke tool</h3><p>Claude, Copilot, Codex en ChatGPT lezen hetzelfde SKILL.md-formaat.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+          <button type="button" class="ex-card" data-ex="hoe"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5Z"/></svg></span><span class="ex-q mono">Hoe gebruik je ze?</span><h3>Installeren en gewoon vragen</h3><p>De AI kiest zelf de juiste skill. Je kunt er ook een starten met <code>/naam</code>.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+          <button type="button" class="ex-card" data-ex="effect"><span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span><span class="ex-q mono">Wat levert het op?</span><h3>Minder uitleg, vaste kwaliteit</h3><p>Alleen wat nodig is komt in de context. Dat scheelt tokens en geeft voorspelbaar werk.</p><span class="ex-more">Lees de uitleg <span aria-hidden="true">&rarr;</span></span></button>
+        </div>
+  </Sectie>
+<template id="ex-wat">
+  <span class="ex-q mono">Wat is het?</span>
+  <h2>Een map met een vaste werkwijze</h2>
+  <p class="ex-lead">Een skill is een map met daarin een bestand <code>SKILL.md</code>. Bovenin staan een naam en een beschrijving, daaronder de instructies in gewone tekst. Naast dat bestand kunnen scripts, voorbeelden en naslagbestanden staan.</p>
+  <pre class="ex-code">---
+name: design-review
+description: Beoordeelt een scherm op hiërarchie, ruimte en contrast.
+  Gebruik dit als iemand om feedback op een ontwerp vraagt.
+---
+
+# Design review
+1. Benoem eerst wat de gebruiker op dit scherm moet doen.
+2. Loop hiërarchie, ruimte, contrast en tekst langs.
+3. Geef de vijf belangrijkste punten, de grootste eerst.</pre>
+  <h3>Het verschil met wat je al kent</h3>
+  <ul>
+    <li><b>Een prompt</b> typ je elke keer opnieuw. Een skill schrijf je één keer en de AI pakt hem zelf als hij past.</li>
+    <li><b>CLAUDE.md of AGENTS.md</b> leest de AI altijd, bij elke vraag. Een skill leest hij alleen als de klus erom vraagt.</li>
+    <li><b>Een connector</b> geeft toegang tot een dienst, zoals Figma of Gmail. Een skill zegt hoe je met die dienst werkt.</li>
+    <li><b>Een plugin</b> is een pakket met een of meer skills, soms met commando's en een connector erbij.</li>
+  </ul>
+  <p class="ex-src">Bron: <a href="https://agentskills.io/what-are-skills" target="_blank" rel="noopener">agentskills.io, What are skills</a></p>
+</template>
+
+<template id="ex-waarom">
+  <span class="ex-q mono">Waarom?</span>
+  <h2>Eén keer uitleggen, altijd zo werken</h2>
+  <p class="ex-lead">Zonder skills leg je elke sessie opnieuw uit hoe wij iets doen. Met een skill staat die werkwijze vast, en gebruikt elke AI hem op het moment dat het nodig is.</p>
+  <ul>
+    <li><b>Geen herhaling.</b> Hoe we een design reviewen of een site opleveren, schrijven we één keer op.</li>
+    <li><b>Dezelfde kwaliteit bij elke collega.</b> Wie de klus ook doet en in welke tool, de stappen zijn hetzelfde.</li>
+    <li><b>Kennis die blijft.</b> In de Multi-Mind zijn skills de laag met onze werkwijze. Knowledge Pull, Push en Review zijn zelf ook skills.</li>
+    <li><b>Zuinig met context.</b> De AI kent van elke skill alleen de naam en beschrijving, tot hij hem nodig heeft. Zo kun je veel skills hebben zonder dat elke vraag zwaarder wordt.</li>
+    <li><b>Te delen als bestand.</b> Een skill is een map. Die zet je in git, review je in een pull request en deel je met het team.</li>
+  </ul>
+</template>
+
+<template id="ex-llm">
+  <span class="ex-q mono">Per AI</span>
+  <h2>Eén standaard voor elke tool</h2>
+  <p class="ex-lead">Agent Skills is een open standaard, gestart door Anthropic en gepubliceerd op agentskills.io. Steeds meer tools lezen hetzelfde formaat. Een skill die we voor Claude schrijven, werkt dus ook in andere tools.</p>
+  <dl class="ex-tools">
+    <div><dt>Claude</dt><dd>In claude.ai via plugins en de skills-instellingen. In Claude Code ook als map in <code>~/.claude/skills</code> of <code>.claude/skills</code> in een repo.</dd></div>
+    <div><dt>GitHub Copilot</dt><dd>Leest skills uit <code>.github/skills</code>, <code>.claude/skills</code> en <code>.agents/skills</code> in de repo, en persoonlijk uit <code>~/.copilot/skills</code>.</dd></div>
+    <div><dt>OpenAI Codex</dt><dd>In de CLI, de IDE-extensie en de app. Persoonlijk in <code>~/.codex/skills</code>, per repo in <code>.agents/skills</code>.</dd></div>
+    <div><dt>ChatGPT</dt><dd>Skills zijn er voor de Business-, Enterprise-, Healthcare- en Edu-abonnementen.</dd></div>
+    <div><dt>Andere modellen</dt><dd>Kent een tool geen skills, plak dan de inhoud van <code>SKILL.md</code> in de projectinstructies. Dan mis je wel het automatisch laden: de instructies staan er altijd.</dd></div>
+  </dl>
+  <p>Meer over Copilot en ChatGPT staat verderop onder <a href="#andere-tools" data-close>Andere tools</a>.</p>
+  <p class="ex-src">Bronnen: <a href="https://agentskills.io/" target="_blank" rel="noopener">agentskills.io</a>, <a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener">OpenAI Codex: Agent Skills</a></p>
+</template>
+
+<template id="ex-hoe">
+  <span class="ex-q mono">Hoe gebruik je ze?</span>
+  <h2>Installeren en gewoon vragen</h2>
+  <p class="ex-lead">Je hoeft een skill niet aan te roepen. Je stelt je vraag zoals altijd en de AI kiest de skill waarvan de beschrijving past.</p>
+  <ol>
+    <li><b>Installeer de skills</b> die je nodig hebt. Kies ze op deze pagina en plak de prompt uit <a href="#installeren" data-close>Installeren</a> in Claude.</li>
+    <li><b>Stel je vraag gewoon.</b> "Kijk eens naar dit scherm" laat Claude zelf een review-skill pakken.</li>
+    <li><b>Wil je een bepaalde skill?</b> Start hem met <code>/naam</code>, bijvoorbeeld <code>/design:design-critique</code>.</li>
+    <li><b>Zelf een skill maken?</b> Vraag het aan Claude: de skill-creator helpt je met de opzet en de beschrijving.</li>
+  </ol>
+  <h3>Tip voor een eigen skill</h3>
+  <p>De beschrijving bepaalt of een skill gekozen wordt. Zeg daarin wat hij doet en wanneer, bijvoorbeeld "Gebruik dit als iemand om feedback op een ontwerp vraagt."</p>
+</template>
+
+<template id="ex-effect">
+  <span class="ex-q mono">Wat levert het op?</span>
+  <h2>Minder uitleg, vaste kwaliteit</h2>
+  <p class="ex-lead">Het grote voordeel zit in hoe een skill geladen wordt. De AI leest een skill in drie stappen, en alleen wat nodig is.</p>
+  <ol>
+    <li><b>Bij de start</b> kent de AI van elke skill alleen de naam en beschrijving.</li>
+    <li><b>Past je vraag bij een skill,</b> dan leest hij het hele <code>SKILL.md</code>.</li>
+    <li><b>Tijdens het werk</b> opent hij pas de scripts of bestanden die erbij horen, als de instructies dat vragen.</li>
+  </ol>
+  <h3>Wat je merkt</h3>
+  <ul>
+    <li>Je kunt veel skills installeren zonder dat elke vraag trager of duurder wordt.</li>
+    <li>Het resultaat is voorspelbaarder, omdat de AI vaste stappen volgt.</li>
+    <li>Een script in een skill doet rekenwerk of controles altijd op dezelfde manier.</li>
+  </ul>
+  <h3>Waar je op let</h3>
+  <ul>
+    <li>Een skill met een vage beschrijving wordt niet gekozen.</li>
+    <li>Skills die op elkaar lijken, zitten elkaar in de weg. Liever één goede dan drie halve.</li>
+    <li>Skills kunnen scripts draaien. Lees een skill van een ander eerst na voor je hem installeert.</li>
+    <li>agentskills.io raadt aan een <code>SKILL.md</code> onder de 500 regels te houden en naslag in losse bestanden te zetten.</li>
+  </ul>
+  <p class="ex-src">Bron: <a href="https://agentskills.io/what-are-skills" target="_blank" rel="noopener">agentskills.io, What are skills</a></p>
+</template>
+
+
+<dialog class="ex-modal" id="ex-modal" aria-labelledby="ex-title">
+  <button type="button" class="ex-close" aria-label="Sluiten">&times;</button>
+  <div class="ex-body" id="ex-body"></div>
+</dialog>
+  <Sectie id="begrippen" achtergrond="papier">
+    <SectieKop {...kop('begrippen')} />
+    <Raster kolommen="4">
+      {t.secties.begrippen.kaarten.map((k: any) => <Kaart label={k.label} titel={k.titel} tekst={k.tekst} />)}
+    </Raster>
+        <div class="levels" aria-label="Labels voor de Multi-Mind">
+          <div class="level"><h3><span class="dot kern"></span>Essentieel</h3><p>Hoort bij elke Multi-Mind-installatie. Hier draait ons dagelijkse werk op.</p></div>
+          <div class="level"><h3><span class="dot handig"></span>Handig</h3><p>Installeren, maar je gebruikt ze per project of per type klus.</p></div>
+          <div class="level"><h3><span class="dot optioneel"></span>Optioneel</h3><p>Alleen als je er een concrete klus voor hebt. Mag ook weg.</p></div>
+        </div>
+  </Sectie>
+  <Sectie id="overzicht" achtergrond="licht">
+    <SectieKop {...kop('overzicht')} />
+        <div class="toolbar" role="search">
+          <div class="tb-row">
+            <label class="search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="q" placeholder="Zoek een skill, tool of klus" aria-label="Zoek in de skills" autocomplete="off">
+            </label>
+            <span class="tb-label">Label</span>
+            <button class="chip" type="button" data-lvl="alle" aria-pressed="true">Alles</button>
+            <button class="chip" type="button" data-lvl="kern" aria-pressed="false"><span class="dot kern"></span>Essentieel</button>
+            <button class="chip" type="button" data-lvl="handig" aria-pressed="false"><span class="dot handig"></span>Handig</button>
+            <button class="chip" type="button" data-lvl="optioneel" aria-pressed="false"><span class="dot optioneel"></span>Optioneel</button>
+            <span class="result" id="result" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="cats"></div>
+        <div class="empty" id="empty">Geen skill gevonden. Probeer een ander woord of zet het label op &ldquo;Alles&rdquo;.</div>
+  </Sectie>
+  <Sectie id="connectors" achtergrond="papier">
+    <SectieKop {...kop('connectors')} />
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">Connector</th><th scope="col">Waarvoor</th><th scope="col">Nodig voor</th></tr></thead>
+            <tbody>
+              <tr><td>Figma</td><td>Figma-bestanden lezen en bewerken</td><td>Figma, Claude2Figma, AI Ready Design System</td></tr>
+              <tr><td>Webflow</td><td>Sites, CMS en Designer</td><td>Webflow-skills</td></tr>
+              <tr><td>Claude Docs</td><td>Gedeelde documenten maken en becommentari&euml;ren</td><td><code>docs</code></td></tr>
+              <tr><td>Gmail</td><td>E-mail lezen en concepten maken</td><td><code>morning</code>, schrijfwerk</td></tr>
+              <tr><td>Jotform</td><td>Formulieren en handtekeningen</td><td>Intake- en akkoordformulieren</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <span class="mono">Let op</span>
+          <p>Koppelingen binnen plugins (Slack, Linear, Notion, UXKIN, GitHub) autoriseer je in een sessie met <code>/mcp</code>. De WordPress MCP Adapter heeft daarnaast het adres van de site nodig (<code>WP_MCP_URL</code>).</p>
+        </div>
+  </Sectie>
+  <Sectie id="andere-tools" achtergrond="licht">
+    <SectieKop {...kop('andere-tools')} />
+        <div class="tools">
+          <article class="tool">
+            <header><Pill>Claude</Pill><h3>Design en Figma</h3><p class="role">Ontwerpen, design systems, Webflow en de Multi-Mind-workflow.</p></header>
+            <dl>
+              <div><dt>Waar skills staan</dt><dd>In een plugin, in <code>~/.claude/skills/</code> (persoonlijk) of <code>.claude/skills/</code> in een repo.</dd></div>
+              <div><dt>Aanroepen</dt><dd>Claude kiest zelf, of je typt <code>/naam</code>.</dd></div>
+              <div><dt>Koppelingen</dt><dd>Connectors in claude.ai en MCP in Claude Code.</dd></div>
+            </dl>
+          </article>
+          <article class="tool">
+            <header><Pill>GitHub Copilot</Pill><h3>Backend-code</h3><p class="role">API's, tests, refactoring en code review in de repo.</p></header>
+            <dl>
+              <div><dt>Waar skills staan</dt><dd>In de repo in <code>.github/skills/&lt;naam&gt;/SKILL.md</code>, persoonlijk in <code>~/.copilot/skills/</code>. Copilot vindt volgens GitHub ook skills in <code>.claude/skills/</code> en <code>.agents/skills/</code>.</dd></div>
+              <div><dt>Aanroepen</dt><dd>In agent mode kiest Copilot zelf. Werkt in VS Code, Visual Studio, JetBrains, Copilot CLI, de cloud agent en code review op GitHub.</dd></div>
+              <div><dt>Delen</dt><dd><code>gh skill</code> installeert en publiceert skills vanuit GitHub-repo's (GitHub CLI 2.90 of hoger, nog in preview).</dd></div>
+            </dl>
+            <p class="warn"><b>Let op:</b> ondersteuning verschilt per editor en versie. Werk je editor en de Copilot-extensie bij.</p>
+          </article>
+          <article class="tool">
+            <header><Pill>ChatGPT</Pill><h3>Creatief en content</h3><p class="role">Teksten, tone of voice, campagnes en beeldideeen.</p></header>
+            <dl>
+              <div><dt>Waar skills staan</dt><dd>In ChatGPT onder Skills. Maak er een met Create, laat ChatGPT er een maken in de chat, of upload een skill die je elders hebt gemaakt.</dd></div>
+              <div><dt>Aanroepen</dt><dd>ChatGPT kiest zelf, of je typt <code>@</code> en de naam.</dd></div>
+              <div><dt>Context</dt><dd>ChatGPT kan je lokale repo's niet lezen. Geef Multi-Mind-kennis mee als upload of via een koppeling.</dd></div>
+            </dl>
+            <p class="warn"><b>Let op:</b> skills zijn er volgens OpenAI voor Business, Enterprise, Healthcare en Edu. Persoonlijke skills synchroniseren niet tussen de desktop-app en web/mobiel.</p>
+          </article>
+        </div>
+
+        <h3 class="tools-sub">Zo zetten we het op</h3>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">Wat</th><th scope="col">Claude</th><th scope="col">Copilot</th><th scope="col">ChatGPT</th></tr></thead>
+            <tbody>
+              <tr><td>Bron van onze skills</td><td colspan="3">E&eacute;n plek: <code>organization-mind/skills/</code> in de multi-mind-repo. Daar passen we ze aan.</td></tr>
+              <tr><td>Wrapper per tool</td><td><code>~/.claude/skills/</code> of <code>.claude/skills/</code></td><td><code>.github/skills/</code> in de projectrepo, of dezelfde <code>.claude/skills/</code></td><td>De map als skill uploaden. Na een wijziging opnieuw uploaden.</td></tr>
+              <tr><td>Plugins uit dit overzicht</td><td>Installeren met de prompt hieronder</td><td>Niet als plugin. De <code>SKILL.md</code> eruit kan wel in <code>.github/skills/</code></td><td>Niet als plugin. Een losse <code>SKILL.md</code> kan wel als upload</td></tr>
+              <tr><td>Koppelingen</td><td>Connectors en MCP</td><td>Eigen instellingen van Copilot</td><td>Eigen koppelingen van ChatGPT</td></tr>
+              <tr><td>Past bij</td><td>Design, Figma, Webflow, SEO, Multi-Mind</td><td>Backend: API-ontwerp, tests, review</td><td>Content: tone of voice, content-brief, teksten</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <span class="mono">Vuistregel</span>
+          <p>Schrijf een skill zo dat hij niet afhangt van &eacute;&eacute;n tool: gewone instructies in markdown, geen tool-specifieke commando's. Dan werkt dezelfde <code>SKILL.md</code> in alle drie.</p>
+        </div>
+
+        <div class="sources">
+          <span class="tb-label">Bronnen</span>
+          <a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills" target="_blank" rel="noopener">GitHub: About Agent Skills &nearr;</a>
+          <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills" target="_blank" rel="noopener">GitHub: skills toevoegen &nearr;</a>
+          <a href="https://code.visualstudio.com/docs/agents/reference/agent-skills-reference" target="_blank" rel="noopener">VS Code: Agent Skills &nearr;</a>
+          <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener">OpenAI: Skills in ChatGPT &nearr;</a>
+          <a href="https://openai.com/academy/skills" target="_blank" rel="noopener">OpenAI Academy: Skills &nearr;</a>
+        </div>
+  </Sectie>
+  <Sectie id="installeren" achtergrond="donker" rand={false}>
+    <SectieKop {...kop('installeren')} donker />
+        <div class="picker" aria-label="Kies wat je installeert">
+          <div class="pk-head">
+            <Pill soort="donker">Kies wat je installeert</Pill>
+            <div class="pk-presets">
+              <button type="button" class="pk-preset" data-preset="kern">Alleen essentieel</button>
+              <button type="button" class="pk-preset" data-preset="handig">Essentieel en handig</button>
+              <button type="button" class="pk-preset" data-preset="alles">Alles</button>
+              <button type="button" class="pk-preset" data-preset="niets">Niets</button>
+            </div>
+            <span class="pk-count" id="pk-count" aria-live="polite"></span>
+          </div>
+          <div class="pk-groups" id="pk-groups"></div>
+          <p class="pk-note">De Anthropic-skills en de ingebouwde skills van Claude Code zitten er al in. Die hoef je niet te kiezen.</p>
+        </div>
+        <div class="install">
+          <div class="snippet">
+            <div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono" id="prompt-label">Prompt voor Claude Code</span><button type="button" class="snippet-copy" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+  <pre><code id="prompt"></code></pre>
+          </div>
+          <aside class="side-card">
+            <Pill soort="donker">Wat je zelf doet</Pill>
+            <ol class="steps">
+              <li><span><b>Plak de prompt</b> in de Code-tab en keur de commando's goed als Claude erom vraagt.</span></li>
+              <li><span><b>Zet de Directory-plugins aan</b> in claude.ai als Claude ze niet zelf kan installeren.</span></li>
+              <li><span><b>Zet de connectors aan</b> en log in bij Figma, Webflow en de rest.</span></li>
+              <li><span><b>Start een nieuwe sessie</b>, zodat alle skills geladen worden.</span></li>
+              <li><span><b>Controleer</b> met de vraag: &ldquo;Welke skills heb je nu beschikbaar?&rdquo;</span></li>
+            </ol>
+          </aside>
+        </div>
+  </Sectie>
+  <Fragment slot="na">
+    <script is:inline set:html={script}></script>
+  </Fragment>
+</Pagina>

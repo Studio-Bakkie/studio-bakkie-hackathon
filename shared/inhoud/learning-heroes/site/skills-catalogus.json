@@ -1,0 +1,802 @@
+{
+  "CATS": [
+    {
+      "id": "multimind",
+      "naam": "Multi-Mind",
+      "lead": "Kennis ophalen uit en terugschrijven naar de juiste Mind."
+    },
+    {
+      "id": "design",
+      "naam": "Design en Figma",
+      "lead": "Ontwerpen in Figma, design systems opbouwen en schermen reviewen."
+    },
+    {
+      "id": "web",
+      "naam": "Websites bouwen",
+      "lead": "Webflow en WordPress: bouwen, beheren en veilig publiceren."
+    },
+    {
+      "id": "vindbaar",
+      "naam": "SEO en snelheid",
+      "lead": "Gevonden worden in Google en AI-antwoorden, en snel laden."
+    },
+    {
+      "id": "dev",
+      "naam": "Development",
+      "lead": "Code schrijven, reviewen en opleveren."
+    },
+    {
+      "id": "docs",
+      "naam": "Documenten en onderzoek",
+      "lead": "Docs, Office-bestanden, research en de browser. Zitten al in je account."
+    },
+    {
+      "id": "overig",
+      "naam": "Overig",
+      "lead": "Voor specifieke klussen buiten het webwerk."
+    }
+  ],
+  "PLUGINS": [
+    {
+      "cat": "multimind",
+      "naam": "Knowledge Pull, Push en Review",
+      "maker": "Eigen team",
+      "lvl": "kern",
+      "bron": "Multi-Mind repo",
+      "n": 5,
+      "wide": true,
+      "wat": "Onze eigen skills. Ze staan centraal in organization-mind/skills en worden via een kleine wrapper in Claude geladen. Het installatiescript in de multi-mind zet ook de aliassen /k-pull en /k-push neer, plus hooks die bij de start van een sessie de kennis bijwerken en tijdens het werk voorstellen noteren.",
+      "install": "install.sh uit organization-mind/tooling/claude-code (laatste stap van de prompt)",
+      "skills": [
+        [
+          "knowledge-pull",
+          "Haalt relevante, toegestane kennis op uit de organisatie-, project- en persoonlijke Mind en geeft een contextbrief met bronnen",
+          "Aan het begin van elke taak in een project, voordat je gaat ontwerpen of bouwen"
+        ],
+        [
+          "knowledge-push",
+          "Classificeert inzichten uit de sessie en stelt updates voor in de juiste inbox, met datum, bron en status",
+          "Aan het eind van een sessie, als er iets herbruikbaars is geleerd"
+        ],
+        [
+          "knowledge-review",
+          "Verwerkt de voorstellen uit de inbox in de vastgestelde kennis, als één pull request. Voorstellen over hetzelfde onderwerp worden één samenhangende tekst",
+          "Bij de wekelijkse kennisreview op vrijdag"
+        ],
+        [
+          "k-pull",
+          "Korte alias voor knowledge-pull",
+          "Typ /k-pull aan het begin van een taak"
+        ],
+        [
+          "k-push",
+          "Korte alias voor knowledge-push",
+          "Typ /k-push als je iets wilt vastleggen"
+        ]
+      ]
+    },
+    {
+      "cat": "design",
+      "naam": "Figma",
+      "maker": "Figma",
+      "lvl": "kern",
+      "bron": "Plugin",
+      "n": 17,
+      "wat": "Officiele Figma-skills: ontwerpen lezen, schrijven, libraries opbouwen en code koppelen.",
+      "install": "figma@claude-plugins-official",
+      "skills": [
+        [
+          "figma-use",
+          "Verplichte basis voor elke schrijfactie in Figma",
+          "Altijd voordat Claude iets in een Figma-bestand maakt of wijzigt"
+        ],
+        [
+          "figma-design-to-code",
+          "Figma-ontwerp omzetten naar code",
+          "Je deelt een figma.com-link en wilt het gebouwd hebben"
+        ],
+        [
+          "figma-generate-design",
+          "Pagina, scherm of modal opbouwen in Figma met het design system",
+          "Nieuw scherm ontwerpen of een pagina in Figma zetten"
+        ],
+        [
+          "figma-generate-library",
+          "Design system met tokens en componenten opbouwen",
+          "Een nieuwe library opzetten vanuit code of bestaande bestanden"
+        ],
+        [
+          "figma-code-connect",
+          "Figma-componenten koppelen aan componenten in code",
+          "Als er een codebase naast de library bestaat"
+        ],
+        [
+          "figma-code-workflows",
+          "Heen en weer tussen code en Figma",
+          "Bij het synchroniseren van ontwerp en code"
+        ],
+        [
+          "figma-create-new-file",
+          "Nieuw Figma-bestand maken",
+          "Start van een nieuw ontwerp of library"
+        ],
+        [
+          "figma-use-figjam, figma-generate-diagram",
+          "FigJam-borden en diagrammen",
+          "Flowcharts, workshops, sitemaps en architectuurplaten"
+        ],
+        [
+          "figma-use-slides",
+          "Presentaties in Figma Slides",
+          "Pitch of oplevering presenteren"
+        ],
+        [
+          "figma-spec",
+          "Specs-bestanden",
+          "Overdracht en specificaties in Figma"
+        ],
+        [
+          "figma-use-motion, figma-implement-motion",
+          "Animaties maken en naar code brengen",
+          "Micro-interacties en transities"
+        ],
+        [
+          "figma-3d-transforms, figma-shaders, figma-generative-plugins",
+          "3D, shaders en generatieve plugins",
+          "Experimentele visuals"
+        ],
+        [
+          "figma-swiftui",
+          "Figma naar SwiftUI",
+          "iOS-apps"
+        ]
+      ]
+    },
+    {
+      "cat": "design",
+      "naam": "Claude2Figma",
+      "maker": "senlindesign",
+      "lvl": "kern",
+      "bron": "Plugin",
+      "n": 4,
+      "wat": "Houdt Claude in Figma aan je eigen componenten en tokens, en controleert het resultaat.",
+      "install": "claude2figma@claude2figma",
+      "skills": [
+        [
+          "figma-preflight",
+          "Controleert de verbinding, leest CLAUDE.md, laadt tokens en libraries",
+          "Aan het begin van elke Figma-sessie"
+        ],
+        [
+          "reference-interpreter",
+          "Maakt van een screenshot of URL een design brief",
+          "Je deelt een voorbeeld als inspiratie"
+        ],
+        [
+          "component-rules",
+          "Eerst library-componenten zoeken, juiste Auto Layout en naamgeving",
+          "Bij elk nieuw element in Figma"
+        ],
+        [
+          "figma-style-binding",
+          "Kleuren, tekst en spacing aan tokens koppelen, met controle achteraf",
+          "Bij elke visuele wijziging in Figma"
+        ]
+      ]
+    },
+    {
+      "cat": "design",
+      "naam": "Design",
+      "maker": "Anthropic",
+      "lvl": "kern",
+      "bron": "Plugin",
+      "n": 7,
+      "wat": "Critique, design system, handoff, toegankelijkheid, UX-copy en gebruikersonderzoek.",
+      "install": "design@knowledge-work-plugins",
+      "skills": [
+        [
+          "design-critique",
+          "Gestructureerde feedback op hierarchie, bruikbaarheid en consistentie",
+          "Een ontwerp of screenshot laten beoordelen"
+        ],
+        [
+          "design-system",
+          "Design system auditen, documenteren of uitbreiden",
+          "Naamgeving en losse waarden controleren, componentdocs schrijven"
+        ],
+        [
+          "design-handoff",
+          "Overdrachtsspecs voor developers",
+          "Het ontwerp is klaar om gebouwd te worden"
+        ],
+        [
+          "accessibility-review",
+          "WCAG 2.1 AA-check",
+          "Contrast, toetsenbord en touch targets controleren"
+        ],
+        [
+          "ux-copy",
+          "Microcopy en interfaceteksten",
+          "Knoppen, foutmeldingen en lege staten schrijven"
+        ],
+        [
+          "user-research",
+          "Onderzoek plannen: interviewgids, survey, usability test",
+          "Voordat je gebruikers spreekt"
+        ],
+        [
+          "research-synthesis",
+          "Onderzoeksdata samenvatten tot inzichten",
+          "Na interviews of enquetes"
+        ]
+      ]
+    },
+    {
+      "cat": "design",
+      "naam": "UI Design Review",
+      "maker": "UXKIN",
+      "lvl": "kern",
+      "bron": "Plugin",
+      "n": 5,
+      "wat": "Gebouwde schermen beoordelen als senior designer en de punten direct oplossen.",
+      "install": "uxkin@uxkin",
+      "skills": [
+        [
+          "ui-review  /ui-design-review:review",
+          "Scherm beoordelen, belangrijkste punten eerst",
+          "Na het bouwen van een pagina of app-scherm"
+        ],
+        [
+          "ui-polish  /ui-design-review:polish",
+          "De gevonden punten oplossen in de stijl van het product",
+          "Direct na een review"
+        ],
+        [
+          "ui-compare  /ui-design-review:compare",
+          "Vergelijken met hoe echte producten het oplossen",
+          "Bij twijfel over een patroon of flow"
+        ],
+        [
+          "no-ui-slop",
+          "Voorkomt een generiek AI-uiterlijk",
+          "Bij het bouwen van nieuwe UI"
+        ],
+        [
+          "uxkin-research",
+          "Voorbeelden uit echte producten zoeken",
+          "Inspiratie voor een specifiek scherm (vereist UXKIN-koppeling)"
+        ]
+      ]
+    },
+    {
+      "cat": "design",
+      "naam": "Frontend Design",
+      "maker": "Anthropic",
+      "lvl": "kern",
+      "bron": "Plugin",
+      "n": 1,
+      "wat": "Uitgesproken ontwerprichting en typografie bij het bouwen van UI.",
+      "install": "frontend-design@claude-plugins-official",
+      "skills": [
+        [
+          "frontend-design",
+          "Ontwerpkeuzes die niet als standaardtemplate ogen",
+          "Nieuwe UI of een redesign bouwen"
+        ]
+      ]
+    },
+    {
+      "cat": "design",
+      "naam": "AI Ready Design System",
+      "maker": "Yeshika Senadeera",
+      "lvl": "handig",
+      "bron": "Anthropic Directory",
+      "n": 1,
+      "wat": "Checkt met 28 regels of een Figma-design system klaar is voor AI, met een score.",
+      "install": "Via claude.ai, Instellingen, Plugins",
+      "skills": [
+        [
+          "ds-ai-check",
+          "Score op AI-gereedheid van een Figma-library",
+          "Na het opzetten of opschonen van een library"
+        ]
+      ]
+    },
+    {
+      "cat": "design",
+      "naam": "Superdesign",
+      "maker": "Superdesign",
+      "lvl": "optioneel",
+      "bron": "Plugin",
+      "n": 1,
+      "wat": "UI, presentaties en marketingbeelden ontwerpen op het Superdesign-canvas.",
+      "install": "superdesign@claude-plugins-official",
+      "skills": [
+        [
+          "superdesign",
+          "Ontwerpen en varianten op een oneindig canvas",
+          "Snel visuele richtingen verkennen buiten Figma"
+        ]
+      ]
+    },
+    {
+      "cat": "web",
+      "naam": "Webflow",
+      "maker": "Webflow",
+      "lvl": "kern",
+      "bron": "Plugin",
+      "n": 33,
+      "wide": true,
+      "wat": "Officiele Webflow-skills voor de Designer, het CMS, audits en code components. Hier per groep.",
+      "install": "webflow-skills@webflow-skills",
+      "skills": [
+        [
+          "site-audit, accessibility-audit, asset-audit, component-audit, link-checker",
+          "Gezondheidscheck van een site",
+          "Voor oplevering of bij een nieuwe klant"
+        ],
+        [
+          "cms-collection-setup, cms-best-practices, bulk-cms-update, wfu-new-cms-plan, wfu-migrate-cms, webflow-compress-cms-image",
+          "CMS opzetten, migreren en in bulk bijwerken",
+          "Collecties ontwerpen of content verhuizen"
+        ],
+        [
+          "designer-tools, interactions, flowkit-naming, figma-to-webflow, custom-code-management",
+          "Bouwen in de Designer en Figma omzetten naar Webflow",
+          "Pagina's, componenten en interacties bouwen"
+        ],
+        [
+          "safe-publish, site-activity, review-comments, waf-rules",
+          "Veilig publiceren en zien wat er veranderd is",
+          "Voor het live zetten"
+        ],
+        [
+          "component-scaffold, convert-component, deploy-guide, local-dev-setup, pre-deploy-check, troubleshoot-deploy",
+          "React code components voor Webflow",
+          "Eigen componenten ontwikkelen"
+        ],
+        [
+          "code-component-command, devlink-command, designer-extension-command, webflow-cloud-command, webflow-cli-troubleshooter, cloud-apps",
+          "Webflow CLI en Webflow Cloud",
+          "Extensies en apps bouwen en deployen"
+        ],
+        [
+          "wfu-mcp-getting-started",
+          "Eerste stappen met de Webflow-koppeling",
+          "De eerste keer werken met Webflow in Claude"
+        ]
+      ]
+    },
+    {
+      "cat": "web",
+      "naam": "WordPress Devkit",
+      "maker": "Mohit Kale",
+      "lvl": "handig",
+      "bron": "Plugin",
+      "n": 9,
+      "wat": "Plugin- en theme-scaffolds, fatal errors, Gutenberg-blokken, migraties en security.",
+      "install": "wordpress-devkit@wordpress-devkit-marketplace",
+      "skills": [
+        [
+          "wp-debug",
+          "Witte pagina, 500-fout of \"critical error\" diagnosticeren",
+          "De site is kapot na een update"
+        ],
+        [
+          "security-audit  /hardening-check",
+          "Plugin- of themecode op lekken controleren",
+          "Voor oplevering of na installatie van een plugin"
+        ],
+        [
+          "plugin-scaffold, theme-init, gutenberg-block",
+          "Nieuwe plugin, block theme of blok opzetten",
+          "Start van eigen WordPress-code"
+        ],
+        [
+          "db-migration",
+          "Veilige search-replace bij een domeinwissel",
+          "Van staging naar productie, of een nieuwe URL"
+        ],
+        [
+          "/doctor, /flush",
+          "Toolchain controleren en caches legen",
+          "Voor een audit of na een deploy"
+        ]
+      ]
+    },
+    {
+      "cat": "web",
+      "naam": "WordPress MCP Adapter",
+      "maker": "MSApps",
+      "lvl": "optioneel",
+      "bron": "Anthropic Directory",
+      "n": 3,
+      "wat": "Content, beheer en WooCommerce via de WordPress MCP Adapter op de site.",
+      "install": "Via claude.ai, Instellingen, Plugins (plus WP_MCP_URL)",
+      "skills": [
+        [
+          "wp-admin, wp-content, wp-woocommerce",
+          "Site beheren, content en webshop",
+          "Alleen als de adapter op de site draait"
+        ]
+      ]
+    },
+    {
+      "cat": "vindbaar",
+      "naam": "SearchFit SEO",
+      "maker": "SearchFit.ai",
+      "lvl": "kern",
+      "bron": "Plugin",
+      "n": 17,
+      "wat": "SEO-audits, contentstrategie, schema markup, keywords en zichtbaarheid in AI-antwoorden.",
+      "install": "searchfit-seo@searchfit-seo",
+      "skills": [
+        [
+          "seo-audit, technical-seo  /seo-check",
+          "Volledige of snelle SEO-controle",
+          "Nieuwe site, of de rankings dalen"
+        ],
+        [
+          "on-page-seo",
+          "Een pagina optimaliseren",
+          "Een pagina moet beter scoren op een zoekwoord"
+        ],
+        [
+          "keyword-clustering  /keyword-cluster",
+          "Zoekwoorden groeperen per pagina",
+          "Je hebt een lijst zoekwoorden"
+        ],
+        [
+          "content-strategy, content-brief  /create-topic, /create-content",
+          "Contentplan, briefing en artikel",
+          "Blog of contentkalender plannen en schrijven"
+        ],
+        [
+          "schema-markup  /generate-schema",
+          "JSON-LD structured data",
+          "Rich snippets, FAQ en organisatiegegevens"
+        ],
+        [
+          "internal-linking, broken-links",
+          "Interne links en dode links",
+          "Na een herstructurering of migratie"
+        ],
+        [
+          "content-translation  /translate-content",
+          "Vertalen met SEO en hreflang",
+          "Meertalige site"
+        ],
+        [
+          "ai-visibility",
+          "Hoe een merk verschijnt in ChatGPT, Claude en Perplexity",
+          "Vindbaarheid in AI-antwoorden (GEO en AEO)"
+        ]
+      ]
+    },
+    {
+      "cat": "vindbaar",
+      "naam": "Perf Profiler",
+      "maker": "Stefan Petrovici",
+      "lvl": "handig",
+      "bron": "Plugin",
+      "n": 3,
+      "wat": "Lighthouse en PageSpeed Insights uitgelegd: LCP, INP en CLS, grootste winst eerst.",
+      "install": "perf-profiler@petrovici-plugins",
+      "skills": [
+        [
+          "perf-profiler",
+          "Oorzaken van een trage pagina vinden",
+          "Een pagina voelt traag of scoort slecht"
+        ],
+        [
+          "/perf-audit",
+          "Een pagina meten en de uitkomst uitleggen",
+          "Voor oplevering"
+        ],
+        [
+          "/perf-compare",
+          "Twee Lighthouse-rapporten vergelijken",
+          "Voor en na een optimalisatie"
+        ]
+      ]
+    },
+    {
+      "cat": "dev",
+      "naam": "Ultrapowers Dev",
+      "maker": "Ennio Maldonado",
+      "lvl": "handig",
+      "bron": "Anthropic Directory",
+      "n": 55,
+      "wide": true,
+      "wat": "Naslag met best practices per taal en framework. Claude gebruikt ze vanzelf als je in die taal werkt.",
+      "install": "Via claude.ai, Instellingen, Plugins",
+      "skills": [
+        [
+          "javascript, typescript, python, php, ruby, go, rust, java, kotlin, swift, dart, csharp, c-cpp, sql",
+          "Best practices per programmeertaal",
+          "Code schrijven of reviewen in die taal"
+        ],
+        [
+          "react, nextjs, angular, tailwind, frontend-design, web-design-guidelines",
+          "Frontend-patronen",
+          "Websites en webapps bouwen"
+        ],
+        [
+          "express, nestjs, fastapi, flask, django, rails, laravel, spring-boot, supabase, api-design, database-design",
+          "Backend en data",
+          "API's, servers en databases bouwen"
+        ],
+        [
+          "testing-tdd, e2e-testing, type-safety, error-handling, design-patterns, architecture",
+          "Kwaliteit en opzet",
+          "Onderhoudbare code neerzetten"
+        ],
+        [
+          "ci-cd, caching, observability, resilience, background-jobs, auth-security",
+          "Productie",
+          "Deployen en betrouwbaar draaien"
+        ],
+        [
+          "agent-loop, tool-calling, rag-ai, multi-agent-handoffs, multi-agent-debate, orchestrator-workers, parallelization, dag-workflows, browser-automation",
+          "AI-agents bouwen",
+          "Zelf agents of automatiseringen maken"
+        ],
+        [
+          "plugin-development, ratatui-patterns",
+          "Claude-plugins en terminal-apps",
+          "Eigen tooling bouwen"
+        ]
+      ]
+    },
+    {
+      "cat": "dev",
+      "naam": "GitHub",
+      "maker": "GitHub",
+      "lvl": "handig",
+      "bron": "Plugin",
+      "n": 0,
+      "wat": "Koppeling met GitHub: issues, pull requests en repositories. Geen skills, wel nodig voor de Multi-Mind-repo's.",
+      "install": "github@claude-plugins-official (daarna /mcp)",
+      "skills": [
+        [
+          "GitHub-koppeling",
+          "Issues, pull requests en code doorzoeken",
+          "Werken met de multi-mind- en projectrepo's"
+        ]
+      ]
+    },
+    {
+      "cat": "dev",
+      "naam": "Ingebouwd in Claude Code",
+      "maker": "Anthropic",
+      "lvl": "handig",
+      "bron": "Zit in Claude Code",
+      "n": 16,
+      "wat": "Komen mee met Claude Code. Niets te installeren.",
+      "install": "Geen installatie nodig",
+      "skills": [
+        [
+          "code-review, security-review, simplify",
+          "Code controleren op fouten, beveiliging en eenvoud",
+          "Voor een commit of pull request"
+        ],
+        [
+          "ship, steward",
+          "Pull request maken en bewaken",
+          "Alleen zelf typen, Claude start ze niet"
+        ],
+        [
+          "schedule, loop",
+          "Taken inplannen of herhalen",
+          "Terugkerende checks of rapporten"
+        ],
+        [
+          "run",
+          "De app starten om een wijziging te bekijken",
+          "Na een wijziging aan een site of app"
+        ],
+        [
+          "dataviz",
+          "Grafieken en dashboards",
+          "Cijfers zichtbaar maken"
+        ],
+        [
+          "init",
+          "CLAUDE.md maken voor een project",
+          "Bij een nieuwe repo"
+        ],
+        [
+          "update-config, keybindings-help, fewer-permission-prompts",
+          "Instellingen, sneltoetsen, minder toestemmingsvragen",
+          "Claude Code inrichten"
+        ],
+        [
+          "claude-api, claude-approvals, plugin-authoring",
+          "Bouwen met de Claude API, goedkeuringsbeleid, eigen mods",
+          "Eigen tooling met Claude"
+        ]
+      ]
+    },
+    {
+      "cat": "docs",
+      "naam": "Anthropic-skills",
+      "maker": "Anthropic",
+      "lvl": "kern",
+      "bron": "Zit in je account",
+      "n": 16,
+      "wide": true,
+      "wat": "Staan standaard aan in je claude.ai-account en synchroniseren vanzelf naar Claude Code.",
+      "install": "Geen installatie nodig",
+      "skills": [
+        [
+          "docs",
+          "Gedeelde, bewerkbare documenten (Claude Docs)",
+          "Standaard voor elk document, verslag of voorstel"
+        ],
+        [
+          "docx, pdf, pptx, xlsx",
+          "Word, PDF, PowerPoint en Excel maken of bewerken",
+          "Als je echt dat bestandsformaat nodig hebt"
+        ],
+        [
+          "google-workspace",
+          "Google Docs, Sheets en Slides wijzigen",
+          "Als je een Google-bestand noemt"
+        ],
+        [
+          "deep-research",
+          "Onderzoek over veel bronnen, met een rapport",
+          "Marktonderzoek, vergelijking of trendanalyse"
+        ],
+        [
+          "morning",
+          "Ochtendoverzicht",
+          "Start van de dag"
+        ],
+        [
+          "built-in-browser, chrome-browser, computer-use",
+          "Browser in de app, je eigen Chrome, of je Mac bedienen",
+          "Taken op websites of in desktop-apps"
+        ],
+        [
+          "skill-creator",
+          "Eigen skills maken en testen",
+          "Een vaste werkwijze vastleggen, zoals een nieuwe Multi-Mind-skill"
+        ],
+        [
+          "setup-claude, explain-usage",
+          "Claude inrichten, verbruik uitleggen",
+          "Instellingen en limieten"
+        ],
+        [
+          "import-memory, consolidate-memory",
+          "Geheugen importeren of opschonen",
+          "Overstap van een andere AI, of opruimen"
+        ]
+      ]
+    },
+    {
+      "cat": "overig",
+      "naam": "YouTube Transcriber",
+      "maker": "MSApps",
+      "lvl": "optioneel",
+      "bron": "Anthropic Directory",
+      "n": 1,
+      "wat": "Transcripten van YouTube-video's en playlists via de browser, zonder API-sleutel.",
+      "install": "Via claude.ai, Instellingen, Plugins",
+      "skills": [
+        [
+          "youtube-transcriber",
+          "Captions uit een video of playlist halen",
+          "Je plakt een YouTube-link en wilt de inhoud, bijvoorbeeld voor research"
+        ]
+      ]
+    },
+    {
+      "cat": "overig",
+      "naam": "Meshy",
+      "maker": "Meshy",
+      "lvl": "optioneel",
+      "bron": "Anthropic Directory",
+      "n": 3,
+      "wat": "3D-modellen, texturen en animatie, en modellen klaarmaken voor 3D-print.",
+      "install": "Via claude.ai, Instellingen, Plugins",
+      "skills": [
+        [
+          "meshy-3d-generation, meshy-3d-printing, meshy-openclaw",
+          "3D-modellen maken, riggen en printklaar maken",
+          "Als je 3D-werk hebt"
+        ]
+      ]
+    }
+  ],
+  "INST": {
+    "Knowledge Pull, Push en Review": {
+      "t": "mm"
+    },
+    "Figma": {
+      "t": "cli",
+      "id": "figma@claude-plugins-official",
+      "con": [
+        "Figma"
+      ]
+    },
+    "Claude2Figma": {
+      "t": "cli",
+      "mk": "senlindesign/claude2figma",
+      "id": "claude2figma@claude2figma",
+      "con": [
+        "Figma"
+      ]
+    },
+    "Design": {
+      "t": "cli",
+      "mk": "anthropics/knowledge-work-plugins",
+      "id": "design@knowledge-work-plugins"
+    },
+    "UI Design Review": {
+      "t": "cli",
+      "mk": "uxkin/agent",
+      "id": "uxkin@uxkin"
+    },
+    "Frontend Design": {
+      "t": "cli",
+      "id": "frontend-design@claude-plugins-official"
+    },
+    "AI Ready Design System": {
+      "t": "dir",
+      "con": [
+        "Figma"
+      ]
+    },
+    "Superdesign": {
+      "t": "cli",
+      "id": "superdesign@claude-plugins-official"
+    },
+    "Webflow": {
+      "t": "cli",
+      "mk": "webflow/webflow-skills",
+      "id": "webflow-skills@webflow-skills",
+      "con": [
+        "Webflow"
+      ]
+    },
+    "WordPress Devkit": {
+      "t": "cli",
+      "mk": "mohitkale/wordpress-devkit",
+      "id": "wordpress-devkit@wordpress-devkit-marketplace"
+    },
+    "WordPress MCP Adapter": {
+      "t": "dir"
+    },
+    "SearchFit SEO": {
+      "t": "cli",
+      "mk": "searchfit/searchfit-seo",
+      "id": "searchfit-seo@searchfit-seo"
+    },
+    "Perf Profiler": {
+      "t": "cli",
+      "mk": "petrovicistefan/claude-code-plugins",
+      "id": "perf-profiler@petrovici-plugins"
+    },
+    "Ultrapowers Dev": {
+      "t": "dir"
+    },
+    "GitHub": {
+      "t": "cli",
+      "id": "github@claude-plugins-official"
+    },
+    "Ingebouwd in Claude Code": {
+      "t": "none"
+    },
+    "Anthropic-skills": {
+      "t": "none"
+    },
+    "YouTube Transcriber": {
+      "t": "dir"
+    },
+    "Meshy": {
+      "t": "dir"
+    }
+  }
+}

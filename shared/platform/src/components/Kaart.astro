@@ -21,4 +21,6 @@ const { label, titel, tekst, dicht = false } = Astro.props;
   h3 { font-family: var(--f-head); font-weight: 600; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; }
   p { font-size: 16px; color: var(--muted); }
   p :global(a) { color: var(--accent); font-weight: 600; }
+  p :global(code) { font-family: var(--f-mono); font-size: .86em; background: var(--cream); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+  :global(.papier) .kaart p :global(code) { background: var(--paper); }
 </style>

@@ -1,0 +1,156 @@
+{
+  "titel": "Skills",
+  "beschrijving": "De skills die we voor een gedeeld AI-geheugen gebruiken: per categorie, waarvoor en wanneer, met een installatieprompt.",
+  "menu": [
+    {
+      "href": "#database",
+      "tekst": "Skillsdatabase"
+    },
+    {
+      "href": "#uitleg",
+      "tekst": "Uitleg"
+    },
+    {
+      "href": "#begrippen",
+      "tekst": "Begrippen"
+    },
+    {
+      "href": "#overzicht",
+      "tekst": "Overzicht"
+    },
+    {
+      "href": "#connectors",
+      "tekst": "Connectors"
+    },
+    {
+      "href": "#andere-tools",
+      "tekst": "Andere tools"
+    },
+    {
+      "href": "#installeren",
+      "tekst": "Installeren"
+    }
+  ],
+  "footer": "Multi-Mind / Skills",
+  "hero": {
+    "eyebrow": "Multi-Mind  /  Skills",
+    "titel": [
+      "Alle skills,",
+      "op één plek."
+    ],
+    "intro": "Welke Claude-skills we gebruiken, waarvoor ze zijn en wanneer je ze inzet. Per categorie, met een label voor wat essentieel is voor de Multi-Mind. Onderaan staat een prompt die alles in één keer installeert.",
+    "knoppen": [
+      {
+        "tekst": "Hoe skills worden ingezet",
+        "href": "#database",
+        "soort": "primair"
+      },
+      {
+        "tekst": "Bekijk het overzicht",
+        "href": "#overzicht",
+        "soort": "secundair"
+      }
+    ],
+    "ticket": {
+      "label": "Stand 9 december 2026",
+      "cijfers": [
+        {
+          "getal": "198",
+          "tekst": "skills en commando's beschikbaar in een Code-sessie"
+        },
+        {
+          "getal": "16",
+          "tekst": "plugins met skills, plus de GitHub-koppeling"
+        },
+        {
+          "getal": "3",
+          "tekst": "eigen Multi-Mind-skills: Knowledge Pull, Push en Review, plus twee aliassen"
+        }
+      ],
+      "notitie": "Opgehaald uit een Claude-account"
+    }
+  },
+  "secties": {
+    "database": {
+      "label": "Richting · in opbouw",
+      "titel": "Eén skillsdatabase, per project en per vraag erbij gepakt.",
+      "intro": "198 skills is te veel om iedereen alles te laten installeren, en niet iedereen wil elke skill. Daarom komen alle skills in één centrale database. Je eigen AI pakt er alleen bij wat de taak nodig heeft.",
+      "kaarten": [
+        {
+          "label": "1 · Eén plek",
+          "titel": "Centrale database",
+          "tekst": "Alle skills staan op één plek in de Multi-Mind, met per skill waarvoor en wanneer. Geen losse kopieën per persoon."
+        },
+        {
+          "label": "2 · Per project",
+          "titel": "Gekoppeld aan projecten",
+          "tekst": "Een project verwijst naar de skills die erbij horen. Wie in dat project werkt, krijgt die set vanzelf mee."
+        },
+        {
+          "label": "3 · Per vraag",
+          "titel": "Contextueel aangeroepen",
+          "tekst": "Claude, ChatGPT of een andere AI haalt een skill op zodra een vraag erom vraagt, ook buiten een vast project."
+        }
+      ],
+      "notitie": "De indeling in GitHub volgt later. Tot die tijd is het overzicht hieronder de lijst met alles wat beschikbaar is; de labels Essentieel, Handig en Optioneel helpen kiezen."
+    },
+    "uitleg": {
+      "label": "Skills uitgelegd",
+      "titel": "Wat een skill is, en waarom we ze gebruiken.",
+      "intro": "Zes vragen die we onszelf ook stelden. Klik een kaart voor de hele uitleg.",
+      "nr": "01"
+    },
+    "begrippen": {
+      "label": "Begrippen",
+      "titel": "Vier woorden die je moet kennen.",
+      "intro": "Claude kiest een skill meestal zelf op basis van je vraag. Je kunt er ook een afdwingen met <code>/naam</code>, bijvoorbeeld <code>/design:design-critique</code>.",
+      "nr": "02",
+      "kaarten": [
+        {
+          "label": "Skill",
+          "titel": "Een vaste werkwijze",
+          "tekst": "Instructies die Claude laadt zodra je vraag erbij past. Bijvoorbeeld hoe je een design reviewt of een SEO-audit doet."
+        },
+        {
+          "label": "Plugin",
+          "titel": "Een pakket skills",
+          "tekst": "Een bundel van skills, commando's en soms een koppeling. Je installeert een plugin, niet een losse skill."
+        },
+        {
+          "label": "Commando",
+          "titel": "Een skill op knopdruk",
+          "tekst": "Een skill die je zelf start met <code>/</code>, zoals <code>/seo-check</code> of <code>/perf-audit</code>."
+        },
+        {
+          "label": "Connector",
+          "titel": "Toegang tot een dienst",
+          "tekst": "De koppeling met Figma, Webflow of Gmail. Zet je aan in claude.ai en daarna log je in bij de dienst zelf."
+        }
+      ]
+    },
+    "overzicht": {
+      "label": "Overzicht",
+      "titel": "Per categorie: waarvoor en wanneer.",
+      "intro": "Klik op een plugin om de skills te zien. Zoek op een woord als &ldquo;Figma&rdquo;, &ldquo;traag&rdquo; of &ldquo;migratie&rdquo; om direct de juiste skill te vinden.",
+      "nr": "03"
+    },
+    "connectors": {
+      "label": "Connectors",
+      "titel": "Zonder koppeling geen toegang.",
+      "intro": "Veel skills werken pas als de connector aan staat. Die zet je aan in claude.ai, onder Instellingen &gt; Connectors. Daarna log je in bij de dienst zelf.",
+      "nr": "04"
+    },
+    "andere-tools": {
+      "label": "Copilot en ChatGPT",
+      "titel": "Eén skill, drie tools.",
+      "intro": "Claude, GitHub Copilot en ChatGPT volgen dezelfde open standaard: Agent Skills. Een skill is een map met een <code>SKILL.md</code> met naam, beschrijving en instructies. De tool leest eerst alleen de naam en beschrijving, en laadt de rest als je vraag erbij past. Onze eigen skills schrijven we dus &eacute;&eacute;n keer.",
+      "nr": "05"
+    },
+    "installeren": {
+      "label": "Installeren",
+      "titel": "Eén prompt, alle skills.",
+      "intro": "Kies wat je wilt installeren, hier of met de vinkjes in het overzicht. De prompt past zich direct aan. Kopieer hem en plak hem in de Code-tab van de Claude desktop-app.",
+      "nr": "06"
+    }
+  }
+}
