@@ -1,0 +1,10 @@
+{
+  "git-github": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><path d=\"M6 7v10\"/><path d=\"M18 9v1a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3\"/>",
+  "agentic-tools": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m7 10 3 2-3 2\"/><path d=\"M13 14h4\"/>",
+  "context-engineering": "<path d=\"M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 13h6M9 17h4\"/>",
+  "mcp-skills-hooks": "<path d=\"M9 3v5M15 3v5\"/><path d=\"M6 8h12v3a6 6 0 0 1-12 0V8Z\"/><path d=\"M12 17v4\"/>",
+  "design-naar-code": "<path d=\"m8 8-4 4 4 4\"/><path d=\"m16 8 4 4-4 4\"/><path d=\"m13.5 5-3 14\"/>",
+  "stackkeuze": "<path d=\"m12 3 9 4.5-9 4.5-9-4.5L12 3Z\"/><path d=\"m3 12 9 4.5 9-4.5\"/><path d=\"m3 16.5 9 4.5 9-4.5\"/>",
+  "kwaliteit-oplevering": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.5 2.5L16 9.5\"/>",
+  "samenwerken": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M15 14.5a5 5 0 0 1 6 5.5\"/>"
+}

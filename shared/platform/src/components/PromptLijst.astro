@@ -1,0 +1,50 @@
+---
+/**
+ * PromptLijst: een lijst PromptKaarten. Regelt de knop Kopieer (met terugval als het klembord niet mag)
+ * en laat een ingebedde tool even hoog worden als zijn inhoud. Een tool met voorbeeldKeuzes start in het voorbeeld.
+ */
+---
+<div class="prompt-list"><slot /></div>
+
+<script is:inline>
+  document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', async () => {
+    const el = document.getElementById(b.dataset.copy), t = el.textContent;
+    try { await navigator.clipboard.writeText(t); } catch { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges(); }
+    const o = b.textContent; b.textContent = 'Gekopieerd'; setTimeout(() => b.textContent = o, 1800);
+  }));
+  document.querySelectorAll('.tool-frame').forEach(f => {
+    let gestart = false;
+    const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = d.body.scrollHeight + 'px'; } catch (e) {} };
+    const start = () => {
+      if (gestart) return;
+      let d;
+      try { d = f.contentDocument; } catch (e) { return; }
+      if (!d || !d.body || d.URL === 'about:blank') return;
+      gestart = true;
+      if (f.hasAttribute('data-voorbeeld')) {
+        const vb = d.getElementById('voorbeeld'), naar = d.getElementById('naarreview');
+        if (vb) {
+          vb.click();
+          try {
+            const keuzes = JSON.parse(f.dataset.voorbeeld || '{}');
+            const namen = [...d.querySelectorAll('.punt .nr')].map(n => n.textContent.trim());
+            const sleutel = 'lh-kennisreview:' + namen.join('|');
+            if (namen.length && Object.keys(keuzes).length && (f.contentWindow.localStorage.getItem(sleutel) || '{}') === '{}') {
+              f.contentWindow.localStorage.setItem(sleutel, JSON.stringify(keuzes));
+              vb.click();
+            }
+          } catch (e) {}
+        }
+        if (naar && !naar.disabled) naar.click();
+      }
+      fit();
+      try { new ResizeObserver(fit).observe(d.body); } catch (e) {}
+    };
+    f.addEventListener('load', start);
+    try { if (f.contentDocument && f.contentDocument.readyState === 'complete') start(); } catch (e) {}
+  });
+</script>
+
+<style>
+  .prompt-list { display: grid; gap: 20px; }
+</style>

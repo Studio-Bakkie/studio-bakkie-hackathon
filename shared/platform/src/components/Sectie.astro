@@ -1,0 +1,21 @@
+---
+/** Sectie: een blok van de pagina over de volle breedte. achtergrond: licht, papier, donker of stippen (crème met stippenraster).
+ * rand: lijn erboven. compact: minder ruimte boven en onder, voor een gereedschapspagina. */
+interface Props { id?: string; achtergrond?: 'licht' | 'papier' | 'donker' | 'stippen'; rand?: boolean; compact?: boolean }
+const { id, achtergrond = 'licht', rand = true, compact = false } = Astro.props;
+---
+<section id={id} class:list={[achtergrond, { rand, compact }]}>
+  <div class="wrap"><slot /></div>
+</section>
+
+<style>
+  section { padding: 112px 0; }
+  .rand { border-top: 1px solid var(--line); }
+  .papier { background: var(--paper); }
+  .donker { background: var(--esp); color: var(--cream); }
+  .stippen { background-color: var(--cream); background-image: radial-gradient(rgba(var(--esp-rgb),.12) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; }
+  @media (max-width: 1100px) { section { padding: 88px 0; } }
+  @media (max-width: 440px) { section { padding: 72px 0; } }
+  section.compact { padding: 64px 0 96px; }
+  @media (max-width: 960px) { section.compact { padding: 48px 0 72px; } }
+</style>

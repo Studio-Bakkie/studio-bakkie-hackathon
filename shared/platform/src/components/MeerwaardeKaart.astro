@@ -1,0 +1,14 @@
+---
+/** MeerwaardeKaart: compacte kaart met label, titel en korte tekst. De titels in een rij lijnen uit. */
+import Label from './Label.astro';
+interface Props { label: string; titel: string; tekst: string }
+const { label, titel, tekst } = Astro.props;
+---
+<div class="mw"><Label>{label}</Label><h3>{titel}</h3><p>{tekst}</p></div>
+
+<style>
+  .mw { background: var(--paper); border: 2px solid var(--esp); box-shadow: 6px 6px 0 var(--esp); border-radius: 18px; padding: 24px; display: grid; grid-template-rows: auto 2.7em 1fr; gap: 10px; align-content: start; }
+  h3 { font-family: var(--f-head); font-weight: 700; font-size: 20px; line-height: 1.2; align-self: start; }
+  p { font-size: 15.5px; color: var(--muted); }
+  @media (max-width: 600px) { .mw { grid-template-rows: auto auto 1fr; } }
+</style>

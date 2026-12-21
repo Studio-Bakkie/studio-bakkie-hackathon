@@ -1,0 +1,35 @@
+---
+/**
+ * PromptKaart: een stap met een tekst om te kopiëren (prompt) of een ingebedde tool.
+ * Met tekst: knop Kopieer en de tekst in een kader. Met tool: link naar een eigen pagina en de tool in een iframe.
+ * voorbeeldKeuzes: keuzes die de ingebedde Kennisreview vooraf invult, zodat het voorbeeld iets laat zien.
+ * Werkt binnen een PromptLijst (die het kopiëren en de hoogte van de iframe regelt).
+ */
+import Pill from './Pill.astro';
+import Knop from './Knop.astro';
+interface Props { id: string; label: string; titel: string; intro?: string; tekst?: string; tool?: string; toolTitel?: string; voorbeeld?: boolean; voorbeeldKeuzes?: Record<string, unknown> }
+const { id, label, titel, intro, tekst, tool, toolTitel, voorbeeld = false, voorbeeldKeuzes } = Astro.props;
+---
+<div class="prompt-card" id={id}>
+  <div class="prompt-head">
+    <div><Pill>{label}</Pill><h3>{titel}</h3>{intro && <p set:html={intro} />}</div>
+    {tool
+      ? <Knop href={tool} soort="secundair" nieuwVenster class="nowrap">Open op een eigen pagina <span aria-hidden="true">&nearr;</span></Knop>
+      : <Knop class="nowrap copy-btn" data-copy={`${id}-txt`}>Kopieer</Knop>}
+  </div>
+  {tool
+    ? <iframe class="tool-frame" src={tool} title={toolTitel} data-voorbeeld={voorbeeld ? JSON.stringify(voorbeeldKeuzes ?? {}) : undefined}></iframe>
+    : <pre class="prompt-txt" id={`${id}-txt`}>{tekst}</pre>}
+</div>
+
+<style>
+  .prompt-card { background: var(--paper); border: 2px solid var(--esp); border-radius: 18px; box-shadow: 6px 6px 0 var(--esp); padding: 24px; display: grid; gap: 16px; }
+  .prompt-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; }
+  h3 { font-family: var(--f-head); font-weight: 700; font-size: 22px; margin: 8px 0 4px; }
+  p { color: var(--muted); font-size: 15px; max-width: 720px; }
+  p :global(a) { color: var(--accent); font-weight: 600; }
+  .prompt-head :global(.nowrap) { white-space: nowrap; }
+  .prompt-txt { margin: 0; background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 16px; max-height: 320px; overflow: auto; white-space: pre-wrap; font-family: var(--f-mono); font-size: 13px; line-height: 1.55; color: var(--esp); }
+  .tool-frame { width: 100%; height: 900px; border: 0; border-radius: 18px; background: var(--tool-bg); display: block; }
+  @media (max-width: 600px) { .prompt-head { flex-direction: column; } .tool-frame { height: 1100px; } }
+</style>

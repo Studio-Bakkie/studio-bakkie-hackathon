@@ -1,0 +1,30 @@
+---
+/**
+ * ResearchKop: de donkere kop van het researchoverzicht. Label, titel, intro, zoekveld en drie kerncijfers.
+ * Teksten uit inhoud/<merk>/site/research.json (hero), cijfers uit de research-inhoud. Het script vult het zoekveld in.
+ */
+import Pill from '../Pill.astro';
+import { datum } from '../../lib/datum';
+interface Props { hero: { eyebrow: string; titel: string; intro: string; zoeken: string }; artikelen: number; instructies: number; bijgewerkt?: string }
+const { hero, artikelen, instructies, bijgewerkt } = Astro.props;
+---
+<header class="art-hero ov-hero">
+<section class="wrap intro">
+  <div>
+    <span class="label mono pill pill-dark">{hero.eyebrow}</span>
+    <h1>{hero.titel}</h1>
+    <p class="lead">{hero.intro}</p>
+    <div class="search" role="search">
+      <label for="zoek" class="sr-only">Zoek in alle artikelen en slides</label>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="zoek" type="search" placeholder={hero.zoeken} autocomplete="off" spellcheck="false" value="">
+      <kbd class="mono" aria-hidden="true">/</kbd>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>{artikelen}</b><span>{artikelen === 1 ? 'artikel' : 'artikelen'}</span></div>
+    <div class="stat"><b>{instructies}</b><span>{instructies === 1 ? 'instructie' : 'instructies'}</span></div>
+    <div class="stat"><b class="date small">{bijgewerkt ? datum(bijgewerkt) : 'Nog niets'}</b><span>bijgewerkt</span></div>
+  </div>
+</section>
+</header>

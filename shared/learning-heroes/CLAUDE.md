@@ -4,6 +4,10 @@
 
 Een deelbare versie van de research-pagina, voor mensen buiten het team. Zelfde opmaak en werkwijze als `../../research/`: lees `../../research/CLAUDE.md` voor frontmatter, slides, instructies, tools en interne links. Draai na elke wijziging `python3 build.py`.
 
+## Overgang naar Astro (sinds 21 december 2026)
+
+Shared gaat stap voor stap naar `../platform/` (Astro). De Overzicht-pagina staat daar al: de teksten in `../inhoud/learning-heroes/`. Zolang GitHub Pages nog `index.html` hier toont, pas je een wijziging in het overzicht op beide plekken aan. Zie `../platform/README.md` en `../SYNC.md`.
+
 ## Wat hier anders is
 
 - Neutraal in de artikelen en het eerste deck: geen namen van de organisatie of collega's, geen websiteprojecten, klanten of stackkeuzes. Schrijf "het team" of "een collega". Voorbeelden mogen over leertrajecten gaan.

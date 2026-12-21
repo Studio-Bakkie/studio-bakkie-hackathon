@@ -1,0 +1,276 @@
+---
+// Starterset: de Multi-Mind voor dit merk, met de stappen en elk bestand om in te kijken.
+// Teksten van de kop en de secties in inhoud/<merk>/site/starter.json. De bestanden van de set (starter/*.json)
+// komen tijdens de overgang nog uit de oude map.
+import { getEntry } from 'astro:content';
+import Pagina from '../layouts/Pagina.astro';
+import Hero from '../components/Hero.astro';
+import Ticket from '../components/Ticket.astro';
+import Knop from '../components/Knop.astro';
+import Sectie from '../components/Sectie.astro';
+import SectieKop from '../components/SectieKop.astro';
+import Pill from '../components/Pill.astro';
+import MapKaart from '../components/MapKaart.astro';
+import '../styles/starter.css';
+import script from '../scripts/starter.js?raw';
+
+const t = (await getEntry('site', 'starter'))!.data as any;
+const kop = (id: string) => { const { kaarten, aanvullingen, ...k } = t.secties[id]; return k; };
+---
+<Pagina titel={t.titel} beschrijving={t.beschrijving} actief="starter" pad="starter.html" sectieLinks={t.menu} footer={{ label: t.footer }}>
+  <Hero badge={t.hero.eyebrow} titel={t.hero.titel} intro={t.hero.intro}>
+    <Fragment slot="knoppen">
+      {t.hero.knoppen.map((k: any) => <Knop href={k.href} soort={k.soort} pijl={k.soort === 'primair'}>{k.tekst}</Knop>)}
+    </Fragment>
+    <Ticket slot="zijkant" {...t.hero.ticket} />
+  </Hero>
+
+  <Sectie id="inhoud" achtergrond="licht">
+    <SectieKop {...kop('inhoud')} />
+      <div class="st-grid">
+        {t.secties.inhoud.kaarten.map((k: any) => <MapKaart {...k} />)}
+      </div>
+      <div class="lh-extra">
+        <div class="st-grid">
+          {t.secties.inhoud.aanvullingen.map((k: any) => <MapKaart {...k} />)}
+        </div>
+      </div>
+  </Sectie>
+  <Sectie id="stappen" achtergrond="papier">
+    <SectieKop {...kop('stappen')} />
+      <div class="tracks" role="tablist" aria-label="Kies je spoor">
+        <a class="track" href="#spoor-architect" role="tab" aria-selected="true" aria-controls="paneel-architect"><small>Spoor A · 10 stappen</small><b>Systeemarchitect</b><span>GitHub-organisatie, repo, rollen, automatisch mergen, hooks, en Martijn en Carolien uitnodigen. Op een Mac, met Claude Code.</span></a>
+        <a class="track" href="#spoor-gebruikers" role="tab" aria-selected="false" aria-controls="paneel-gebruikers"><small>Spoor B · 8 stappen</small><b>Martijn en Carolien</b><span>Inloggen, je AI&#x27;s koppelen, kennis uit oude chats migreren en vastleggen, en de wekelijkse Kennisreview. Geen Terminal, geen lokale map.</span></a>
+      </div>
+      <div class="track-panel" id="paneel-architect" role="tabpanel">
+      <h3 class="track-title" id="spoor-architect">Spoor A · Systeemarchitect</h3>
+      <p class="track-note">Voor de GitHub-organisatie <code>Learning-Heroes-033</code>, met de repo <code>multi-mind</code> al aangemaakt. Vervang <code>&lt;login&gt;</code> door GitHub-gebruikersnamen.</p>
+      <ol class="lh-steps">
+          <li class="lh-step"><div class="lh-step-text"><h3>Gereedschap installeren</h3><p>Eenmalig per computer, in Terminal. Geen Homebrew? Installeer dat eerst via brew.sh.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>brew install git gh
+curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Inloggen en de organisatie dichtzetten</h3><p>Zet eerst tweestapsverificatie aan op je persoonlijke account: Settings &gt; Password and authentication. Daarna lezen leden standaard alleen, en maken ze zelf geen repo&#x27;s aan.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>gh auth login
+gh api -X PATCH orgs/Learning-Heroes-033 -f default_repository_permission=read -F members_can_create_repositories=false</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>De lege repo koppelen aan een lokale map</h3><p>De repo Learning-Heroes-033/multi-mind bestaat al op GitHub. <code>~/kennis</code> is de standaard; wil je een andere map, vervang die dan op de eerste regel. Clonen koppelt de repo aan <code>multi-mind</code> in die map. De melding “empty repository” is normaal. Staan de bestanden al in een map? <a href="research.html#instructie-repository-clonen">Koppel die map</a> in plaats van te clonen.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>KENNIS=~/kennis
+mkdir -p "$KENNIS" &amp;&amp; cd "$KENNIS"
+gh repo clone Learning-Heroes-033/multi-mind</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>De starterset erin zetten</h3><p>Haalt alleen de starterset op en kopieert de Learning Heroes-variant, inclusief .github. In hetzelfde Terminal-venster als de vorige stap.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>cd "$KENNIS"
+git clone --depth 1 --filter=blob:none --sparse https://github.com/learning-heroes-033/multi-mind-kennisbank.git multi-mind-starter
+cd multi-mind-starter &amp;&amp; git sparse-checkout set starter
+cp -R "$KENNIS"/multi-mind-starter/starter/learning-heroes/multi-mind/. "$KENNIS"/multi-mind/
+cd "$KENNIS"/multi-mind &amp;&amp; claude</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Logins invullen en de eerste versie pushen</h3><p>Een lege repo heeft nog geen main, dus de eerste versie gaat direct naar main. Daarna gaat alles via pull requests.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Dit is de Multi-Mind van Learning Heroes (GitHub: Learning-Heroes-033/multi-mind), gevuld met de starterset. Lees README.md en organization-mind/INDEX.md.
+Vul in .github/kennis-rollen.txt de logins in: eigenaren &lt;login&gt;, &lt;login&gt;; design &lt;login&gt;; techniek &lt;login&gt;. Wijzig verder niets.
+Laat de diff zien. Is de repo nog leeg, commit dan &quot;Starterset Learning Heroes&quot; en push naar main. Heeft hij al commits, werk dan op branch setup/multi-mind en open een PR. Merge niets zelf.</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Automatisch mergen aanzetten</h3><p>Geeft de workflow rechten om kennis-PR&#x27;s te mergen en eigenaren als reviewer te vragen.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>gh api -X PUT repos/Learning-Heroes-033/multi-mind/actions/permissions/workflow -f default_workflow_permissions=write -F can_approve_pull_request_reviews=true</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Teams en toegang</h3><p>Vier teams met schrijfrechten op de repo. Wie wat mag vastleggen, regelt het rollenbestand. Herhaal de laatste regel per persoon en per team.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>for t in eigenaren design techniek medewerkers; do
+  gh api orgs/Learning-Heroes-033/teams -f name=$t -f privacy=closed
+  gh api -X PUT orgs/Learning-Heroes-033/teams/$t/repos/Learning-Heroes-033/multi-mind -f permission=push
+done
+gh api -X PUT orgs/Learning-Heroes-033/teams/design/memberships/&lt;login&gt; -f role=member</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Testen met een eerste voorstel</h3><p>Binnen een minuut hoort deze PR vanzelf te mergen. Zo niet: kijk in het tabblad Actions.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Prompt voor Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Volg organization-mind/skills/knowledge-push/SKILL.md voor dit inzicht: &quot;Learning Heroes gebruikt één Multi-Mind als gedeelde kennisbron.&quot; Eén record in de inbox, op een branch, push en open een PR. Merge niets zelf.</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Je eigen kennisflow aanzetten</h3><p>Alleen voor jou als bouwer: de hooks halen bij elke start van Claude Code de nieuwste kennis op en vangen concepten op. Gebruik dezelfde map als in stap 3.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>bash "$KENNIS"/multi-mind/organization-mind/tooling/claude-code/install.sh --root "$KENNIS" --claude-md --dry-run
+bash "$KENNIS"/multi-mind/organization-mind/tooling/claude-code/install.sh --root "$KENNIS" --claude-md</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Martijn en Carolien uitnodigen</h3><p>Op de dag van de onboarding. Nodig ze uit in de organisatie en zet ze in het juiste team; zet de logins ook in <code>.github/kennis-rollen.txt</code> via een PR die je zelf merget. Controleer dat de Claude GitHub App toegang heeft tot <code>multi-mind</code>. Daarna volgen zij spoor B.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Terminal</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>gh api -X PUT orgs/Learning-Heroes-033/memberships/&lt;login&gt; -f role=member
+gh api -X PUT orgs/Learning-Heroes-033/teams/eigenaren/memberships/&lt;login&gt; -f role=member</code></pre>
+</div></div></li>
+      </ol>
+      </div>
+      <div class="track-panel" id="paneel-gebruikers" role="tabpanel" hidden>
+      <h3 class="track-title" id="spoor-gebruikers">Spoor B · Martijn en Carolien</h3>
+      <p class="track-note">Voor Martijn en Carolien, de eigenaren. Alleen de essentie, in de browser of de app. Geen Terminal, geen lokale map. Lars zit erbij als systeemarchitect en doet de rest.</p>
+      <ol class="lh-steps">
+          <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Inloggen en toegang</h3><p>Maak een gratis account op github.com, geef je login door en accepteer de uitnodiging in je mail. Lars geeft je toegang tot <code>multi-mind</code> en, als eigenaar, tot <code>management-mind</code>. In je eigen account komt een private repository <code>personal-mind</code>, alleen voor jou. Klik op github.com bij <code>multi-mind</code> en <code>management-mind</code> op <b>Watch</b> (Custom, Issues): zo krijg je het weekbericht per mail. Log in op Claude en ChatGPT; wachtwoorden typ je zelf.</p></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Je AI&#x27;s koppelen</h3><p>Claude: nieuw project &ldquo;Learning Heroes&rdquo;, bij Projectkennis <b>GitHub</b>, <code>learning-heroes-033/multi-mind</code>, alleen de map <code>organization-mind/</code>, en plak de Claude-instructie. ChatGPT: koppel GitHub bij Instellingen, Apps, maak een project &ldquo;Learning Heroes&rdquo; en plak de ChatGPT-instructie. Voeg in je <b>eigen</b> projecten ook je <code>personal-mind</code> toe, nooit in een gedeeld project. Test: &ldquo;Wat staat er in onze INDEX en wat is nog leeg?&rdquo;</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Projectinstructie Claude</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Je werkt voor Learning Heroes. De projectkennis is de Multi-Mind uit GitHub (organization-mind/). Begin bij INDEX.md.
+
+- Gebruik de Multi-Mind als bron van waarheid voor ons aanbod, verhaal, tone of voice, design, didactiek en werkwijzen. Noem het bestand waar je iets vandaan haalt.
+- Staat iets er niet of staat er &quot;in te vullen&quot;, zeg dat dan en gok niet.
+- Komt er in ons gesprek een besluit, les of herbruikbare aanpak langs die nog niet in de Multi-Mind staat, stel dan aan het eind voor om er een kennisvoorstel van te maken. Schrijf dat voorstel in het formaat van organization-mind/skills/knowledge-push/templates/knowledge-record.md, zodat ik het in Claude Code kan vastleggen.
+- Geen klantnamen, deelnemersgegevens of privézaken in kennisvoorstellen.
+- Schrijf in het Nederlands, tenzij ik anders vraag.</code></pre>
+</div><div style="height:14px"></div><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Projectinstructie ChatGPT</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Je werkt voor Learning Heroes. Onze gedeelde kennis staat in de GitHub-repository learning-heroes-033/multi-mind, map organization-mind/. Begin bij organization-mind/INDEX.md en lees via de GitHub-app alleen wat je voor de vraag nodig hebt.
+
+- Gebruik die kennis als bron van waarheid voor ons aanbod, verhaal, tone of voice, design, didactiek en werkwijzen. Noem het bestand waar je iets vandaan haalt.
+- Staat iets er niet of staat er &quot;in te vullen&quot;, zeg dat dan en gok niet.
+- Komt er een besluit, les of herbruikbare aanpak langs die nog niet in de kennis staat, stel dan voor er een kennisvoorstel van te maken in het formaat van organization-mind/skills/knowledge-push/templates/knowledge-record.md. Dat voorstel leg ik vast via Claude Code.
+- Geen klantnamen, deelnemersgegevens of privézaken in kennisvoorstellen.
+- Schrijf in het Nederlands, tenzij ik anders vraag.</code></pre>
+</div></div></li>
+          <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Kennis synchroniseren</h3><p>Claude leest de kennis pas opnieuw als je in het project bij de GitHub-bron op <b>Sync</b> klikt. Doe dat na het weekbericht op vrijdag, of als Claude iets ouds zegt. ChatGPT en Claude Code lezen altijd de nieuwste versie.</p></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Kennis uit oude chats halen</h3><p>Eenmalig. Kies hoe grondig. <b>Simpel:</b> stel de vraag in een gewone chat, niet in het project, zodat Claude en ChatGPT je eerdere gesprekken gebruiken. <b>Grondig:</b> de deep scan, voor je belangrijkste chats. Plak hem aan het eind van die chat; hij loopt het hele gesprek door en levert één bestand in drie delen: organisatiekennis, gevoelige en klantkennis (voor de management-mind of <code>klanten/</code>), en je Personal Mind. Elk punt krijgt een label, en de prompt controleert zelf of het in het juiste deel staat. Alles over de deep scan staat ook op de <a href="migratie.html">migratiepagina</a>.</p></div><div class="lh-step-code"><div class="vswitch-wrap scan-switch"><span class="mono">Soort scan</span><div class="vswitch" role="group" aria-label="Kies hoe grondig je kennis uit oude chats haalt"><button type="button" data-scan="simpel" aria-pressed="true">Simpel</button><button type="button" data-scan="grondig" aria-pressed="false">Grondig</button></div></div><div class="snippet" data-scan-panel="simpel"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Vraag in een gewone chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Vat alles samen wat je uit onze eerdere gesprekken weet over Learning Heroes. Gebruik deze kopjes en zet per punt hoe zeker je bent (zeker / waarschijnlijk / aanname):
+
+1. Aanbod: welke leertrajecten, voor wie, in welke vorm
+2. Team en rollen (functies, geen privégegevens)
+3. Kernbegrippen en woorden met een vaste betekenis
+4. Missie, visie, kernwaarden, positionering
+5. Tone of voice: aanspreekvorm, toon, woorden die we wel en niet gebruiken, met voorbeeldzinnen
+6. Didactiek: hoe we leertrajecten opbouwen
+7. Besluiten die we hebben genomen, met datum als je die weet
+8. Tools en platforms die we gebruiken
+
+Laat klantnamen, deelnemersgegevens en privézaken weg. Verzin niets: laat een kopje leeg als je het niet weet.</code></pre>
+</div><div class="snippet scan-long" data-scan-panel="grondig" hidden><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Plak aan het eind van een oude chat</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Mandatory Full Conversation Deep Scan voor kennismigratie naar de Multi-Mind van Learning Heroes
+
+Primaire opdracht
+Analyseer deze conversatie zo volledig mogelijk, vanaf het allereerste bericht tot en met het laatste bericht vóór deze prompt. Dit is een volledige historische kennisextractie, geen samenvatting van de laatste berichten. Volledigheid gaat voor beknoptheid.
+
+Fase A — Conversation Discovery
+1. Noteer de chattitel, startdatum en einddatum, als die beschikbaar zijn.
+2. Inventariseer alle beschikbare berichten. Gebruik waar je kunt eerdere-chats-zoeken, geschiedenis of geheugen om berichten terug te halen die niet in je huidige context staan.
+3. Haal gepagineerde of afgekorte delen systematisch op en zoek expliciet naar ontbrekende periodes.
+4. Begin bij het oudste beschikbare bericht. Gebruik samenvattingen van oudere berichten alleen als aanvulling op de originele berichten.
+
+Fase B — Chronologische Deep Scan
+Werk van oud naar nieuw, bij lange chats in opeenvolgende batches. Extraheer per batch voordat je verdergaat en sla geen batches over. Let op: gebruikersberichten, relevante AI-antwoorden, correcties en feedback, gedeelde bestanden en screenshots, instructies en concrete gegevens, bronnen, besluiten met argumenten, afgewezen alternatieven, veranderde inzichten, eenmalig genoemde details en instructies aan de AI. Laat alleen betekenisloze ruis weg, zoals begroetingen.
+
+Fase C — Knowledge Recovery
+Doe een tweede ronde gericht op wat makkelijk gemist wordt: dingen die ik vroeg te onthouden, zelf ontwikkelde werkwijzen, exacte aantallen, instellingen en bedragen, wat niet werkte, correcties op eerdere AI-antwoorden, tegenstrijdige of verouderde informatie (markeer als historisch, niet verwijderen) en onderwerpen die nog niet af zijn.
+
+Fase D — Consolidatie
+Maak één Markdown-bestand met drie delen. Learning Heroes heeft drie plekken voor kennis: de organisatie-mind (voor het hele team), de management-mind (gevoelig, alleen voor de eigenaren) en mijn eigen Personal Mind (alleen voor mij, in mijn eigen private repository). Elk deel hoort bij één van die plekken.
+
+Vast regelformaat voor elk punt, in alle drie de delen. Eén punt per regel, nummer met de eerste letter van mijn voornaam, doorlopend over de drie delen:
+- [C-01] &lt;korte titel, 2 tot 6 woorden&gt; | Label: &lt;label&gt; | Kopje: &lt;kopje uit het deel&gt; | Zeker: bevestigd / aanname / eerder AI-advies | Datum: &lt;jjjj-mm-dd of onbekend&gt; | Beschrijving: &lt;het punt in 1 tot 3 zinnen, op zichzelf leesbaar&gt; | Citaten: &lt;de letterlijke tekst uit de chat waarop dit punt rust, onveranderd en niet samengevat, met wie het zei: Ik: &quot;...&quot; // AI: &quot;...&quot;. Meerdere stukken scheid je met //&gt; | Context: &lt;toelichting in eigen woorden: waar in de chat dit stond, eerdere of latere wendingen&gt; | Waarom: &lt;één zin waarom dit label&gt; | Opties: &lt;alleen bij TWIJFEL: de labels waartussen je twijfelt, bijvoorbeeld ORG / KLANT&gt;
+Gebruik het teken | nergens anders in een punt en houd elk punt op één regel. Een reviewtool leest deze regels automatisch en toont titel, beschrijving en, op verzoek, de letterlijke citaten en de context. Zo kan ik nagaan waar elk punt op gebaseerd is. Geef bij NIET-BEWAREN en bij gezondheid van anderen geen citaat: schrijf dan Citaten: (weggelaten). Een wachtwoord of code komt nooit in een citaat.
+
+Labels, precies één per punt:
+- ORG: organisatiekennis die het hele team mag lezen.
+- KLANT: zakelijke kennis over een klant of opdrachtgever: wat we maakten, werkwijze, wat werkte. Zonder namen van mensen bij de klant en zonder bedragen.
+- MANAGEMENT/geld, MANAGEMENT/mensen, MANAGEMENT/strategie, MANAGEMENT/klantrelaties, MANAGEMENT/contracten: organisatiekennis die gevoelig is. Geld: tarieven, omzet, marges, bedragen per klant. Mensen: samenwerking met freelancers en partners, en specifieke gevallen van deelnemers. Strategie: plannen die nog niet naar buiten mogen. Klantrelaties: onderhandelingen, pipeline, spanningen. Contracten: juridische en financiële afspraken.
+- TWIJFEL: je weet niet welke plek. Zet de labels waartussen je twijfelt in het veld Opties (bijvoorbeeld `Opties: ORG / KLANT`) en zeg in Waarom waarom je twijfelt. In de migratiereview kiest de persoon dan met één tik.
+- PERSOONLIJK/profiel, PERSOONLIJK/voorkeuren, PERSOONLIJK/werkwijzen, PERSOONLIJK/prive: over mij. Profiel: rol, expertise, focus. Voorkeuren: hoe ik wil werken. Werkwijzen: aanpakken die ik zelf ontwikkelde, met naam, wanneer en stappen. Prive: mijn eigen gezondheid en andere privézaken die ik wil bewaren.
+- NIET-BEWAREN: alleen voor wachtwoorden, toegangscodes en tokens, en gezondheidsinformatie over andere mensen. Schrijf alleen het onderwerp op, nooit de inhoud.
+
+Deelnemers van leertrajecten:
+- Lessen en patronen (bijvoorbeeld &quot;groepen haken af bij module 3&quot;) zijn ORG, zonder namen.
+- Een specifiek geval van een deelnemer is MANAGEMENT/mensen: zonder volledige naam (rol of initiaal, bijvoorbeeld &quot;deelnemer A, traject X&quot;) en zonder gezondheidsdetails.
+
+Deel 1 — Organisatiekennis: alle punten met ORG. Kopjes:
+1. Aanbod: leertrajecten, voor wie, in welke vorm
+2. Team en rollen (functies, geen privégegevens)
+3. Kernbegrippen en woorden met een vaste betekenis
+4. Missie, visie, kernwaarden, positionering
+5. Tone of voice, met voorbeeldzinnen
+6. Didactiek en werkwijzen
+7. Besluiten, met datum en argumenten
+8. Tools en platforms
+9. Overig dat voor de organisatie waardevol is
+Geen klantnamen, bedragen of namen van mensen buiten het team in deel 1.
+
+Deel 2 — Gevoelig, klant of twijfel: alle punten met KLANT, MANAGEMENT/... of TWIJFEL. Kopje = de map (klanten, geld, mensen, strategie, klantrelaties, contracten) of &quot;twijfel&quot;. Jij beslist hier niet definitief. Twijfel je tussen deel 1 en MANAGEMENT, kies dan MANAGEMENT.
+
+Deel 3 — Personal Mind: alle punten met PERSOONLIJK/... en NIET-BEWAREN. Kopje = profiel, voorkeuren, werkwijzen, prive of niet bewaren. Is een voorkeur eigenlijk een afspraak die voor iedereen zou moeten gelden, zet hem dan als TWIJFEL in deel 2.
+
+Laat niets weg omdat het gevoelig is: liever een label in deel 2 of 3 dan weg.
+
+Fase D2 — Automatische controle
+Loop vóór de audit elk punt nog eens langs en verplaats of herschrijf wat niet klopt:
+- ORG en KLANT mogen geen bedragen, namen van mensen buiten het team, namen van mensen bij klanten, onderhandelingen, plannen die nog niet extern zijn of iets persoonlijks bevatten. KLANT mag een klantnaam hebben, ORG niet. Gevonden: ander label, of herschrijf zonder het gevoelige deel en maak van dat deel een apart punt.
+- MANAGEMENT/mensen over een deelnemer mag geen volledige naam en geen gezondheidsdetails bevatten.
+- Deel 2 mag niets bevatten wat alleen over mij gaat: PERSOONLIJK.
+- Deel 3 mag geen organisatie- of klantkennis bevatten: ORG, KLANT of MANAGEMENT.
+- Wachtwoorden, codes, tokens en gezondheid van anderen: alleen het onderwerp, label NIET-BEWAREN.
+- Elk punt staat in het regelformaat, met precies één label uit de lijst.
+Sluit af met een Controlelog: per verplaatst of aangepast punt het nummer, oud en nieuw label, en waarom in één zin. Niets verplaatst? Schrijf dat dan.
+
+Zet daarna een Labeloverzicht: een tabel met per label het aantal punten en hun nummers, in deze volgorde: ORG, KLANT, MANAGEMENT/geld, MANAGEMENT/mensen, MANAGEMENT/strategie, MANAGEMENT/klantrelaties, MANAGEMENT/contracten, TWIJFEL, PERSOONLIJK/profiel, PERSOONLIJK/voorkeuren, PERSOONLIJK/werkwijzen, PERSOONLIJK/prive, NIET-BEWAREN. Elk punt staat in precies één rij.
+
+Verwijder duplicaten maar behoud unieke details. Markeer tegenstrijdigheden in plaats van zelf te kiezen. Citeer mijn oorspronkelijke instructies letterlijk waar dat kan. Er is geen maximale lengte. Verzin niets.
+
+Fase E — Completeness Audit
+Controleer vóór je afrondt: oudste bericht verwerkt, alle periodes en batches verwerkt, kleine onderwerpen meegenomen, expliciet te onthouden informatie gevonden, tegenstrijdigheden gecontroleerd, bijlagen meegenomen, ontbrekende delen benoemd. Kun je een punt alsnog uitvoeren, doe dat eerst.
+
+Fase F — Dekkingsrapport
+Sluit af met: startdatum, datum oudste en nieuwste verwerkte bericht, aantal berichten en batches (alleen als meetbaar), welke delen niet toegankelijk waren, welke retrievalmethoden je gebruikte, en de status FULL, PARTIAL of UNKNOWN. Gebruik FULL alleen als volledige dekking aantoonbaar is. Verzin geen aantallen of datums.
+
+Oplevering
+Geef het resultaat als downloadbaar Markdown-bestand met de naam &lt;jjjj-mm-dd&gt;-&lt;korte-chattitel&gt;.md. Kun je geen bestand maken, zet het dan volledig in één codeblok.
+
+Begin direct met Fase A en doorloop daarna alle fasen.</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Verzamelen en nalopen</h3><p>Maak een eigen project <b>Kennismigratie</b> in Claude of ChatGPT, niet gedeeld, en plak deze instructie. Upload daar je deep-scan-bestanden en zeg &ldquo;maak de review&rdquo;. Loop de bestanden daarna na in de <a href="migratie.html#tool">migratiereview</a>: per bestand en per label, ook op je telefoon. Bij twijfel kies je met één tik.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Instructie migratieproject</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Dit project is mijn kennismigratie naar de Multi-Mind van Learning Heroes. Ik upload hier deep-scan-bestanden, één per oude chat. Elk punt staat op één regel: - [C-01] korte titel | Label: ... | Kopje: ... | Zeker: ... | Datum: ... | Beschrijving: ... | Citaten: ... | Context: ... | Waarom: ... | Opties: ... (alleen bij TWIJFEL)
+
+Als ik bestanden upload:
+- Bevestig per bestand hoeveel punten erin staan per label. Verander niets aan de bestanden.
+- Meld regels die niet in het vaste formaat staan of een label hebben dat niet in de lijst staat (ORG, KLANT, MANAGEMENT/geld, /mensen, /strategie, /klantrelaties, /contracten, TWIJFEL, PERSOONLIJK/profiel, /voorkeuren, /werkwijzen, /prive, NIET-BEWAREN).
+
+Als ik zeg &quot;maak de review&quot;:
+- Geef per bestand een los downloadbaar Markdown-bestand met dezelfde naam en alleen de regels in het vaste formaat, gecontroleerd en zo nodig hersteld. Ontbreekt een korte titel, beschrijving, context of citaat, vul die dan aan uit het bestand zelf; verzin niets en vat citaten niet samen. Bij NIET-BEWAREN en gezondheid van anderen blijft het citaat (weggelaten). Houd per bestand de nummers zoals ze zijn.
+- Controleer elk punt op de regels: geen bedragen, namen van mensen buiten het team of persoonlijke zaken onder ORG of KLANT; een deelnemer onder MANAGEMENT/mensen zonder volledige naam en zonder gezondheidsdetails; wachtwoorden, codes en gezondheid van anderen alleen als onderwerp onder NIET-BEWAREN. Zet bij een herstelde regel aan het eind: | Hersteld: &lt;wat en waarom&gt;.
+- Zeg daarna: &quot;Open de migratiereview, kies deze bestanden en loop ze per bestand na.&quot;
+
+Verzin niets en voeg geen punten samen over bestanden heen.</code></pre>
+</div></div></li>
+          <li class="lh-step"><div class="lh-step-text"><h3>Vastleggen in de Multi-Mind</h3><p>Open claude.ai/code met <code>multi-mind</code>, <code>management-mind</code> en je eigen <code>personal-mind</code>. Plak het resultaat uit de migratiereview en geef deze opdracht. Claude controleert alles opnieuw en opent drie PR&#x27;s die vanzelf mergen. Voor een los voorstel uit een gewone chat zeg je: &ldquo;doe een knowledge push&rdquo;.</p></div><div class="lh-step-code"><div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono">Zeg tegen Claude Code</span><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code>Leg deze migratie vast volgens organization-mind/workflows/kennis-indelen.md.</code></pre>
+</div></div></li>
+          <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>Kennis vanzelf laten bijhouden</h3><p>Je hoeft niet zelf te onthouden wat belangrijk is. Door de projectinstructie stelt Claude aan het eind van een gesprek zelf een kennisvoorstel voor als er een besluit of les langskwam. Leg dat vast in claude.ai/code zoals in de vorige stap.</p></div></li>
+          <li class="lh-step lh-step-plain"><div class="lh-step-text"><h3>De wekelijkse Kennisreview</h3><p>Er is geen reviewvergadering. Elke vrijdag om 15.00 uur verwerkt Claude automatisch alles wat die week in de inbox kwam, in de organisatie- en de management-mind, en stuurt een weekbericht: per thema wat er nieuw is, door wie en waarom, met links naar de details. Klopt iets niet, dan draai je het terug met één zin in claude.ai/code. Klik daarna op Sync in je Claude-project. Je Personal Mind komt in geen enkel bericht.</p></div></li>
+      </ol>
+      </div>
+  </Sectie>
+  <Sectie id="profiel" achtergrond="licht">
+    <SectieKop {...kop('profiel')} />
+      <div class="lh-scroll"><table class="lh-roles">
+        <thead><tr><th>Rol</th><th>Wie</th><th>Wat er met een kennis-PR gebeurt</th></tr></thead>
+        <tbody>
+          <tr><td><b>Eigenaren</b></td><td>De twee eigenaren</td><td>Mergen direct, overal: ook <code>identiteit/</code> (verhaal en toon). Krijgen elke vrijdag het weekbericht van de Kennisreview.</td></tr>
+          <tr><td><b>Design</b></td><td>De designer en eventueel meer ontwerpers</td><td>Wijzigingen in <code>design/</code> (visuele identiteit, ontwerpafspraken) mergen direct. Bij <code>identiteit/</code> stelt design voor.</td></tr>
+          <tr><td><b>Techniek</b></td><td>De developers</td><td>Wijzigingen in <code>techniek/</code> (development, platforms) mergen direct. Daarbuiten stellen ze voor.</td></tr>
+          <tr><td><b>Medewerkers</b></td><td>Iedereen met schrijfrechten</td><td>Een voorstel in <code>inbox/</code> merget direct. Een wijziging in goedgekeurde kennis wacht met het label <code>wacht-op-eigenaar</code>.</td></tr>
+        </tbody>
+      </table></div>
+  </Sectie>
+  <Sectie id="aansluiten" achtergrond="papier">
+    <SectieKop {...kop('aansluiten')} />
+      <div class="routes">
+        <div class="level"><h3>Kennisdeler</h3><p>Voor wie kennis gebruikt en aanvult, zoals de eigenaren. De meeste mensen. Geen lokale map nodig.</p><ul><li>Nodig: GitHub-account, Claude, eventueel ChatGPT</li><li>Lezen: Claude- en ChatGPT-project, gekoppeld aan GitHub</li><li>Vastleggen: Claude Code op het web (claude.ai/code), dat een PR naar de inbox opent</li><li>Bijwerken: Sync in het Claude-project na het weekbericht</li></ul></div>
+        <div class="level"><h3>Bouwer</h3><p>Voor wie met Claude Code bouwt, ontwerpt of de Multi&#8209;Mind beheert. Werkt ook lokaal.</p><ul><li>Nodig: daarnaast Claude Code, git en de GitHub CLI</li><li>Een clone van <code>multi-mind</code> in een map naar keuze</li><li>Hooks met <code>install.sh --root &lt;map&gt;</code> halen bij elke start de nieuwste versie op</li><li>Vastleggen: lokaal met <code>/k-push</code></li></ul></div>
+      </div>
+      <div class="phases">
+        <div class="level"><small>Fase 1 · 20 min</small><h3>Accounts en toegang</h3><p>Exports starten, GitHub-accounts en uitnodigingen, logins in het rollenbestand, een eigen <code>personal-mind</code>, Watch voor het weekbericht, GitHub koppelen in Claude en ChatGPT.</p></div>
+        <div class="level"><small>Fase 2 · 25 min</small><h3>Projecten inrichten</h3><p>Claude-project en ChatGPT-project met de instructie om te plakken, je Personal Mind erbij, een migratieproject, en Claude Code op het web voor vastleggen.</p></div>
+        <div class="level"><small>Fase 3 · 30 tot 45 min</small><h3>Kennis ophalen</h3><p>Een vaste vraag in Claude en ChatGPT over wat ze al weten, of een deep scan per belangrijke chat, nagelopen in de <a href="migratie.html">migratiereview</a>. Daarna samen de voorstellen voor de eerste kennis doorlopen.</p></div>
+        <div class="level"><small>Fase 4 · 10 min</small><h3>Afspraken en afronden</h3><p>De eerste PR mergen, Sync klikken, en uitleggen hoe het weekbericht op vrijdag om 15.00 uur werkt.</p></div>
+      </div>
+      <p class="st-foot">Wat met alleen projecten niet kan: zelf naar GitHub schrijven. Daarvoor is Claude Code nodig, op het web of lokaal. Een Claude-project haalt wijzigingen pas op na <b>Sync</b>.</p>
+  </Sectie>
+  <Sectie id="bestanden" achtergrond="papier">
+    <SectieKop {...kop('bestanden')} />
+      <div class="fb">
+        <nav class="fb-tree" id="fb-tree" aria-label="Bestanden in de starterset"><p class="fb-dir">Bestanden laden&hellip;</p></nav>
+        <div class="fb-view">
+          <div class="snippet"><div class="snippet-bar"><span class="snippet-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="snippet-lang mono" id="fb-path">&nbsp;</span><a class="fb-gh" id="fb-gh" href="https://github.com/learning-heroes-033/multi-mind-kennisbank/tree/main/starter" target="_blank" rel="noopener">GitHub &rarr;</a><button type="button" class="snippet-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopieer</span></button></div>
+<pre><code id="fb-code"></code></pre>
+          </div>
+          <p class="fb-note">De workflow in <code>.github/workflows/</code> doet pas iets als hij in de root van je eigen repository staat. Alles staat ook op <a href="https://github.com/learning-heroes-033/multi-mind-kennisbank/tree/main/starter" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+      </div>
+  </Sectie>
+  <Fragment slot="na">
+    <script is:inline set:html={script}></script>
+  </Fragment>
+</Pagina>

@@ -1,0 +1,29 @@
+---
+/**
+ * ThemaKaart: klikbare kaart met icoon, nummer, titel en korte tekst. Opent de ThemaDialoog met hetzelfde id.
+ * icoon: de binnenkant van een 24x24 lijn-svg (paths).
+ */
+interface Props { id: string; nr: number; titel: string; tekst: string; icoon: string; linkTekst: string }
+const { id, nr, titel, tekst, icoon, linkTekst } = Astro.props;
+---
+<button type="button" class="ex-card" data-thema={id}>
+  <span class="ex-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={icoon} /></span>
+  <span class="nr">Thema {String(nr).padStart(2, '0')}</span>
+  <h3>{titel}</h3>
+  <p>{tekst}</p>
+  <span class="meer">{linkTekst} <span aria-hidden="true">&rarr;</span></span>
+</button>
+
+<style>
+  .ex-card { position: relative; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; align-content: start; gap: 12px; cursor: pointer; transition: border-color .2s var(--ease), transform .25s var(--ease); }
+  .ex-card:hover { border-color: var(--esp); transform: translateY(-3px); }
+  .ex-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .ex-ico { width: 48px; height: 48px; border-radius: 14px; background: var(--foam); color: var(--esp); display: grid; place-items: center; transition: background-color .2s, color .2s, transform .35s var(--spring); }
+  .ex-card:hover .ex-ico { background: var(--esp); color: var(--foam); transform: rotate(-6deg); }
+  .nr { justify-self: start; width: fit-content; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--esp); }
+  h3 { font-family: var(--f-head); font-weight: 600; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; }
+  p { font-size: 16px; color: var(--muted); }
+  .meer { margin-top: 4px; font-weight: 500; font-size: 15px; color: var(--esp); display: inline-flex; gap: 6px; }
+  .meer span { transition: transform .2s var(--ease); }
+  .ex-card:hover .meer span { transform: translateX(3px); }
+</style>

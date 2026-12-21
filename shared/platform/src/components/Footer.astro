@@ -1,0 +1,29 @@
+---
+/** Footer: logo, paginalabel, links (uit site/merk.json) en een knop terug naar boven. links=false: alleen logo en label. */
+import Logo from './Logo.astro';
+import Knop from './Knop.astro';
+import { site } from '../lib/merk';
+interface Props { label: string; links?: boolean; naarBoven?: string }
+const { label, links = true, naarBoven = '#top' } = Astro.props;
+const { footerLinks } = await site();
+---
+<footer>
+  <div class="wrap">
+    <Logo plek="footer" href={naarBoven} />
+    <span class="mono">{label}</span>
+    {links && <div class="foot-links">
+      {footerLinks.map((l) => <a class="foot-link" href={l.href}>{l.tekst}</a>)}
+    </div>
+    <Knop href={naarBoven} soort="secundair" rond label="Terug naar boven">&uarr;</Knop>}
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--line); }
+  .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
+  .mono { font-size: 12px; color: var(--muted); }
+  .foot-links { display: flex; gap: 24px; }
+  .foot-link { font-size: 15px; font-weight: 500; border-bottom: 1.5px solid transparent; transition: border-color .2s, color .2s; }
+  .foot-link:hover { border-color: var(--accent); color: var(--accent-dark); }
+  @media (max-width: 440px) { .wrap { flex-wrap: wrap; } }
+</style>

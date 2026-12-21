@@ -1,0 +1,86 @@
+{
+  "titel": "Migratie",
+  "beschrijving": "Kennis uit oude ChatGPT- en Claude-gesprekken nalopen en per punt naar de juiste laag van de Multi-Mind brengen: organisatie, management of je Personal Mind.",
+  "menu": [
+    {
+      "href": "#hoe",
+      "tekst": "Zo werkt het"
+    },
+    {
+      "href": "#teksten",
+      "tekst": "Teksten"
+    },
+    {
+      "href": "#tool",
+      "tekst": "De tool"
+    }
+  ],
+  "footer": "AI Harnas / Migratie",
+  "hero": {
+    "eyebrow": "AI Harnas  /  Migratie",
+    "titel": [
+      "Kennis uit oude chats,",
+      "naar de juiste laag."
+    ],
+    "intro": "Met de migratiereview loop je de kennis uit je oude ChatGPT- en Claude-gesprekken na voordat die in de Multi-Mind komt. Per punt zie je naar welke laag het gaat: organisatie, management of je Personal Mind. Je past labels aan waar nodig en neemt het resultaat mee naar Claude Code.",
+    "knoppen": [
+      {
+        "tekst": "Open de tool",
+        "href": "#tool",
+        "soort": "primair"
+      },
+      {
+        "tekst": "Kopieer de prompts",
+        "href": "#teksten",
+        "soort": "secundair"
+      }
+    ],
+    "ticket": {
+      "label": "Onderdeel van Moment 1",
+      "cijfers": [
+        {
+          "getal": "3",
+          "tekst": "bestemmingen: organisatie-mind, management-mind en Personal Mind"
+        },
+        {
+          "getal": "0",
+          "tekst": "gegevens die de browser verlaten: de tool werkt volledig lokaal"
+        }
+      ]
+    }
+  },
+  "secties": {
+    "hoe": {
+      "label": "Zo werkt het",
+      "titel": "Van deep scan naar vastgelegde kennis.",
+      "intro": "De migratie hoort bij <a href=\"index.html#moment-1\">Moment 1</a>. De stappen voor Carolien en Martijn staan ook in de <a href=\"starter.html#spoor-gebruikers\">Starterset</a>."
+    },
+    "teksten": {
+      "label": "Stap voor stap",
+      "titel": "De prompts en de tool.",
+      "intro": "Vijf stappen, in de volgorde waarin je ze doet: drie teksten om te kopiëren, de migratiereview en een voorbeeld van de wekelijkse Kennisreview. Kopieer de teksten met de knop en plak ze ongewijzigd."
+    }
+  },
+  "kaarten": [
+    {
+      "label": "1 · Uitlezen",
+      "titel": "Deep scan per oude chat",
+      "tekst": "Plak de <a href=\"#prompt-deepscan\">deep-scan-prompt</a> in een oude chat. Je AI maakt een lijst met punten, elk met een voorgesteld label."
+    },
+    {
+      "label": "2 · Inlezen",
+      "titel": "Verzamelen en inlezen",
+      "tekst": "Upload de bestanden in je <a href=\"#prompt-project\">migratieproject</a>, zeg \"maak de review\" en kies de bestanden in de <a href=\"#tool\">tool</a>."
+    },
+    {
+      "label": "3 · Nalopen",
+      "titel": "Per bestand en per label",
+      "tekst": "Controleer elk punt. Bij twijfel kies je met één tik; bij twee opties zonder keuze gaat het naar beide plekken."
+    },
+    {
+      "label": "4 · Vastleggen",
+      "titel": "Naar Claude Code",
+      "tekst": "Kopieer het resultaat en geef het met de <a href=\"#prompt-vastleggen\">vastleg-opdracht</a> aan Claude Code, dat de kennis in de juiste repository zet."
+    }
+  ]
+}

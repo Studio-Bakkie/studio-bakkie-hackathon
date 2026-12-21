@@ -1,0 +1,29 @@
+---
+/**
+ * MapKaart: kaart voor een map of bestand in een repository. Het pad staat bovenaan als code-label,
+ * daaronder een titel en een lijst met punten (mogen links of code bevatten).
+ * breed: over de volle breedte, foam met een stippellijn (voor een extra onderdeel), punten in twee kolommen.
+ */
+interface Props { pad: string; titel: string; punten: string[]; link?: { tekst: string; href: string }; breed?: boolean }
+const { pad, titel, punten, link, breed = false } = Astro.props;
+---
+<div class:list={['kaart', { breed }]}>
+  <span class="pad">{pad}</span>
+  <h3>{titel}</h3>
+  <ul>{punten.map((p) => <li set:html={p} />)}</ul>
+  {link && <a class="link" href={link.href}>{link.tekst} <span aria-hidden="true">&rarr;</span></a>}
+</div>
+
+<style>
+  .kaart { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; align-content: start; gap: 12px; }
+  :global(.papier) .kaart { background: var(--cream); }
+  .pad { justify-self: start; font-family: var(--f-mono); font-size: 12px; line-height: 1.4; color: var(--esp); background: var(--cream); border: 1px solid var(--line); padding: 2px 8px; border-radius: 6px; overflow-wrap: anywhere; }
+  h3 { font-family: var(--f-head); font-weight: 600; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; }
+  ul { list-style: none; display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
+  li :global(a) { color: var(--accent); }
+  li::before { content: "– "; color: var(--accent); }
+  .kaart.breed { grid-column: 1 / -1; background: var(--foam); border: 1.5px dashed var(--foam-rand); }
+  .breed ul { grid-template-columns: repeat(2, 1fr); column-gap: 28px; }
+  .link { color: var(--accent); font-weight: 600; justify-self: start; }
+  @media (max-width: 640px) { .breed ul { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,65 @@
+---
+// Overzicht. Alle tekst staat in inhoud/<merk>/site/overzicht.json en inhoud/<merk>/overzicht/.
+import { getCollection, getEntry, render } from 'astro:content';
+import Pagina from '../layouts/Pagina.astro';
+import Hero from '../components/Hero.astro';
+import Ticket from '../components/Ticket.astro';
+import Knop from '../components/Knop.astro';
+import Sectie from '../components/Sectie.astro';
+import SectieKop from '../components/SectieKop.astro';
+import Raster from '../components/Raster.astro';
+import StapKaart from '../components/StapKaart.astro';
+import Label from '../components/Label.astro';
+import MeerwaardeKaart from '../components/MeerwaardeKaart.astro';
+import ThemaKaart from '../components/ThemaKaart.astro';
+import ThemaDialoog from '../components/ThemaDialoog.astro';
+
+const o = (await getEntry('site', 'overzicht'))!.data as any;
+const opVolgorde = (a: { data: { volgorde: number } }, b: { data: { volgorde: number } }) => a.data.volgorde - b.data.volgorde;
+const momenten = await Promise.all((await getCollection('momenten')).sort(opVolgorde).map(async (e) => ({ e, Inhoud: (await render(e)).Content })));
+const recap = await Promise.all((await getCollection('recap')).sort(opVolgorde).map(async (e) => ({ e, Inhoud: (await render(e)).Content })));
+const themas = (await getCollection('themas')).sort((a, b) => a.data.nr - b.data.nr);
+const { momenten: sm, themas: st, meerwaarde: sw } = o.secties;
+---
+<Pagina titel={o.titel} beschrijving={o.beschrijving} actief="overzicht"
+  sectieLinks={[{ href: '#momenten', tekst: sm.menu }, { href: '#themas', tekst: st.menu }, { href: '#meerwaarde', tekst: sw.menu }]}>
+
+  <Hero badge={o.hero.eyebrow} titel={o.hero.titel} intro={o.hero.intro}>
+    <Fragment slot="knoppen">
+      {o.hero.knoppen.map((k: any) => <Knop href={k.href} soort={k.soort} pijl={k.soort === 'primair'}>{k.tekst}</Knop>)}
+    </Fragment>
+    <Ticket slot="zijkant" label={o.hero.ticket.label} cijfers={o.hero.ticket.cijfers} />
+  </Hero>
+
+  <Sectie id="momenten">
+    <SectieKop nr="01" label={sm.label} titel={sm.titel} intro={sm.intro} />
+    <Raster>
+      {momenten.map(({ e, Inhoud }) => <StapKaart id={e.data.anker} label={e.data.label} titel={e.data.titel} intro={e.data.intro} link={e.data.link}><Inhoud /></StapKaart>)}
+    </Raster>
+  </Sectie>
+
+  <Sectie id="themas" achtergrond="papier">
+    <SectieKop nr="02" label={st.label} titel={st.titel} intro={st.intro} />
+    <Raster kolommen="themas">
+      {themas.map((t) => <ThemaKaart id={t.id} nr={t.data.nr} titel={t.data.titel} tekst={t.data.kaart} icoon={t.data.icoon} linkTekst={st.kaartLink} />)}
+    </Raster>
+  </Sectie>
+  <ThemaDialoog themas={themas} voorMerkKop={st.voorMerkKop} />
+
+  <Sectie id="meerwaarde">
+    <SectieKop nr="03" label={sw.label} titel={sw.titel} intro={sw.intro}>
+      {sw.stand && <Label soort="accent">{sw.stand}</Label>}
+    </SectieKop>
+    <Raster ruimteOnder>
+      {recap.map(({ e, Inhoud }) => <StapKaart label={e.data.label} titel={e.data.titel} intro={e.data.intro}><Inhoud /></StapKaart>)}
+    </Raster>
+    <h3 class="subkop">{sw.subkop}</h3>
+    <Raster kolommen="4">
+      {o.meerwaarde.map((m: any) => <MeerwaardeKaart label={m.label} titel={m.titel} tekst={m.tekst} />)}
+    </Raster>
+  </Sectie>
+</Pagina>
+
+<style>
+  .subkop { font-family: var(--f-head); font-weight: 700; font-size: 26px; margin-bottom: 20px; }
+</style>

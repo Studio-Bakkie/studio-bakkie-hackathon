@@ -1,0 +1,247 @@
+{
+  "titel": "Starterset",
+  "beschrijving": "De Multi-Mind voor Learning Heroes: de starterset met skills, templates, automatische kennis-merge en rollen, al ingericht voor een klein team. Met de stappen en elk bestand om in te kijken.",
+  "menu": [
+    {
+      "href": "#inhoud",
+      "tekst": "Wat erin zit"
+    },
+    {
+      "href": "#stappen",
+      "tekst": "Stappenplan (twee sporen)"
+    },
+    {
+      "href": "#profiel",
+      "tekst": "Per profiel"
+    },
+    {
+      "href": "#aansluiten",
+      "tekst": "Mensen aansluiten"
+    },
+    {
+      "href": "#bestanden",
+      "tekst": "Alle bestanden"
+    }
+  ],
+  "footer": "Multi-Mind / Starterset",
+  "hero": {
+    "eyebrow": "Multi-Mind  /  Starterset",
+    "titel": [
+      "De Multi‑Mind",
+      "voor Learning Heroes."
+    ],
+    "intro": "De starterset, al ingericht voor Learning Heroes: klein team met gemiddelde toegang. De eigenaren beslissen wat waar is, ook over het verhaal van de organisatie. Design beheert de visuele identiteit, techniek de platforms en de code, elk in een eigen map. Iedereen stelt voor via de inbox. Met een Project Mind per leertraject.",
+    "knoppen": [
+      {
+        "tekst": "Naar de twee sporen",
+        "href": "#stappen",
+        "soort": "primair"
+      },
+      {
+        "tekst": "Bekijk alle bestanden",
+        "href": "#bestanden",
+        "soort": "secundair"
+      }
+    ],
+    "ticket": {
+      "label": "Starterset · Learning Heroes",
+      "cijfers": [
+        {
+          "getal": "63",
+          "tekst": "bestanden, allemaal Markdown, scripts of instellingen",
+          "id": "st-count"
+        },
+        {
+          "getal": "3",
+          "tekst": "skills: Knowledge Pull, Push en Review"
+        },
+        {
+          "getal": "4",
+          "tekst": "rollen: eigenaren, design, techniek en medewerkers"
+        }
+      ],
+      "notitie": "Openbaar op GitHub: starter/",
+      "notitieHref": "https://github.com/learning-heroes-033/multi-mind-kennisbank/tree/main/starter"
+    }
+  },
+  "secties": {
+    "inhoud": {
+      "label": "Wat erin zit",
+      "titel": "De algemene set, plus acht aanvullingen voor Learning Heroes.",
+      "intro": "De starterset is de map <code>multi-mind/</code>. Kopieer je die naar je eigen repository, dan staat de hele structuur er in &eacute;&eacute;n keer.",
+      "nr": "01",
+      "kaarten": [
+        {
+          "pad": "organization-mind/",
+          "titel": "Gedeelde kennis",
+          "punten": [
+            "INDEX.md waar elke sessie begint",
+            "Lege organization.md, standards/, knowledge/",
+            "Inbox met archief voor voorstellen",
+            "De workflow voor de wekelijkse review"
+          ]
+        },
+        {
+          "pad": "organization-mind/skills/",
+          "titel": "Drie skills",
+          "punten": [
+            "knowledge-pull: context ophalen met bronnen",
+            "knowledge-push: voorstel in de juiste inbox, met recordtemplate",
+            "knowledge-review: inbox verwerken in één PR"
+          ]
+        },
+        {
+          "pad": ".github/",
+          "titel": "Automatisch mergen en rollen",
+          "punten": [
+            "Workflow die kennis-PR's vanzelf merget",
+            "kennis-check.sh: is dit alleen kennis?",
+            "kennis-rollen.sh: mag deze auteur direct?",
+            "Voorbeeld-rollenbestand voor eigenaren en domeinen"
+          ]
+        },
+        {
+          "pad": "organization-mind/tooling/claude-code/",
+          "titel": "Kennisflow voor Claude Code",
+          "punten": [
+            "Hooks: bij de start ophalen, onderweg concepten",
+            "install.sh met proefrun en back-up",
+            "Korte opdrachten /k-pull en /k-push",
+            "Alleen Claude Code, lokaal. ChatGPT en Claude-projecten: zie <a href=\"#aansluiten\">onboarding</a>"
+          ]
+        },
+        {
+          "pad": "project-template/",
+          "titel": "Project Mind",
+          "punten": [
+            "Kopieer naar een private repo per project",
+            "AGENTS.md en CLAUDE.md met verwijzingen",
+            "Lees- maar geen schrijfrechten op multi-mind"
+          ]
+        },
+        {
+          "pad": "personal-template/",
+          "titel": "Personal Mind",
+          "punten": [
+            "Wordt een private repository personal-mind in je eigen GitHub-account",
+            "Profiel en voorkeuren, alleen voorbeeldtekst",
+            "Nooit in git of een gedeelde map"
+          ]
+        },
+        {
+          "pad": "organization-mind/onboarding/",
+          "titel": "Extra: nieuwe mensen aansluiten",
+          "punten": [
+            "Checklist voor &eacute;&eacute;n sessie op de dag zelf, in vier fases",
+            "Twee routes: kennisdeler (alleen projecten) of bouwer (lokaal)",
+            "Claude- en ChatGPT-project koppelen, met instructie om te plakken",
+            "Bestaande chats omzetten in kennisvoorstellen, ook met een deep scan per chat"
+          ],
+          "breed": true,
+          "link": {
+            "href": "#aansluiten",
+            "tekst": "Zo sluit je mensen aan"
+          }
+        }
+      ],
+      "aanvullingen": [
+        {
+          "pad": "organization-mind/identiteit/",
+          "titel": "Verhaal en toon",
+          "punten": [
+            "verhaal.md: missie, visie, kernwaarden",
+            "tone-of-voice.md: hoe we klinken",
+            "Alleen de eigenaren leggen dit vast"
+          ]
+        },
+        {
+          "pad": "organization-mind/design/",
+          "titel": "Domein design",
+          "punten": [
+            "visuele-identiteit.md: logo, kleur, type, beeld",
+            "ontwerpafspraken.md",
+            "Design legt dit direct vast"
+          ]
+        },
+        {
+          "pad": "organization-mind/techniek/",
+          "titel": "Domein techniek",
+          "punten": [
+            "development.md: code, review, publiceren",
+            "platforms.md: leerplatform en koppelingen",
+            "Techniek legt dit direct vast"
+          ]
+        },
+        {
+          "pad": "organization-mind/standards/ en workflows/",
+          "titel": "Voor iedereen",
+          "punten": [
+            "didactiek.md en schrijven.md",
+            "leertraject-ontwikkelen.md en oplevering.md",
+            "Eigenaren leggen vast, de rest stelt voor"
+          ]
+        },
+        {
+          "pad": "organization-mind/klanten/",
+          "titel": "Kennis per klant",
+          "punten": [
+            "Eén bestand per klant: afspraken, wat werkte",
+            "Rollen in plaats van namen, geen deelnemersgegevens",
+            "Alleen de eigenaren leggen dit vast"
+          ]
+        },
+        {
+          "pad": ".github/kennis-rollen.txt",
+          "titel": "Rechten staan klaar",
+          "punten": [
+            "Twee eigenaren, logins nog invullen",
+            "Domeinen voor design/ en techniek/",
+            "De inbox open voor iedereen"
+          ]
+        },
+        {
+          "pad": "project-template/project-mind/",
+          "titel": "Project Mind per leertraject",
+          "punten": [
+            "project.md met doelgroep, leerdoelen en vorm",
+            "inhoud/ voor modules en lesmateriaal",
+            "Voor deelnemersgegevens of klantmateriaal: aparte private repo"
+          ]
+        },
+        {
+          "pad": "management-template/",
+          "titel": "Vertrouwelijk: Management Mind",
+          "punten": [
+            "Aparte private repo die alleen de eigenaren lezen",
+            "Managementgesprekken en gevoelige klantafspraken",
+            "De deep scan zet vertrouwelijke punten in deel 4"
+          ]
+        }
+      ]
+    },
+    "stappen": {
+      "label": "Stappenplan",
+      "titel": "Van lege organisatie tot werkende Multi‑Mind.",
+      "intro": "Twee sporen. De systeemarchitect zet alles technisch neer, in Terminal en Claude Code. Martijn en Carolien hebben geen Terminal nodig: zij klikken alleen in GitHub, Claude en ChatGPT.",
+      "nr": "02"
+    },
+    "profiel": {
+      "label": "Per profiel",
+      "titel": "Wie wat mag bij Learning Heroes.",
+      "intro": "Gemiddelde toegang met domeinen: het verhaal van de organisatie is van de eigenaren, de visuele identiteit van design, de techniek van techniek. Dit staat al in <code>.github/kennis-rollen.txt</code>; alleen de logins vul je nog in.",
+      "nr": "03"
+    },
+    "aansluiten": {
+      "label": "Mensen aansluiten",
+      "titel": "Iedereen aan de slag in één sessie.",
+      "intro": "Een extra onderdeel van de starterset: <code>organization-mind/onboarding/</code>. De checklist om nieuwe mensen aan te sluiten op de Multi&#8209;Mind, zonder voorbereiding vooraf. De beheerder doet het technische werk, de nieuwe persoon klikt alleen. <a href=\"#bestanden\">Lees de bestanden hieronder</a>.",
+      "nr": "04"
+    },
+    "bestanden": {
+      "label": "Alle bestanden",
+      "titel": "Kijk in elk bestand.",
+      "intro": "Klik een bestand om het te lezen of te kopi&euml;ren. Zo zie je precies wat je in je repository zet, voordat je het ophaalt.",
+      "nr": "05"
+    }
+  }
+}

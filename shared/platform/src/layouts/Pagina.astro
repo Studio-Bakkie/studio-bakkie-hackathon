@@ -1,0 +1,58 @@
+---
+/**
+ * Pagina: html-schil voor elke Shared-pagina. Zet het thema van het merk, de meta-tags (altijd noindex),
+ * de Nav en de Footer. De inhoud komt in de slot, binnen <main id="top">.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import '../styles/basis.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { merk, site } from '../lib/merk';
+import { THEMA_DIR } from '../lib/paden.mjs';
+
+interface Props {
+  titel: string; beschrijving: string; actief: string; pad?: string;
+  sectieLinks?: { href: string; tekst: string; goto?: string }[];
+  /** mainId: id van <main> (de researchpagina tekent zelf in #app). footer: label, links en anker naar boven. */
+  mainId?: string; footer?: { label?: string; links?: boolean; naarBoven?: string };
+  /** breed: minder zijmarge, voor een gereedschapspagina met veel inhoud naast elkaar (zoals de AI-roadmap). */
+  breed?: boolean;
+}
+const { titel, beschrijving, actief, sectieLinks, pad = '', mainId = 'top', footer = {}, breed = false } = Astro.props;
+const m = merk();
+const s = await site();
+const volledigeTitel = `${titel} · ${m.naam}`;
+const thema = fs.readFileSync(path.join(THEMA_DIR, m.css), 'utf-8');
+const url = new URL(pad, s.siteUrl).href;
+const thumb = new URL('thumb.png', s.siteUrl).href;
+---
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{volledigeTitel}</title>
+<meta name="description" content={beschrijving}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={volledigeTitel}>
+<meta property="og:description" content={beschrijving}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={thumb}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={thumb}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style is:inline set:html={thema}></style>
+<slot name="head" />
+</head>
+<body class:list={[{ breed }]}>
+<Nav actief={actief} sectieLinks={sectieLinks} />
+<main id={mainId}><slot /></main>
+<Footer label={footer.label ?? `${s.kortNaam} / ${titel}`} links={footer.links} naarBoven={footer.naarBoven} />
+<slot name="na" />
+</body>
+</html>

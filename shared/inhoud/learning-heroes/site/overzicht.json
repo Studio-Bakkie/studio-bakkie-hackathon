@@ -1,0 +1,107 @@
+{
+  "titel": "Overzicht",
+  "beschrijving": "Wat twee dagen AI-hackathon opleverde: acht thema's rond een gedeeld kennisgeheugen voor mens en AI, en wat het voor Learning Heroes kan betekenen.",
+  "hero": {
+    "eyebrow": "AI Harnas  /  Learning Heroes",
+    "titel": [
+      "Eén bron van kennis",
+      "voor mens en AI."
+    ],
+    "intro": "Learning Heroes werkt met AI vanuit één gedeeld kennisgeheugen: de Multi-Mind. Het begon met een AI-hackathon; dit is de stand van nu. Hieronder hoe we starten, de acht thema's van de opzet en wat het Learning Heroes oplevert.",
+    "knoppen": [
+      {
+        "tekst": "Hoe we starten",
+        "href": "#momenten",
+        "soort": "primair"
+      },
+      {
+        "tekst": "Alle artikelen en instructies",
+        "href": "research.html",
+        "soort": "secundair"
+      }
+    ],
+    "ticket": {
+      "label": "Hackathon 9 en 10 december 2026",
+      "cijfers": [
+        {
+          "getal": "3",
+          "tekst": "momenten: aanloop, introductie en toepassen"
+        },
+        {
+          "getal": "8",
+          "tekst": "thema's, van gedeeld geheugen tot ontwerpen met AI"
+        },
+        {
+          "getal": "1",
+          "tekst": "werkende opzet: de Multi-Mind, met een eerste kennisreview"
+        }
+      ]
+    }
+  },
+  "secties": {
+    "momenten": {
+      "menu": "Hoe we starten",
+      "label": "Hoe we starten",
+      "titel": "Van klaargezette omgeving naar dagelijks gebruik.",
+      "intro": "De invoering volgt geen vaste dagen, maar momenten. Eerst wordt de omgeving klaargezet, dan delen we de Multi-Mind in een gezamenlijk moment, en daarna leert het gebruik zelf wat beter kan."
+    },
+    "themas": {
+      "menu": "Thema's",
+      "label": "Thema's",
+      "titel": "Acht thema's: wat er staat en waarom.",
+      "intro": "Samen vormen ze de werkwijze van nu. Klik een thema voor wat er staat, waarom, en de artikelen en instructies die erbij horen.",
+      "kaartLink": "Wat is eraan gekoppeld",
+      "voorMerkKop": "Voor Learning Heroes"
+    },
+    "meerwaarde": {
+      "menu": "Meerwaarde",
+      "label": "Meerwaarde",
+      "titel": "Wat dit nu betekent voor Learning Heroes.",
+      "stand": "Stand 17 december 2026",
+      "intro": "Een korte recap: wat is er anders, wat is er beter, en waar ligt de focus. Daaronder de meerwaarde van wat er is bijgekomen.",
+      "subkop": "De meerwaarde van wat er is bijgekomen"
+    }
+  },
+  "meerwaarde": [
+    {
+      "label": "Aanloop",
+      "titel": "Direct aan de slag",
+      "tekst": "De omgeving, de repositories en de informatieflow staan al klaar. Carolien en Martijn hoeven niets zelf in te richten en beginnen meteen met hun eigen werk."
+    },
+    {
+      "label": "Management Mind",
+      "titel": "Gevoelige kennis veilig",
+      "tekst": "Afspraken en inzichten die niet voor iedereen zijn, krijgen een eigen privélaag. Zo kan er meer worden vastgelegd zonder dat het op de verkeerde plek belandt."
+    },
+    {
+      "label": "Migratie",
+      "titel": "Niets kwijt uit oude chats",
+      "tekst": "Kennis uit eerdere gesprekken in ChatGPT en Claude wordt uitgelezen, nagelopen en per laag ingedeeld. Wat al geleerd is, hoeft niet opnieuw bedacht te worden."
+    },
+    {
+      "label": "Kennisreview",
+      "titel": "Overzicht zonder ruis",
+      "tekst": "Eén keer per week per thema wat er nieuw is, door wie en waarom. Kort te lezen, met een link naar de details voor wie dieper wil."
+    },
+    {
+      "label": "Skillsdatabase",
+      "titel": "Alleen de skills die nodig zijn",
+      "tekst": "Iedere AI pakt per project of per vraag de juiste skill uit één bron. Dezelfde kwaliteit, zonder dat iedereen 198 skills hoeft te installeren."
+    },
+    {
+      "label": "Betrouwbare bron",
+      "titel": "Instructies die kloppen",
+      "tekst": "Deze site is ook een instructiebron voor AI. Met de labels voor verouderde stukken voert een AI geen oude stappen uit."
+    },
+    {
+      "label": "Werkproject",
+      "titel": "Eén werkwijze in elke tool",
+      "tekst": "Ieder werkt in een eigen project dat aan de Multi-Mind gekoppeld is, in Claude of ChatGPT. Kennis uit dat werk stroomt vanzelf terug."
+    },
+    {
+      "label": "Later · AI-harnas",
+      "titel": "Bouwen met prompts",
+      "tekst": "Op deze basis komen later design-, communicatie-, development- en technische systemen samen, zodat ontwerpen en bouwen met AI consistent blijft."
+    }
+  ]
+}
