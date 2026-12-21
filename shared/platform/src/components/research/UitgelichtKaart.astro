@@ -1,0 +1,19 @@
+---
+/** UitgelichtKaart: het nieuwste artikel groot bovenaan het overzicht. De secties (toc-mini) vult het script uit de Markdown. */
+import { datum } from '../../lib/datum';
+interface Props { slug: string; titel: string; samenvatting: string; datum: string; leestijd: number; themas: string[]; themaNaam: (s: string) => string }
+const { slug, titel, samenvatting, leestijd, themas, themaNaam } = Astro.props;
+---
+<a class="feature on-dark" href={`#${slug}`}>
+  <div>
+    <span class="mono pill pill-accent feat-pill">Uitgelicht</span>
+    <span class="kicker mono"><span>Toegevoegd</span><span class="date">{datum(Astro.props.datum)}</span><span>{leestijd} min lezen</span></span>
+    <h3>{titel}</h3>
+    <p>{samenvatting}</p>
+  </div>
+  <div class="side">
+    <ul class="toc-mini" aria-label="Secties"></ul>
+    <div class="chips">{themas.map((s) => <span class="tag">{themaNaam(s)}</span>)}</div>
+    <span class="read">Lees het artikel <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </div>
+</a>

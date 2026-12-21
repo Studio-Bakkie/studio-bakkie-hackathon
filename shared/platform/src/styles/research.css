@@ -22,9 +22,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad-x); }
-.mono { font-family: var(--f-mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; }
+.mono { font-family: var(--f-mono); font-weight: 500; font-size: 13px; letter-spacing: .06em; text-transform: none; }
 .date { white-space: nowrap; }
 /* Nav */
+/* De researchpagina regelt de afstand onder de nav per element (scroll-margin); geen algemene scroll-padding uit basis.css */
+html { scroll-padding-top: 0; }
 #app section[id] { scroll-margin-top: 110px; }
 /* Met drie ankerlinks en de wissel past de nav vanaf 1100px; daaronder gaan de links in het menu */
 /* Page switch */

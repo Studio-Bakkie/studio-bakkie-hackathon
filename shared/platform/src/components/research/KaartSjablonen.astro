@@ -1,13 +1,22 @@
 ---
-/** KaartSjablonen: alle kaarten en artikelkoppen van de researchpagina als <template>. Het script zet ze op hun plek. */
+/** KaartSjablonen: kop, sectiekoppen, kaarten en artikelkoppen van de researchpagina als <template>. Het script zet ze op hun plek. */
 import ArtikelKaart from './ArtikelKaart.astro';
 import DeckKaart from './DeckKaart.astro';
 import InstructieKaart from './InstructieKaart.astro';
 import ArtikelKop from './ArtikelKop.astro';
+import ResearchKop from './ResearchKop.astro';
+import ResearchSectieKop from './ResearchSectieKop.astro';
+import UitgelichtKaart from './UitgelichtKaart.astro';
 import { researchData } from '../../lib/research';
+interface Props { tekst: { hero: any; secties: Record<string, { nr: string; titel: string; intro?: string }> } }
+const { tekst } = Astro.props;
 const d = researchData();
 const naam = (s: string) => d.themas.find((t) => t.slug === s)?.naam ?? s;
+const kopIds: Record<string, string> = { artikelen: 'list-h', slides: 'deck-h', instructies: 'instr-h' };
 ---
+<template id="ov-kop"><ResearchKop hero={tekst.hero} artikelen={d.posts.length} instructies={d.instructies.length} bijgewerkt={d.posts[0]?.datum} /></template>
+{Object.entries(tekst.secties).map(([s, k]) => <template id={`kop-sectie-${s}`}><ResearchSectieKop id={kopIds[s] ?? `${s}-h`} {...k} /></template>)}
+{d.posts[0] && <template id="kaart-uitgelicht"><UitgelichtKaart {...d.posts[0]} themaNaam={naam} /></template>}
 {d.posts.map((p) => <template id={`kaart-artikel-${p.slug}`}><ArtikelKaart {...p} themaNaam={naam} /></template>)}
 {d.decks.map((x) => <template id={`kaart-deck-${x.slug}`}><DeckKaart {...x} /></template>)}
 {d.instructies.map((x) => <template id={`kaart-instructie-${x.slug}`}><InstructieKaart {...x} /></template>)}

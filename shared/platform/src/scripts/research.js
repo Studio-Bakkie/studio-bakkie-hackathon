@@ -99,26 +99,7 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
       ? `<div class="more-row"><button class="btn" type="button" data-soort="${s}">Alle ${total} ${wat} <span class="arrow" aria-hidden="true">&rarr;</span></button></div>` : '';
 
     app.innerHTML = `
-      <header class="art-hero ov-hero">
-      <section class="wrap intro">
-        <div>
-          <span class="label mono pill pill-dark">Learning Heroes • AI Harnas</span>
-          <h1>Eén gedeelde waarheid voor mens en AI.</h1>
-          <p class="lead">Hoe je meerdere AI-tools en collega's laat werken vanuit dezelfde kennis, en hoe je die kennis samen bijhoudt met GitHub. Artikelen, slides en instructies uit een tweedaagse AI-hackathon.</p>
-          <div class="search" role="search">
-            <label for="zoek" class="sr-only">Zoek in alle artikelen en slides</label>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="zoek" type="search" placeholder="Zoek op trefwoord in alle research" autocomplete="off" spellcheck="false" value="${esc(query)}">
-            <kbd class="mono" aria-hidden="true">/</kbd>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>${data.posts.length}</b><span>${data.posts.length === 1 ? 'artikel' : 'artikelen'}</span></div>
-          <div class="stat"><b>${(data.instructies || []).length}</b><span>${(data.instructies || []).length === 1 ? 'instructie' : 'instructies'}</span></div>
-          <div class="stat"><b class="date small">${last ? when(last.datum, last.tijd) : 'Nog niets'}</b><span>bijgewerkt</span></div>
-        </div>
-      </section>
-      </header>
+      ${sjabloon('ov-kop')}
 
       <section class="wrap sr" id="zoekres" aria-live="polite" hidden></section>
       <div class="ov-rest">
@@ -144,7 +125,7 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
             <button class="btn" type="button" data-wis>Wis de filters</button>
           </div></section>` : ''}
       ${show('artikelen') && posts.length ? `<section class="wrap posts-sec" id="lijst" aria-labelledby="list-h">
-        <div class="sec-head"><h2 id="list-h"><span class="sec-n" aria-hidden="true">01</span>Artikelen</h2><p>${posts.length} ${posts.length === 1 ? 'artikel' : 'artikelen'}${match ? ` over ${esc(filterLabel(f))}` : ''}</p></div>
+        ${kloon('kop-sectie-artikelen', el => { el.querySelector('p').textContent = `${posts.length} ${posts.length === 1 ? 'artikel' : 'artikelen'}${match ? ` over ${filterLabel(f)}` : ''}`; })}
         ${feat ? featureHtml(feat) : ''}
         ${cards.length ? `<div class="grid">${cards.map(cardHtml).join('')}</div>` : ''}
         ${more('artikelen', posts.length, cards.length + (feat ? 1 : 0), 'artikelen')}
@@ -155,6 +136,7 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
     syncFilterDialog();
 
     const input = app.querySelector('#zoek');
+    input.value = query;
     let timer = 0;
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => runSearch(input.value), 140); });
     input.addEventListener('focus', () => { buildIndex().catch(() => {}); }, { once: true });
@@ -178,20 +160,7 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
     }).catch(() => {});
   }
 
-  const featureHtml = p => `
-    <a class="feature on-dark" href="#${esc(p.slug)}">
-      <div>
-        <span class="mono pill pill-accent feat-pill">Uitgelicht</span>
-        <span class="kicker mono"><span>Toegevoegd</span><span class="date">${when(p.datum, p.tijd)}</span><span>${esc(p.leestijd)} min lezen</span></span>
-        <h3>${esc(p.titel)}</h3>
-        <p>${esc(p.samenvatting)}</p>
-      </div>
-      <div class="side">
-        <ul class="toc-mini" aria-label="Secties"></ul>
-        <div class="chips">${p.themas.map(s => tagHtml(s, false)).join('')}</div>
-        <span class="read">Lees het artikel <span class="arrow" aria-hidden="true">&rarr;</span></span>
-      </div>
-    </a>`;
+  const featureHtml = () => sjabloon('kaart-uitgelicht');
 
   // ---------- Filters: klein als labels met icoon, groot als tegels in een modal ----------
   const filterLabel = f => [f.thema && themaNaam(f.thema), f.tool && toolNaam(f.tool)].filter(Boolean).join(' en ');
@@ -273,7 +242,7 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
   }
 
   const decksHtml = (decks, moreHtml = '') => `<section class="wrap decks-sec" id="slides" aria-labelledby="deck-h">
-      <div class="sec-head"><h2 id="deck-h"><span class="sec-n" aria-hidden="true">02</span>Kennis in slides</h2><p>De kern van een onderzoek als één lange pagina om samen doorheen te scrollen.</p></div>
+      ${sjabloon('kop-sectie-slides')}
       <div class="deck-grid">${decks.map(deckCardHtml).join('')}</div>${moreHtml}
     </section>`;
 
@@ -286,7 +255,7 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
   const getDone = slug => { try { const v = JSON.parse(localStorage.getItem(doneKey(slug)) || '[]'); return Array.isArray(v) ? v.filter(n => Number.isInteger(n)) : []; } catch { return []; } };
   const setDone = (slug, arr) => { try { localStorage.setItem(doneKey(slug), JSON.stringify(arr)); } catch {} };
   const instrSecHtml = (list, moreHtml = '') => `<section class="wrap instr-sec" id="instructies" aria-labelledby="instr-h">
-      <div class="sec-head"><h2 id="instr-h"><span class="sec-n" aria-hidden="true">03</span>Instructies</h2><p>Een artikel teruggebracht tot de acties: stap voor stap, om af te vinken.</p></div>
+      ${sjabloon('kop-sectie-instructies')}
       <div class="instr-grid">${list.map(instrCardHtml).join('')}</div>${moreHtml}
     </section>`;
   const instrCardHtml = i => {
@@ -302,6 +271,8 @@ const ICONS = /*ICONEN*/{}; // gevuld door research.astro uit src/data/thema-ico
 
   // Kaarten komen uit de Astro-componenten (ArtikelKaart, DeckKaart, InstructieKaart) via <template id="kaart-…">.
   const sjabloon = id => document.getElementById(id)?.innerHTML.trim() ?? '';
+  // Een sjabloon met een kleine aanpassing door het script (bijv. een aantal in de tekst)
+  const kloon = (id, pas) => { const t = document.createElement('template'); t.innerHTML = sjabloon(id); const el = t.content.firstElementChild; if (!el) return ''; pas(el); return el.outerHTML; };
   const cardHtml = p => sjabloon(`kaart-artikel-${p.slug}`);
 
   async function loadMd(slug) {

@@ -1,0 +1,6 @@
+---
+/** ResearchSectieKop: genummerde kop boven een lijst op het researchoverzicht. Het script past de intro aan bij een filter. */
+interface Props { id: string; nr: string; titel: string; intro?: string }
+const { id, nr, titel, intro } = Astro.props;
+---
+<div class="sec-head"><h2 id={id}><span class="sec-n" aria-hidden="true">{nr}</span>{titel}</h2><p>{intro}</p></div>

@@ -1,14 +1,16 @@
 ---
 // Research: artikelen, slides en instructies. De pagina tekent zichzelf in #app vanuit posts.json en de Markdown
-// (src/scripts/research.js). De inhoud staat in research/ in de lagen; zie src/lib/research.ts.
+// (src/scripts/research.js). De inhoud staat in research/ in de lagen (zie src/lib/research.ts); de vaste teksten in site/research.json.
 import Pagina from '../layouts/Pagina.astro';
 import '../styles/research.css';
 import bron from '../scripts/research.js?raw';
 import iconen from '../data/thema-iconen.json';
 import KaartSjablonen from '../components/research/KaartSjablonen.astro';
+import { getEntry } from 'astro:content';
+const tekst = (await getEntry('site', 'research'))!.data as any;
 const script = bron.replace('/*ICONEN*/{}', JSON.stringify(iconen));
 ---
-<Pagina titel="Research" beschrijving="Inzichten over gedeeld AI-geheugen: één gedeelde waarheid voor mensen en AI-tools, met Knowledge Pull, Push en Review via GitHub." actief="research" pad="research.html"
+<Pagina titel={tekst.titel} beschrijving={tekst.beschrijving} actief="research" pad="research.html"
   mainId="app"
   sectieLinks={[
     { href: '#overzicht', tekst: 'Filters', goto: 'filters' },
@@ -16,10 +18,10 @@ const script = bron.replace('/*ICONEN*/{}', JSON.stringify(iconen));
     { href: '#overzicht', tekst: 'Slides', goto: 'slides' },
     { href: '#overzicht', tekst: 'Instructies', goto: 'instructies' },
   ]}
-  footer={{ label: 'Gedeeld AI-geheugen, in de praktijk uitgeprobeerd', links: false, naarBoven: '#overzicht' }}>
+  footer={{ label: tekst.footer, links: false, naarBoven: '#overzicht' }}>
   <p class="wrap loading">Findings laden...</p>
   <Fragment slot="na">
-    <KaartSjablonen />
+    <KaartSjablonen tekst={tekst} />
     <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
     <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
     <script is:inline set:html={script}></script>
