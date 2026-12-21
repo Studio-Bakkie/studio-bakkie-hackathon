@@ -1,12 +1,13 @@
 ---
 /**
  * Nav: bovenbalk met logo, paginawissel en het menu "Op deze pagina".
- * De pagina's komen uit inhoud/<merk>/site/merk.json. sectieLinks = de secties van de huidige pagina.
+ * De pagina's komen uit inhoud/<merk>/site/merk.json. sectieLinks = de secties van de huidige pagina
+ * (goto: id waar een paginascript naartoe scrolt, zoals op de researchpagina).
  * Onder 960px verdwijnt de wissel en staan de pagina's bovenaan in het uitklapmenu.
  */
 import Logo from './Logo.astro';
 import { site } from '../lib/merk';
-interface Props { actief: string; sectieLinks?: { href: string; tekst: string }[] }
+interface Props { actief: string; sectieLinks?: { href: string; tekst: string; goto?: string }[] }
 const { actief, sectieLinks = [] } = Astro.props;
 const { paginas } = await site();
 const home = paginas[0]?.href ?? 'index.html';
@@ -29,7 +30,7 @@ const home = paginas[0]?.href ?? 'index.html';
           <li class="mnav mnav-h">Pagina's</li>
           {paginas.map((p) => <li class="mnav"><a href={p.href} aria-current={p.id === actief ? 'page' : undefined}>{p.titel}</a></li>)}
           {sectieLinks.length > 0 && <li class="mnav mnav-sep" aria-hidden="true"></li><li class="mnav mnav-h">Op deze pagina</li>}
-          {sectieLinks.map((l) => <li class="sectie"><a href={l.href}>{l.tekst}</a></li>)}
+          {sectieLinks.map((l) => <li class="sectie"><a href={l.href} data-goto={l.goto}>{l.tekst}</a></li>)}
         </ul>
       </div>
     </div>

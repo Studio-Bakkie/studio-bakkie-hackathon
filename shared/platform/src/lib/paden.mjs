@@ -13,3 +13,12 @@ export const OUDE_PAGINAS_DIR = path.resolve(platform, process.env.OUDE_PAGINAS_
 // Lagen van algemeen naar specifiek. Een bestand met dezelfde naam in een latere laag vervangt het eerdere.
 // <merk>-prive bestaat alleen in de repo van het merk zelf en gaat nooit terug naar de hackathonrepo.
 export const LAGEN = ['basis', MERK, `${MERK}-prive`];
+
+// Overgang: zolang de oude klantmap (shared/<merk>/) nog de bron is van de research-inhoud, leest het platform
+// die daar. In de repo van het merk staat dezelfde inhoud in inhoud/<merk>/research/. Map in inhoud -> map in de oude klantmap.
+export const OUDE_BRONNEN = {
+  'research': '.',
+  'research/posts': 'posts',
+  'research/instructies': 'instructies',
+  'research/slides': 'slides',
+};

@@ -10,7 +10,8 @@ Het white-label-platform van Shared, in Astro. Eén set componenten; per merk ee
 | `src/layouts/Pagina.astro` | De schil: thema, meta-tags (altijd `noindex, nofollow`), Nav en Footer. |
 | `src/pages/` | De pagina's. Alleen opbouw uit componenten; geen teksten. `componenten.html` toont alle componenten (niet in de navigatie). |
 | `src/lib/lagen.ts` | Laadt de inhoud in lagen (zie hieronder). |
-| `src/lib/overgang.mjs` | Tijdelijk: zet de nog niet omgezette pagina's uit `../<merk>/` naast de Astro-pagina's. |
+| `src/lib/overgang.mjs` | Na de build: kopieert de research-afbeeldingen, en tijdelijk de nog niet omgezette pagina's uit `../<merk>/`. |
+| `src/lib/bronnen.ts`, `src/lib/research.ts` | Ruwe bestanden over de lagen heen; de gegevens van de researchpagina. |
 | `../thema/` | Thema per merk (kleuren, fonts), logo's en `merken.json`. Zie `../thema/README.md`. |
 | `../inhoud/` | De teksten, als Markdown en JSON. |
 
@@ -38,10 +39,13 @@ MERK=standaard npm run build    # een ander merk; uitvoer in dist/<merk>/
 ## Stand van de omzetting
 
 - Omgezet: Overzicht (`index.html`, gelijk aan de oude pagina op 1440, 900 en 390 px) en `componenten.html`.
-- Nog oud (komen via `overgang.mjs` mee): research, skills, starter, migratie, roadmap.
-- Volgende stap: research met de artikelen, instructies en slides als contentcollectie (nu nog `../learning-heroes/posts/` enz.), daarna de andere pagina's. Haal de inhoud die voor elk merk gelijk is daarbij naar `inhoud/basis/`.
+- Research (`research.html`): nav en footer zijn componenten; de stijl staat in `src/styles/research.css` en het script in `src/scripts/research.js`, nog als geheel. `posts.json` en de Markdown (`posts/`, `slides/`, `instructies/`) bouwt Astro zelf uit `research/` in de lagen (`src/lib/research.ts`, zelfde regels als `build.py`; de uitkomst is gelijk). Tijdens de overgang leest het platform die map in de hackathonrepo uit de oude klantmap (`OUDE_BRONNEN` in `src/lib/paden.mjs`); in de LH-repo staat hij in `inhoud/learning-heroes/research/`.
+- Nog oud (komen via `overgang.mjs` mee): skills, starter, migratie, roadmap.
+- Volgende stappen: de weergaven van research (kaarten, artikelkop, slides, instructiestappen) opdelen in componenten; de overige pagina's omzetten; inhoud die voor elk merk gelijk is naar `inhoud/basis/`.
 
 ## Regels
+
+- `src/styles/basis.css` staat in `@layer basis`: componenten en paginastijl winnen er altijd van, wat de volgorde ook is.
 
 - Een nieuw onderdeel op een pagina wordt een component in `src/components/` en komt op `componenten.astro`.
 - Geen tekst in componenten of pagina's: die hoort in `../inhoud/`.

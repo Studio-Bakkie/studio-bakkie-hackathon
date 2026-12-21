@@ -1,6 +1,8 @@
 /* Basis voor elke Shared-pagina: reset, lay-outtokens en typografie.
    Kleuren en lettertypes komen uit het thema van het merk (shared/thema/<merk>.css), nooit uit dit bestand.
-   Componenten hebben hun eigen stijl in src/components/. */
+   Componenten hebben hun eigen stijl in src/components/.
+   In @layer basis: alles wat niet in een laag staat (componenten, paginastijl) wint, wat de volgorde ook is. */
+@layer basis {
 :root {
   --pad-x: 120px;
   --radius: 16px;
@@ -23,3 +25,4 @@ h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 5
 
 @media (max-width: 1100px) { :root { --pad-x: 48px; } }
 @media (max-width: 820px) { :root { --pad-x: 16px; } }
+}

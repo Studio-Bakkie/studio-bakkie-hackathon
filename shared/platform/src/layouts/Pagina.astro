@@ -11,8 +11,13 @@ import Footer from '../components/Footer.astro';
 import { merk, site } from '../lib/merk';
 import { THEMA_DIR } from '../lib/paden.mjs';
 
-interface Props { titel: string; beschrijving: string; actief: string; sectieLinks?: { href: string; tekst: string }[]; pad?: string }
-const { titel, beschrijving, actief, sectieLinks, pad = '' } = Astro.props;
+interface Props {
+  titel: string; beschrijving: string; actief: string; pad?: string;
+  sectieLinks?: { href: string; tekst: string; goto?: string }[];
+  /** mainId: id van <main> (de researchpagina tekent zelf in #app). footer: label, links en anker naar boven. */
+  mainId?: string; footer?: { label?: string; links?: boolean; naarBoven?: string };
+}
+const { titel, beschrijving, actief, sectieLinks, pad = '', mainId = 'top', footer = {} } = Astro.props;
 const m = merk();
 const s = await site();
 const volledigeTitel = `${titel} · ${m.naam}`;
@@ -40,10 +45,12 @@ const thumb = new URL('thumb.png', s.siteUrl).href;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style is:inline set:html={thema}></style>
+<slot name="head" />
 </head>
 <body>
 <Nav actief={actief} sectieLinks={sectieLinks} />
-<main id="top"><slot /></main>
-<Footer label={`${s.kortNaam} / ${titel}`} />
+<main id={mainId}><slot /></main>
+<Footer label={footer.label ?? `${s.kortNaam} / ${titel}`} links={footer.links} naarBoven={footer.naarBoven} />
+<slot name="na" />
 </body>
 </html>

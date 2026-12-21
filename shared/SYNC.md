@@ -10,6 +10,7 @@ De hackathonrepo (`shared/`) is de bron van het platform en de gedeelde inhoud. 
 | `shared/thema/` | `thema/` | hackathon → LH |
 | `shared/inhoud/basis/` | `inhoud/basis/` | hackathon → LH |
 | `shared/inhoud/learning-heroes/` | `inhoud/learning-heroes/` | hackathon → LH |
+| `shared/learning-heroes/{posts,instructies,slides}`, `posts.json`, `themas.json`, `tools.json` (overgang) | `inhoud/learning-heroes/research/` | hackathon → LH |
 | (bestaat hier niet) | `inhoud/learning-heroes-prive/` | alleen LH, gaat nooit terug |
 
 De LH-repo heeft dus dezelfde indeling als `shared/` hier. Het platform vindt `../thema` en `../inhoud` vanuit `platform/` zonder extra instellingen.

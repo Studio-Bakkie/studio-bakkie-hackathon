@@ -17,7 +17,7 @@ jobs:
       - name: Bron ophalen
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git /tmp/bron
-          cd /tmp/bron && git sparse-checkout set shared/platform shared/thema shared/inhoud/basis shared/inhoud/learning-heroes
+          cd /tmp/bron && git sparse-checkout set shared/platform shared/thema shared/inhoud/basis shared/inhoud/learning-heroes shared/learning-heroes
           echo "BRON_SHA=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
       - name: Gesynchroniseerde mappen bijwerken
         run: |
@@ -27,6 +27,13 @@ jobs:
               rsync -a --delete --exclude node_modules --exclude dist --exclude .astro "/tmp/bron/shared/$pad/" "$pad/"
             fi
           done
+          # Overgang: de research-inhoud staat in de hackathonrepo nog in de oude klantmap shared/learning-heroes/.
+          # Hier komt hij op zijn nieuwe plek, inhoud/learning-heroes/research/.
+          if [ ! -d /tmp/bron/shared/inhoud/learning-heroes/research ]; then
+            mkdir -p inhoud/learning-heroes/research
+            for d in posts instructies slides; do rsync -a --delete "/tmp/bron/shared/learning-heroes/$d/" "inhoud/learning-heroes/research/$d/"; done
+            for f in posts.json themas.json tools.json; do cp "/tmp/bron/shared/learning-heroes/$f" inhoud/learning-heroes/research/; done
+          fi
       - name: PR openen
         env:
           GH_TOKEN: ${{ github.token }}

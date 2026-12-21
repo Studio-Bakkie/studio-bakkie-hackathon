@@ -1,20 +1,20 @@
 ---
-/** Footer: logo, paginalabel, links (uit site/merk.json) en een knop terug naar boven. */
+/** Footer: logo, paginalabel, links (uit site/merk.json) en een knop terug naar boven. links=false: alleen logo en label. */
 import Logo from './Logo.astro';
 import Knop from './Knop.astro';
 import { site } from '../lib/merk';
-interface Props { label: string }
-const { label } = Astro.props;
+interface Props { label: string; links?: boolean; naarBoven?: string }
+const { label, links = true, naarBoven = '#top' } = Astro.props;
 const { footerLinks } = await site();
 ---
 <footer>
   <div class="wrap">
-    <Logo plek="footer" href="#top" />
+    <Logo plek="footer" href={naarBoven} />
     <span class="mono">{label}</span>
-    <div class="foot-links">
+    {links && <div class="foot-links">
       {footerLinks.map((l) => <a class="foot-link" href={l.href}>{l.tekst}</a>)}
     </div>
-    <Knop href="#top" soort="secundair" rond label="Terug naar boven">&uarr;</Knop>
+    <Knop href={naarBoven} soort="secundair" rond label="Terug naar boven">&uarr;</Knop>}
   </div>
 </footer>
 
