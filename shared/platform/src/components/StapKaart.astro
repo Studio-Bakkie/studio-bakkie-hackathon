@@ -1,0 +1,26 @@
+---
+/**
+ * StapKaart: kaart met een harde schaduw, voor momenten en stappen. Label, titel, intro, een lijst (slot) en een link.
+ * De slot is meestal gerenderde Markdown met een lijst.
+ */
+import Label from './Label.astro';
+interface Props { label: string; titel: string; intro?: string; link?: { tekst: string; href: string }; id?: string }
+const { label, titel, intro, link, id } = Astro.props;
+---
+<div class="step" id={id}>
+  <Label>{label}</Label>
+  <h3>{titel}</h3>
+  {intro && <p>{intro}</p>}
+  <div class="lijst"><slot /></div>
+  {link && <a class="step-link" href={link.href}>{link.tekst} <span aria-hidden="true">&rarr;</span></a>}
+</div>
+
+<style>
+  .step { background: var(--paper); border: 2px solid var(--esp); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--esp); padding: 28px; display: grid; gap: 10px; align-content: start; }
+  h3 { font-family: var(--f-head); font-weight: 700; font-size: 24px; line-height: 1.15; }
+  p { color: var(--muted); font-size: 16px; }
+  .lijst :global(ul) { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); font-size: 15px; }
+  .lijst :global(a) { color: var(--accent); font-weight: 600; }
+  .step-link { color: var(--accent); font-weight: 600; font-size: 15px; }
+  .step-link:hover { text-decoration: underline; }
+</style>

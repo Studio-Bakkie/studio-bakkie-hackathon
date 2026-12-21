@@ -1,0 +1,112 @@
+---
+/**
+ * Nav: bovenbalk met logo, paginawissel en het menu "Op deze pagina".
+ * De pagina's komen uit inhoud/<merk>/site/merk.json. sectieLinks = de secties van de huidige pagina.
+ * Onder 960px verdwijnt de wissel en staan de pagina's bovenaan in het uitklapmenu.
+ */
+import Logo from './Logo.astro';
+import { site } from '../lib/merk';
+interface Props { actief: string; sectieLinks?: { href: string; tekst: string }[] }
+const { actief, sectieLinks = [] } = Astro.props;
+const { paginas } = await site();
+const home = paginas[0]?.href ?? 'index.html';
+---
+<nav class="nav" aria-label="Hoofdmenu">
+  <div class="wrap">
+    <Logo plek="nav" href={home} />
+    <div class="nav-right">
+      <div class="switch" role="navigation" aria-label="Wissel van pagina">
+        {paginas.map((p) => <a href={p.href} aria-current={p.id === actief ? 'page' : undefined}>{p.titel}</a>)}
+      </div>
+      <div class="pnav">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Op deze pagina">
+          <svg class="mnav-burger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="lijst" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+          <b>Op deze pagina</b>
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li class="mnav mnav-h">Pagina's</li>
+          {paginas.map((p) => <li class="mnav"><a href={p.href} aria-current={p.id === actief ? 'page' : undefined}>{p.titel}</a></li>)}
+          {sectieLinks.length > 0 && <li class="mnav mnav-sep" aria-hidden="true"></li><li class="mnav mnav-h">Op deze pagina</li>}
+          {sectieLinks.map((l) => <li class="sectie"><a href={l.href}>{l.tekst}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script is:inline>
+(() => {
+  const btn = document.querySelector('.pnav .menu-btn');
+  const list = document.getElementById('nav-links');
+  if (btn && list) {
+    const close = () => { list.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', () => btn.setAttribute('aria-expanded', String(list.classList.toggle('open'))));
+    list.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.pnav')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    const mq = matchMedia('(max-width: 960px)');
+    const label = () => btn.setAttribute('aria-label', mq.matches ? 'Menu' : 'Op deze pagina');
+    label(); mq.addEventListener('change', label);
+  }
+})();
+</script>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cream) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+
+  /* Paginawissel */
+  .switch { position: relative; display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); flex: none; }
+  .switch a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 15px; color: var(--muted); transition: color .25s var(--ease), background-color .2s var(--ease), transform .15s var(--ease); }
+  .switch a:hover { color: var(--esp); }
+  .switch a:not([aria-current]):hover { background: var(--cream); }
+  .switch a[aria-current="page"] { background: var(--esp); color: var(--cream); }
+  .switch a:active { transform: scale(.95); }
+
+  /* Op deze pagina */
+  .pnav { position: relative; flex: none; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 16px 0 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--esp); font-family: var(--f-body); font-size: 15px; transition: background-color .2s, border-color .2s, color .2s; }
+  .menu-btn b { font-weight: 500; white-space: nowrap; }
+  .menu-btn:hover { border-color: var(--esp); }
+  .menu-btn[aria-expanded="true"] { background: var(--esp); border-color: var(--esp); color: var(--cream); }
+  .chev { transition: transform .2s var(--ease); }
+  .menu-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .mnav-burger { display: none; }
+
+  .nav-links { position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; display: none; flex-direction: column; align-items: stretch; gap: 2px; width: max-content; min-width: 260px; max-width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 130px); overflow-y: auto; padding: 10px; background: var(--paper); border: 1.5px solid var(--esp); border-radius: 18px; box-shadow: 6px 6px 0 var(--esp); list-style: none; counter-reset: pn; }
+  .nav-links.open { display: flex; }
+  .nav-links::before { content: "Op deze pagina"; padding: 6px 12px 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .nav-links li { width: 100%; }
+  .sectie { counter-increment: pn; }
+  .nav-links a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--esp); }
+  .sectie a::before { content: counter(pn, decimal-leading-zero); flex: none; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+  .nav-links a:hover, .nav-links a:focus-visible { background: var(--cream); }
+  .mnav { display: none; }
+  .mnav-h { padding: 10px 12px 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .mnav a[aria-current="page"] { background: var(--esp); color: var(--cream); }
+  .mnav-sep { height: 1px; background: var(--line); margin: 8px 4px; padding: 0; }
+
+  @media (max-width: 1000px) {
+    .menu-btn { width: 48px; padding: 0; justify-content: center; }
+    .menu-btn b, .chev { display: none; }
+  }
+  @media (max-width: 960px) {
+    .switch { display: none; }
+    .nav-right { margin-left: auto; }
+    .mnav-burger { display: block; }
+    .lijst { display: none; }
+    .nav-links::before { content: none; }
+    .mnav { display: block; }
+  }
+  @media (max-width: 600px) {
+    .pnav { position: static; }
+    .nav-links { left: 16px; right: 16px; top: calc(100% + 8px); width: auto; max-width: none; min-width: 0; box-shadow: 4px 4px 0 var(--esp); }
+  }
+  @media (max-width: 440px) {
+    .nav-right { gap: 6px; }
+    .menu-btn { width: 40px; height: 40px; }
+  }
+</style>

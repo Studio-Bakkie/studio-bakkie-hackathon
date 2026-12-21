@@ -1,0 +1,17 @@
+---
+/** Sectie: een blok van de pagina over de volle breedte. achtergrond: licht, papier of donker. rand: lijn erboven. */
+interface Props { id?: string; achtergrond?: 'licht' | 'papier' | 'donker'; rand?: boolean }
+const { id, achtergrond = 'licht', rand = true } = Astro.props;
+---
+<section id={id} class:list={[achtergrond, { rand }]}>
+  <div class="wrap"><slot /></div>
+</section>
+
+<style>
+  section { padding: 112px 0; }
+  .rand { border-top: 1px solid var(--line); }
+  .papier { background: var(--paper); }
+  .donker { background: var(--esp); color: var(--cream); }
+  @media (max-width: 1100px) { section { padding: 88px 0; } }
+  @media (max-width: 440px) { section { padding: 72px 0; } }
+</style>

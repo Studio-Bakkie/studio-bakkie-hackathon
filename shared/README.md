@@ -9,6 +9,9 @@ Shared is het deelbare deel van de hackathonsite: een kennisbank over gedeeld AI
 | `thema/` | Eén themabestand per merk (kleuren, fonts, knoppen), logo's, `merken.json` en `voorbeeld.html`. Zie `thema/README.md`. |
 | `learning-heroes/` | Klantmap van Learning Heroes ("AI Harnas"). Bron van hun openbare kennisbank. Zie `learning-heroes/CLAUDE.md`. |
 | `merk.py` | Nieuw bedrijf maken, de Shared-dropdown bijwerken en een klantmap exporteren. |
+| `platform/` | Nieuw (21 december 2026): Shared in Astro, met componenten en inhoud in lagen. Vervangt stap voor stap de klantmappen. Zie `platform/README.md`. |
+| `inhoud/` | De teksten voor het Astro-platform, per laag (`basis/`, `<merk>/`). |
+| `SYNC.md` | Hoe de omgeving van Learning Heroes gelijk blijft met deze repo. |
 
 De oude map `../shareable/` bevat alleen nog doorverwijzingen naar `learning-heroes/`.
 

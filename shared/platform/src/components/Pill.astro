@@ -1,0 +1,21 @@
+---
+/**
+ * Pill: een label in monospace.
+ * soort: licht (foam), donker (op een donker vlak), esp (donker vlak, lichte tekst)
+ *        of badge (het gekantelde label boven een paginatitel, met stip).
+ * num: optioneel nummer in een rondje, voor sectiekoppen ("01").
+ */
+interface Props { soort?: 'licht' | 'donker' | 'esp' | 'badge'; num?: string; class?: string }
+const { soort = 'licht', num, class: extra } = Astro.props;
+---
+<span class:list={['pill', soort, extra]}>{num && <span class="num">{num}</span>}<slot /></span>
+
+<style>
+  .pill { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; padding: 7px 14px; border-radius: 999px; background: var(--foam); color: var(--esp); font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+  .num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; margin: -2px 2px -2px -9px; border-radius: 999px; background: var(--esp); color: var(--foam); font-size: 10.5px; letter-spacing: 0; }
+  .donker { background: rgba(var(--foam-rgb),.14); color: var(--foam); }
+  .esp { background: var(--esp); color: var(--foam); }
+  .donker .num, .esp .num { background: var(--foam); color: var(--esp); }
+  .badge { padding: 9px 16px 9px 14px; border-radius: 10px; background: var(--esp); color: var(--foam); font-size: 12.5px; transform: rotate(-1deg); transform-origin: left center; }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--eyebrow-dot); }
+</style>

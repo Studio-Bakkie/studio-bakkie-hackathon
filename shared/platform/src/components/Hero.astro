@@ -1,0 +1,34 @@
+---
+/**
+ * Hero: paginakop op foam met een stippenraster (werkblad), badge, grote titel en intro.
+ * Slots: knoppen (onder de intro) en zijkant (rechts, bijv. een Ticket).
+ */
+import Pill from './Pill.astro';
+interface Props { badge: string; titel: string[]; intro?: string }
+const { badge, titel, intro } = Astro.props;
+---
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <Pill soort="badge">{badge}</Pill>
+      <h1>{titel.map((r, i) => <>{i > 0 && <br />}{r}</>)}</h1>
+      {intro && <p class="intro">{intro}</p>}
+      {Astro.slots.has('knoppen') && <div class="knoppen"><slot name="knoppen" /></div>}
+    </div>
+    <slot name="zijkant" />
+  </div>
+</header>
+
+<style>
+  .hero { background-color: var(--foam); background-image: radial-gradient(rgba(var(--esp-rgb),.16) 1px, transparent 1.3px); background-size: 22px 22px; background-position: -11px -11px; border-bottom: 1.5px solid var(--esp); }
+  .wrap { display: grid; grid-template-columns: 1fr 400px; gap: 80px; align-items: center; padding-top: 104px; padding-bottom: 112px; }
+  .intro { font-size: 21px; max-width: 680px; color: var(--esp); opacity: .8; }
+  .knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .knoppen :global(.btn-secondary) { background: rgba(255,255,255,.55); }
+  .knoppen :global(.btn-secondary:hover) { background: var(--esp); }
+  @media (max-width: 1100px) { .wrap { grid-template-columns: 1fr; gap: 56px; padding-top: 72px; padding-bottom: 88px; } }
+  @media (max-width: 440px) {
+    .intro { font-size: 18px; }
+    .knoppen :global(.btn) { flex: 1 1 auto; justify-content: center; }
+  }
+</style>

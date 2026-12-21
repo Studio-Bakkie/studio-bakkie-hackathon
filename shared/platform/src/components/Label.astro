@@ -1,0 +1,15 @@
+---
+/**
+ * Label: klein kopje boven een titel in een kaart, zoals op learningheroes.nl.
+ * toon: licht (foam vlak) of donker (op een donkere kaart). soort: accent maakt het een opvallende badge (bijv. "Stand 17 december").
+ */
+interface Props { toon?: 'licht' | 'donker'; soort?: 'gewoon' | 'accent'; class?: string }
+const { toon = 'licht', soort = 'gewoon', class: extra } = Astro.props;
+---
+<span class:list={['label', toon, soort, extra]}><slot /></span>
+
+<style>
+  .label { display: inline-flex; align-items: center; justify-self: start; width: fit-content; padding: 5px 11px; border-radius: 999px; background: var(--foam); color: var(--accent-dark); font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+  .donker { background: rgba(var(--foam-rgb),.14); color: var(--foam); }
+  .accent { background: var(--accent); color: var(--paper); }
+</style>

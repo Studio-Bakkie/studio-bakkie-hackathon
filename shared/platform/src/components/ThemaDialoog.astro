@@ -1,0 +1,69 @@
+---
+/**
+ * ThemaDialoog: modal met de uitleg van een thema. Per thema een <template>; de dialoog toont het juiste
+ * template als op een ThemaKaart met hetzelfde id wordt geklikt.
+ * themas: entries uit de collectie "themas" (Markdown met frontmatter). voorMerkKop: kop boven de tekst voor het merk.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import LinkLijst from './LinkLijst.astro';
+interface Props { themas: CollectionEntry<'themas'>[]; voorMerkKop: string }
+const { themas, voorMerkKop } = Astro.props;
+const items = await Promise.all(themas.map(async (t) => ({ t, Inhoud: (await render(t)).Content })));
+---
+{items.map(({ t, Inhoud }) => (
+  <template id={`thema-${t.id}`}>
+    <span class="nr">Thema {String(t.data.nr).padStart(2, '0')}</span>
+    <h2 id="thema-titel">{t.data.titel}</h2>
+    <p class="lead">{t.data.lead}</p>
+    <div class="md"><Inhoud /></div>
+    {t.data.links.length > 0 && <h3>Verder lezen</h3><LinkLijst links={t.data.links} />}
+    {t.data.voorMerk && <h3>{voorMerkKop}</h3><p>{t.data.voorMerk}</p>}
+  </template>
+))}
+
+<dialog class="ex-modal" id="thema-dialoog" aria-labelledby="thema-titel">
+  <button type="button" class="ex-close" aria-label="Sluiten">&times;</button>
+  <div class="ex-body" id="thema-inhoud"></div>
+</dialog>
+
+<script is:inline>
+(() => {
+  const dlg = document.getElementById('thema-dialoog');
+  const body = document.getElementById('thema-inhoud');
+  if (dlg && body) {
+    document.querySelectorAll('[data-thema]').forEach((kaart) => kaart.addEventListener('click', () => {
+      const tpl = document.getElementById('thema-' + kaart.dataset.thema);
+      if (!tpl) return;
+      body.replaceChildren(tpl.content.cloneNode(true));
+      dlg.showModal(); dlg.scrollTop = 0;
+    }));
+    dlg.addEventListener('click', (e) => {
+      const el = e.target;
+      if (el === dlg || el.closest('.ex-close') || el.closest('a[href^="#"]')) dlg.close();
+    });
+  }
+})();
+</script>
+
+<style>
+  .ex-modal { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); margin: auto; padding: 0; border: 0; border-radius: 24px; background: var(--paper); color: var(--esp); overflow: auto; }
+  .ex-modal::backdrop { background: rgba(var(--esp-rgb),.7); backdrop-filter: blur(3px); }
+  .ex-close { position: sticky; top: 16px; float: right; margin: 16px 16px 0 0; width: 40px; height: 40px; border-radius: 999px; background: var(--cream); color: var(--esp); font-size: 24px; line-height: 1; display: grid; place-items: center; z-index: 2; transition: background-color .2s; }
+  .ex-close:hover { background: var(--foam); }
+  /* De inhoud wordt pas bij openen in de dialoog gezet: daarom globaal binnen .ex-body. */
+  .ex-body { padding: 40px 44px 44px; display: grid; gap: 16px; }
+  .ex-body :global(.md) { display: contents; }
+  .ex-body :global(.nr) { justify-self: start; width: fit-content; display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--esp); }
+  .ex-body :global(h2) { font-family: var(--f-head); font-weight: 700; font-size: clamp(28px, 4vw, 38px); line-height: 1.05; letter-spacing: -.02em; margin-top: -6px; }
+  .ex-body :global(h3) { font-family: var(--f-head); font-weight: 600; font-size: 21px; margin-top: 12px; }
+  .ex-body :global(p), .ex-body :global(li) { font-size: 16.5px; line-height: 1.6; }
+  .ex-body :global(.lead) { font-size: 18px; background: var(--foam); border-radius: 16px; padding: 18px 22px; }
+  .ex-body :global(.md ul), .ex-body :global(.md ol) { margin-left: 20px; display: grid; gap: 8px; }
+  .ex-body :global(.md ul li::marker) { color: var(--accent); }
+  .ex-body :global(.md ol li::marker) { font-family: var(--f-mono); color: var(--accent); }
+  .ex-body :global(.md ol) { padding-left: 20px; }
+  .ex-body :global(.md ol strong) { display: block; }
+  .ex-body :global(.md a) { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+  .ex-body :global(code) { font-family: var(--f-mono); font-size: .86em; background: var(--cream); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+  @media (max-width: 640px) { .ex-body { padding: 28px 22px 32px; } }
+</style>

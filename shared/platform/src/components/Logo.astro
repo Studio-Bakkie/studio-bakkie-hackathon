@@ -1,0 +1,26 @@
+---
+/** Logo: beeldmerk en naam van het merk (uit shared/thema/merken.json). plek: nav of footer. */
+import { merk, logoSvg } from '../lib/merk';
+interface Props { plek?: 'nav' | 'footer'; href: string }
+const { plek = 'nav', href } = Astro.props;
+const m = merk();
+const svg = logoSvg(plek === 'nav' ? m.logoNav : m.logoFooter);
+---
+<a href={href} class:list={['logo', plek]} aria-label={plek === 'nav' ? `${m.naam}, naar het overzicht` : undefined}>
+  <Fragment set:html={svg} />
+  <span class="logo-text">{m.naam}</span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; flex: none; font-family: var(--f-head); font-weight: 700; letter-spacing: -.01em; border-radius: 999px; background: var(--esp); color: var(--foam); transition: background-color .2s var(--ease), color .2s, transform .15s var(--ease); }
+  .nav { gap: 10px; padding: 9px 20px 9px 14px; font-size: 20px; }
+  .footer { gap: 8px; padding: 8px 16px 8px 12px; font-size: 15px; }
+  .logo :global(svg path) { stroke: currentColor; }
+  .logo :global(svg.lh-mark path) { stroke: none; }
+  .logo:hover { background: var(--accent); color: var(--paper); }
+  .logo:active { transform: scale(.97); }
+  @media (max-width: 440px) {
+    .nav .logo-text { display: none; }
+    .nav { padding: 9px 10px; }
+  }
+</style>

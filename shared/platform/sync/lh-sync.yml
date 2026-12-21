@@ -1,0 +1,40 @@
+# Sjabloon voor de repo van Learning Heroes: zet dit bestand daar in .github/workflows/shared-sync.yml.
+# Haalt het platform, de thema's en de inhoud uit de openbare hackathonrepo en opent een PR als er iets is veranderd.
+# De map inhoud/learning-heroes-prive/ (alleen in de LH-repo) wordt nooit aangeraakt. Zie ../SYNC.md.
+name: Shared synchroniseren
+on:
+  schedule:
+    - cron: '0 6 * * 1-5'   # werkdagen 07:00 Amsterdam (winter)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bron ophalen
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/Studio-Bakkie/studio-bakkie-hackathon.git /tmp/bron
+          cd /tmp/bron && git sparse-checkout set shared/platform shared/thema shared/inhoud/basis shared/inhoud/learning-heroes
+          echo "BRON_SHA=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+      - name: Gesynchroniseerde mappen bijwerken
+        run: |
+          for pad in platform thema inhoud/basis inhoud/learning-heroes; do
+            mkdir -p "$pad"
+            if [ -d "/tmp/bron/shared/$pad" ]; then
+              rsync -a --delete --exclude node_modules --exclude dist --exclude .astro "/tmp/bron/shared/$pad/" "$pad/"
+            fi
+          done
+      - name: PR openen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard)" ] && { echo "Niets veranderd"; exit 0; }
+          tak="shared-sync/$BRON_SHA"
+          git switch -c "$tak"
+          git add platform thema inhoud/basis inhoud/learning-heroes
+          git -c user.name="shared-sync" -c user.email="actions@users.noreply.github.com" commit -m "Shared bijwerken naar hackathonrepo $BRON_SHA"
+          git push -u origin "$tak"
+          gh pr create --title "Shared bijwerken ($BRON_SHA)" --body "Automatisch overgenomen uit studio-bakkie-hackathon/shared ($BRON_SHA). Controleer de wijzigingen voordat je merget."

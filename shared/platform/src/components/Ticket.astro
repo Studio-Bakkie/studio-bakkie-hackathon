@@ -1,0 +1,19 @@
+---
+/** Ticket: donkere kaart met een label en grote cijfers, naast de hero. */
+import Pill from './Pill.astro';
+interface Props { label?: string; cijfers: { getal: string; tekst: string }[]; ariaLabel?: string }
+const { label, cijfers, ariaLabel = 'In cijfers' } = Astro.props;
+---
+<aside class="ticket" aria-label={ariaLabel}>
+  {label && <Pill soort="donker">{label}</Pill>}
+  {cijfers.map((c, i) => <>{i > 0 && <div class="divider"></div>}<div class="stat"><b>{c.getal}</b><span>{c.tekst}</span></div></>)}
+</aside>
+
+<style>
+  .ticket { background: var(--esp); color: var(--cream); border-radius: 24px; padding: 36px; display: grid; gap: 22px; }
+  .stat { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline; }
+  .stat b { font-family: var(--f-head); font-weight: 800; font-size: 52px; line-height: 1; letter-spacing: -.03em; color: var(--foam); min-width: 96px; }
+  .stat span { font-size: 16px; color: rgba(var(--cream-rgb),.72); }
+  .divider { height: 1px; background: rgba(var(--cream-rgb),.15); }
+  @media (max-width: 1100px) { .ticket { max-width: 520px; } }
+</style>

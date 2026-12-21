@@ -1,0 +1,77 @@
+---
+// Componenten: alle bouwstenen van Shared in het thema van dit merk. Voor de styleguide en om een nieuw merk te controleren.
+// Staat niet in de navigatie. Voorbeeldteksten zijn neutraal en horen bij deze pagina.
+import Pagina from '../layouts/Pagina.astro';
+import Hero from '../components/Hero.astro';
+import Ticket from '../components/Ticket.astro';
+import Knop from '../components/Knop.astro';
+import Pill from '../components/Pill.astro';
+import Label from '../components/Label.astro';
+import Sectie from '../components/Sectie.astro';
+import SectieKop from '../components/SectieKop.astro';
+import Raster from '../components/Raster.astro';
+import StapKaart from '../components/StapKaart.astro';
+import MeerwaardeKaart from '../components/MeerwaardeKaart.astro';
+import ThemaKaart from '../components/ThemaKaart.astro';
+import LinkLijst from '../components/LinkLijst.astro';
+import { merk } from '../lib/merk';
+const m = merk();
+const icoon = '<path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/>';
+const secties = ['hero', 'knoppen', 'labels', 'kaarten', 'lijsten', 'donker'];
+---
+<Pagina titel="Componenten" beschrijving={`Alle componenten van Shared in het thema ${m.label}.`} actief="componenten" pad="componenten.html"
+  sectieLinks={secties.map((s) => ({ href: `#${s}`, tekst: s[0].toUpperCase() + s.slice(1) }))}>
+
+  <Hero badge={`Componenten \u00a0/\u00a0 ${m.label}`} titel={['Eén set bouwstenen,', 'elk merk.']} intro="Alle componenten van Shared in het thema van dit merk. De kleuren en lettertypes komen uit het themabestand; de componenten zelf bevatten geen kleuren.">
+    <Fragment slot="knoppen">
+      <Knop href="#knoppen" pijl>Primaire knop</Knop>
+      <Knop href="#kaarten" soort="secundair">Secundaire knop</Knop>
+    </Fragment>
+    <Ticket slot="zijkant" label="Ticket" cijfers={[{ getal: '16', tekst: 'componenten in src/components/' }, { getal: '1', tekst: 'themabestand per merk' }]} />
+  </Hero>
+
+  <Sectie id="knoppen">
+    <SectieKop nr="01" label="Knoppen" titel="Knop" intro="Knop.astro: soort primair of secundair, met of zonder pijl, of rond voor een icoon." />
+    <div class="rij">
+      <Knop href="#knoppen" pijl>Primair met pijl</Knop>
+      <Knop href="#knoppen">Primair</Knop>
+      <Knop href="#knoppen" soort="secundair">Secundair</Knop>
+      <Knop href="#top" soort="secundair" rond label="Terug naar boven">&uarr;</Knop>
+    </div>
+  </Sectie>
+
+  <Sectie id="labels" achtergrond="papier">
+    <SectieKop nr="02" label="Labels" titel="Pill en Label" intro="Pill.astro voor sectiekoppen en badges, Label.astro voor kleine kopjes in kaarten." />
+    <div class="rij">
+      <Pill>Licht</Pill>
+      <Pill num="03">Met nummer</Pill>
+      <Pill soort="esp">Esp</Pill>
+      <Pill soort="badge">Badge</Pill>
+      <Label>Label</Label>
+      <Label soort="accent">Label accent</Label>
+    </div>
+  </Sectie>
+
+  <Sectie id="kaarten">
+    <SectieKop nr="03" label="Kaarten" titel="StapKaart, ThemaKaart en MeerwaardeKaart" intro="Raster.astro zet ze in kolommen die meeschalen: 3, themas of 4." />
+    <Raster ruimteOnder>
+      <StapKaart label="Stap · Voorbeeld" titel="Een stapkaart" intro="Met een harde schaduw, voor momenten en stappen." link={{ tekst: 'Een link', href: '#kaarten' }}><ul><li>Een lijst uit Markdown</li><li>Met <a href="#kaarten">een link</a></li></ul></StapKaart>
+      <ThemaKaart id="voorbeeld" nr={1} titel="Een themakaart" tekst="Klikbaar; opent de ThemaDialoog met hetzelfde id." icoon={icoon} linkTekst="Meer lezen" />
+      <MeerwaardeKaart label="Meerwaarde" titel="Een compacte kaart" tekst="Label, titel en korte tekst. Titels in een rij lijnen uit." />
+    </Raster>
+  </Sectie>
+
+  <Sectie id="lijsten" achtergrond="papier">
+    <SectieKop nr="04" label="Lijsten" titel="LinkLijst" intro="Verwijzingen naar artikelen, instructies en slides." />
+    <div class="smal"><LinkLijst links={[{ titel: 'Een artikel', href: '#lijsten', soort: 'Artikel' }, { titel: 'Een instructie', href: '#lijsten', soort: 'Instructie' }]} /></div>
+  </Sectie>
+
+  <Sectie id="donker" achtergrond="donker">
+    <SectieKop nr="05" label="Donker" titel="Sectie op een donker vlak" intro="Sectie.astro met achtergrond donker; SectieKop met donker." donker />
+  </Sectie>
+</Pagina>
+
+<style>
+  .rij { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .smal { max-width: 640px; }
+</style>

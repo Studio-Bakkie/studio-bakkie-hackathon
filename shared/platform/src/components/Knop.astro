@@ -1,0 +1,22 @@
+---
+/**
+ * Knop: een link in knopvorm.
+ * soort: primair (themakleur --btn-*) of secundair (omlijnd). pijl: toont een pijl die bij hover opschuift.
+ * rond: vierkante icoonknop van 44px (zoals "terug naar boven").
+ */
+interface Props { href: string; soort?: 'primair' | 'secundair'; pijl?: boolean; rond?: boolean; label?: string; class?: string }
+const { href, soort = 'primair', pijl = false, rond = false, label, class: extra } = Astro.props;
+---
+<a href={href} class:list={['btn', `btn-${soort === 'primair' ? 'primary' : 'secondary'}`, { rond }, extra]} aria-label={label}><slot />{pijl && <span class="arrow" aria-hidden="true">&rarr;</span>}</a>
+
+<style>
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 17px 28px; border-radius: 999px; font-weight: 500; font-size: 16px; border: 1.5px solid var(--esp); transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .15s var(--ease); }
+  .arrow { display: inline-block; transition: transform .2s var(--ease); }
+  .btn:hover .arrow { transform: translateX(4px); }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--btn-bg); border-color: var(--btn-border); color: var(--btn-fg); }
+  .btn-primary:hover { background: var(--btn-hover-bg); border-color: var(--btn-hover-border); color: var(--btn-hover-fg); }
+  .btn-secondary { background: transparent; color: var(--esp); }
+  .btn-secondary:hover { background: var(--esp); color: var(--cream); }
+  .rond { width: 44px; height: 44px; padding: 0; justify-content: center; }
+</style>
