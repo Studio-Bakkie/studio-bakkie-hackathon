@@ -12,7 +12,7 @@ const { badge, titel, intro } = Astro.props;
     <div>
       <Pill soort="badge">{badge}</Pill>
       <h1>{titel.map((r, i) => <>{i > 0 && <br />}{r}</>)}</h1>
-      {intro && <p class="intro">{intro}</p>}
+      {intro && <p class="intro" set:html={intro} />}
       {Astro.slots.has('knoppen') && <div class="knoppen"><slot name="knoppen" /></div>}
     </div>
     <slot name="zijkant" />

@@ -16,4 +16,5 @@ const { nr, label, titel, intro, donker = false } = Astro.props;
   h2 { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -.025em; max-width: 860px; }
   p { font-size: 20px; color: var(--muted); max-width: 760px; }
   .donker p { color: rgba(var(--cream-rgb),.72); }
+  p :global(a) { color: var(--accent-dark); }
 </style>
