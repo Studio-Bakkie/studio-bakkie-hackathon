@@ -1,0 +1,100 @@
+---
+// AI-roadmap: een klikbare routekaart in fases, met per stap een prompt voor Claude.
+// Teksten in inhoud/<merk>/site/roadmap.json; fases en stappen in roadmap-data.js (inhoud/<merk>/roadmap/,
+// tijdens de overgang nog uit de oude map, waar build.py hem maakt). src/scripts/roadmap.js tekent de kaart.
+import fs from 'node:fs';
+import { getEntry } from 'astro:content';
+import Pagina from '../layouts/Pagina.astro';
+import Hero from '../components/Hero.astro';
+import Knop from '../components/Knop.astro';
+import Sectie from '../components/Sectie.astro';
+import SectieKop from '../components/SectieKop.astro';
+import Pill from '../components/Pill.astro';
+import '../styles/roadmap.css';
+import script from '../scripts/roadmap.js?raw';
+import { bestand } from '../lib/bronnen';
+
+const t = (await getEntry('site', 'roadmap'))!.data as any;
+const dataPad = bestand('roadmap', 'roadmap-data.js');
+if (!dataPad) throw new Error('roadmap-data.js niet gevonden in de lagen');
+const data = fs.readFileSync(dataPad, 'utf-8');
+---
+<Pagina titel={t.titel} beschrijving={t.beschrijving} actief="roadmap" pad="roadmap.html" breed sectieLinks={t.menu} footer={{ label: t.footer }}>
+  <Hero badge={t.hero.eyebrow} titel={t.hero.titel} intro={t.hero.intro} compact>
+    <Fragment slot="knoppen">
+      {t.hero.knoppen.map((k: any) => <Knop href={k.href} soort={k.soort} pijl={k.soort === 'primair'}>{k.tekst}</Knop>)}
+    </Fragment>
+    <Fragment slot="zijkant">
+      <div class="legend-card" aria-label="Legenda">
+        <span class="mono">Zo lees je de kaart</span>
+        <div class="lg-row"><span class="mini done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Afgerond, met vinkstempel</div>
+        <div class="lg-row"><span class="mini available">01</span>Nu mogelijk</div>
+        <div class="lg-row"><span class="mini locked"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Op slot: er ontbreekt nog iets</div>
+        <div class="lg-row"><span class="mini recheck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span>Opnieuw controleren</div>
+        <div class="lg-row"><span class="mini mile"></span>Mijlpaal</div>
+      </div>
+    </Fragment>
+  </Hero>
+
+  <Sectie id="routekaart" achtergrond="stippen" rand={false} compact>
+      <div class="rm-bar" aria-label="Status">
+        <div class="presets-block" hidden>
+          <p class="pr-title">Snelkeuze</p>
+          <div class="presets" id="presets" role="group" aria-label="Snelkeuze"></div>
+        </div>
+        <div class="bar-block" hidden>
+          <span class="bar-label">Grootte</span>
+          <div class="team" id="size" role="group" aria-label="Kies de grootte"></div>
+        </div>
+        <div class="bar-block" hidden>
+          <span class="bar-label">Toegangseisen</span>
+          <div class="team" id="access" role="group" aria-label="Kies de toegangseisen"></div>
+        </div>
+        <div class="bar-block prof-info">
+          <span class="bar-label">Profiel: Learning Heroes &middot; klein team, gemiddelde toegang</span>
+          <p id="prof-desc"></p>
+        </div>
+      </div>
+
+      <div class="rm">
+        <ol class="tl" id="map" aria-label="Fases van de roadmap"></ol>
+        <aside class="detail-home" id="detail-home"><div class="detail" id="detail" aria-live="polite"></div></aside>
+      </div>
+
+      <div class="tools-row">
+        <span>Voortgang wordt alleen in deze browser bewaard.</span>
+        <button type="button" id="reset">Voorbeeldvoortgang terugzetten</button>
+      </div>
+  </Sectie>
+
+  <Sectie id="opzet" compact>
+    <SectieKop {...t.secties.opzet} compact />
+      <div class="about">
+        <div class="blok">
+          <h3>Wat dit is</h3>
+          <ul>
+            <li>Vijf fases, van fundament tot opschalen. Een stap gaat open als wat ervoor nodig is af is.</li>
+            <li>Het profiel staat vast: klein team met gemiddelde toegang. De eigenaren beslissen, de rest stelt voor via de inbox. Rollen, criteria en tips volgen dat profiel.</li>
+            <li>Elke stap heeft een prompt voor Claude en links naar de artikelen en instructies op deze site. De inrichting zelf staat in de <a href="starter.html">Starterset</a>.</li>
+          </ul>
+        </div>
+        <div class="blok">
+          <h3>Nog af te stemmen</h3>
+          <ul>
+            <li>De criteria voor het eerste project.</li>
+            <li>De voorwaarden om op te schalen. Nu voorgesteld: eigenaarschap, een herhaalbare workflow en werkende onboarding.</li>
+            <li>Een korte uitrolinstructie voor een tweede project.</li>
+            <li>Gedeelde voortgang: in teamgebruik hoort die per organisatie bewaard te worden, niet in de browser.</li>
+          </ul>
+        </div>
+        <div class="blok dark">
+          <h3>Zo gebruik je het</h3>
+          <p>Loop de kaart samen door in de wekelijkse review: wat is af, welke stap is nu mogelijk, en wie pakt hem op. Vink af wat klaar is; je voortgang blijft in deze browser bewaard.</p>
+        </div>
+      </div>
+  </Sectie>
+  <Fragment slot="na">
+    <script is:inline set:html={data}></script>
+    <script is:inline set:html={script}></script>
+  </Fragment>
+</Pagina>

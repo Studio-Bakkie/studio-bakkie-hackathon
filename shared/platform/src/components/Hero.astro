@@ -2,12 +2,13 @@
 /**
  * Hero: paginakop op foam met een stippenraster (werkblad), badge, grote titel en intro.
  * Slots: knoppen (onder de intro) en zijkant (rechts, bijv. een Ticket).
+ * compact: lagere kop voor een gereedschapspagina (zoals de AI-roadmap), zijkant onderaan uitgelijnd.
  */
 import Pill from './Pill.astro';
-interface Props { badge: string; titel: string[]; intro?: string }
-const { badge, titel, intro } = Astro.props;
+interface Props { badge: string; titel: string[]; intro?: string; compact?: boolean }
+const { badge, titel, intro, compact = false } = Astro.props;
 ---
-<header class="hero">
+<header class:list={['hero', { compact }]}>
   <div class="wrap">
     <div>
       <Pill soort="badge">{badge}</Pill>
@@ -27,7 +28,12 @@ const { badge, titel, intro } = Astro.props;
   .knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
   .knoppen :global(.btn-secondary) { background: rgba(255,255,255,.55); }
   .knoppen :global(.btn-secondary:hover) { background: var(--esp); }
-  @media (max-width: 1100px) { .wrap { grid-template-columns: 1fr; gap: 56px; padding-top: 72px; padding-bottom: 88px; } }
+  .compact .wrap { grid-template-columns: 1fr auto; gap: 56px; align-items: end; padding-top: 80px; padding-bottom: 72px; }
+  .compact h1 { font-size: clamp(44px, 5.6vw, 80px); line-height: .96; margin: 26px 0 22px; max-width: 900px; }
+  .compact .intro { font-size: 20px; max-width: 660px; }
+  .compact .knoppen { margin-top: 32px; }
+  @media (max-width: 1100px) { .hero:not(.compact) .wrap { grid-template-columns: 1fr; gap: 56px; padding-top: 72px; padding-bottom: 88px; } }
+  @media (max-width: 960px) { .compact .wrap { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; padding-bottom: 56px; } }
   @media (max-width: 440px) {
     .intro { font-size: 18px; }
     .knoppen :global(.btn) { flex: 1 1 auto; justify-content: center; }

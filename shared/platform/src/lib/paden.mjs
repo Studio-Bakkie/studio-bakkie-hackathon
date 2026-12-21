@@ -18,6 +18,7 @@ export const LAGEN = ['basis', MERK, `${MERK}-prive`];
 // die daar. In de repo van het merk staat dezelfde inhoud in inhoud/<merk>/research/. Map in inhoud -> map in de oude klantmap.
 export const OUDE_BRONNEN = {
   'research': '.',
+  'roadmap': '.',
   'research/posts': 'posts',
   'research/instructies': 'instructies',
   'research/slides': 'slides',

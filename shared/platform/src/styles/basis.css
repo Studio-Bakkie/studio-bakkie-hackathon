@@ -23,4 +23,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 1100px) { :root { --pad-x: 48px; } }
 @media (max-width: 820px) { :root { --pad-x: 16px; } }
+/* Brede pagina (Pagina breed): minder zijmarge */
+body.breed { --pad-x: 64px; }
+@media (max-width: 1240px) { body.breed { --pad-x: 40px; } }
+@media (max-width: 960px) { body.breed { --pad-x: 24px; } }
+@media (max-width: 520px) { body.breed { --pad-x: 16px; } }
 }

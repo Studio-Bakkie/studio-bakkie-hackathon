@@ -1,0 +1,41 @@
+{
+  "titel": "AI-roadmap",
+  "beschrijving": "De AI-roadmap voor Learning Heroes: van eerste repository tot een team dat zelf met gedeelde kennis werkt. Per stap wat je doet, waarom, en wanneer hij af is.",
+  "menu": [
+    {
+      "href": "#routekaart",
+      "tekst": "Routekaart"
+    },
+    {
+      "href": "#opzet",
+      "tekst": "Over deze opzet"
+    }
+  ],
+  "footer": "Learning Heroes / AI-roadmap",
+  "hero": {
+    "eyebrow": "Learning Heroes  /  AI-roadmap",
+    "titel": [
+      "Van eerste repo tot een team dat het zelf kan."
+    ],
+    "intro": "De routekaart van Learning Heroes voor het werken vanuit &eacute;&eacute;n gedeelde bron van kennis: een klein team met gemiddelde toegang. Zie wat al werkt, welke stappen nu mogelijk zijn en wat er eerst nodig is.",
+    "knoppen": [
+      {
+        "tekst": "Naar de routekaart",
+        "href": "#routekaart",
+        "soort": "primair"
+      },
+      {
+        "tekst": "Over deze opzet",
+        "href": "#opzet",
+        "soort": "secundair"
+      }
+    ]
+  },
+  "secties": {
+    "opzet": {
+      "label": "Over deze opzet",
+      "titel": "Een eerste opzet, nog geen vaste werkwijze.",
+      "intro": "Deze routekaart werkt het voorstel voor een AI-roadmap uit tot een klikbaar overzicht, ingesteld op het profiel van Learning Heroes. De stappen en voorwaarden komen uit dat voorstel; de voortgang is een voorbeeld."
+    }
+  }
+}
