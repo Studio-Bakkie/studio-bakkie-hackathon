@@ -20,10 +20,39 @@ function kopieer(van, naar, bestaand) {
   }
 }
 
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8' };
+
+// Bestaat er voor dit pad een Astro-pagina of -endpoint? Dan laat de dev-server hem aan Astro.
+function vanAstro(pages, rel) {
+  const zonder = rel.replace(/\.[^/.]+$/, '');
+  const eerste = rel.split('/')[0];
+  return ['.astro', '.ts', '.js'].some((x) => fs.existsSync(path.join(pages, zonder + x)) || fs.existsSync(path.join(pages, rel + x)))
+    || (rel.includes('/') && fs.existsSync(path.join(pages, eerste)));
+}
+
 export default function overgang() {
+  let pages = '';
   return {
     name: 'shared-overgang',
     hooks: {
+      'astro:config:done': ({ config }) => { pages = fileURLToPath(new URL('src/pages/', config.root)); },
+      // In astro dev (en dus in Stacki) serveert dit de oude pagina's, het thema en de research-afbeeldingen,
+      // zodat de site lokaal net zo werkt als na een build.
+      'astro:server:setup': ({ server }) => {
+        server.middlewares.use((req, res, next) => {
+          const rel = decodeURIComponent((req.url || '/').split(/[?#]/)[0]).replace(/^\/+/, '');
+          if (!rel || rel.includes('..') || (!rel.startsWith('slides/img/') && vanAstro(pages, rel))) return next();
+          const kandidaten = [];
+          if (rel.startsWith('thema/')) kandidaten.push(path.join(THEMA_DIR, rel.slice(6)));
+          if (rel.startsWith('slides/img/')) for (const laag of [...LAGEN].reverse()) kandidaten.push(path.join(INHOUD_DIR, laag, 'research', rel));
+          kandidaten.push(path.join(OUDE_PAGINAS_DIR, rel));
+          const pad = kandidaten.find((k) => fs.existsSync(k) && fs.statSync(k).isFile());
+          if (!pad || NIET_MEE.has(path.basename(pad))) return next();
+          const ext = path.extname(pad).toLowerCase();
+          res.setHeader('Content-Type', TYPES[ext] || 'application/octet-stream');
+          res.end(ext === '.html' ? fs.readFileSync(pad, 'utf-8').replaceAll('href="../thema/', 'href="thema/') : fs.readFileSync(pad));
+        });
+      },
       'astro:build:done': ({ dir, logger }) => {
         const uit = fileURLToPath(dir);
         // Afbeeldingen van de research (artikelen en slides verwijzen naar slides/img/), uit elke laag.
